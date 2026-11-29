@@ -37,6 +37,8 @@ export function followPortfolioScroll(host) {
   const experiencePause = 300;
   const experienceWalkDuration = 1550;
   const frontStep = .38;
+  let reverseTurn = null;
+  let visibleStride = 0;
 
   function updateCoverGrip(now, active, width) {
     const model = host.robotMonkey;
@@ -57,15 +59,20 @@ export function followPortfolioScroll(host) {
 
   book.addEventListener('book-turn-start', ({ detail }) => {
     if (reducedMotion.matches) return;
+    const returningFromExperience = detail.from === 'experience' && detail.to === 'about';
+    const returningToContents = detail.from === 'about' && detail.to === 'contents';
+    reverseTurn = returningFromExperience || returningToContents
+      ? { start: performance.now(), fromExperience: returningFromExperience, stride: visibleStride }
+      : null;
     waitingForBook = detail.from === 'contents' && detail.to === 'about';
     waitingForExperience = detail.from === 'about' && detail.to === 'experience';
-    experienceFrameTime = null;
+    if (!returningFromExperience) experienceFrameTime = null;
     experienceElapsed = 0;
     replayBookOnScroll = false;
     if (experienceSnackStarted && host.dataset.motion === 'eat') host.robotMonkey?.play('idle');
     experienceSnackStarted = false;
     if (waitingForExperience) peekStart ??= performance.now() - 1300;
-    else peekStart = null;
+    else if (!reverseTurn) peekStart = null;
     blinked = false;
     clearTimeout(blinkTimer);
     host.robotMonkey?.setBlink(null);
@@ -73,7 +80,17 @@ export function followPortfolioScroll(host) {
   });
   book.addEventListener('book-turn-finish', () => {
     if (reducedMotion.matches) return;
-    if (waitingForBook) {
+    if (reverseTurn) {
+      if (reverseTurn.fromExperience) {
+        experienceFrameTime = null;
+        peekStart = performance.now() - 1300;
+      } else {
+        peekStart = null;
+        coverPeekStart = null;
+        coverBlinked = false;
+      }
+      reverseTurn = null;
+    } else if (waitingForBook) {
       waitingForBook = false;
       peekStart = performance.now();
     } else if (waitingForExperience) {
@@ -194,19 +211,24 @@ export function followPortfolioScroll(host) {
     // On a return visit, scrolling controls the same poses in either direction.
     const replayWalkStart = Math.max(0, Math.min(departure - vh * .24, bounds.bottom + y - vh * .68));
     const peekScroll = 1 - Math.max(0, Math.min(1, (bounds.top / vh - .43) / .38));
-    const crossingToSkills = y < turnStart && (hasExperience
+    const crossingToSkills = !reverseTurn && y < turnStart && (hasExperience
       ? y >= departure && (replayBookOnScroll || arrivedAtLanding || y >= dockAt)
       : y >= dockAt && !bookOnscreen);
     const peeking = peekStart !== null && (bookOnscreen || landingOnscreen) && !crossingToSkills;
     const experienceWalking = peeking && experienceFrameTime !== null;
     if (experienceFrameTime !== null) {
       // Keep the steps visible even when rendering drops a frame.
-      if (experienceWalking && !replayBookOnScroll) experienceElapsed += Math.max(0, Math.min(190, now - experienceFrameTime));
+      if (experienceWalking && !replayBookOnScroll && !reverseTurn) experienceElapsed += Math.max(0, Math.min(190, now - experienceFrameTime));
       experienceFrameTime = now;
     }
-    const stride = !experienceWalking ? 0 : replayBookOnScroll
+    const reversePhase = reverseTurn ? Math.max(0, Math.min(1, (now - reverseTurn.start) / 1050)) : 0;
+    if (reverseTurn && reversePhase < 1) schedule();
+    const stride = !experienceWalking ? 0 : reverseTurn?.fromExperience
+      ? reverseTurn.stride * (1 - reversePhase)
+      : replayBookOnScroll
       ? Math.max(0, Math.min(1, (y - replayWalkStart) / Math.max(1, departure - replayWalkStart)))
       : Math.max(0, Math.min(1, (experienceElapsed - experiencePause) / experienceWalkDuration));
+    visibleStride = stride;
     const stepping = stride > 0 && stride < 1;
     const coverActive = book.dataset.state === 'contents' && !waitingForBook &&
       bounds.top > 58 && bounds.top < vh * .85 && document.body.classList.contains('vertical-ready');
@@ -236,7 +258,8 @@ export function followPortfolioScroll(host) {
     if (peekStart !== null && bounds.bottom <= 0) opacity *= Math.min(1, -bounds.bottom / (vh * .18));
     if (peeking) {
       const elapsed = Math.max(0, now - peekStart);
-      const t = replayBookOnScroll && !waitingForExperience
+      const t = reverseTurn ? (reverseTurn.fromExperience ? 1 : 1 - reversePhase)
+        : replayBookOnScroll && !waitingForExperience
         ? Math.max(stride, peekScroll)
         : Math.max(0, Math.min(1, (elapsed - 215) / 730));
       const reach = 1 - (1 - t) ** 3 + .055 * Math.sin(Math.PI * t);
@@ -265,7 +288,7 @@ export function followPortfolioScroll(host) {
         }
         screenY += (landingY - screenY) * approach;
         scale += (landingScale - scale) * approach;
-        if (!replayBookOnScroll && stride < 1) schedule();
+        if (!reverseTurn && !replayBookOnScroll && stride < 1) schedule();
       }
       // On wide screens the actual book silhouette occludes the monkey.
       const clip = mobile
@@ -353,7 +376,9 @@ export function followPortfolioScroll(host) {
     }
     updateDialogue(dialogueScene, x, screenY, scale);
     const cornerHeading = mobile ? 0 : Math.sin(stride * Math.PI * 2) * .32;
-    if (model && experienceWalking && replayBookOnScroll) {
+    if (model && experienceWalking && reverseTurn) {
+      model.setGuideMotion({ walking: stepping, heading: stepping ? cornerHeading - .32 : 0 });
+    } else if (model && experienceWalking && replayBookOnScroll) {
       if (host.dataset.motion === 'eat') model.play('idle');
       model.setGuideMotion({ walking: stepping && Math.abs(delta) > .5, heading: stepping ? cornerHeading + (delta < 0 ? -.35 : 0) : 0 });
       clearTimeout(stopTimer);
@@ -402,6 +427,7 @@ export function followPortfolioScroll(host) {
       experienceFrameTime = null;
       experienceElapsed = 0;
       replayBookOnScroll = false;
+      reverseTurn = null;
       peekStart = null;
       clearTimeout(blinkTimer);
       host.robotMonkey?.setBlink(null);

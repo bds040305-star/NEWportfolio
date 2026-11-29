@@ -1,5 +1,5 @@
 import { mountRobotMonkey } from './robot-monkey.js?v=lighter-scroll';
-import { followPortfolioScroll } from './monkey-scroll.js?v=book-front-step';
+import { followPortfolioScroll } from './monkey-scroll.js?v=paper-both-ways';
 
 const host = document.getElementById('dasom-monkey-3d');
 if (host) {

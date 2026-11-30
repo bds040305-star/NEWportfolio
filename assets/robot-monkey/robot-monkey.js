@@ -70,8 +70,8 @@ export async function mountRobotMonkey(host, options = {}) {
   let gltf, atlas, mask, eating, greeting, eatAtlas, scratching, struggling;
   try {
     [gltf, atlas, mask, eating, greeting, eatAtlas, scratching, struggling] = await Promise.all([
-      loader.loadAsync(new URL('./robot-monkey.glb?v=mouse-lift', import.meta.url).href),
-      textures.loadAsync(new URL('./face-atlas.png', import.meta.url).href),
+      loader.loadAsync(new URL('./robot-monkey.glb?v=monkey-v115', import.meta.url).href),
+      textures.loadAsync(new URL('./face-atlas.png?v=monkey-v115', import.meta.url).href),
       textures.loadAsync(new URL('./face-mask.png', import.meta.url).href),
       fetch(new URL('./eat-banana.json', import.meta.url)).then(response => {
         if (!response.ok) throw new Error('Eating face schedule is missing.');
@@ -86,7 +86,7 @@ export async function mountRobotMonkey(host, options = {}) {
         if (!response.ok) throw new Error('Scratch face schedule is missing.');
         return response.json();
       }),
-      mouseLift ? fetch(new URL('./drag-struggle.json', import.meta.url)).then(response => {
+      mouseLift ? fetch(new URL('./drag-struggle.json?v=monkey-v115', import.meta.url)).then(response => {
         if (!response.ok) throw new Error('Lift face schedule is missing.');
         return response.json();
       }) : null

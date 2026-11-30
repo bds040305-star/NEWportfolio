@@ -5,7 +5,7 @@ const host = document.getElementById('dasom-monkey-3d');
 if (host) {
   followPortfolioScroll(host);
   window.robotMonkeyReady = mountRobotMonkey(host, {
-    zoom: .85,
+    zoom: .77,
     mouseLift: true,
     optimizeGuide: true,
     randomMotions: ['wave', 'eat', 'scratch', 'dance']

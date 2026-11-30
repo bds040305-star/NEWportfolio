@@ -7,7 +7,8 @@ export const expressionNames = ['neutral', 'happy', 'sad', 'surprised', 'sleepy'
 export const expressionLabels = ['기본', '기쁨', '시무룩', '놀람', '졸림', '애정·만족', '말하기', '화남'];
 export const motionNames = {
   idle: 'Character_Idle', wave: 'Character_Greet', legacyWave: 'Character_Arm_Wave',
-  walk: 'Character_Walk_InPlace', forward: 'Character_Walk_Forward', eat: 'Character_Eat_Banana', scratch: 'Character_Scratch_Head', lift: 'Character_Drag_Struggle'
+  walk: 'Character_Walk_InPlace', forward: 'Character_Walk_Forward', eat: 'Character_Eat_Banana', scratch: 'Character_Scratch_Head', lift: 'Character_Drag_Struggle',
+  dance: 'Character_Dance_NEON', land: 'Character_Hero_Landing'
 };
 
 /** Self-contained WebGL2 viewer. Asset paths are relative to this module, including on GitHub Pages. */
@@ -67,11 +68,11 @@ export async function mountRobotMonkey(host, options = {}) {
   decoder.setWorkerLimit(1);
   const loader = new GLTFLoader().setDRACOLoader(decoder);
   const textures = new THREE.TextureLoader();
-  let gltf, atlas, mask, eating, greeting, eatAtlas, scratching, struggling;
+  let gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling;
   try {
-    [gltf, atlas, mask, eating, greeting, eatAtlas, scratching, struggling] = await Promise.all([
-      loader.loadAsync(new URL('./robot-monkey.glb?v=mouse-lift', import.meta.url).href),
-      textures.loadAsync(new URL('./face-atlas.png', import.meta.url).href),
+    [gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling] = await Promise.all([
+      loader.loadAsync(new URL('./robot-monkey.glb?v=skin-dance-land', import.meta.url).href),
+      textures.loadAsync(new URL('./face-atlas.png?v=skin-dance-land', import.meta.url).href),
       textures.loadAsync(new URL('./face-mask.png', import.meta.url).href),
       fetch(new URL('./eat-banana.json', import.meta.url)).then(response => {
         if (!response.ok) throw new Error('Eating face schedule is missing.');
@@ -86,6 +87,14 @@ export async function mountRobotMonkey(host, options = {}) {
         if (!response.ok) throw new Error('Scratch face schedule is missing.');
         return response.json();
       }),
+      fetch(new URL('./dance-neon.json', import.meta.url)).then(response => {
+        if (!response.ok) throw new Error('Dance face schedule is missing.');
+        return response.json();
+      }),
+      fetch(new URL('./hero-landing.json', import.meta.url)).then(response => {
+        if (!response.ok) throw new Error('Landing face schedule is missing.');
+        return response.json();
+      }),
       mouseLift ? fetch(new URL('./drag-struggle.json', import.meta.url)).then(response => {
         if (!response.ok) throw new Error('Lift face schedule is missing.');
         return response.json();
@@ -96,17 +105,6 @@ export async function mountRobotMonkey(host, options = {}) {
     host.dataset.error = 'model-load-failed';
     throw error;
   }
-  function tintOrangeShell(shader) {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
-      #include <map_fragment>
-      vec3 base = diffuseColor.rgb;
-      // Target the orange paint while preserving the neutral and cream details.
-      float orange = smoothstep(.24, .50, (base.r - base.g) / max(base.r, .05))
-        * smoothstep(.06, .18, base.g - base.b);
-      diffuseColor.g *= 1.0 - .27 * orange;
-    `);
-  }
-
   const pivot = new THREE.Group();
   const model = gltf.scene;
   pivot.add(model);
@@ -127,7 +125,6 @@ export async function mountRobotMonkey(host, options = {}) {
     object.receiveShadow = false;
     object.frustumCulled = false;
     if (object.name === 'Character_Head' || object.userData.webFace) head = object;
-    if (object.material.name.startsWith('Web_Character_')) object.material.onBeforeCompile = tintOrangeShell;
     if (object.userData.bananaProp || object.name.startsWith('GEO_Banana_')) {
       bananaMeshes.push(object);
       object.visible = false;
@@ -268,10 +265,10 @@ export async function mountRobotMonkey(host, options = {}) {
     if (next === currentAction && next.isRunning()) return api;
     if (currentAction) currentAction.fadeOut(.18);
     next.reset().setEffectiveTimeScale(1).setEffectiveWeight(1);
-    const once = clipName === motionNames.wave || clipName === motionNames.legacyWave || clipName === motionNames.eat || clipName === motionNames.scratch;
+    const once = clipName === motionNames.wave || clipName === motionNames.legacyWave || clipName === motionNames.eat || clipName === motionNames.scratch || clipName === motionNames.dance || clipName === motionNames.land;
     next.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, Infinity);
     next.clampWhenFinished = once;
-    next.fadeIn(.18).play();
+    next.fadeIn(name === 'land' ? .10 : .18).play();
     currentAction = next;
     actionName = Object.entries(motionNames).find(([, v]) => v === clipName)?.[0] || clipName;
     const isEating = clipName === motionNames.eat;
@@ -279,8 +276,8 @@ export async function mountRobotMonkey(host, options = {}) {
       mesh.visible = isEating;
       if (isEating && mesh.morphTargetInfluences) mesh.morphTargetInfluences.fill(0);
     }
-    if (isEating || clipName === motionNames.wave || clipName === motionNames.scratch) { clearTimeout(faceTimer); speaking = false; }
-    else if (host.dataset.motion === 'eat' || host.dataset.motion === 'wave' || host.dataset.motion === 'scratch') setExpression('neutral');
+    if (once) { clearTimeout(faceTimer); speaking = false; }
+    else if (['eat', 'wave', 'scratch', 'dance', 'land'].includes(host.dataset.motion)) setExpression('neutral');
     host.dataset.motion = actionName;
     return api;
   }
@@ -288,17 +285,17 @@ export async function mountRobotMonkey(host, options = {}) {
   function greet() { return play('wave'); }
   function eatBanana() { if (actionName !== 'eat') setExpression('neutral'); return play('eat'); }
   const randomMotions = options.randomMotions ?? ['eat', 'scratch'];
-  if (!Array.isArray(randomMotions) || !randomMotions.length || randomMotions.some(name => !['eat', 'scratch', 'wave'].includes(name))) {
-    throw new RangeError('randomMotions must contain eat, scratch or wave.');
+  if (!Array.isArray(randomMotions) || !randomMotions.length || randomMotions.some(name => !['eat', 'scratch', 'wave', 'dance'].includes(name))) {
+    throw new RangeError('randomMotions must contain eat, scratch, wave or dance.');
   }
   function scratchHead() { return play('scratch'); }
   function playRandom() {
-    if (['eat', 'scratch', 'wave', 'legacyWave'].includes(actionName) && currentAction.isRunning()) return api;
+    if (['eat', 'scratch', 'wave', 'legacyWave', 'dance', 'land'].includes(actionName) && currentAction.isRunning()) return api;
     host.dispatchEvent(new Event('robot-monkey-interact'));
     return play(randomMotions[Math.floor(Math.random() * randomMotions.length)]);
   }
   function applyFaceSequence() {
-    const sequence = actionName === 'eat' ? eating : actionName === 'wave' ? greeting : actionName === 'scratch' ? scratching : actionName === 'lift' ? struggling : null;
+    const sequence = actionName === 'eat' ? eating : actionName === 'wave' ? greeting : actionName === 'scratch' ? scratching : actionName === 'lift' ? struggling : actionName === 'dance' ? dancing : actionName === 'land' ? landing : null;
     if (!sequence) return false;
     const index = Math.min(sequence.face_samples.length - 1, Math.max(0, Math.round(currentAction.time * sequence.fps)));
     const state = sequence.face_samples[index];
@@ -375,8 +372,12 @@ export async function mountRobotMonkey(host, options = {}) {
       delete host.dataset.lifted;
       host.style.removeProperty('--monkey-lift-x');
       host.style.removeProperty('--monkey-lift-y');
-      play('idle');
-      setExpression(liftGesture.expression);
+      if (event.type === 'pointerup' && !reduced.matches) {
+        play('land');
+      } else {
+        play('idle');
+        setExpression(liftGesture.expression);
+      }
     } else if (event.type === 'pointerup' && dragDistance < 6) {
       playRandom();
     }

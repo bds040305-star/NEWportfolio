@@ -1,4 +1,4 @@
-import { mountRobotMonkey } from './robot-monkey.js?v=skin-render-fix';
+import { mountRobotMonkey } from './robot-monkey.js?v=form-lighting';
 import { followPortfolioScroll } from './monkey-scroll.js?v=paper-both-ways';
 
 const host = document.getElementById('dasom-monkey-3d');

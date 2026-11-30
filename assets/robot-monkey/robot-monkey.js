@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { createStudioLighting } from './studio-lighting.js';
 
 export const expressionNames = ['neutral', 'happy', 'sad', 'surprised', 'sleepy', 'love', 'talking', 'angry'];
 export const expressionLabels = ['기본', '기쁨', '시무룩', '놀람', '졸림', '애정·만족', '말하기', '화남'];
@@ -39,30 +39,8 @@ export async function mountRobotMonkey(host, options = {}) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, .01, 100);
   camera.zoom = options.zoom ?? 1;
-  const environment = new RoomEnvironment();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTarget = pmrem.fromScene(environment, .04);
-  scene.environment = envTarget.texture;
-  scene.environmentIntensity = .42;
-  environment.dispose();
-  const key = new THREE.DirectionalLight(0xffffff, 2);
-  key.position.set(-3, 5, 5);
-  key.castShadow = true;
-  const shadowSize = optimizeGuide ? 512 : 1024;
-  key.shadow.mapSize.set(shadowSize, shadowSize);
-  key.shadow.autoUpdate = !optimizeGuide;
-  key.shadow.camera.left = key.shadow.camera.bottom = -2;
-  key.shadow.camera.right = key.shadow.camera.top = 2;
-  key.shadow.normalBias = .015;
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, .65);
-  fill.position.set(4, 2, 3);
-  scene.add(fill, new THREE.HemisphereLight(0xffffff, 0xc8c3bb, .5));
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: .15 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -.003;
-  ground.receiveShadow = true;
-  scene.add(ground);
+  const studio = createStudioLighting(renderer, scene);
+  studio.setProfile('form');
   const decoder = new DRACOLoader();
   decoder.setDecoderPath(new URL('./vendor/draco/', import.meta.url).href);
   decoder.setWorkerLimit(1);
@@ -101,7 +79,7 @@ export async function mountRobotMonkey(host, options = {}) {
       }) : null
     ]);
   } catch (error) {
-    decoder.dispose(); envTarget.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
+    decoder.dispose(); studio.dispose(); renderer.dispose(); renderer.domElement.remove();
     host.dataset.error = 'model-load-failed';
     throw error;
   }
@@ -212,6 +190,7 @@ export async function mountRobotMonkey(host, options = {}) {
   };
   faceMaterial.customProgramCacheKey = () => 'robot-monkey-face-mask';
   faceMaterial.needsUpdate = true;
+  studio.attach(model);
   const mixer = new THREE.AnimationMixer(model);
   const actions = new Map(gltf.animations.map(clip => [clip.name, mixer.clipAction(clip)]));
   for (const clip of Object.values(motionNames)) {
@@ -303,7 +282,7 @@ export async function mountRobotMonkey(host, options = {}) {
     host.dataset.expression = expressionNames[expression];
     return true;
   }
-  let renderWidth, renderHeight, lastShadow = -Infinity;
+  let renderWidth, renderHeight;
   function updateRenderScale() {
     if (!optimizeGuide) return;
     const scale = Number(host.style.getPropertyValue('--monkey-scale')) || 1;
@@ -321,7 +300,6 @@ export async function mountRobotMonkey(host, options = {}) {
     renderHeight = height;
     renderer.setSize(width, height, false);
     updateRenderScale();
-    lastShadow = -Infinity;
     camera.aspect = width / height;
     const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
     const distance = Math.max(size.y / (2 * Math.tan(halfFov)), size.x / (2 * Math.tan(halfFov) * camera.aspect)) * 1.14;
@@ -428,8 +406,7 @@ export async function mountRobotMonkey(host, options = {}) {
       applyFaceSequence();
       updateFace();
       pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
-      key.shadow.needsUpdate = true;
-      renderer.render(scene, camera);
+      studio.render(camera, true);
       return api;
     },
     getState() { return { randomMotions: [...randomMotions], expression, name: expressionNames[expression], action: actionName, blink, talk, brightness, paused, yaw, pitch,
@@ -445,8 +422,8 @@ export async function mountRobotMonkey(host, options = {}) {
       model.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const m of [o.material].flat()) {
         for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose();
       } } });
-      defaultEmission?.dispose(); atlas.dispose(); eatAtlas.dispose(); mask.dispose(); decoder.dispose(); envTarget.dispose(); pmrem.dispose();
-      ground.geometry.dispose(); ground.material.dispose(); renderer.dispose(); renderer.domElement.remove();
+      defaultEmission?.dispose(); atlas.dispose(); eatAtlas.dispose(); mask.dispose(); decoder.dispose(); studio.dispose();
+      renderer.dispose(); renderer.domElement.remove();
       delete host.robotMonkey;
     }
   };
@@ -457,7 +434,7 @@ export async function mountRobotMonkey(host, options = {}) {
   renderer.setAnimationLoop(time => {
     if (disposed) return;
     const hiddenGuide = optimizeGuide && host.style.getPropertyValue('--monkey-opacity') === '0';
-    if (!visible || document.hidden || hiddenGuide) { lastTime = 0; lastShadow = -Infinity; return; }
+    if (!visible || document.hidden || hiddenGuide) { lastTime = 0; return; }
     const poseChanging = held || activePointer !== null || actionName !== 'idle' ||
       Math.abs(pivot.rotation.y - yaw - guideYaw) > .001 ||
       Math.abs(pivot.rotation.x - pitch - guidePitch) > .001;
@@ -478,11 +455,7 @@ export async function mountRobotMonkey(host, options = {}) {
     updateFace();
     pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
     if (bookGrip && !held) poseBookGrip();
-    if (optimizeGuide && time - lastShadow >= (poseChanging ? 48 : 96)) {
-      key.shadow.needsUpdate = true;
-      lastShadow = time;
-    }
-    renderer.render(scene, camera);
+    studio.render(camera, false, poseChanging || (!paused && !reduced.matches));
   });
   host.dataset.loaded = 'true';
   host.classList.add('loaded');

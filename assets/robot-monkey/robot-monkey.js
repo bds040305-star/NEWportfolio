@@ -198,7 +198,6 @@ export async function mountRobotMonkey(host, options = {}) {
   faceMaterial.emissive.set(0xffffff);
   faceMaterial.emissiveIntensity = 3;
   faceMaterial.onBeforeCompile = shader => {
-    tintOrangeShell(shader);
     shader.uniforms.monkeyScreenMask = { value: mask };
     shader.uniforms.monkeyCellBounds = { value: cellBounds };
     shader.fragmentShader = 'uniform sampler2D monkeyScreenMask;\nuniform vec4 monkeyCellBounds;\n' + shader.fragmentShader;
@@ -211,7 +210,7 @@ export async function mountRobotMonkey(host, options = {}) {
       totalEmissiveRadiance *= texture2D(monkeyScreenMask, vMapUv).r * monkeyInside;
     `);
   };
-  faceMaterial.customProgramCacheKey = () => 'robot-monkey-orange-face-mask';
+  faceMaterial.customProgramCacheKey = () => 'robot-monkey-face-mask';
   faceMaterial.needsUpdate = true;
   const mixer = new THREE.AnimationMixer(model);
   const actions = new Map(gltf.animations.map(clip => [clip.name, mixer.clipAction(clip)]));

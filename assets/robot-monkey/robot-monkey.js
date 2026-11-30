@@ -1,13 +1,13 @@
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { createStudioLighting } from './studio-lighting.js';
 
 export const expressionNames = ['neutral', 'happy', 'sad', 'surprised', 'sleepy', 'love', 'talking', 'angry'];
 export const expressionLabels = ['기본', '기쁨', '시무룩', '놀람', '졸림', '애정·만족', '말하기', '화남'];
 export const motionNames = {
   idle: 'Character_Idle', wave: 'Character_Greet', legacyWave: 'Character_Arm_Wave',
-  walk: 'Character_Walk_InPlace', forward: 'Character_Walk_Forward', eat: 'Character_Eat_Banana', scratch: 'Character_Scratch_Head', lift: 'Character_Drag_Struggle'
+  walk: 'Character_Walk_InPlace', forward: 'Character_Walk_Forward', eat: 'Character_Eat_Banana', dance: 'Character_Dance_NEON', drag: 'Character_Drag_Struggle', land: 'Character_Hero_Landing'
 };
 
 /** Self-contained WebGL2 viewer. Asset paths are relative to this module, including on GitHub Pages. */
@@ -15,10 +15,8 @@ export async function mountRobotMonkey(host, options = {}) {
   if (!(host instanceof HTMLElement)) throw new TypeError('A character container is required.');
   if (host.robotMonkey) return host.robotMonkey;
   const lifetime = new AbortController();
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-  const optimizeGuide = options.optimizeGuide === true;
-  const maxPixelRatio = Math.min(devicePixelRatio || 1, options.pixelRatio || (optimizeGuide ? 1.25 : 1.5));
-  renderer.setPixelRatio(maxPixelRatio);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, options.pixelRatio || 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1;
@@ -27,51 +25,33 @@ export async function mountRobotMonkey(host, options = {}) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;outline:none;';
   host.appendChild(renderer.domElement);
-  host.style.touchAction = 'pan-y';
+  const mouseLift = options.mouseLift === true;
+  const dragMode = options.dragMode ?? 'move';
+  if (!['move', 'rotate', 'external'].includes(dragMode)) throw new RangeError('dragMode must be move, rotate or external.');
+  const dragTarget = options.dragTarget ?? host;
+  if (!(dragTarget instanceof HTMLElement)) throw new TypeError('dragTarget must be an element.');
+  const originalDragTransform = dragTarget.style.transform;
+  const originalDragTransition = dragTarget.style.transition;
+  const originalTouchAction = host.style.touchAction;
+  const baseDragTransform = getComputedStyle(dragTarget).transform;
+  host.style.touchAction = dragMode === 'move' && !mouseLift ? 'none' : 'pan-y';
   host.style.cursor = 'grab';
   host.tabIndex = 0;
   host.setAttribute('role', 'img');
-  const mouseLift = options.mouseLift === true;
-  host.setAttribute('aria-label', mouseLift
-    ? '반려로봇 원숭이. 마우스로 위로 드래그해 들어 올리기, 클릭 또는 Enter로 랜덤 동작'
-    : '반려로봇 원숭이. 드래그로 회전, 클릭 또는 Enter로 랜덤 동작');
+  host.setAttribute('aria-label', mouseLift ? '반려로봇 원숭이. 마우스로 위로 들어 올리거나 클릭하여 동작 재생' : dragMode === 'move' ? '반려로봇 원숭이. 드래그로 위치 이동, 클릭 또는 Enter로 랜덤 동작' : '반려로봇 원숭이. 클릭 또는 Enter로 랜덤 동작');
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, .01, 100);
-  camera.zoom = options.zoom ?? 1;
-  const environment = new RoomEnvironment();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTarget = pmrem.fromScene(environment, .04);
-  scene.environment = envTarget.texture;
-  scene.environmentIntensity = .42;
-  environment.dispose();
-  const key = new THREE.DirectionalLight(0xffffff, 2);
-  key.position.set(-3, 5, 5);
-  key.castShadow = true;
-  const shadowSize = optimizeGuide ? 512 : 1024;
-  key.shadow.mapSize.set(shadowSize, shadowSize);
-  key.shadow.autoUpdate = !optimizeGuide;
-  key.shadow.camera.left = key.shadow.camera.bottom = -2;
-  key.shadow.camera.right = key.shadow.camera.top = 2;
-  key.shadow.normalBias = .015;
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffffff, .65);
-  fill.position.set(4, 2, 3);
-  scene.add(fill, new THREE.HemisphereLight(0xffffff, 0xc8c3bb, .5));
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: .15 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -.003;
-  ground.receiveShadow = true;
-  scene.add(ground);
+  const studio = createStudioLighting(renderer, scene);
   const decoder = new DRACOLoader();
   decoder.setDecoderPath(new URL('./vendor/draco/', import.meta.url).href);
   decoder.setWorkerLimit(1);
   const loader = new GLTFLoader().setDRACOLoader(decoder);
   const textures = new THREE.TextureLoader();
-  let gltf, atlas, mask, eating, greeting, eatAtlas, scratching, struggling;
+  let gltf, atlas, mask, eating, greeting, eatAtlas, dancing, struggling, landing;
   try {
-    [gltf, atlas, mask, eating, greeting, eatAtlas, scratching, struggling] = await Promise.all([
-      loader.loadAsync(new URL('./robot-monkey.glb?v=mouse-lift', import.meta.url).href),
-      textures.loadAsync(new URL('./face-atlas.png', import.meta.url).href),
+    [gltf, atlas, mask, eating, greeting, eatAtlas, dancing, struggling, landing] = await Promise.all([
+      loader.loadAsync(new URL('./robot-monkey.glb?v=form-v115', import.meta.url).href),
+      textures.loadAsync(new URL('./face-atlas.png?v=form-v115', import.meta.url).href),
       textures.loadAsync(new URL('./face-mask.png', import.meta.url).href),
       fetch(new URL('./eat-banana.json', import.meta.url)).then(response => {
         if (!response.ok) throw new Error('Eating face schedule is missing.');
@@ -82,31 +62,24 @@ export async function mountRobotMonkey(host, options = {}) {
         return response.json();
       }),
       textures.loadAsync(new URL('./eat-face-atlas.png', import.meta.url).href),
-      fetch(new URL('./scratch-head.json', import.meta.url)).then(response => {
-        if (!response.ok) throw new Error('Scratch face schedule is missing.');
+      fetch(new URL('./dance-neon.json', import.meta.url)).then(response => {
+        if (!response.ok) throw new Error('Dance face schedule is missing.');
         return response.json();
       }),
-      mouseLift ? fetch(new URL('./drag-struggle.json', import.meta.url)).then(response => {
-        if (!response.ok) throw new Error('Lift face schedule is missing.');
+      fetch(new URL('./drag-struggle.json?v=form-v115', import.meta.url)).then(response => {
+        if (!response.ok) throw new Error('Drag face schedule is missing.');
         return response.json();
-      }) : null
+      }),
+      fetch(new URL('./hero-landing.json', import.meta.url)).then(response => {
+        if (!response.ok) throw new Error('Landing face schedule is missing.');
+        return response.json();
+      })
     ]);
   } catch (error) {
-    decoder.dispose(); envTarget.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
+    decoder.dispose(); studio.dispose(); renderer.dispose(); renderer.domElement.remove();
     host.dataset.error = 'model-load-failed';
     throw error;
   }
-  function tintOrangeShell(shader) {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
-      #include <map_fragment>
-      vec3 base = diffuseColor.rgb;
-      // Target the orange paint while preserving the neutral and cream details.
-      float orange = smoothstep(.24, .50, (base.r - base.g) / max(base.r, .05))
-        * smoothstep(.06, .18, base.g - base.b);
-      diffuseColor.g *= 1.0 - .27 * orange;
-    `);
-  }
-
   const pivot = new THREE.Group();
   const model = gltf.scene;
   pivot.add(model);
@@ -124,10 +97,9 @@ export async function mountRobotMonkey(host, options = {}) {
   model.traverse(object => {
     if (!object.isMesh) return;
     object.castShadow = true;
-    object.receiveShadow = false;
+    object.receiveShadow = true;
     object.frustumCulled = false;
     if (object.name === 'Character_Head' || object.userData.webFace) head = object;
-    if (object.material.name.startsWith('Web_Character_')) object.material.onBeforeCompile = tintOrangeShell;
     if (object.userData.bananaProp || object.name.startsWith('GEO_Banana_')) {
       bananaMeshes.push(object);
       object.visible = false;
@@ -200,11 +172,12 @@ export async function mountRobotMonkey(host, options = {}) {
   faceMaterial.emissiveMap = atlas;
   faceMaterial.emissive.set(0xffffff);
   faceMaterial.emissiveIntensity = 3;
+  const ledMipBias={value:0};
   faceMaterial.onBeforeCompile = shader => {
-    tintOrangeShell(shader);
+    shader.uniforms.monkeyLedMipBias=ledMipBias;
     shader.uniforms.monkeyScreenMask = { value: mask };
     shader.uniforms.monkeyCellBounds = { value: cellBounds };
-    shader.fragmentShader = 'uniform sampler2D monkeyScreenMask;\nuniform vec4 monkeyCellBounds;\n' + shader.fragmentShader;
+    shader.fragmentShader = 'uniform float monkeyLedMipBias;\nuniform sampler2D monkeyScreenMask;\nuniform vec4 monkeyCellBounds;\n' + shader.fragmentShader;
     shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', `
       #include <emissivemap_fragment>
       float monkeyInside = step(monkeyCellBounds.x, vEmissiveMapUv.x)
@@ -214,8 +187,11 @@ export async function mountRobotMonkey(host, options = {}) {
       totalEmissiveRadiance *= texture2D(monkeyScreenMask, vMapUv).r * monkeyInside;
     `);
   };
-  faceMaterial.customProgramCacheKey = () => 'robot-monkey-orange-face-mask';
+  const faceCompile=faceMaterial.onBeforeCompile;
+  faceMaterial.onBeforeCompile=(shader,webgl)=>{faceCompile(shader,webgl);shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',THREE.ShaderChunk.emissivemap_fragment.replace('texture2D( emissiveMap, vEmissiveMapUv )','texture2D( emissiveMap, vEmissiveMapUv, monkeyLedMipBias )'));};
+  faceMaterial.customProgramCacheKey = () => 'robot-monkey-v36-face-mask-1';
   faceMaterial.needsUpdate = true;
+  studio.attach(model);
   const mixer = new THREE.AnimationMixer(model);
   const actions = new Map(gltf.animations.map(clip => [clip.name, mixer.clipAction(clip)]));
   for (const clip of Object.values(motionNames)) {
@@ -224,9 +200,10 @@ export async function mountRobotMonkey(host, options = {}) {
   let currentAction, actionName = 'idle', expression = 0, manualBlink = null;
   let autoBlink = true, speaking = false, brightness = 1, faceTimer;
   let previousColumn = -1, previousExpression = -1, previousAtlas = null, eatFace = null, blink = 0, talk = 0;
-  let guideYaw = 0, guidePitch = 0;
   let yaw = 0, pitch = 0, activePointer = null, lastX = 0, lastY = 0, dragDistance = 0;
-  let liftGesture = null, held = false;
+  let isDragging = false, gesture = null;
+  const position = { x: 0, y: 0 };
+  host.dataset.dragging = 'false';
   let visible = true, paused = false, disposed = false, elapsed = 0, lastTime = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function updateFace() {
@@ -262,16 +239,16 @@ export async function mountRobotMonkey(host, options = {}) {
   }
   function play(name = 'idle') {
     const clipName = motionNames[name] || name;
-    if (held !== (clipName === motionNames.lift)) return api;
+    if (isDragging && clipName !== motionNames.drag) return api;
     const next = actions.get(clipName);
     if (!next) throw new RangeError(`Unknown animation: ${name}`);
     if (next === currentAction && next.isRunning()) return api;
     if (currentAction) currentAction.fadeOut(.18);
     next.reset().setEffectiveTimeScale(1).setEffectiveWeight(1);
-    const once = clipName === motionNames.wave || clipName === motionNames.legacyWave || clipName === motionNames.eat || clipName === motionNames.scratch;
+    const once = clipName === motionNames.wave || clipName === motionNames.legacyWave || clipName === motionNames.eat || clipName === motionNames.dance || clipName === motionNames.land;
     next.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, Infinity);
     next.clampWhenFinished = once;
-    next.fadeIn(.18).play();
+    next.fadeIn(clipName === motionNames.land ? .10 : .18).play();
     currentAction = next;
     actionName = Object.entries(motionNames).find(([, v]) => v === clipName)?.[0] || clipName;
     const isEating = clipName === motionNames.eat;
@@ -279,26 +256,50 @@ export async function mountRobotMonkey(host, options = {}) {
       mesh.visible = isEating;
       if (isEating && mesh.morphTargetInfluences) mesh.morphTargetInfluences.fill(0);
     }
-    if (isEating || clipName === motionNames.wave || clipName === motionNames.scratch) { clearTimeout(faceTimer); speaking = false; }
-    else if (host.dataset.motion === 'eat' || host.dataset.motion === 'wave' || host.dataset.motion === 'scratch') setExpression('neutral');
+    if (isEating || clipName === motionNames.wave || clipName === motionNames.dance || clipName === motionNames.drag || clipName === motionNames.land) { clearTimeout(faceTimer); speaking = false; }
+    else if (['eat', 'wave', 'dance', 'drag', 'land'].includes(host.dataset.motion)) setExpression('neutral');
     host.dataset.motion = actionName;
     return api;
   }
   mixer.addEventListener('finished', event => { if (event.action === currentAction) play('idle'); });
   function greet() { return play('wave'); }
   function eatBanana() { if (actionName !== 'eat') setExpression('neutral'); return play('eat'); }
-  const randomMotions = options.randomMotions ?? ['eat', 'scratch'];
-  if (!Array.isArray(randomMotions) || !randomMotions.length || randomMotions.some(name => !['eat', 'scratch', 'wave'].includes(name))) {
-    throw new RangeError('randomMotions must contain eat, scratch or wave.');
+  const randomMotions = options.randomMotions ?? ['eat', 'dance'];
+  if (!Array.isArray(randomMotions) || !randomMotions.length || randomMotions.some(name => !['eat', 'dance', 'wave'].includes(name))) {
+    throw new RangeError('randomMotions must contain eat, dance or wave.');
   }
-  function scratchHead() { return play('scratch'); }
+  function dance() { return play('dance'); }
+  function beginDrag() {
+    if (!isDragging) {
+      isDragging = true; host.dataset.dragging = 'true';
+      play('drag'); applyFaceSequence(); updateFace();
+      host.dispatchEvent(new CustomEvent('robotmonkey:dragstart', { bubbles: true, detail: { ...position } }));
+    }
+    return api;
+  }
+  function land() { return play(reduced.matches ? 'idle' : 'land'); }
+  function endDrag({ cancelled = false } = {}) {
+    if (isDragging) {
+      isDragging = false; host.dataset.dragging = 'false';
+      if (cancelled) play('idle'); else land();
+      host.dispatchEvent(new CustomEvent('robotmonkey:dragend', { bubbles: true, detail: { ...position } }));
+    }
+    return api;
+  }
+  function setPosition(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) throw new TypeError('Position must contain finite pixel values.');
+    position.x = x; position.y = y;
+    dragTarget.style.transform = `translate3d(${x}px, ${y}px, 0)${baseDragTransform === 'none' ? '' : ` ${baseDragTransform}`}`;
+    host.dispatchEvent(new CustomEvent('robotmonkey:positionchange', { bubbles: true, detail: { ...position } }));
+    return api;
+  }
   function playRandom() {
-    if (['eat', 'scratch', 'wave', 'legacyWave'].includes(actionName) && currentAction.isRunning()) return api;
-    host.dispatchEvent(new Event('robot-monkey-interact'));
+    if (isDragging) return api;
+    if (['eat', 'dance', 'wave', 'legacyWave', 'land'].includes(actionName) && currentAction.isRunning()) return api;
     return play(randomMotions[Math.floor(Math.random() * randomMotions.length)]);
   }
   function applyFaceSequence() {
-    const sequence = actionName === 'eat' ? eating : actionName === 'wave' ? greeting : actionName === 'scratch' ? scratching : actionName === 'lift' ? struggling : null;
+    const sequence = actionName === 'eat' ? eating : actionName === 'wave' ? greeting : actionName === 'dance' ? dancing : actionName === 'drag' ? struggling : actionName === 'land' ? landing : null;
     if (!sequence) return false;
     const index = Math.min(sequence.face_samples.length - 1, Math.max(0, Math.round(currentAction.time * sequence.fps)));
     const state = sequence.face_samples[index];
@@ -307,31 +308,19 @@ export async function mountRobotMonkey(host, options = {}) {
     host.dataset.expression = expressionNames[expression];
     return true;
   }
-  let renderWidth, renderHeight, lastShadow = -Infinity;
-  function updateRenderScale() {
-    if (!optimizeGuide) return;
-    const scale = Number(host.style.getPropertyValue('--monkey-scale')) || 1;
-    // Wait for a meaningful size change before reallocating the drawing buffer.
-    const tier = scale < .34 ? .42 : scale < .67 ? .75 : 1;
-    const ratio = maxPixelRatio * tier;
-    if (renderer.getPixelRatio() !== ratio) {
-      renderer.setDrawingBufferSize(renderWidth, renderHeight, ratio);
-    }
-  }
+  let baseCameraDistance = 0, framingScale = 1;
+  function updateFraming() { /* Fixed camera: no animation zoom. */ }
   function resize() {
     const width = host.clientWidth || 600;
     const height = host.clientHeight || 600;
-    renderWidth = width;
-    renderHeight = height;
     renderer.setSize(width, height, false);
-    updateRenderScale();
-    lastShadow = -Infinity;
     camera.aspect = width / height;
     const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
-    const distance = Math.max(size.y / (2 * Math.tan(halfFov)), size.x / (2 * Math.tan(halfFov) * camera.aspect)) * 1.14;
+    const distance = Math.max(size.y / (2 * Math.tan(halfFov)), size.x / (2 * Math.tan(halfFov) * camera.aspect)) * (options.framingDistance ?? 1.60);
+    baseCameraDistance = distance; framingScale = 1;
     camera.position.set(0, target.y + size.y * .035, distance);
     camera.lookAt(target);
-    camera.updateProjectionMatrix();
+    camera.updateProjectionMatrix(); updateFraming();
   }
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(host);
@@ -339,55 +328,55 @@ export async function mountRobotMonkey(host, options = {}) {
   visibilityObserver.observe(host);
   const eventOptions = { signal: lifetime.signal };
   host.addEventListener('pointerdown', event => {
-    if (activePointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
-    liftGesture = mouseLift && event.pointerType === 'mouse'
-      ? { x: event.clientX, y: event.clientY, yaw, pitch, expression }
-      : null;
+    if (dragMode === 'external' || activePointer !== null || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
     activePointer = event.pointerId; lastX = event.clientX; lastY = event.clientY; dragDistance = 0;
+    gesture = { clientX: event.clientX, clientY: event.clientY, x: position.x, y: position.y, rect: dragTarget.getBoundingClientRect() };
     host.setPointerCapture(event.pointerId); host.style.cursor = 'grabbing';
+    if (dragMode === 'move' && (!mouseLift || event.pointerType === 'mouse')) event.preventDefault();
   }, eventOptions);
   host.addEventListener('pointermove', event => {
     if (activePointer !== event.pointerId) return;
     const dx = event.clientX - lastX, dy = event.clientY - lastY;
-    dragDistance += Math.abs(dx) + Math.abs(dy); lastX = event.clientX; lastY = event.clientY;
-    if (liftGesture && event.clientY <= liftGesture.y - 8 && !held) {
-      held = true;
-      yaw = liftGesture.yaw;
-      pitch = liftGesture.pitch;
-      host.dataset.lifted = 'true';
-      play('lift');
-      applyFaceSequence();
-      updateFace();
-    }
-    if (held) {
-      host.style.setProperty('--monkey-lift-x', `${event.clientX - liftGesture.x}px`);
-      host.style.setProperty('--monkey-lift-y', `${Math.min(0, event.clientY - liftGesture.y)}px`);
-    } else {
-      yaw += dx * .012; pitch = THREE.MathUtils.clamp(pitch + dy * .006, -.7, .7);
+    lastX = event.clientX; lastY = event.clientY;
+    const totalX = event.clientX - gesture.clientX, totalY = event.clientY - gesture.clientY;
+    dragDistance = Math.max(dragDistance, Math.hypot(totalX, totalY));
+    if (mouseLift) {
+      if (event.pointerType === 'mouse' && (isDragging || totalY <= -8)) {
+        beginDrag();
+        host.style.setProperty('--monkey-lift-x', `${totalX}px`);
+        host.style.setProperty('--monkey-lift-y', `${Math.min(0, totalY)}px`);
+      }
+    } else if (dragMode === 'rotate') { yaw += dx * .012; pitch = THREE.MathUtils.clamp(pitch + dy * .006, -.7, .7); }
+    else if (dragDistance >= 6) {
+      beginDrag(); dragTarget.style.transition = 'none';
+      const rect = gesture.rect, keep = 48;
+      const moveX = options.dragBounds === false ? totalX : THREE.MathUtils.clamp(totalX, keep - rect.right, innerWidth - keep - rect.left);
+      const moveY = options.dragBounds === false ? totalY : THREE.MathUtils.clamp(totalY, keep - rect.bottom, innerHeight - keep - rect.top);
+      setPosition(gesture.x + moveX, gesture.y + moveY);
     }
   }, eventOptions);
   function release(event) {
     if (activePointer !== event.pointerId) return;
+    const wasDragging = isDragging;
     activePointer = null; host.style.cursor = 'grab';
+    gesture = null; dragTarget.style.transition = originalDragTransition;
     if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
-    if (held) {
-      held = false;
-      delete host.dataset.lifted;
+    if (wasDragging) {
       host.style.removeProperty('--monkey-lift-x');
       host.style.removeProperty('--monkey-lift-y');
-      play('idle');
-      setExpression(liftGesture.expression);
-    } else if (event.type === 'pointerup' && dragDistance < 6) {
-      playRandom();
+      endDrag({ cancelled: event.type !== 'pointerup' });
     }
-    liftGesture = null;
+    else if (event.type === 'pointerup' && dragDistance < 6) playRandom();
   }
   host.addEventListener('pointerup', release, eventOptions);
   host.addEventListener('pointercancel', release, eventOptions);
   host.addEventListener('lostpointercapture', release, eventOptions);
-  window.addEventListener('blur', () => {
+  function cancelDrag() {
     if (activePointer !== null) release({ pointerId: activePointer, type: 'pointercancel' });
-  }, eventOptions);
+    else endDrag({ cancelled: true });
+  }
+  window.addEventListener('blur', cancelDrag, eventOptions);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelDrag(); }, eventOptions);
   host.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); playRandom(); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); yaw -= .15; }
@@ -399,8 +388,25 @@ export async function mountRobotMonkey(host, options = {}) {
     yaw = views[name]; pitch = 0;
     return api;
   }
+  let guideYaw = 0, guidePitch = 0;
   const api = {
     setExpression, play, setView,
+    setLedSampling(name) {
+      if(!['legacy','filtered','ssaa','balanced'].includes(name))throw new RangeError('LED sampling');
+      const mip=name==='filtered'||name==='balanced';
+      ledMipBias.value=name==='balanced'?-.85:0;
+      renderer.setPixelRatio(name==='ssaa'||name==='balanced'?2:1);
+      for(const texture of [atlas,eatAtlas]) {
+        texture.minFilter=mip?THREE.LinearMipmapLinearFilter:THREE.LinearFilter;
+        texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=mip;
+        texture.anisotropy=mip?Math.min(8,renderer.capabilities.getMaxAnisotropy()):1;
+        texture.needsUpdate=true;
+      }
+      host.dataset.ledSampling=name;return api;
+    },
+    setReviewYaw(degrees) {yaw=THREE.MathUtils.degToRad(Number(degrees));return api;},
+    setLook(name) { studio.setProfile(name);studio.render(camera,true,!paused);return api; },
+    getLookState() { return studio.getProfile(); },
     wave: greet,
     setBookGrip(active) {
       if (active && !bookGrip) setView('front');
@@ -414,7 +420,10 @@ export async function mountRobotMonkey(host, options = {}) {
       play(greeting ? 'wave' : walking ? 'walk' : 'idle');
       if (actionName === 'walk') currentAction.setEffectiveTimeScale(careful ? .66 : 1);
     },
-    eatBanana, scratchHead, playRandom,
+
+    eatBanana, dance, land, playRandom, beginDrag, endDrag, setPosition,
+    setDragging(value) { return value ? beginDrag() : endDrag(); },
+    getPosition() { return { ...position }; },
     setBlink(value = null) { manualBlink = value === null ? null : THREE.MathUtils.clamp(Number(value), 0, 1); blink = manualBlink ?? 0; updateFace(); return api; },
     setAutoBlink(value) { autoBlink = Boolean(value); if (!autoBlink && manualBlink === null) blink = 0; updateFace(); return api; },
     setTalking(value) { speaking = Boolean(value); return api; },
@@ -428,43 +437,40 @@ export async function mountRobotMonkey(host, options = {}) {
       applyFaceSequence();
       updateFace();
       pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
-      key.shadow.needsUpdate = true;
-      renderer.render(scene, camera);
+    if (bookGrip) poseBookGrip();
+      updateFraming(); studio.render(camera, true);
       return api;
     },
-    getState() { return { randomMotions: [...randomMotions], expression, name: expressionNames[expression], action: actionName, blink, talk, brightness, paused, yaw, pitch,
-      animationTime: currentAction?.time ?? 0, clip: currentAction?.getClip().name, eatFace: actionName === 'eat' ? eatFace : null,
+    getState() { return {ledSampling:host.dataset.ledSampling||'legacy',renderPixelRatio:renderer.getPixelRatio(),ledAnisotropy:atlas.anisotropy,ledMipBias:ledMipBias.value,ledMipmaps:atlas.generateMipmaps, randomMotions: [...randomMotions], expression, name: expressionNames[expression], action: actionName, blink, talk, brightness, paused, yaw, pitch,
+      cameraDistance: camera.position.z, animationTime: currentAction?.time ?? 0, clip: currentAction?.getClip().name, eatFace: actionName === 'eat' ? eatFace : null,
       bananaVisible: bananaMeshes.some(mesh => mesh.visible),
       bananaBites: bananaMeshes.find(mesh => mesh.morphTargetInfluences)?.morphTargetInfluences?.slice(),
+      dragging: isDragging, dragMode, position: { ...position },
       clips: gltf.animations.map(c => c.name), triangles: renderer.info.render.triangles, faceUvChannel: ledChannel, threeVersion: THREE.REVISION }; },
     dispose() {
       if (disposed) return;
-      if (activePointer !== null) release({ pointerId: activePointer, type: 'pointercancel' });
       disposed = true; clearTimeout(faceTimer); lifetime.abort(); renderer.setAnimationLoop(null);
       resizeObserver.disconnect(); visibilityObserver.disconnect(); mixer.stopAllAction();
       model.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const m of [o.material].flat()) {
         for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose();
       } } });
-      defaultEmission?.dispose(); atlas.dispose(); eatAtlas.dispose(); mask.dispose(); decoder.dispose(); envTarget.dispose(); pmrem.dispose();
-      ground.geometry.dispose(); ground.material.dispose(); renderer.dispose(); renderer.domElement.remove();
+      defaultEmission?.dispose(); atlas.dispose(); eatAtlas.dispose(); mask.dispose(); decoder.dispose(); studio.dispose();
+      renderer.dispose(); renderer.domElement.remove();
+      dragTarget.style.transform = originalDragTransform; dragTarget.style.transition = originalDragTransition; host.style.touchAction = originalTouchAction;
       delete host.robotMonkey;
     }
   };
   host.robotMonkey = api;
+  studio.setProfile(options.look || 'form');
+  api.setLedSampling(options.ledSampling||'balanced');
   setExpression('neutral');
   play('idle');
   resize();
   renderer.setAnimationLoop(time => {
     if (disposed) return;
-    const hiddenGuide = optimizeGuide && host.style.getPropertyValue('--monkey-opacity') === '0';
-    if (!visible || document.hidden || hiddenGuide) { lastTime = 0; lastShadow = -Infinity; return; }
-    const poseChanging = held || activePointer !== null || actionName !== 'idle' ||
-      Math.abs(pivot.rotation.y - yaw - guideYaw) > .001 ||
-      Math.abs(pivot.rotation.x - pitch - guidePitch) > .001;
-    if (optimizeGuide && lastTime && activePointer === null && time - lastTime < 31) return;
-    const dt = lastTime ? Math.min((time - lastTime) / 1000, optimizeGuide ? .12 : .05) : 0;
+    const dt = lastTime ? Math.min((time - lastTime) / 1000, .05) : 0;
     lastTime = time;
-    updateRenderScale();
+    if (!visible || document.hidden) { lastTime = 0; return; }
     if (!paused && !reduced.matches) { elapsed += dt; mixer.update(dt); }
     const sequencedFace = applyFaceSequence();
     if (sequencedFace) { /* Body and face share the clip clock, including pause/seek. */ }
@@ -477,12 +483,8 @@ export async function mountRobotMonkey(host, options = {}) {
     if (!sequencedFace) talk = speaking && !paused && !reduced.matches ? Number(Math.sin(elapsed * 16) > .05) : 0;
     updateFace();
     pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
-    if (bookGrip && !held) poseBookGrip();
-    if (optimizeGuide && time - lastShadow >= (poseChanging ? 48 : 96)) {
-      key.shadow.needsUpdate = true;
-      lastShadow = time;
-    }
-    renderer.render(scene, camera);
+    if (bookGrip) poseBookGrip();
+    updateFraming(); studio.render(camera, false, !paused && !reduced.matches);
   });
   host.dataset.loaded = 'true';
   host.classList.add('loaded');

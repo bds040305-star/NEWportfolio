@@ -64,7 +64,6 @@
 }
 .wf-content-plane > * { pointer-events: auto; }
 
-#wells-section-5 [data-node-id="113:9284"] { left: var(--wf-content-gutter); }
 #wells-section-12 [data-node-id="113:13976"] {
   left: var(--wf-content-gutter);
   width: 230px;
@@ -80,7 +79,6 @@
   padding-block: var(--wf-space-start, 0) var(--wf-space-end, 0);
   background-color: var(--wf-scene-color, transparent);
 }
-#wells-section-5 { --wf-space-end: 70px; --wf-scene-color: #202528; }
 #wells-section-9 { --wf-space-start: 40px; --wf-space-end: 76px; --wf-scene-color: #fff; }
 #wells-section-13 { --wf-space-start: 48px; --wf-space-end: 76px; --wf-scene-color: #fff; }
 #wells-section-7 { --wf-space-start: 42px; --wf-space-end: 70px; --wf-scene-color: #fff; }

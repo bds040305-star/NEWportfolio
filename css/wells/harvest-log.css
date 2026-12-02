@@ -1,0 +1,123 @@
+.wf-harvest {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: 81.77cqw;
+  padding: 9.11cqw 12.76cqw 0;
+  overflow: clip;
+  background: #111c1b;
+  color: #fff;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-harvest-header { word-break: keep-all; }
+
+.wf-harvest-header .wf-section-kicker,
+.wf-harvest-accent { color: #8ad7a5; }
+
+.wf-harvest p { margin: 0; }
+
+.wf-harvest-header > p:last-child,
+.wf-harvest-step p {
+  font: 500 max(.84cqw, .875rem)/1.55 "Noto Sans KR", sans-serif;
+}
+
+.wf-harvest-content { display: block; }
+
+.wf-harvest-step { margin: 0; }
+
+.wf-harvest-step figcaption {
+  position: absolute;
+  left: 59.53cqw;
+}
+
+.wf-harvest-growth figcaption { top: 29cqw; }
+.wf-harvest-history figcaption { top: 61.67cqw; }
+
+.wf-harvest-step .wf-section-title {
+  margin-bottom: max(.4rem, .62cqw);
+  color: #45b96b;
+  font-size: max(1.875cqw, 1.125rem);
+  line-height: 1.23;
+}
+
+.wf-harvest-art {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  overflow: clip;
+}
+
+.wf-harvest-growth .wf-harvest-art {
+  inset: 26.35cqw auto auto 0;
+  width: 51.72cqw;
+  height: 41.2cqw;
+  box-sizing: border-box;
+  border-radius: 0 2.64cqw 2.64cqw 0;
+  background: linear-gradient(#5f8d7c, #295343);
+}
+
+.wf-harvest-history .wf-harvest-art {
+  inset: 36.15cqw auto auto 54.17cqw;
+  width: 33.23cqw;
+  height: 19.43cqw;
+  border-radius: 1.85cqw;
+  background: linear-gradient(#376152, #2b5244);
+}
+
+.wf-harvest-art img {
+  position: absolute;
+  top: 0;
+  height: auto;
+}
+
+.wf-harvest-growth img { left: 9.74cqw; width: 31.46cqw; }
+.wf-harvest-history img { left: 4.7cqw; width: 28.7cqw; }
+
+.wf-harvest-connector,
+.wf-harvest-panorama {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+}
+
+.wf-harvest-connector-growth { inset: 24.56cqw auto auto 68.5cqw; width: 18.18cqw; }
+.wf-harvest-connector-history { inset: 51.05cqw auto auto 32.45cqw; width: 26.46cqw; }
+.wf-harvest-panorama {
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  opacity: .57;
+}
+
+@media (max-width: 850px) {
+  .wf-harvest { min-height: 0; padding: 2.5rem 6cqw 18cqw; }
+
+  .wf-harvest-content {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .wf-harvest-step {
+    display: grid;
+    gap: .75rem;
+  }
+
+  .wf-harvest-step figcaption,
+  .wf-harvest .wf-harvest-art {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border-radius: 1rem;
+  }
+
+  .wf-harvest-art img {
+    position: static;
+    width: min(88%, 25rem);
+    height: auto;
+  }
+
+  .wf-harvest-connector { display: none; }
+}

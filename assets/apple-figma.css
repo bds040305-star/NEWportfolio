@@ -84,7 +84,8 @@ html, body { overflow-x: clip; }
   font-size: .58cqw;
   line-height: 1.2;
 }
-.fig-top-link:focus-visible img { outline: 2px solid #5865f2; outline-offset: 4px; }
+.fig-top-link img { display: block; width: 100%; height: 100%; }
+.fig-top-link:focus-visible { outline: 2px solid #5865f2; outline-offset: 4px; }
 .fig-device-logo { object-fit: contain; object-position: left center; }
 [data-figma-node="4:51456"] { background-size: 12.83% 100% !important; background-position: left top !important; }
 .fig-inline-logo { width: auto; height: .8em; vertical-align: -.05em; }

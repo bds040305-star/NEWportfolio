@@ -1,0 +1,144 @@
+:root {
+  --wells-scale: 1;
+  color: #0e261a;
+  background: #fff;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+}
+
+.wells-section {
+  width: 100%;
+  background: #fff;
+}
+
+.wells-frame {
+  isolation: isolate;
+  overflow: clip;
+  width: var(--wells-frame-width);
+  height: var(--wells-frame-height);
+  margin-inline: auto;
+  zoom: var(--wells-scale);
+}
+
+.wells-section-header,
+.wells-section-content,
+.wells-section-summary {
+  display: contents;
+}
+
+.wells-section-title {
+  margin: 0;
+}
+
+.wells-title-line {
+  display: block;
+}
+
+.wells-visually-hidden,
+.wells-skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wells-skip-link:focus {
+  position: fixed;
+  inset: 12px auto auto 12px;
+  z-index: 10;
+  padding: 12px 16px;
+  background: #fff;
+  color: #0e261a;
+}
+
+.wells-skip-link:focus-visible,
+.wells-section :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #0e261a;
+}
+
+.wells-water-motion {
+  transform: var(--motion-layout-transform, translate(0px)) translateY(var(--wells-water-y));
+  transform-origin: 50% 50%;
+  animation: wells-water 2s linear infinite;
+  --wells-water-distance: -7.489px;
+}
+#intro .wells-water-motion {
+  --wells-water-distance: -7.526px;
+}
+@property --wells-water-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes wells-water {
+  0% { animation-timing-function: ease-in-out; --wells-water-y: 0px; }
+  100% { animation-timing-function: ease-in-out; --wells-water-y: var(--wells-water-distance); }
+  100% { --wells-water-y: 0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wells-water-motion { animation: none; }
+}
+
+@media (max-width: 767px) {
+  .wells-frame {
+    width: 100%;
+    height: auto;
+    zoom: 1;
+  }
+
+  .wells-section-header:has(.wells-section-title:not(.wells-visually-hidden)) {
+    display: block;
+    padding: 32px 20px 24px;
+    color: #0e261a;
+    background: #fff;
+  }
+
+  .wells-section-header > div,
+  .wells-section-header > div > * {
+    position: static;
+    width: auto;
+    height: auto;
+    translate: none;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .wells-section-heading-group + .wells-section-heading-group {
+    margin-block-start: 24px;
+  }
+
+  .wells-section-header .wells-section-title,
+  .wells-section-header .wells-section-title :is(span, p) {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.35;
+    color: inherit;
+    white-space: normal;
+  }
+
+  .wells-section-header .wells-section-kicker {
+    color: #267240;
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+
+  .wells-section-summary,
+  .wells-section-summary :is(p, span) {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: inherit;
+    white-space: normal;
+  }
+
+  .wells-section-content {
+    display: block;
+    position: relative;
+    width: var(--wells-frame-width);
+    height: var(--wells-frame-height);
+    zoom: var(--wells-scale);
+  }
+}

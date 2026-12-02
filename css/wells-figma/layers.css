@@ -1,0 +1,28 @@
+/* Section dimensions and layer declarations from Figma frame 4:2256. */
+#intro { --wells-frame-height: 1162px; --wells-frame-width: 1920px; }
+#overview { --wells-frame-height: 578px; --wells-frame-width: 1916px; }
+#contribution { --wells-frame-height: 810px; --wells-frame-width: 1916px; }
+#background { --wells-frame-height: 1222px; --wells-frame-width: 1916px; }
+#target-users { --wells-frame-height: 1080px; --wells-frame-width: 1920px; }
+#purchase-barriers { --wells-frame-height: 2203px; --wells-frame-width: 1916px; }
+#strategy { --wells-frame-height: 1630px; --wells-frame-width: 1920px; }
+#user-journey { --wells-frame-height: 1080px; --wells-frame-width: 1920px; }
+#mobile-preview { --wells-frame-height: 1080px; --wells-frame-width: 1920px; }
+#explore { --wells-frame-height: 1107px; --wells-frame-width: 1915px; }
+#daily-care { --wells-frame-height: 3336px; --wells-frame-width: 1920px; }
+#photo-journal { --wells-frame-height: 1117px; --wells-frame-width: 1920px; }
+#harvest-log { --wells-frame-height: 1570px; --wells-frame-width: 1920px; }
+#my-page { --wells-frame-height: 1570px; --wells-frame-width: 1916px; }
+#growing-guide { --wells-frame-height: 1633px; --wells-frame-width: 1920px; }
+#account-access { --wells-frame-height: 1086px; --wells-frame-width: 1920px; }
+#lets-grow { --wells-frame-height: 485px; --wells-frame-width: 1920px; }
+#style-guide { --wells-frame-height: 1587px; --wells-frame-width: 1916px; }
+#reflection { --wells-frame-height: 997px; --wells-frame-width: 1916px; margin-block-start: calc(82px * var(--wells-scale)); }
+#takeaway { --wells-frame-height: 998px; --wells-frame-width: 1916px; }
+.wells-layer-style-1 { --motion-design-transform: initial; --motion-design-transform-inverse: initial; --motion-layout-transform: translate(0px); }
+.wells-layer-style-2 { mask-image: url("../../assets/images/wells-figma/intro/f3724.svg"); }
+.wells-layer-style-3 { font-variation-settings: "wdth" 100; }
+.wells-layer-style-4 { font-variation-settings: "YAXS" 400; }
+.wells-layer-style-5 { mask-image: url("../../assets/images/wells-figma/explore/8f658.svg"); }
+.wells-layer-style-6 { background-image: linear-gradient(250.80115189514382deg, rgb(239, 247, 233) 2.0402%, rgba(255, 255, 255, 0.6) 39.228%, rgb(239, 247, 233) 99.147%); }
+.wells-layer-style-7 { container-type: size; }

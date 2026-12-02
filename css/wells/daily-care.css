@@ -1,0 +1,209 @@
+.wf-daily {
+  overflow: clip;
+  color: #fff;
+  background:
+    url("../../assets/images/wells/789644a8326dce0f8669005b50e841a50b5f22c2.svg") -42cqw -31cqw / 123cqw auto no-repeat,
+    url("../../assets/images/wells/522de05fbf88403965888f83f5fc5f6256046233.svg") 12cqw 27cqw / 81cqw auto no-repeat,
+    url("../../assets/images/wells/522de05fbf88403965888f83f5fc5f6256046233.svg") -26cqw 129cqw / 81cqw auto no-repeat,
+    url("../../assets/images/lh-figma/99d497113dedf3e093eb4993ff884733f7ec4641.svg") center 54.17cqw / 142.55cqw 120.42cqw no-repeat,
+    url("../../assets/images/lh-figma/68690ed4a823aacb8567f6086f1415b576fc2be5.svg") center 62.81cqw / 142.55cqw 120.42cqw no-repeat,
+    url("../../assets/images/lh-figma/9766766bfa5acff99481d72bd1947420a70be6de.svg") center 85.05cqw / 142.55cqw 120.42cqw no-repeat,
+    #131517;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-daily-scene {
+  position: relative;
+  min-height: 91cqw;
+}
+
+.wf-daily-journal { min-height: 83cqw; }
+.wf-daily .wf-section-kicker,
+.wf-daily-accent { color: #8ad7a5; }
+
+.wf-daily p { margin: 0; }
+.wf-daily .wf-case-header { word-break: keep-all; }
+
+.wf-daily .wf-case-header > p:last-child {
+  font: 500 max(.84cqw, .875rem)/1.55 "Noto Sans KR", sans-serif;
+}
+
+.wf-daily-care-header,
+.wf-daily-journal-header,
+.wf-daily-care-phone,
+.wf-daily-journal-phone,
+.wf-daily-checklist,
+.wf-daily-pami,
+.wf-daily-arrow {
+  position: absolute;
+}
+
+.wf-daily-care-header { inset: 15.73cqw auto auto 12.86cqw; }
+.wf-daily-journal-header { inset: 14.89cqw auto auto 50cqw; }
+
+.wf-daily-care-phone,
+.wf-daily-journal-phone {
+  width: 44.93cqw;
+  height: auto;
+}
+
+.wf-daily-care-phone { inset: 15.73cqw auto auto 50cqw; }
+.wf-daily-journal-phone { inset: 1.5cqw auto auto 6.51cqw; }
+
+.wf-daily-pami {
+  inset: 34.69cqw auto auto 27.86cqw;
+  z-index: 1;
+  width: 23.18cqw;
+  height: auto;
+  pointer-events: none;
+}
+
+.wf-daily-arrow {
+  inset: 39.19cqw auto auto 46.53cqw;
+  z-index: 1;
+  width: 23.72cqw;
+  height: auto;
+  pointer-events: none;
+}
+
+.wf-daily-card {
+  box-sizing: border-box;
+  width: 32.29cqw;
+  padding: 2.65cqw;
+  border-radius: max(1rem, 2.08cqw);
+  background: #fff;
+  color: #172b20;
+}
+
+.wf-daily-checklist { inset: 53.49cqw auto auto 12.81cqw; }
+.wf-daily-journal-content {
+  display: block;
+  padding: 32.49cqw 0 6cqw 50cqw;
+}
+
+.wf-daily-card .wf-section-title {
+  margin-block: 0 .9cqw;
+  font-size: max(1.9cqw, 1.2rem);
+}
+
+.wf-daily-harvest > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: .8rem;
+  border-radius: .65rem;
+}
+
+.wf-daily-card form {
+  display: grid;
+  gap: .6rem;
+}
+
+.wf-daily-card :is(label, button, select, summary, textarea) {
+  font: inherit;
+}
+
+.wf-daily-checklist label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  box-sizing: border-box;
+  min-height: max(44px, 5.1cqw);
+  padding: .45rem max(.55rem, 1.35cqw);
+  border: 1px solid #b3cdae;
+  border-radius: max(.6rem, 1.25cqw);
+  background: #e8f4e8;
+  cursor: pointer;
+}
+
+.wf-daily-checklist input {
+  flex: none;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: max(1.2rem, 2.5cqw);
+  height: max(1.2rem, 2.5cqw);
+  margin: 0;
+  border: 1px solid #21813d;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.wf-daily-checklist input:checked { background: #21813d; }
+
+.wf-daily-checklist input:checked::after {
+  width: 35%;
+  height: 50%;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-12%) rotate(45deg);
+  content: "";
+}
+
+.wf-daily-card button {
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 0;
+  border-radius: .55rem;
+  background: #176b34;
+  color: #fff;
+  cursor: pointer;
+}
+
+.wf-daily-card :is(input, button, select, summary, textarea):focus-visible {
+  outline: 3px solid #19673b;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.wf-daily-status:empty { margin-top: -.6rem; }
+
+.wf-daily-editor summary {
+  display: list-item;
+  min-height: 44px;
+  align-content: center;
+  color: #176b34;
+  cursor: pointer;
+}
+
+.wf-daily-editor :is(select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: .4rem;
+  border: 1px solid #779181;
+  border-radius: .4rem;
+}
+
+.wf-daily-editor textarea { resize: vertical; }
+
+@media (max-width: 850px) {
+  .wf-daily { padding: 2.5rem 6cqw; }
+  .wf-daily-scene { min-height: 0; }
+  .wf-daily-journal { margin-top: 3rem; }
+
+  .wf-daily-care-header,
+  .wf-daily-journal-header,
+  .wf-daily-care-phone,
+  .wf-daily-journal-phone,
+  .wf-daily-checklist,
+  .wf-daily-pami {
+    position: static;
+    inset: auto;
+    margin: 0;
+  }
+
+  .wf-daily .wf-section-content {
+    display: grid;
+    justify-items: center;
+    margin-top: 1rem;
+  }
+
+  .wf-daily-journal-content { padding: 0; }
+  .wf-daily-arrow { display: none; }
+  .wf-daily-pami { width: min(45%, 10rem); }
+  .wf-daily-card { width: min(100%, 30rem); padding: 1.25rem; }
+  .wf-daily-care-phone,
+  .wf-daily-journal-phone { width: min(100%, 24rem); }
+}

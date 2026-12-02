@@ -1,16 +1,12 @@
 /* Case study frame 772:19825. The legacy mobile mockups retain their own UI styles. */
 #wells-section-0 { overflow: hidden; }
-.wf-overview h2 span { color: #b9d77a; }
 
-.wf-overview, .wf-reflection { box-sizing: border-box; padding-inline: 240px; font: 400 26px/40px "Noto Sans KR", sans-serif; color: #0e261a; }
-.wf-overview { background: #fff; padding-top: 88px; }
+.wf-reflection { box-sizing: border-box; padding-inline: 240px; font: 400 26px/40px "Noto Sans KR", sans-serif; color: #0e261a; }
 .wf-reflection { position: relative; background: #f0f6ef; padding-top: 131px; }
-.wf-overview p, .wf-reflection p, .wf-evidence p { margin: 0; }
+.wf-reflection p, .wf-evidence p { margin: 0; }
 .wf-kicker { color: #294a36; font-size: 22px; font-weight: 500; line-height: 32px; }
-.wf-overview h2, .wf-reflection h2 { margin: 12px 0 30px; font-size: 58px; font-weight: 700; line-height: 76px; }
-.wf-overview-reason { margin-top: 20px; padding: 22px 28px; min-height: 168px; box-sizing: border-box; border-radius: 16px; background: #e0f0e3; }
-.wf-overview-reason h3, .wf-reflection aside h3 { margin: 0 0 12px; font-size: 22px; font-weight: 500; line-height: 32px; }
-.wf-overview-reason p { max-width: 1221px; }
+.wf-reflection h2 { margin: 12px 0 30px; font-size: 58px; font-weight: 700; line-height: 76px; }
+.wf-reflection aside h3 { margin: 0 0 12px; font-size: 22px; font-weight: 500; line-height: 32px; }
 .wf-reflection h2 { margin-top: 18px; margin-bottom: 18px; }
 .wf-reflection aside { position: absolute; inset: 805px 240px auto; min-height: 156px; box-sizing: border-box; padding: 15px 28px; border-radius: 16px; background: #edf5ed; font-size: 21px; }
 
@@ -153,7 +149,6 @@
   padding-block: var(--wf-space-start, 0) var(--wf-space-end, 0);
   background-color: var(--wf-scene-color, transparent);
 }
-#wells-overview { --wf-space-start: 32px; --wf-space-end: 76px; --wf-scene-color: #fff; }
 #wells-section-1 { --wf-space-start: 48px; --wf-scene-color: #9dc7aa; }
 #wells-section-2 { --wf-space-start: 48px; --wf-space-end: 72px; --wf-scene-color: #1e2226; }
 #wells-section-4 { --wf-scene-color: #202528; }

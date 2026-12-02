@@ -39,14 +39,14 @@
 #haevichi-section-1 [data-case-type="heading"] { width: max-content !important; }
 
 body .hae-research-header .hae-research-label,
-body :is(.wf-overview, .wf-reflection) .wf-kicker,
+body .wf-reflection .wf-kicker,
 body .design-middle .section-head .ey { font: var(--case-label); text-transform: none; }
 body .hae-research-header h2,
-body :is(.wf-overview, .wf-reflection) h2,
+body .wf-reflection h2,
 body .apple-haevichi-hero .p-title { font: var(--case-heading); }
 
 body .hae-research-header .hae-research-lead,
-body :is(.wf-overview, .wf-reflection) > p:not(.wf-kicker),
+body .wf-reflection > p:not(.wf-kicker),
 body .apple-haevichi-hero .p-hook { font: var(--case-lead); }
 
 body .design-middle .section-head {
@@ -59,8 +59,8 @@ body .design-middle .section-head--center { text-align: center; }
 body .apple-haevichi-hero .p-hook { max-width: 1212px; }
 
 body .hae-research .hae-ia-title { font: var(--case-subheading); }
-body :is(.wf-overview-reason, .wf-barrier-card, .wf-reflection-notes li) h3 { font: var(--case-card-title); }
-body :is(.wf-overview-reason, .wf-barrier-card) p { font: var(--case-body); }
+body :is(.wf-barrier-card, .wf-reflection-notes li) h3 { font: var(--case-card-title); }
+body :is(.wf-barrier-card) p { font: var(--case-body); }
 body .design-middle :is(.card .k, .apple-feature-ey),
 body .wf-evidence-grid a { font: var(--case-caption); }
 body #view-lh .lh-editorial-subheading { font: var(--case-card-title); }

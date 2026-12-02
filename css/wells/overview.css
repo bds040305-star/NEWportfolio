@@ -1,0 +1,97 @@
+@font-face {
+  font-family: Roboto;
+  src: url("../../assets/fonts/wells/overview/roboto-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.wf-overview {
+  box-sizing: border-box;
+  padding: 6.37cqw 12.5cqw 3.03cqw;
+  background: #fff;
+  color: #0e261a;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-overview-header,
+.wf-overview-content {
+  display: grid;
+  gap: 1.25cqw;
+}
+
+.wf-overview-content {
+  gap: 2.19cqw;
+  margin-block-start: 1.25cqw;
+}
+
+.wf-overview p {
+  margin: 0;
+}
+
+.wf-overview-header .wf-section-kicker {
+  color: #267240;
+  font-size: max(1.15cqw, .875rem);
+  font-weight: 700;
+  line-height: 1.27;
+}
+
+.wf-overview-header .wf-section-title {
+  font-size: max(2.97cqw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -.0044em;
+}
+
+.wf-overview-description,
+.wf-overview-scope p {
+  font-size: max(.835cqw, .875rem);
+  font-weight: 500;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.wf-overview-scope {
+  border-radius: max(.835cqw, .5rem);
+  background: #e0f0e3;
+  padding: 2.19cqw 1rem 2.13cqw;
+  text-align: center;
+}
+
+.wf-overview-scope .wf-section-title {
+  margin-block-end: .57cqw;
+  font: 700 max(2.19cqw, 1.125rem)/1.15 "Noto Sans KR", sans-serif;
+  letter-spacing: -.01em;
+}
+
+@media (max-width: 767px) {
+  .wf-overview {
+    padding: 2.5rem 6cqw;
+  }
+
+  .wf-overview-header,
+  .wf-overview-content {
+    gap: .75rem;
+  }
+
+  .wf-overview-content {
+    margin-block-start: 1rem;
+    gap: 1.25rem;
+  }
+
+  .wf-overview-header .wf-section-title {
+    line-height: 1.28;
+  }
+
+  .wf-overview-description,
+  .wf-overview-scope p {
+    font-size: .9375rem;
+  }
+
+  .wf-overview-scope {
+    padding: 1.25rem 1rem;
+  }
+
+  .wf-overview-scope .wf-section-title {
+    margin-block-end: .5rem;
+  }
+}

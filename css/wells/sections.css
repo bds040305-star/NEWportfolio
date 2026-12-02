@@ -45,10 +45,13 @@
   box-shadow: 0 0 0 7px #0e261a;
 }
 
-.wf-overview .wf-section-title span {
-  color: #267240;
-}
-
 .wf-barrier-card h3 {
   background: #267240;
+}
+
+#wf-page > .wf-responsive-section {
+  width: min(100vw, calc(1920px * var(--wf-page-scale, 1)));
+  margin-inline: auto;
+  zoom: calc(1 / var(--wf-page-scale, 1));
+  container-type: inline-size;
 }

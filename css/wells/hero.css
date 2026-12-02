@@ -6,12 +6,8 @@
 }
 
 #wells-section-0.wf-hero {
-  width: min(100vw, calc(1920px * var(--wf-page-scale, 1)));
-  margin-inline: auto;
-  zoom: calc(1 / var(--wf-page-scale, 1));
   background: linear-gradient(to top, #173126 3.532%, #001d11);
   color: #fff;
-  container-type: inline-size;
   font-family: "42dot Sans", "Noto Sans KR", sans-serif;
 }
 

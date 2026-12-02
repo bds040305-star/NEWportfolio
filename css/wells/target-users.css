@@ -1,0 +1,110 @@
+.wf-target-users {
+  box-sizing: border-box;
+  padding: 8.23cqw 12.35cqw 8.48cqw 12.81cqw;
+  color: #fff;
+  background: #1e2226;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-target-header {
+  text-align: center;
+}
+
+.wf-target-header .wf-section-kicker,
+.wf-target-header .wf-section-title span {
+  color: #8ad7a5;
+}
+
+.wf-target-users p {
+  margin: 0;
+}
+
+.wf-target-content {
+  display: block;
+  margin-block-start: 7.34cqw;
+}
+
+.wf-target-card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: 23.02cqw;
+  padding: 6.46cqw 43% 3.25cqw 6.25%;
+  border-radius: max(1.04cqw, .65rem);
+  background: #2b2f35;
+}
+
+.wf-target-card-heading,
+.wf-target-description {
+  position: relative;
+  z-index: 1;
+}
+
+.wf-target-card-heading p,
+.wf-target-description {
+  font: 500 max(.835cqw, .875rem)/1.55 "Noto Sans KR", sans-serif;
+}
+
+.wf-target-card-heading p {
+  margin-bottom: 1.25cqw;
+  color: #a9e8bd;
+}
+
+.wf-target-card-heading .wf-section-title {
+  font-size: max(2.97cqw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -.0044em;
+}
+
+.wf-target-description {
+  margin-top: 1.46cqw;
+  color: #ccc;
+}
+
+.wf-target-glow,
+.wf-target-portrait {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+.wf-target-glow {
+  width: 46.8%;
+  left: 49.7%;
+  bottom: -5.9cqw;
+}
+
+.wf-target-portrait {
+  width: 32.54%;
+  left: 57.86%;
+  bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .wf-target-users { padding: 2.5rem 6cqw; }
+  .wf-target-content { margin-block-start: 1.5rem; }
+
+  .wf-target-card {
+    padding: 1.25rem 1.25rem 0;
+    overflow: clip;
+  }
+
+  .wf-target-card-heading p { margin-bottom: .6rem; }
+  .wf-target-description { margin-top: .9rem; }
+
+  .wf-target-glow {
+    width: 95%;
+    left: 2.5%;
+    bottom: -23%;
+  }
+
+  .wf-target-portrait {
+    position: relative;
+    width: min(78%, 320px);
+    left: auto;
+    margin: 1rem auto 0;
+  }
+}

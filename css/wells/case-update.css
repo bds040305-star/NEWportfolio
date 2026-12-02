@@ -126,7 +126,6 @@
   padding-block: var(--wf-space-start, 0) var(--wf-space-end, 0);
   background-color: var(--wf-scene-color, transparent);
 }
-#wells-section-2 { --wf-space-start: 48px; --wf-space-end: 72px; --wf-scene-color: #1e2226; }
 #wells-section-4 { --wf-scene-color: #202528; }
 #wells-section-5 { --wf-space-end: 70px; --wf-scene-color: #202528; }
 #wells-section-9 { --wf-space-start: 40px; --wf-space-end: 76px; --wf-scene-color: #fff; }

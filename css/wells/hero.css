@@ -1,0 +1,171 @@
+/* Figma 4:3549. The phone export is the illustration inside the hero. */
+@font-face {
+  font-family: Ramabhadra;
+  src: url("../../assets/fonts/wells/hero/ramabhadra-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+#wells-section-0.wf-hero {
+  width: min(100vw, calc(1920px * var(--wf-page-scale, 1)));
+  margin-inline: auto;
+  zoom: calc(1 / var(--wf-page-scale, 1));
+  background: linear-gradient(to top, #173126 3.532%, #001d11);
+  color: #fff;
+  container-type: inline-size;
+  font-family: "42dot Sans", "Noto Sans KR", sans-serif;
+}
+
+.wf-hero .wf-hero-scene {
+  position: relative;
+  min-height: 60.52cqw;
+}
+
+.wf-hero-wordmark {
+  position: absolute;
+  inset: -7.4cqw auto auto 19.1cqw;
+  margin: 0;
+  color: rgb(47 143 78 / 34%);
+  font: 400 17.5cqw/25.89cqw Ramabhadra, sans-serif;
+  letter-spacing: .525cqw;
+  pointer-events: none;
+}
+
+.wf-hero .wf-hero-heading,
+.wf-hero-facts {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: 12.5cqw;
+  margin: 0;
+}
+
+.wf-hero .wf-hero-heading {
+  top: 19.84cqw;
+}
+
+.wf-hero-heading .wf-section-title {
+  margin: 0 0 1.04cqw;
+  font-size: 2.92cqw;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.wf-hero-heading p {
+  margin: 0;
+  font-size: 1.35cqw;
+  line-height: 1.38;
+  font-weight: 700;
+}
+
+.wf-hero-heading strong {
+  color: #b9d77a;
+}
+
+.wf-hero-facts {
+  top: 30.73cqw;
+  display: grid;
+  gap: 1.98cqw;
+  max-width: 25cqw;
+}
+
+.wf-hero-facts dt {
+  font-size: 1.56cqw;
+  line-height: 1.5;
+}
+
+.wf-hero-facts dd {
+  margin: .625cqw 0 0;
+  font-size: max(.834cqw, .875rem);
+  line-height: 1.5;
+}
+
+.wf-hero-art {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.wf-hero-phone,
+.wf-hero-mascot {
+  position: absolute;
+  display: block;
+}
+
+.wf-hero-phone {
+  top: 18.85cqw;
+  left: 50%;
+  width: 26.1458cqw;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.wf-hero-mascot {
+  top: 35.47cqw;
+  left: 64.22cqw;
+  width: 23.18cqw;
+  pointer-events: auto;
+}
+
+.wf-hero-mascot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .wf-hero .wf-hero-heading,
+  .wf-hero-facts {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    padding-inline: 6cqw;
+  }
+
+  .wf-hero .wf-hero-heading {
+    padding-block-start: max(4.5rem, 18cqw);
+  }
+
+  .wf-hero-heading .wf-section-title {
+    margin-bottom: .75rem;
+    font-size: clamp(1.75rem, 6cqw, 2.5rem);
+  }
+
+  .wf-hero-heading p {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .wf-hero-facts {
+    gap: .8rem;
+    margin-block: 1.25rem;
+  }
+
+  .wf-hero-facts dt {
+    font-size: .875rem;
+    font-weight: 700;
+  }
+
+  .wf-hero-facts dd {
+    margin-top: .2rem;
+    font-size: .9375rem;
+  }
+
+  .wf-hero-art {
+    position: relative;
+    height: 78cqw;
+    overflow: clip;
+  }
+
+  .wf-hero-phone {
+    top: 0;
+    left: 40cqw;
+    width: 50cqw;
+  }
+
+  .wf-hero-mascot {
+    top: 31cqw;
+    left: 60cqw;
+    width: 34cqw;
+  }
+}

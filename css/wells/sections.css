@@ -1,7 +1,6 @@
 /* The coordinate-based artwork positions against its existing section frames. */
 .wf-section-header,
-.wf-section-content,
-.wf-hero-layout {
+.wf-section-content {
   display: contents;
 }
 

@@ -43,7 +43,6 @@ body :is(.wf-overview, .wf-reflection) .wf-kicker,
 body .design-middle .section-head .ey { font: var(--case-label); text-transform: none; }
 body .hae-research-header h2,
 body :is(.wf-overview, .wf-reflection) h2,
-body .wf-hero-copy h1,
 body .apple-haevichi-hero .p-title { font: var(--case-heading); }
 
 body .hae-research-header .hae-research-lead,

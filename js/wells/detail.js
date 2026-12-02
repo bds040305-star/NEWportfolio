@@ -2,12 +2,17 @@
 if(window.__wellsDetail)return;window.__wellsDetail=true;
 const page=document.getElementById('wf-page'),abort=new AbortController(),signal=abort.signal;
 const node=id=>page.querySelector('[data-node-id="'+id+'"]');
-function fit(){page.style.zoom=Math.min(1,innerWidth/1920);window.ScrollTrigger?.refresh();}fit();window.addEventListener('resize',fit,{signal});
+function fit() {
+  const scale = Math.min(1, document.documentElement.clientWidth / 1920);
+  page.style.zoom = scale;
+  page.style.setProperty('--wf-page-scale', scale);
+  window.ScrollTrigger?.refresh();
+}fit();window.addEventListener('resize',fit,{signal});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,design=new URLSearchParams(location.search).has('design');
 const liveBase='https://bds040305-star.github.io/wells/';let currentLive=null;
 const on=(el,event,fn)=>el?.addEventListener(event,fn,{signal});
 function action(el,label,fn){if(!el)return;el.classList.add('wf-action');if(el.tagName!=='BUTTON'&&el.tagName!=='A'){if(!el.hasAttribute('role'))el.setAttribute('role','button');el.tabIndex=0;on(el,'keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e)}});}el.setAttribute('aria-label',label);on(el,'click',fn);}
-for (const id of ['113:11848', '113:8859']) {
+for (const id of ['113:11848']) {
   on(node(id), 'click', event => {
     if (parent === window || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

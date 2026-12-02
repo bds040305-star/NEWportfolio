@@ -13,7 +13,7 @@
   font-family: Roboto, "Noto Sans KR", sans-serif;
 }
 
-.wf-overview-header,
+.wf-case-header,
 .wf-overview-content {
   display: grid;
   gap: 1.25cqw;
@@ -28,14 +28,14 @@
   margin: 0;
 }
 
-.wf-overview-header .wf-section-kicker {
+.wf-case-header .wf-section-kicker {
   color: #267240;
   font-size: max(1.15cqw, .875rem);
   font-weight: 700;
   line-height: 1.27;
 }
 
-.wf-overview-header .wf-section-title {
+.wf-case-header .wf-section-title {
   font-size: max(2.97cqw, 1.5rem);
   font-weight: 700;
   line-height: 1.13;
@@ -68,7 +68,7 @@
     padding: 2.5rem 6cqw;
   }
 
-  .wf-overview-header,
+  .wf-case-header,
   .wf-overview-content {
     gap: .75rem;
   }
@@ -78,7 +78,7 @@
     gap: 1.25rem;
   }
 
-  .wf-overview-header .wf-section-title {
+  .wf-case-header .wf-section-title {
     line-height: 1.28;
   }
 

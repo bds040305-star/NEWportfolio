@@ -1,0 +1,82 @@
+.wf-contribution {
+  box-sizing: border-box;
+  padding: 6.52cqw 12.32cqw 5.75cqw 13.05cqw;
+  background: #eff7f0;
+  color: #0e261a;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-contribution p {
+  margin: 0;
+}
+
+.wf-contribution-content {
+  display: block;
+  margin-block-start: 1.25cqw;
+}
+
+.wf-contribution-description {
+  font-size: max(.835cqw, .875rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.wf-contribution-details {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 7.3fr);
+  margin-block-start: 3.13cqw;
+}
+
+.wf-contribution-summary {
+  color: #42505d;
+  font: 400 max(1.56cqw, .9375rem)/1.5 "42dot Sans", "Noto Sans KR", sans-serif;
+}
+
+.wf-contribution-mark {
+  color: #267240;
+  font-size: 10cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wf-contribution-roles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #171b20;
+  font: 700 max(1.46cqw, .9375rem)/1.36 "Noto Sans KR", sans-serif;
+}
+
+.wf-contribution-roles li {
+  padding-block: 1.25cqw 1.65cqw;
+  border-block-start: 1px solid #c6d7dd;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .wf-contribution {
+    padding: 2.5rem 6cqw;
+  }
+
+  .wf-contribution-content {
+    margin-block-start: 1rem;
+  }
+
+  .wf-contribution-description {
+    font-size: .9375rem;
+  }
+
+  .wf-contribution-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .wf-contribution-mark {
+    font-size: clamp(2.5rem, 10cqw, 4rem);
+  }
+
+  .wf-contribution-roles li {
+    padding-block: .8rem;
+  }
+}

@@ -1,0 +1,229 @@
+.wf-background {
+  box-sizing: border-box;
+  padding: 3.3cqw 12.68cqw 3.75cqw;
+  color: #0e261a;
+  background: #9dc7aa;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-background p {
+  margin: 0;
+}
+
+.wf-background-header,
+.wf-background-description {
+  text-align: center;
+}
+
+.wf-background-content {
+  display: block;
+  margin-top: 1.25cqw;
+}
+
+.wf-background-description,
+.wf-background-evidence a {
+  font-size: max(.835cqw, .875rem);
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.wf-background-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-areas:
+    "growing product home"
+    "care product harvest";
+  align-items: start;
+  gap: 2.1cqw;
+  margin: 3.03cqw 1.75cqw 2.45cqw;
+}
+
+.wf-background-card,
+.wf-background-product {
+  position: relative;
+  isolation: isolate;
+  border-radius: max(.99cqw, .5rem);
+  background: #fff;
+  color: #163d2a;
+  min-width: 0;
+}
+
+.wf-background-card::before,
+.wf-background-product::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  border-radius: inherit;
+  background: #618d70;
+  opacity: .55;
+  transform: translate(.44cqw, .55cqw) rotate(2.65deg);
+}
+
+.wf-background-card::after,
+.wf-background-product::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: inherit;
+}
+
+.wf-background-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6cqw;
+  padding: max(1.17cqw, .75rem);
+}
+
+.wf-background-card img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.wf-background-growing { grid-area: growing; margin-top: 1.67cqw; width: 87%; }
+.wf-background-growing img { width: min(6.68cqw, 128px); transform: scaleX(-1); }
+.wf-background-care { grid-area: care; background: #e7f2e8; }
+.wf-background-care img { width: min(6.26cqw, 120px); }
+.wf-background-home { grid-area: home; justify-self: center; width: 62%; background: #e7f2e8; }
+.wf-background-home { grid-template-columns: 1fr; justify-items: center; gap: .25rem; text-align: center; }
+.wf-background-home img { width: min(3.76cqw, 72px); }
+.wf-background-harvest { grid-area: harvest; }
+.wf-background-harvest img { width: min(5.79cqw, 111px); }
+
+.wf-background-card .wf-section-title {
+  font: 700 max(1.15cqw, .875rem)/1.28 "Noto Sans KR", sans-serif;
+}
+
+.wf-background-card .wf-background-label {
+  margin-block: 0 .35em;
+  font: italic 500 max(.58cqw, .6875rem)/1.3 "Noto Sans KR", sans-serif;
+}
+
+.wf-background-card .wf-background-note {
+  margin-top: .4em;
+  font: 500 max(.79cqw, .75rem)/1.45 "Noto Sans KR", sans-serif;
+}
+
+.wf-background-growing > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.wf-background-growing .wf-background-note {
+  order: -1;
+  margin: .35em 0;
+}
+
+.wf-background-growing .wf-background-label {
+  order: -2;
+}
+
+.wf-background-product {
+  grid-area: product;
+  margin: 0;
+  padding: 1.45cqw 1.65cqw 2.05cqw;
+  text-align: center;
+}
+
+.wf-background-photo {
+  display: block;
+  width: min(100%, 16.34cqw);
+  height: auto;
+  margin-inline: auto;
+}
+
+.wf-background-clip {
+  position: absolute;
+  top: -.9cqw;
+  left: 1.35cqw;
+  width: 1.98cqw;
+  height: auto;
+  transform: rotate(12.06deg);
+}
+
+.wf-background-product figcaption {
+  margin-top: .65cqw;
+  font: 700 max(1.46cqw, .9375rem)/1.36 "Noto Sans KR", sans-serif;
+}
+
+.wf-background-evidence {
+  border-radius: max(.63cqw, .5rem);
+  background: #e3f0e5;
+  padding: 1.4cqw 1.6cqw 2.15cqw;
+  text-align: center;
+}
+
+.wf-background-evidence h3 {
+  color: #227035;
+  font-size: max(1.67cqw, 1.125rem);
+  line-height: 1.19;
+  letter-spacing: .03em;
+}
+
+.wf-background-evidence ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25cqw;
+  margin: .95cqw 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wf-background-evidence li p {
+  color: #0f3324;
+  font: 700 max(1.04cqw, .875rem)/1.4 "Noto Sans KR", sans-serif;
+}
+
+.wf-background-evidence a {
+  display: inline-block;
+  margin-top: .35em;
+  padding: .15em .2em;
+  color: #0a4d30;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.wf-background-transition {
+  display: grid;
+  place-items: center;
+  margin-top: -3.4cqw;
+  background: linear-gradient(to bottom, #9dc7aa 50%, #1e2226 50%);
+}
+
+.wf-background-transition a {
+  display: block;
+}
+
+.wf-background-transition img {
+  display: block;
+  width: clamp(44px, 6.52cqw, 125px);
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .wf-background { padding: 2.5rem 6cqw; }
+  .wf-background-content { margin-top: 1rem; }
+  .wf-background-cards {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "product" "growing" "care" "home" "harvest";
+    gap: .85rem;
+    margin: 1.5rem 0;
+  }
+  .wf-background-product { padding: 1rem; }
+  .wf-background-photo { width: min(70%, 260px); }
+  .wf-background-clip { top: -.3rem; left: .8rem; width: 1.2rem; }
+  .wf-background-card { width: 100%; margin: 0; gap: .6rem; }
+  .wf-background-card img { width: clamp(38px, 15cqw, 86px); }
+  .wf-background-home { grid-template-columns: auto 1fr auto; text-align: left; }
+  .wf-background-evidence { padding: 1.25rem 1rem; }
+  .wf-background-evidence ul { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: .9rem; }
+  .wf-background-transition { margin-top: 0; }
+}
+
+.wf-background-header .wf-section-kicker {
+  color: #17542e;
+}

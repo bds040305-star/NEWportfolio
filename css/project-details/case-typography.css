@@ -26,14 +26,13 @@
   font: var(--case-type) !important;
 }
 [data-case-type] { height: auto !important; }
-:is(#wells-section-1 [data-case-type="label"], [data-node-id="113:8991"], [data-node-id="113:9141"], [data-node-id="113:9284"], [data-node-id="113:8878"], [data-node-id="113:8980"], [data-node-id="113:9232"])[data-case-type] {
+:is([data-node-id="113:8991"], [data-node-id="113:9141"], [data-node-id="113:9284"], [data-node-id="113:8878"], [data-node-id="113:8980"], [data-node-id="113:9232"])[data-case-type] {
   left: 50% !important;
   translate: -50% 0;
   transform: none;
   width: max-content !important;
   text-align: center;
 }
-#wells-section-1 > div > [data-case-type="label"] { top: 36px; }
 #wells-section-5 [data-case-type="heading"] { top: 122px; left: 50%; }
 #wells-section-5 [data-case-type="lead"] { top: 284px; }
 #haevichi-section-1 [data-case-type="heading"] { width: max-content !important; }
@@ -61,8 +60,7 @@ body .apple-haevichi-hero .p-hook { max-width: 1212px; }
 body .hae-research .hae-ia-title { font: var(--case-subheading); }
 body :is(.wf-barrier-card, .wf-reflection-notes li) h3 { font: var(--case-card-title); }
 body :is(.wf-barrier-card) p { font: var(--case-body); }
-body .design-middle :is(.card .k, .apple-feature-ey),
-body .wf-evidence-grid a { font: var(--case-caption); }
+body .design-middle :is(.card .k, .apple-feature-ey) { font: var(--case-caption); }
 body #view-lh .lh-editorial-subheading { font: var(--case-card-title); }
 body #view-lh .lh-editorial-body { font: var(--case-body); }
 

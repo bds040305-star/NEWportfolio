@@ -1,0 +1,145 @@
+.wells-hero-frame {
+  position: relative;
+  background: linear-gradient(to top, #173126 3.532%, #001d11);
+  color: #fff;
+}
+
+.wells-hero-copy,
+.wells-hero-facts {
+  position: absolute;
+  left: 240px;
+  z-index: 1;
+  font-family: "42dot Sans", "Noto Sans KR", sans-serif;
+}
+
+.wells-hero-copy {
+  top: 381px;
+  width: 366px;
+}
+
+.wells-hero-title {
+  margin: 0 0 20px;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 70px;
+}
+
+.wells-hero-summary {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.wells-hero-summary p {
+  margin: 0;
+}
+
+.wells-hero-accent {
+  color: #b9d77a;
+}
+
+.wells-hero-facts {
+  top: 590px;
+  width: 450px;
+  display: grid;
+  gap: 38px;
+  margin: 0;
+}
+
+.wells-hero-fact:nth-child(2) {
+  max-width: 272px;
+}
+
+.wells-hero-fact dt {
+  font-size: 30px;
+  line-height: 45px;
+}
+
+.wells-hero-fact dd {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.wells-hero-figure,
+.wells-hero-artwork {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.wells-hero-wordmark {
+  position: absolute;
+  top: -142px;
+  left: 367px;
+  margin: 0;
+  color: #2f8f4e;
+  font: 400 336px/497px Ramabhadra, sans-serif;
+  letter-spacing: 10.08px;
+  opacity: .34;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .wells-hero-frame .wells-hero-heading {
+    padding: 32px 24px 20px;
+    color: inherit;
+    background: transparent;
+  }
+
+  .wells-hero-heading .wells-hero-copy,
+  .wells-hero-facts {
+    position: static;
+    width: auto;
+  }
+
+  .wells-hero-heading .wells-hero-title {
+    margin-bottom: 12px;
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+  }
+
+  .wells-hero-summary {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .wells-hero-frame .wells-hero-content {
+    width: auto;
+    height: auto;
+    zoom: 1;
+  }
+
+  .wells-hero-facts {
+    gap: 14px;
+    margin: 0 24px 20px;
+  }
+
+  .wells-hero-fact:nth-child(2) {
+    max-width: none;
+  }
+
+  .wells-hero-fact dt {
+    font-size: .875rem;
+    line-height: 1.45;
+    font-weight: 700;
+  }
+
+  .wells-hero-fact dd {
+    margin-top: 3px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .wells-hero-figure {
+    position: relative;
+    width: var(--wells-frame-width);
+    height: 800px;
+    overflow: clip;
+    zoom: var(--wells-scale);
+  }
+
+  .wells-hero-artwork {
+    top: -362px;
+    height: 1162px;
+  }
+}

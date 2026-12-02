@@ -1,0 +1,50 @@
+.apple-case {
+  --case-bg: #16171a;
+  --case-panel: #141925;
+  --case-heading: #fff;
+  --case-body: #c5c5c8;
+  --case-label: #a7bad3;
+  --case-rule: #343b4a;
+  background: var(--case-bg);
+  color: var(--case-body);
+  padding: clamp(56px, 8vw, 128px) clamp(22px, 6vw, 96px);
+  scroll-margin-top: 80px;
+}
+.apple-case--overview { --case-bg: #181c28; --case-label: #a9adff; }
+.apple-case--light {
+  --case-bg: #f3f3f5;
+  --case-panel: #fff;
+  --case-heading: #171717;
+  --case-body: #252a34;
+  --case-label: #425573;
+  --case-rule: #d9dbe2;
+}
+.apple-case__inner { max-width: 1180px; margin-inline: auto; }
+.apple-case h2, .apple-case h3 { color: var(--case-heading); margin: 0; }
+.apple-case h2 { font-size: clamp(26px, 4vw, 48px); line-height: 1.25; }
+.apple-case h3 { font-size: clamp(19px, 2.1vw, 27px); line-height: 1.35; }
+.apple-case p { margin: 0; line-height: 1.65; }
+.apple-case p.apple-case__label, .apple-case__roles dt { color: var(--case-label); font-weight: 700; }
+.apple-case p.apple-case__label { margin-bottom: 12px; font-size: 14px; }
+.apple-case p.apple-case__intro { max-width: 800px; margin-top: 16px; font-size: clamp(15px, 1.6vw, 20px); }
+.apple-case__roles { margin: 45px 0 0; }
+.apple-case__roles > div { display: grid; grid-template-columns: minmax(120px, 20%) 1fr; gap: 16px; border-top: 1px solid var(--case-rule); padding: 22px 0; }
+.apple-case__roles dd { margin: 0; }
+.apple-case__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
+.apple-case__grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.apple-case__panel, .apple-case__stat, .apple-case__news { border-radius: 16px; padding: clamp(20px, 3.2vw, 36px); }
+.apple-case__panel { background: var(--case-panel); border: 1px solid var(--case-rule); }
+.apple-case__panel h3 + p, .apple-case__stat h3 + p { margin-top: 10px; }
+.apple-case__stat { background: #fff; color: #171717; }
+.apple-case__stat h3 { color: #171717; font-size: clamp(32px, 4vw, 52px); }
+.apple-case__stat a { color: #595959; margin-top: 14px; display: inline-block; }
+.apple-case__news { background: #575dea; color: #fff; margin-top: 26px; }
+.apple-case__news a { display: inline-block; margin-top: 14px; color: #fff; }
+.apple-case__news h3 { margin-top: 8px; }
+.apple-case p.apple-case__note { margin-top: 22px; font-size: 13px; }
+.apple-case__callout { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--case-rule); }
+.apple-case a:hover { text-decoration: underline; }
+@media (max-width: 620px) {
+  .apple-case__grid, .apple-case__roles > div { grid-template-columns: 1fr; }
+  .apple-case__roles > div { gap: 6px; }
+}

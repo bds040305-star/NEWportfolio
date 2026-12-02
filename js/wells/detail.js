@@ -6,13 +6,14 @@ function fit(){page.style.zoom=Math.min(1,innerWidth/1920);window.ScrollTrigger?
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,design=new URLSearchParams(location.search).has('design');
 const liveBase='https://bds040305-star.github.io/wells/';let currentLive=null;
 const on=(el,event,fn)=>el?.addEventListener(event,fn,{signal});
-function action(el,label,fn){if(!el)return;el.classList.add('wf-action');if(el.tagName!=='BUTTON'&&el.tagName!=='A'){el.setAttribute('role','button');el.tabIndex=0;on(el,'keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e)}});}el.setAttribute('aria-label',label);on(el,'click',fn);}
-function back(){if(parent!==window)parent.postMessage({type:'wells-case-close'},location.origin);else location.href='index.html#works';}
-action(node('113:11848'),'전체 프로젝트로 돌아가기',back);action(node('113:8859'),'전체 프로젝트로 돌아가기',back);
-action(node('113:11829'),'웰스팜 라이브 사이트 새 창으로 열기',()=>window.open(liveBase,'_blank','noopener'));
-action(node('113:11835'),'웰스팜 GitHub 새 창으로 열기',()=>window.open('https://github.com/bds040305-star/wells','_blank','noopener'));
-for(const id of ['113:8876','113:9299'])action(node(id),'웰스팜 기존 퍼블리싱 사이트 새 창으로 열기',()=>window.open(liveBase,'_blank','noopener'));
-action(node('113:11851'),'다음 프로젝트 Apple TV',()=>{location.href='apple-detail.html?v=20261106-1'});
+function action(el,label,fn){if(!el)return;el.classList.add('wf-action');if(el.tagName!=='BUTTON'&&el.tagName!=='A'){if(!el.hasAttribute('role'))el.setAttribute('role','button');el.tabIndex=0;on(el,'keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e)}});}el.setAttribute('aria-label',label);on(el,'click',fn);}
+for (const id of ['113:11848', '113:8859']) {
+  on(node(id), 'click', event => {
+    if (parent === window || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    parent.postMessage({ type: 'wells-case-close' }, location.origin);
+  });
+}
 const slots=[];
 function live(id,route,label){const host=node(id);if(!host)return;const layer=document.createElement('div');layer.className='wf-live';layer.dataset.route=route;const button=document.createElement('button');button.type='button';button.className='wf-launch';button.textContent='직접 체험';button.setAttribute('aria-label',label+' 직접 체험');layer.append(button);host.append(layer);
 const item={host,layer,button,route,label,frame:null,timer:0,close(){clearTimeout(this.timer);this.frame?.remove();this.frame=null;layer.querySelector('.wf-fallback')?.remove();layer.classList.remove('is-active');button.textContent='직접 체험';button.setAttribute('aria-label',label+' 직접 체험');if(currentLive===item)currentLive=null;},open(){currentLive?.close();currentLive=item;layer.classList.add('is-active');button.textContent='체험 닫기';button.setAttribute('aria-label',label+' 체험 닫기');const frame=document.createElement('iframe');frame.title=label+' — 기존 퍼블리싱 사이트';frame.setAttribute('allow','fullscreen');frame.referrerPolicy='strict-origin-when-cross-origin';const w=host.clientWidth,h=host.clientHeight,scale=w/390;frame.style.height=h/scale+'px';frame.style.transform='scale('+scale+')';frame.src=liveBase+'#'+route;frame.addEventListener('load',()=>{clearTimeout(item.timer);layer.dataset.loaded='true';},{once:true});frame.addEventListener('error',failed,{once:true});item.frame=frame;layer.prepend(frame);item.timer=setTimeout(failed,20000);function failed(){if(!item.frame)return;item.frame.remove();const notice=document.createElement('div');notice.className='wf-fallback';notice.textContent='목업 내부 연결을 확인할 수 없습니다.';const link=document.createElement('a');link.href=liveBase+'#'+route;link.target='_blank';link.rel='noopener';link.textContent='사이트 직접 체험하기 ↗';notice.append(link);layer.append(notice);}}};on(button,'click',e=>{e.stopPropagation();item.frame?item.close():item.open()});slots.push(item);return item;}
@@ -48,11 +49,9 @@ on(diary,'input',()=>{const c=node('113:10754');if(c)c.textContent=diary.value.l
 action(node('113:10755'),'오늘의 일기 저장',()=>{const text=node('113:10756');if(text){text.textContent='오늘의 일기 저장 완료';setTimeout(()=>text.textContent='오늘의 일기 저장',1400)}});
 action(node('113:10448'),'스마트 제어 직접 체험',()=>{scrollToNode('113:9300');control?.open()});
 for(const [id,tab,label] of [['113:9632','power','전원'],['113:9635','mode','모드'],['113:9638','light','조명'],['113:9641','lock','잠금'],['113:9646','timer','예약']])action(node(id),label+' 스마트 제어 체험',()=>{if(control){control.route='/control?tab='+tab;control.open();}});
-for(const [id,check,label] of [['113:10762','113:10765','빛 상태 확인'],['113:10767','113:10770','물 상태 확인']]){const e=node(id);if(e){e.setAttribute('aria-checked','true');action(e,label,()=>{const checked=e.getAttribute('aria-checked')!=='true';e.setAttribute('aria-checked',String(checked));const mark=node(check);if(mark)mark.style.opacity=checked?'1':'0';});e.setAttribute('role','checkbox');}}
+for(const [id,check,label] of [['113:10762','113:10765','빛 상태 확인'],['113:10767','113:10770','물 상태 확인']]){const e=node(id);if(e){e.setAttribute('role','checkbox');e.setAttribute('aria-checked','true');action(e,label,()=>{const checked=e.getAttribute('aria-checked')!=='true';e.setAttribute('aria-checked',String(checked));const mark=node(check);if(mark)mark.style.opacity=checked?'1':'0';});e.setAttribute('role','checkbox');}}
 action(node('113:10722'),'오늘의 관리 완료',()=>{const e=node('113:10723');if(e){e.textContent='오늘의 관리 완료 ✓';setTimeout(()=>e.textContent='오늘의 관리 완료',1500)}});
 for(const [id,dest,label] of [['113:10373','113:13916','재배 기록'],['113:10376','113:11550','수확 도감'],['113:10370','113:9300','내 기기 관리']])action(node(id),label+' 확인',()=>scrollToNode(dest));
-action(node('113:10109'),'기존 사이트 회원가입 안내 열기',()=>window.open(liveBase+'#/signup','_blank','noopener'));
-action(node('113:10210'),'기존 사이트 비밀번호 안내 열기',()=>window.open(liveBase+'#/reset-password','_blank','noopener'));
 // The source drawing is one PNG, not separated CAD parts. These presentation masks
 // move portions of that exact image, then restore the complete unmasked Figma layer.
 const product=node('113:9569'),productImage=product?.querySelector('img');let productTimeline=null,productState=null;

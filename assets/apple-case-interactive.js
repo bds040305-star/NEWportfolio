@@ -1,50 +1,49 @@
 (() => {
+  const intro = document.querySelector('.apple-intro');
   const video = document.getElementById('apple-intro-video');
-  const intro = video.closest('.apple-intro');
   const toggle = document.getElementById('apple-intro-toggle');
   const skip = document.getElementById('apple-intro-skip');
   const cover = document.getElementById('apple-hero');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const page = document.querySelector('.fig-page');
+  const header = document.querySelector('.site-bar');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (window.parent !== window) header.hidden = true;
 
   function showCover() {
+    if (intro.hidden || intro.classList.contains('apple-intro--closing')) return;
+    intro.classList.add('apple-intro--closing');
     video.pause();
-    cover.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
+    page.inert = false;
+    header.inert = false;
+    document.documentElement.classList.remove('apple-intro-playing');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    cover.focus({ preventScroll: true });
+    window.setTimeout(() => { intro.hidden = true; }, 320);
   }
 
-  skip.addEventListener('click', event => {
-    event.preventDefault();
-    showCover();
+  skip.addEventListener('click', showCover);
+  intro.addEventListener('keydown', event => {
+    if (event.key === 'Escape') showCover();
   });
   toggle.addEventListener('click', () => {
-    if (video.paused) video.play().catch(() => {});
+    if (video.paused) video.play().catch(showCover);
     else video.pause();
   });
   video.addEventListener('play', () => { toggle.textContent = '일시정지'; });
   video.addEventListener('pause', () => { toggle.textContent = '인트로 재생'; });
-  video.addEventListener('ended', () => {
-    const bounds = intro.getBoundingClientRect();
-    if (bounds.bottom > Math.min(innerHeight * .45, bounds.height * .5)) showCover();
-  });
-  if (!reduced.matches) video.play().catch(() => {});
+  video.addEventListener('ended', showCover);
+  video.addEventListener('error', showCover);
 
-  const iframe = document.getElementById('apple-prototype-frame');
-  document.getElementById('apple-prototype-open').addEventListener('click', () => {
-    iframe.hidden = false;
-    iframe.src = iframe.dataset.src;
-    document.getElementById('apple-prototype-launch').hidden = true;
-    iframe.focus();
-  });
+  if (!reducedMotion.matches && !window.location.hash && !video.error) {
+    page.inert = true;
+    header.inert = true;
+    document.documentElement.classList.add('apple-intro-playing');
+    intro.hidden = false;
+    skip.focus({ preventScroll: true });
 
-  if (!reduced.matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        const heading = [...target.children].find(node =>
-          node.matches('.fig-text') && node.textContent.trim());
-        if (heading && !heading.style.transform) heading.classList.add('apple-enter');
-        observer.unobserve(target);
-      }
-    }, { threshold: .16 });
-    document.querySelectorAll('.fig-section:not(.apple-intro)').forEach(section => observer.observe(section));
+    const startupTimeout = window.setTimeout(showCover, 7000);
+    video.addEventListener('playing', () => window.clearTimeout(startupTimeout), { once: true });
+    video.play().catch(showCover);
   }
 })();

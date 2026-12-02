@@ -64,14 +64,6 @@
 }
 .wf-content-plane > * { pointer-events: auto; }
 
-#wells-section-12 [data-node-id="113:13976"] {
-  left: var(--wf-content-gutter);
-  width: 230px;
-  height: auto;
-  aspect-ratio: 445 / 407;
-  top: auto;
-  bottom: 0;
-}
 
 /* Add space around complete scenes without shifting their internal artwork. */
 #wf-page > .wf-section {

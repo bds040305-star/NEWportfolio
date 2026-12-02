@@ -23,7 +23,6 @@
 #wf-page > .wf-section { position: relative; left: auto; }
 
 /* Keep the strategy heading legible and fit the Harvest Log artwork to its scene. */
-#wells-section-4 [data-node-id="113:9184"] { color: #fff; }
 #wells-section-10 > div { overflow: clip; }
 #wells-section-10 .wf-content-plane { transform: none; }
 #wells-section-10 [data-node-id="113:11627"] { inset: auto -63px -32px; width: auto; }
@@ -81,7 +80,6 @@
   padding-block: var(--wf-space-start, 0) var(--wf-space-end, 0);
   background-color: var(--wf-scene-color, transparent);
 }
-#wells-section-4 { --wf-scene-color: #202528; }
 #wells-section-5 { --wf-space-end: 70px; --wf-scene-color: #202528; }
 #wells-section-9 { --wf-space-start: 40px; --wf-space-end: 76px; --wf-scene-color: #fff; }
 #wells-section-13 { --wf-space-start: 48px; --wf-space-end: 76px; --wf-scene-color: #fff; }
@@ -100,49 +98,6 @@
   width: 1150px;
   font-size: 27px;
   line-height: 42px;
-}
-
-/* Use the center of the three cards as the strategy scene's origin. */
-#wells-section-4 .wf-content-plane {
-  transform: translateX(960px) scale(.94) translateX(-960.5px);
-}
-#wells-section-4 :is(
-  [data-node-id="113:9141"], [data-node-id="113:9184"], [data-node-id="113:9185"]
-) {
-  left: 240.5px;
-  width: 1440px;
-  translate: none;
-  text-align: center;
-}
-#wells-section-4 [data-node-id="113:9141"] { top: 85px; }
-#wells-section-4 [data-node-id="113:9184"] { top: 149px; }
-#wells-section-4 :is(
-  [data-node-id="113:9143"], [data-node-id="113:9149"], [data-node-id="113:9157"],
-  [data-node-id="113:9168"], [data-node-id="113:9173"], [data-node-id="113:9179"]
-) {
-  align-items: center;
-  justify-content: center;
-  padding-inline: 28px;
-  text-align: center;
-}
-#wells-section-4 :is([data-node-id="113:9143"], [data-node-id="113:9149"], [data-node-id="113:9157"]) {
-  padding-block: 24px;
-}
-#wells-section-4 :is([data-node-id="113:9150"], [data-node-id="113:9152"], [data-node-id="113:9158"]) {
-  width: 100%;
-  gap: 14px;
-}
-#wells-section-4 :is(
-  [data-node-id="113:9147"], [data-node-id="113:9148"], [data-node-id="113:9155"],
-  [data-node-id="113:9156"], [data-node-id="113:9162"], [data-node-id="113:9163"],
-  [data-node-id="113:9170"], [data-node-id="113:9171"], [data-node-id="113:9176"], [data-node-id="113:9177"]
-) {
-  width: 100%;
-  height: auto;
-  line-height: 1.4;
-  text-align: center;
-  white-space: normal;
-  word-break: keep-all;
 }
 
 /* The three account mockups are symmetric about the middle phone. */
@@ -165,17 +120,6 @@
 #wells-section-13 [data-node-id="113:10206"] { left: 985.5px; }
 #wells-section-13 [data-node-id="113:10208"] { left: 1420.34px; }
 #wells-section-13 [data-node-id="113:10165"] { line-height: 1.2; }
-
-/* Blend the empty tail of Strategy into the Journey background. */
-#wells-section-4 > div { overflow: clip; }
-#wells-section-4 > div::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 130px;
-  background: linear-gradient(transparent, #202528);
-  pointer-events: none;
-}
 
 /* A single translucent surface carries both the text and the motion. */
 #wells-section-14 .wf-mypage-float {

@@ -1,0 +1,25 @@
+/* Hero와 Project Section 02 사이의 경계를 주황빛 안개처럼 녹여준다. */
+  #mainHero, .intro { isolation:isolate; }
+  .hero-project-blend {
+    position:absolute; z-index:25; left:0; right:0; bottom:-1px; height:clamp(100px,24vh,260px);
+    pointer-events:none; opacity:0;
+    background:linear-gradient(to bottom,
+      rgba(255,106,42,0) 0%,
+      rgba(255,106,42,.08) 24%,
+      rgba(255,106,42,.34) 54%,
+      rgba(255,106,42,.76) 82%,
+      #ff6a2a 100%);
+    filter:blur(18px); transform:translateY(12px) scaleY(1.12); transform-origin:bottom;
+    will-change:opacity,transform;
+  }
+  #works { position:relative; }
+  #works::before {
+    content:""; position:absolute; z-index:4; pointer-events:none; left:0; right:0; top:0;
+    height:clamp(70px,15vh,170px);
+    background:linear-gradient(to bottom,rgba(255,106,42,.38),rgba(255,106,42,0));
+    opacity:0; filter:blur(14px); transition:none;
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .hero-project-blend { filter:none; transform:none; }
+    #works::before { filter:none; }
+  }

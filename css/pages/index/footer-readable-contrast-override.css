@@ -1,0 +1,30 @@
+/* Softer footer contrast: warm ivory canvas, dark readable type, orange accents */
+.v-section.v-contact {
+  background: #F5F0E8 !important;
+  color: #211A17 !important;
+}
+.v-contact .v-kicker { color: #6F625B !important; }
+.v-contact .v-kicker::before { background: #FF6429 !important; }
+.v-contact h2 { color: #211A17 !important; }
+.v-contact-row p { color: #514640 !important; }
+.v-contact-email {
+  color: #211A17 !important;
+  border-bottom-color: #FF6429 !important;
+}
+.v-contact-button {
+  background: #FF6429 !important;
+  color: #211A17 !important;
+  border-color: #FF6429 !important;
+}
+.v-contact-button i {
+  background: #211A17 !important;
+  color: #FFFFFF !important;
+}
+.v-contact-bottom {
+  color: #6F625B !important;
+  border-top-color: rgba(33,26,23,.2) !important;
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-contact-button i { transition: none !important; }
+}

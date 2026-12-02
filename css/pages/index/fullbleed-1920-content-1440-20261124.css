@@ -1,0 +1,67 @@
+/* Visual canvas fills the viewport, with a 1920px desktop design reference.
+   Only STATIC content is constrained to 1440px.
+   Marquee tracks retain their original drag and scroll animations. */
+html,body { max-width:none!important; }
+#verticalMain.vertical-main {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-inline:0!important;
+  overflow-x:clip!important;
+}
+/* Expand the three requested sections independently from any narrower content wrapper. */
+#monkeyBridge.monkey-bridge,
+#works.v-section.v-order,
+#keywords.v-section.v-keywords {
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+}
+/* Background stays full-screen; 1440px is solely the static content grid. */
+#works .project-marquee-head,
+#keywords > .portfolio-display,
+#keywords > .portfolio-skills-caption {
+  box-sizing:border-box!important;
+  width:calc(100% - 48px)!important;
+  max-width:1440px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+#works .project-marquee-head {
+  padding-left:0!important;
+  padding-right:0!important;
+}
+/* Crucial: motion viewport uses the full SCREEN, not a 1440px internal mask. */
+#works .project-marquee-wrap,
+#works #projectMarqueeViewport,
+#keywords .keyword-cloud {
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:calc(50% - 50vw)!important;
+}
+#works #projectMarqueeViewport {
+  overflow:hidden!important;
+  /* Do not fade/cut carousel cards at the former inner 1440px boundary. */
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+#keywords .keyword-cloud {
+  overflow:hidden!important;
+}
+#keywords .keyword-row,
+#keywords .keyword-row.reverse {
+  max-width:none!important;
+  /* Existing infinite marquee movement is deliberately unchanged. */
+}
+@media (max-width:760px){
+  #works .project-marquee-head,
+  #keywords > .portfolio-display,
+  #keywords > .portfolio-skills-caption {
+    width:calc(100% - 44px)!important;
+  }
+}
+/* Keep the original 3D monkey, ScrollTrigger and card dragging untouched. */

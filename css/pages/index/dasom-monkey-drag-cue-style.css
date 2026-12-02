@@ -1,0 +1,3 @@
+#dasom-monkey-3d{cursor:grab;user-select:none;-webkit-user-select:none}
+#dasom-monkey-3d:active{cursor:grabbing}
+#dasom-monkey-3d canvas{touch-action:pan-y}

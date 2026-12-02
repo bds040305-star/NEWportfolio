@@ -1,0 +1,4 @@
+.v-project-card.project-tile { transition: box-shadow .25s ease, opacity .25s ease !important; }
+.v-project-card.project-tile:hover,
+.v-project-card.project-tile:focus-visible { transform: none; }
+.portfolio-depth-glow { display: none !important; }

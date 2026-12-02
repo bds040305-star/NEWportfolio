@@ -1,0 +1,36 @@
+.character-zone.flow-master.soi-reference-motion{
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  translate:-50% -50%!important;
+  transform:none!important;
+  transform-origin:50% 50%!important;
+  pointer-events:none!important;
+  overflow:visible!important;
+  z-index:34!important;
+}
+.character-zone.flow-master.soi-reference-motion .character{
+  pointer-events:auto!important;
+  cursor:pointer!important;
+  transform:none!important;
+  overflow:visible!important;
+}
+.character-zone.flow-master.soi-reference-motion .soi-monkey-rig,
+.character-zone.flow-master.soi-reference-motion .soi-monkey-float{
+  transform:none!important;
+}
+.character-zone.flow-master.soi-reference-motion .character-img.wave,
+.character-zone.flow-master.soi-reference-motion .character-img.side{
+  transform-origin:50% 82%!important;
+  will-change:transform,opacity!important;
+}
+.character-zone.flow-master.soi-reference-motion .character-img.front,
+.character-zone.flow-master.soi-reference-motion .character-img.back{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+.project-marquee-head,
+.project-title{
+  overflow:visible!important;
+}

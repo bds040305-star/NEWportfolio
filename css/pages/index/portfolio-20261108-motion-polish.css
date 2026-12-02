@@ -1,0 +1,5 @@
+/* Keep the two keyword bands deliberately out of phase without changing their cadence. */
+.v-keywords .keyword-row.reverse{animation-delay:-19s!important}
+.character-zone.flow-master .character-img.wave,.character-zone.flow-master .character-img.side{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@media(max-width:760px){.v-keywords .keyword-cloud{overflow:hidden!important}.v-keywords .keyword-row{min-width:max-content}}
+@media(prefers-reduced-motion:reduce){.v-keywords .keyword-row,.v-keywords .keyword-row.reverse{animation:none!important;transform:none!important}}

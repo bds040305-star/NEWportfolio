@@ -1,0 +1,21 @@
+.character-zone.flow-master{
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  translate:-50% -50%!important;
+  transform-origin:50% 50%!important;
+  will-change:transform,opacity,filter!important;
+  pointer-events:none!important;
+}
+.character-zone.flow-master .character{
+  pointer-events:none!important;
+}
+.project-marquee-head{
+  position:relative;
+  overflow:visible!important;
+}
+.project-title{
+  position:relative;
+  overflow:visible!important;
+}

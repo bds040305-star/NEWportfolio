@@ -1,0 +1,29 @@
+/* Small, readable label INSIDE the existing recessed shutter grip.
+   The handle, pointer events, pull cue and opening animation are unchanged. */
+.shutter-curtain .css-grip .dasom-handle-click-label{
+  position:absolute;
+  z-index:5;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+  color:#fff7ef;
+  font:800 11px/1 'DM Sans',sans-serif;
+  letter-spacing:.15em;
+  text-shadow:0 1px 3px rgba(53,9,0,.65);
+  transform:translateY(-1px);
+}
+.shutter-curtain .css-grip .dasom-handle-click-arrow{
+  display:inline-block;
+  font:700 17px/1 'DM Sans',sans-serif;
+  letter-spacing:0;
+  transform:translateY(-1px);
+}
+@media(max-width:760px){
+  .shutter-curtain .css-grip .dasom-handle-click-label{font-size:10px;gap:7px;letter-spacing:.12em}
+  .shutter-curtain .css-grip .dasom-handle-click-arrow{font-size:15px}
+}

@@ -1,0 +1,10 @@
+/* Parent stays non-blocking; only the visible monkey itself is interactive. */
+.character-zone.flow-master{
+  pointer-events:none!important;
+}
+.character-zone.flow-master .character{
+  pointer-events:auto!important;
+  cursor:pointer!important;
+  transform-origin:50% 82%!important;
+  will-change:transform!important;
+}

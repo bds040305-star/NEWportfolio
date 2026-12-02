@@ -1,0 +1,44 @@
+/* =========================================================
+   PORTFOLIO ENHANCEMENT — GSAP + Three.js
+   Keeps the existing Dasom illustration, palette and sections.
+   ========================================================= */
+#portfolioThreeCanvas {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+  z-index:2; pointer-events:none; opacity:.72; mix-blend-mode:multiply;
+}
+.studio #portfolioThreeCanvas { overflow:hidden; }
+/* A tiny cursor-responsive light gives the existing hero more depth. */
+.studio .portfolio-depth-glow {
+  position:absolute; z-index:2; width:clamp(220px,32vw,520px); aspect-ratio:1;
+  left:var(--depth-x,72%); top:var(--depth-y,42%); transform:translate(-50%,-50%);
+  border-radius:50%; pointer-events:none; opacity:.42;
+  background:radial-gradient(circle,rgba(255,245,218,.58) 0%,rgba(255,143,70,.16) 35%,transparent 72%);
+  filter:blur(18px); mix-blend-mode:screen;
+}
+/* Project tiles respond like physical cards without replacing their existing design. */
+.v-project-card.project-tile {
+  transform-style:preserve-3d; will-change:transform;
+  transition:box-shadow .35s ease, border-color .35s ease;
+}
+.v-project-card.project-tile.portfolio-tilting { transition:none!important; }
+.v-project-card.project-tile::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  opacity:0; background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 42%,rgba(255,100,41,.10));
+  transition:opacity .35s ease;
+}
+.v-project-card.project-tile:hover::after { opacity:1; }
+/* Thin scroll progress indicator, aligned to the portfolio's orange accent. */
+#portfolioScrollProgress {
+  position:fixed; z-index:9999; left:0; top:0; width:100%; height:3px;
+  transform:scaleX(0); transform-origin:left center; pointer-events:none;
+  background:#ff6429; box-shadow:0 0 12px rgba(255,100,41,.28);
+}
+/* Text and card motion stays calm on touch devices and reduced-motion systems. */
+@media (max-width:760px) {
+  #portfolioThreeCanvas { opacity:.34; }
+  .studio .portfolio-depth-glow { opacity:.24; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #portfolioThreeCanvas, .studio .portfolio-depth-glow { display:none!important; }
+  #portfolioScrollProgress { transition:none!important; }
+}

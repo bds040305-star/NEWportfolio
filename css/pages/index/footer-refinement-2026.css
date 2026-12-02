@@ -1,0 +1,26 @@
+/* Contact footer: reduce the oversized final section to roughly half-screen */
+.v-section.v-contact{
+  min-height:46vh !important;
+  padding:clamp(30px,4vw,58px) clamp(22px,5vw,86px) 22px !important;
+  gap:clamp(24px,3vw,42px) !important;
+  justify-content:space-between !important;
+  box-sizing:border-box;
+}
+.v-contact .v-contact-heading{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.v-contact .v-kicker{margin-bottom:clamp(14px,1.7vw,24px)}
+.v-contact h2{font-size:clamp(48px,7.2vw,112px) !important;line-height:.82 !important;letter-spacing:-.075em !important}
+.v-contact-row{align-items:flex-end;gap:24px}
+.v-contact-copy{display:flex;flex-direction:column;gap:10px}
+.v-contact-row p{margin:0;max-width:480px}
+.v-contact-email{color:#fff;text-decoration:none;font-size:clamp(14px,1.4vw,18px);font-weight:700;letter-spacing:.02em;width:fit-content;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:3px}
+.v-contact-email:hover{border-bottom-width:2px}
+.v-contact-button{white-space:nowrap}
+.v-contact-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.35);font-size:9px;font-weight:800;letter-spacing:.13em;opacity:.8}
+@media(max-width:700px){
+ .v-section.v-contact{min-height:50vh !important;padding:34px 22px 18px !important}
+ .v-contact h2{font-size:clamp(46px,12vw,76px) !important}
+ .v-contact-row{align-items:flex-start;flex-direction:column;gap:20px}
+ .v-contact-button{padding:9px 12px 9px 18px}
+ .v-contact-button i{width:34px;height:34px}
+ .v-contact-bottom{font-size:7px;letter-spacing:.08em;flex-wrap:wrap}
+}

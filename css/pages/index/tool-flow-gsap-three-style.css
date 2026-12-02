@@ -1,0 +1,18 @@
+.tool-flow-stage.flow-floating-master{
+  position:fixed!important;
+  inset:0!important;
+  z-index:34!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  perspective:1100px!important;
+  transform-style:preserve-3d!important;
+  opacity:0;
+  visibility:hidden;
+}
+.tool-flow-stage.flow-floating-master .tool-orbit{
+  transform-style:preserve-3d!important;
+}
+.tool-flow-stage.flow-floating-master .tool-orbit img{
+  transform-style:preserve-3d!important;
+  backface-visibility:hidden;
+}

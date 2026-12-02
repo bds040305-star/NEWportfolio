@@ -1,0 +1,18 @@
+/* 작은 이름표는 아이콘에 고정해 마우스를 따라다니지 않게 표시 */
+#toolFlowStage .tool-orbit{position:relative!important;overflow:visible!important}
+#toolFlowStage .tool-orbit .tool-name-tooltip{
+  position:absolute;left:50%;top:-10px;z-index:150;
+  transform:translate(-50%,-100%) translateY(4px) scale(.94);
+  padding:5px 9px;border:1px solid rgba(255,255,255,.8);border-radius:7px;
+  background:rgba(31,29,27,.88);color:#fff;font:600 10px/1.2 'DM Sans',sans-serif;
+  letter-spacing:.025em;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.13);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .16s ease,transform .16s ease,visibility .16s;
+}
+#toolFlowStage .tool-orbit:hover .tool-name-tooltip,
+#toolFlowStage .tool-orbit:focus-visible .tool-name-tooltip,
+#toolFlowStage .tool-orbit.is-sticker-dragging .tool-name-tooltip{
+  opacity:1;visibility:visible;transform:translate(-50%,-100%) translateY(0) scale(1)
+}
+@media(max-width:760px){#toolFlowStage .tool-orbit .tool-name-tooltip{font-size:9px;padding:4px 7px}}
+@media(prefers-reduced-motion:reduce){#toolFlowStage .tool-orbit .tool-name-tooltip{transition:none}}

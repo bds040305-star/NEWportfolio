@@ -1,0 +1,4 @@
+.project-title {
+  font-size: clamp(5px, 6.6vw, 216px) !important;
+  font-weight: 500 !important;
+}

@@ -1,0 +1,6 @@
+/* Added interaction only — no intro/project/background visual overrides. */
+.banana-throw-layer{position:fixed;inset:0;z-index:9998;pointer-events:none;overflow:hidden}
+.banana-throw{position:fixed;left:0;top:0;width:58px;height:58px;transform-origin:50% 50%;will-change:transform,opacity;filter:drop-shadow(0 8px 8px rgba(65,35,8,.22))}
+.banana-throw svg{display:block;width:100%;height:100%;overflow:visible}
+.banana-pop{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,190,35,.85);will-change:transform,opacity}
+@media(max-width:760px){.banana-throw{width:46px;height:46px}}

@@ -1,0 +1,49 @@
+.tool-orbit img{
+  transform-origin:50% 50%;
+  animation:none!important;
+  will-change:transform;
+}
+
+@keyframes toolOrganicFloat{
+  0%{
+    transform:
+      translate3d(var(--fx1, -5px),var(--fy1, 4px),0)
+      rotate(var(--fr1, -2deg))
+      scale(var(--fs1, .98));
+  }
+  48%{
+    transform:
+      translate3d(var(--fxm, 3px),var(--fym, -7px),0)
+      rotate(var(--frm, 1.5deg))
+      scale(var(--fsm, 1.025));
+  }
+  100%{
+    transform:
+      translate3d(var(--fx2, 7px),var(--fy2, 5px),0)
+      rotate(var(--fr2, 3deg))
+      scale(var(--fs2, 1));
+  }
+}
+
+/* each item gets a different float radius / speed / phase */
+.tool-orbit:nth-child(1){--float-dur:4.6s;--float-delay:-1.2s;--fx1:-8px;--fy1:4px;--fxm:4px;--fym:-9px;--fx2:10px;--fy2:3px;--fr1:-3deg;--frm:1deg;--fr2:4deg}
+.tool-orbit:nth-child(2){--float-dur:5.8s;--float-delay:-3.1s;--fx1:5px;--fy1:7px;--fxm:-7px;--fym:-5px;--fx2:3px;--fy2:-9px;--fr1:2deg;--frm:-2deg;--fr2:1deg}
+.tool-orbit:nth-child(3){--float-dur:4.1s;--float-delay:-2.0s;--fx1:-10px;--fy1:-2px;--fxm:3px;--fym:-10px;--fx2:8px;--fy2:6px;--fr1:-4deg;--frm:2deg;--fr2:3deg}
+.tool-orbit:nth-child(4){--float-dur:6.2s;--float-delay:-.8s;--fx1:4px;--fy1:8px;--fxm:8px;--fym:-4px;--fx2:-6px;--fy2:-8px;--fr1:3deg;--frm:0deg;--fr2:-3deg}
+.tool-orbit:nth-child(5){--float-dur:5.0s;--float-delay:-2.7s;--fx1:-12px;--fy1:5px;--fxm:6px;--fym:-12px;--fx2:11px;--fy2:7px;--fr1:-3deg;--frm:2deg;--fr2:5deg}
+.tool-orbit:nth-child(6){--float-dur:4.4s;--float-delay:-1.7s;--fx1:6px;--fy1:-7px;--fxm:-8px;--fym:-2px;--fx2:5px;--fy2:8px;--fr1:2deg;--frm:-3deg;--fr2:2deg}
+.tool-orbit:nth-child(7){--float-dur:6.0s;--float-delay:-4.0s;--fx1:-7px;--fy1:8px;--fxm:9px;--fym:-6px;--fx2:-2px;--fy2:-10px;--fr1:-2deg;--frm:3deg;--fr2:-1deg}
+.tool-orbit:nth-child(8){--float-dur:4.8s;--float-delay:-.4s;--fx1:8px;--fy1:3px;--fxm:-4px;--fym:-9px;--fx2:-9px;--fy2:5px;--fr1:4deg;--frm:-1deg;--fr2:-4deg}
+.tool-orbit:nth-child(9){--float-dur:5.5s;--float-delay:-2.2s;--fx1:-6px;--fy1:-8px;--fxm:7px;--fym:-1px;--fx2:9px;--fy2:8px;--fr1:-3deg;--frm:1deg;--fr2:3deg}
+.tool-orbit:nth-child(10){--float-dur:4.2s;--float-delay:-3.4s;--fx1:11px;--fy1:6px;--fxm:-5px;--fym:-11px;--fx2:-8px;--fy2:4px;--fr1:4deg;--frm:-2deg;--fr2:-3deg}
+.tool-orbit:nth-child(11){--float-dur:6.4s;--float-delay:-1.1s;--fx1:-4px;--fy1:9px;--fxm:-9px;--fym:-4px;--fx2:7px;--fy2:-7px;--fr1:-2deg;--frm:-3deg;--fr2:2deg}
+.tool-orbit:nth-child(12){--float-dur:4.7s;--float-delay:-2.9s;--fx1:9px;--fy1:-4px;--fxm:3px;--fym:-10px;--fx2:-10px;--fy2:7px;--fr1:3deg;--frm:1deg;--fr2:-4deg}
+.tool-orbit:nth-child(13){--float-dur:5.9s;--float-delay:-.9s;--fx1:-8px;--fy1:6px;--fxm:5px;--fym:-7px;--fx2:3px;--fy2:10px;--fr1:-4deg;--frm:2deg;--fr2:1deg}
+.tool-orbit:nth-child(14){--float-dur:4.3s;--float-delay:-3.7s;--fx1:10px;--fy1:4px;--fxm:-7px;--fym:-12px;--fx2:-4px;--fy2:8px;--fr1:4deg;--frm:-3deg;--fr2:-1deg}
+
+@media(max-width:900px){
+  .tool-orbit img{animation-duration:calc(var(--float-dur,4.8s) * 1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  .tool-orbit img{animation:none!important}
+}

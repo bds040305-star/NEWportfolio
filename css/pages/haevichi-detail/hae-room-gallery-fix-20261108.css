@@ -1,0 +1,17 @@
+/* Keep the original Figma card, colors and typography. Only replace its static room strip. */
+#haevichi-section-3 [data-node-id="113:8985"]{overflow:visible!important;white-space:nowrap!important;animation:none!important;translate:none!important}
+#haevichi-section-4 [data-node-id="113:8523"],#haevichi-section-4 [data-node-id="113:8519"]{visibility:hidden!important;pointer-events:none!important}
+.hae-room-carousel{position:absolute;z-index:35;left:1183px;top:1171px;width:606px;height:242px;color:#156aaf}
+.hae-room-viewport{width:100%;height:170px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab}
+.hae-room-viewport::-webkit-scrollbar{display:none}
+.hae-room-viewport.is-dragging{cursor:grabbing;scroll-snap-type:none}
+.hae-room-track{display:flex;align-items:center;gap:8px;width:max-content;height:170px;padding-right:183px;box-sizing:content-box}
+.hae-room-slide{flex:0 0 423px;width:423px;height:170px;margin:0!important;border-radius:24px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#e8edf0}
+.hae-room-slide img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.hae-room-arrow{position:absolute;z-index:4;top:68px;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#24272aaf;color:#fff;font:700 26px/1 Pretendard,sans-serif;cursor:pointer;transition:background .2s}
+.hae-room-arrow:hover{background:#156aaf}.hae-room-arrow:focus-visible,.hae-room-dot:focus-visible{outline:3px solid #156aaf;outline-offset:3px}
+.hae-room-prev{left:12px}.hae-room-next{right:12px}
+.hae-room-dots{display:flex;align-items:center;justify-content:center;gap:13px;height:69px}
+.hae-room-dot{width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#cecece;cursor:pointer;transition:background .2s,transform .2s}
+.hae-room-dot[aria-current="true"]{background:#156aaf;transform:scale(1.05)}
+@media(prefers-reduced-motion:reduce){.hae-room-viewport{scroll-behavior:auto}.hae-room-dot,.hae-room-arrow{transition:none}}

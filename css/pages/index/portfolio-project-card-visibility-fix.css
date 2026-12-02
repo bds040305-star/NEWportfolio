@@ -1,0 +1,7 @@
+#works .project-marquee-wrap,
+  #works .project-marquee-viewport,
+  #works .project-marquee-track,
+  #works .v-project-card.project-tile {
+    visibility: visible !important;
+  }
+  #works .v-project-card.project-tile { opacity: 1 !important; }

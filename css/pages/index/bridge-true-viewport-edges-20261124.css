@@ -1,0 +1,16 @@
+/* Center each headline before ScrollTrigger moves it to the visible edge. */
+#monkeyBridge #monkeyBridgeSticky .bridge-word-left,
+#monkeyBridge #monkeyBridgeSticky .bridge-word-right{
+  position:absolute;
+  left:50%!important;
+  right:auto!important;
+  width:max-content!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+}
+#monkeyBridge:not([data-section02-motion-ready]) .bridge-word{transform:translateX(-50%)}
+#monkeyBridge #monkeyBridgeSticky .bridge-word-left{top:30%}
+#monkeyBridge #monkeyBridgeSticky .bridge-word-right{top:62%}

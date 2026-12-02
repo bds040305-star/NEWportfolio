@@ -1,0 +1,58 @@
+#view-apple-tv{display:none;background:#0c0d10;color:#f5f5f5;font-family:Inter,"Pretendard",sans-serif;transition:opacity .22s}#view-apple-tv *{box-sizing:border-box}#view-apple-tv.view-fading,#view-apple-tv.view-entering{opacity:0}.at-wrap{width:min(1120px,calc(100% - 48px));margin:auto}.at-nav{position:sticky;top:0;z-index:50;background:#0c0d10ee;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12;padding:20px 0}.at-nav .at-wrap{display:flex;justify-content:space-between;gap:18px}.at-nav a{color:#e0e0e0;text-decoration:none;font-size:13px}.at-nav div div{display:flex;gap:24px}.at-hero{padding:100px 0 72px;background:radial-gradient(ellipse at 70% 30%,#5865f21c,transparent 65%)}.at-kicker{font:12px monospace;letter-spacing:.12em;color:#9aabf8}.at-hero h1{font-size:clamp(44px,7vw,84px);line-height:1.08;letter-spacing:-.055em;margin:26px 0}.at-lead{font-size:19px;line-height:1.8;color:#b9bcc8;max-width:700px}.at-meta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 48px}.at-meta span{padding:9px 14px;border:1px solid #ffffff22;border-radius:30px;font-size:12px}.at-cover{width:100%;display:block;border:1px solid #ffffff1a;border-radius:18px;box-shadow:0 30px 90px #0008}.at-caption{color:#9296a3;font-size:12px;line-height:1.7;margin-top:16px}.at-section{padding:76px 0;scroll-margin-top:80px;border-top:1px solid #ffffff12}.at-section h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;margin:18px 0 24px}.at-section p{line-height:1.85;color:#b9bcc8}.at-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}.at-card{background:#171717;border:1px solid #ffffff0e;border-radius:16px;padding:26px}.at-card b{color:#9aabf8;font:12px monospace}.at-card h3{font-size:20px;margin:18px 0 12px}.at-issue{margin:24px 0 40px;padding:32px;background:#171717;border-radius:18px}.at-issue h3{font-size:24px;letter-spacing:-.025em;margin:12px 0 24px}.at-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}.at-pair span{font-size:12px;color:#a3a3a3}.at-pair div:last-child span{color:#9aabf8}.at-issue details{border-top:1px solid #ffffff16;margin-top:20px;padding-top:18px}.at-issue summary{cursor:pointer;color:#c6c9d6;font-size:13px}.at-issue details img,.at-source img{display:block;width:100%;height:auto;margin-top:20px;border-radius:8px}.at-swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:28px 0}.at-swatch i{display:block;height:88px;border-radius:10px;border:1px solid #ffffff20}.at-swatch b,.at-swatch code{display:block;font-size:12px;margin-top:12px}.at-swatch code{color:#a3a3a3}.at-table{width:100%;border-collapse:collapse;margin:30px 0;font-size:14px}.at-table th,.at-table td{text-align:left;padding:16px 10px;border-bottom:1px solid #ffffff16}.at-table th{color:#9aabf8;font-weight:500}.at-grid-demo{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding:20px 40px;background:#171717;border-radius:12px}.at-grid-demo i{height:100px;background:#5865f240;border:1px solid #8490f640;border-radius:3px}.at-source{margin:25px 0;border:1px solid #ffffff1a;padding:20px;border-radius:12px}.at-source summary{cursor:pointer}.at-end{padding:60px 0 90px}.at-end a{color:#fff;text-decoration:none;font-size:22px}.at-home-screen{width:82%;margin:auto;border:8px solid #26282d;border-radius:18px;overflow:hidden;box-shadow:0 35px 70px #0008;position:relative;z-index:1}.at-home-screen img{width:100%;display:block}.at-home-screen-label{text-align:center;display:block;color:#959bad;font:10px monospace;padding:10px;background:#17191e}
+@media(max-width:700px){.at-nav div div{gap:12px}.at-nav a{font-size:11px}.at-hero{padding:60px 0}.at-principles,.at-pair{grid-template-columns:1fr}.at-swatches{grid-template-columns:repeat(3,1fr)}.at-issue{padding:22px}.at-section{padding:50px 0}.at-grid-demo{gap:6px;padding:16px}.at-table{font-size:12px}}
+
+/* UX case-study extension: Apple TV only */
+#view-apple-tv .at-section-lead{max-width:760px;font-size:16px;margin-bottom:30px;color:#c4c7d2}
+#view-apple-tv .at-problem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:32px 0}
+#view-apple-tv .at-problem-card{position:relative;min-height:260px;padding:28px;overflow:hidden}
+#view-apple-tv .at-problem-card .at-index{position:absolute;right:20px;top:18px;color:#ffffff20;font-size:42px;font-weight:800;letter-spacing:-.06em}
+#view-apple-tv .at-problem-card>b{display:block;font:11px monospace;letter-spacing:.12em;color:#9aabf8}
+#view-apple-tv .at-problem-card h3{max-width:230px;line-height:1.35;margin:28px 0 12px}
+#view-apple-tv .at-problem-card p{font-size:14px}
+#view-apple-tv .at-tag-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:22px}
+#view-apple-tv .at-tag-row span{font-size:11px;color:#c9cce0;border:1px solid #ffffff20;border-radius:99px;padding:6px 9px}
+#view-apple-tv .at-goal-band{display:flex;align-items:center;gap:22px;padding:25px 28px;border-radius:14px;background:#5865f2;color:white;margin-top:28px}
+#view-apple-tv .at-goal-band span{font:11px monospace;letter-spacing:.12em;opacity:.8;white-space:nowrap}
+#view-apple-tv .at-goal-band strong{font-size:clamp(17px,2.2vw,24px);letter-spacing:-.03em}
+#view-apple-tv .at-persona-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+#view-apple-tv .at-persona-card{background:#15161b;border:1px solid #ffffff18;border-radius:18px;padding:28px}
+#view-apple-tv .at-persona-top{display:flex;align-items:center;gap:15px}
+#view-apple-tv .at-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:750;color:#fff;background:linear-gradient(145deg,#5865f2,#303a80)}
+#view-apple-tv .at-avatar-b{background:linear-gradient(145deg,#24a8d8,#174d78)}
+#view-apple-tv .at-persona-label{font:10px monospace;letter-spacing:.1em;color:#9aabf8}
+#view-apple-tv .at-persona-top h3{margin:8px 0 0;font-size:23px}
+#view-apple-tv .at-persona-top h3 small{display:block;color:#a6a9b5;font-size:12px;font-weight:400;margin-top:6px}
+#view-apple-tv .at-quote{padding:18px 20px;background:#202127;border-radius:12px;color:#f4f4f8!important;font-size:15px;margin:24px 0}
+#view-apple-tv .at-persona-facts{display:grid;gap:0}
+#view-apple-tv .at-persona-facts>div{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:15px 0;border-top:1px solid #ffffff14}
+#view-apple-tv .at-persona-facts b{font:10px monospace;letter-spacing:.08em;color:#9aabf8}
+#view-apple-tv .at-persona-facts span{font-size:13px;line-height:1.7;color:#c1c4ce}
+#view-apple-tv .at-journey-block{margin:36px 0 50px;padding:26px;background:#141519;border:1px solid #ffffff16;border-radius:18px;overflow:hidden}
+#view-apple-tv .at-journey-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+#view-apple-tv .at-journey-head h3{font-size:22px;margin:8px 0 0}
+#view-apple-tv .at-journey-goal{font-size:12px;color:#c8cbe0;background:#22242c;padding:10px 13px;border-radius:99px}
+#view-apple-tv .at-journey-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #ffffff16;border-radius:12px;overflow:hidden}
+#view-apple-tv .at-journey-steps article{min-width:0;padding:16px 13px;background:#191a20;border-right:1px solid #ffffff13;display:flex;flex-direction:column;align-items:flex-start}
+#view-apple-tv .at-journey-steps article:last-child{border-right:0}
+#view-apple-tv .at-journey-steps i{font:10px monospace;color:#0c0d10;background:#aab6ff;border-radius:5px;padding:5px 7px;font-style:normal;margin-bottom:14px}
+#view-apple-tv .at-journey-steps article>b{font-size:11px;color:#9aabf8;margin-bottom:7px}
+#view-apple-tv .at-journey-steps article>strong{font-size:14px;line-height:1.45;min-height:40px}
+#view-apple-tv .at-journey-steps article>p{font-size:12px;line-height:1.65;min-height:58px;margin:8px 0 13px}
+#view-apple-tv .at-journey-steps article>em{font-size:12px;font-style:normal;color:#f1f1f5;background:#26272e;padding:10px;border-radius:8px;width:100%;line-height:1.55;min-height:52px}
+#view-apple-tv .at-journey-steps article>small{display:block;font-size:10px;line-height:1.6;margin-top:10px}
+#view-apple-tv .at-journey-steps .at-pain{color:#ff9b9b}
+#view-apple-tv .at-journey-steps .at-opportunity{color:#80d7b4}
+#view-apple-tv .at-emotion{margin-top:22px;padding:20px 18px 12px;background:#101115;border-radius:12px;border:1px solid #ffffff10}
+#view-apple-tv .at-emotion>div:first-child{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+#view-apple-tv .at-emotion>div:first-child b{font-size:13px}
+#view-apple-tv .at-emotion>div:first-child span{font-size:11px;color:#a7aab6}
+#view-apple-tv .at-emotion svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+#view-apple-tv .at-emotion-labels{display:flex;justify-content:space-between;color:#969aa8;font-size:10px;padding:0 2px}
+#view-apple-tv .at-solution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0}
+#view-apple-tv .at-solution-card{padding:28px;border:1px solid #ffffff16;border-radius:16px;background:linear-gradient(145deg,#191a21,#121317)}
+#view-apple-tv .at-solution-card>span{font:10px monospace;letter-spacing:.1em;color:#9aabf8}
+#view-apple-tv .at-solution-card h3{font-size:21px;margin:18px 0 10px}
+#view-apple-tv .at-solution-card p{font-size:14px;min-height:76px}
+#view-apple-tv .at-solution-card>b{display:inline-block;margin-top:12px;color:#e4e6ff;font-size:12px;border-bottom:1px solid #5865f2;padding-bottom:7px}
+@media(max-width:900px){#view-apple-tv .at-problem-grid{grid-template-columns:1fr}#view-apple-tv .at-problem-card{min-height:0}#view-apple-tv .at-journey-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#view-apple-tv .at-journey-steps article{border-bottom:1px solid #ffffff13}#view-apple-tv .at-journey-steps article:nth-child(2n){border-right:0}#view-apple-tv .at-journey-steps article:last-child{grid-column:1/-1}#view-apple-tv .at-persona-facts>div{grid-template-columns:100px 1fr}}
+@media(max-width:620px){#view-apple-tv .at-nav .at-wrap{align-items:flex-start;flex-direction:column}#view-apple-tv .at-nav div div{gap:12px;flex-wrap:wrap}#view-apple-tv .at-persona-grid,#view-apple-tv .at-solution-grid{grid-template-columns:1fr}#view-apple-tv .at-persona-card,#view-apple-tv .at-journey-block{padding:18px}#view-apple-tv .at-journey-head{align-items:flex-start;flex-direction:column}#view-apple-tv .at-journey-steps{grid-template-columns:1fr}#view-apple-tv .at-journey-steps article{border-right:0;border-bottom:1px solid #ffffff13}#view-apple-tv .at-journey-steps article:last-child{grid-column:auto;border-bottom:0}#view-apple-tv .at-journey-steps article>strong,#view-apple-tv .at-journey-steps article>p{min-height:0}#view-apple-tv .at-persona-facts>div{grid-template-columns:1fr;gap:7px}#view-apple-tv .at-goal-band{align-items:flex-start;flex-direction:column;gap:10px}#view-apple-tv .at-emotion{padding:14px 10px}#view-apple-tv .at-emotion-labels{font-size:9px}}

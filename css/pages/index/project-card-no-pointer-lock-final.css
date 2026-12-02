@@ -1,0 +1,11 @@
+/* Keep project tiles stationary: hover/click must not make them track the cursor. */
+.v-project-card, .v-project-card.project-tile, .v-project-card:hover, .v-project-card:focus, .v-project-card:focus-visible, .v-project-card.is-active {
+  position: relative !important;
+  translate: none !important;
+  offset-path: none !important;
+  offset-distance: 0% !important;
+  will-change: auto !important;
+}
+.v-project-card:hover, .v-project-card:focus, .v-project-card:focus-visible, .v-project-card.is-active {
+  transform: none !important;
+}

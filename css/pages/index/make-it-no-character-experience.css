@@ -1,0 +1,53 @@
+.v-story{position:relative;isolation:isolate;overflow:hidden}
+.v-story-sticky{position:sticky;top:0;min-height:100vh}
+.v-story-copy{max-width:680px}
+.v-story-copy .v-title{position:relative;z-index:2;letter-spacing:-.075em;line-height:.88}
+.v-story-copy .v-title .outline{-webkit-text-stroke:1.5px rgba(255,255,255,.88);color:transparent}
+.makeit-steps{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap;font-size:9px;letter-spacing:.16em;font-weight:800;color:rgba(255,255,255,.76)}
+.makeit-steps span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.makeit-steps b{font-size:9px;color:#fff}
+.makeit-steps i{width:22px;height:1px;background:rgba(255,255,255,.45)}
+.makeit-feedback{margin-top:22px!important;font-size:11px!important;letter-spacing:.03em;color:rgba(255,255,255,.72)!important;max-width:420px}
+.v-story-figure.makeit-visual{position:relative;align-self:center;height:min(78vh,780px);min-height:550px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+#makeItThreeCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.makeit-visual::before{content:"";position:absolute;inset:10%;border:1px solid rgba(255,255,255,.25);border-radius:50%;animation:makeItOrbit 24s linear infinite;z-index:0}
+.makeit-visual::after{content:"IDEA → DESIGN → INTERACTION";position:absolute;right:-4%;top:13%;font-size:9px;font-weight:800;letter-spacing:.19em;transform:rotate(8deg);color:rgba(255,255,255,.9);z-index:2}
+@keyframes makeItOrbit{to{transform:rotate(360deg)}}
+.makeit-core{position:relative;z-index:1;width:min(56%,360px);aspect-ratio:1;border:1px solid rgba(255,255,255,.58);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.055);backdrop-filter:blur(3px);transition:transform .45s ease,border-color .3s}
+.makeit-core strong{font-size:clamp(27px,3.3vw,52px);line-height:.88;letter-spacing:-.08em;font-weight:900}
+.makeit-core .core-index{position:absolute;top:18%;left:20%;font-size:10px;letter-spacing:.15em;font-weight:800}
+.makeit-core .core-caption{margin-top:20px;font-size:8px;line-height:1.6;letter-spacing:.2em;font-weight:800;color:rgba(255,255,255,.7)}
+.makeit-nodes{position:absolute;inset:0;z-index:3;pointer-events:none}
+.makeit-node{position:absolute;pointer-events:auto;width:174px;min-height:88px;padding:14px 16px;text-align:left;border:1px solid rgba(255,255,255,.42);border-radius:15px;background:rgba(255,255,255,.08);color:#fff;backdrop-filter:blur(8px);cursor:pointer;transition:transform .3s ease,background .3s ease,border-color .3s ease}
+.makeit-node span{display:block;font-size:9px;letter-spacing:.16em;opacity:.72;margin-bottom:9px}
+.makeit-node b{display:block;font-size:12px;letter-spacing:.1em}
+.makeit-node small{display:block;font-size:10px;margin-top:5px;color:rgba(255,255,255,.75)}
+.makeit-node:nth-child(1){left:0;top:20%}
+.makeit-node:nth-child(2){right:-2%;top:43%}
+.makeit-node:nth-child(3){left:12%;bottom:12%}
+.makeit-node:hover,.makeit-node.is-active{transform:translateY(-5px);background:#fff;color:#ff6429;border-color:#fff}
+.makeit-node:hover small,.makeit-node.is-active small{color:rgba(255,100,41,.78)}
+.makeit-node.is-active span{opacity:1}
+@media(max-width:760px){
+ .v-story{min-height:125vh}
+ .v-story-sticky{grid-template-columns:1fr;gap:0;padding:76px 22px 0;align-content:start}
+ .v-story-copy{align-self:start}
+ .v-story-copy .v-title{font-size:clamp(56px,16vw,96px)!important}
+ .v-story-copy p{font-size:14px;line-height:1.55}
+ .makeit-steps{gap:7px;margin-top:18px;font-size:7px}
+ .makeit-steps i{width:10px}
+ .makeit-feedback{font-size:9px!important;margin-top:14px!important}
+ .v-story-figure.makeit-visual{position:absolute;left:0;right:0;bottom:0;height:55vh;min-height:390px;width:100%;opacity:.98}
+ .makeit-core{width:46%;min-width:170px}
+ .makeit-core strong{font-size:29px}
+ .makeit-node{width:136px;min-height:75px;padding:11px;border-radius:12px}
+ .makeit-node:nth-child(1){left:3%;top:11%}
+ .makeit-node:nth-child(2){right:2%;top:36%}
+ .makeit-node:nth-child(3){left:7%;bottom:5%}
+ .makeit-visual::after{right:0;top:8%;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .makeit-visual::before{animation:none}
+ #makeItThreeCanvas{display:none}
+ .makeit-node,.makeit-core{transition:none}
+}

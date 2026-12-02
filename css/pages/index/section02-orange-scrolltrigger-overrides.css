@@ -1,0 +1,26 @@
+/* Section 02 stays true to the original orange visual; the following toolkit section remains white. */
+  #monkeyBridge.monkey-bridge { background: #ff641b !important; color: #9d310d; }
+  #monkeyBridge #monkeyBridgeSticky {
+    background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.12), transparent 34%),
+                linear-gradient(180deg, #ff641b 0%, #fb5b10 100%) !important;
+  }
+  #monkeyBridge #monkeyBridgeSticky::after { opacity: 0 !important; }
+  #monkeyBridge .bridge-word {
+    z-index: 1; color: #a9340c; opacity: .32 !important;
+    font-size: clamp(46px, 8.2vw, 144px); line-height: .9;
+    letter-spacing: -.065em; pointer-events: none; will-change: transform;
+    max-width: none; text-shadow: 0 1px 0 rgba(255,255,255,.04);
+  }
+  #monkeyBridge .bridge-word-left { left: -8%; top: 30%; }
+  #monkeyBridge .bridge-word-right { right: -10%; top: 62%; }
+  #monkeyBridge .bridge-caption { color: rgba(105, 29, 5, .72); }
+  #monkeyBridge .bridge-scroll-line { background: rgba(105, 29, 5, .28); }
+  #monkeyBridge .bridge-scroll-line i { background: #8f2808; }
+  @media (max-width: 700px) {
+    #monkeyBridge .bridge-word { font-size: 11vw; opacity: .27 !important; }
+    #monkeyBridge .bridge-word-left { left: -24%; top: 32%; }
+    #monkeyBridge .bridge-word-right { right: -27%; top: 61%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #monkeyBridge .bridge-word { will-change: auto; }
+  }

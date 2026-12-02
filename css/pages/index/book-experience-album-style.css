@@ -1,0 +1,38 @@
+.book-experience-copy { padding-top: 9%; }
+.book-experience-copy h3 { margin-bottom: .4em; }
+.book-experience-copy .experience-album-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3.25cqw;
+  padding-top: 1.5cqw;
+  margin-top: 1.5cqw;
+}
+.experience-album-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .44cqw; }
+.experience-album-photos img {
+  display: block;
+  width: 100%;
+  height: 6cqw;
+  object-fit: cover;
+  object-position: center 40%;
+  border: .18cqw solid #fff;
+  border-radius: .35cqw;
+  box-shadow: 0 1px 4px #3825162b;
+}
+.experience-album-single { grid-template-columns: 1fr; }
+.experience-album-single img { height: 12cqw; object-position: center; }
+.experience-album-caption { position: relative; }
+.experience-album-caption::before {
+  content: "";
+  position: absolute;
+  width: 3.05cqw;
+  height: 1.95cqw;
+  right: calc(100% + .26cqw);
+  top: 0;
+  background: center / contain no-repeat url("../../../assets/images/index/embedded-ae65476ba55b.svg");
+}
+.book-experience-copy .experience-album-year {
+  color: #a33c0a;
+  font-weight: 900;
+  margin-bottom: .35em;
+}

@@ -1,0 +1,8 @@
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../../../assets/fonts/legacy/fraunces-healthing-movie-600.woff2) format('woff2');
+  unicode-range: U+48, U+4d, U+61, U+65, U+67-69, U+6c, U+6e-6f, U+74, U+76;
+}

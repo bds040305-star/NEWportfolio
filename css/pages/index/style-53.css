@@ -1,0 +1,7 @@
+.skills-monkey-rest{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .skills-monkey-rest{display:block;height:min(46.5vh,443px);flex:none}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .skills-monkey-rest{height:35.1vh}
+}

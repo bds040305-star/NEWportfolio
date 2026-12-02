@@ -1,0 +1,13 @@
+/* Project cards stay in their track; pointer hover must not move/tilt them. */
+#works .v-project-card,
+#works .v-project-card.project-tile,
+#works .v-project-card:hover,
+#works .v-project-card.project-tile:hover,
+#works .v-project-card:focus-visible,
+#works .v-project-card.project-tile:focus-visible {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  perspective: none !important;
+  transition-property: box-shadow, opacity, filter !important;
+}

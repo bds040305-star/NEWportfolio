@@ -1,0 +1,10 @@
+/* Tool stickers are clipped to the sticky viewport and never float over other sections. */
+  #toolFlow.tool-flow-section { position: relative; isolation: isolate; }
+  #toolFlow .tool-flow-sticky { overflow: hidden !important; }
+  #toolFlow #toolFlowStage.flow-floating-master {
+    position: absolute !important;
+    inset: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(0) !important;
+    contain: paint;
+  }

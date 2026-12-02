@@ -1,0 +1,7 @@
+#view-haevichi #reservation .login-updated-grid {display:grid;grid-template-columns:minmax(0,1fr) 170px!important;gap:20px;align-items:center;}
+#view-haevichi #reservation .login-updated-grid .mockup-card img {max-height:none;object-fit:contain;height:auto;}
+#view-haevichi #reservation .login-updated-grid .login-mobile-preview {width:170px;}
+@media(max-width:600px){
+#view-haevichi #reservation .login-updated-grid {grid-template-columns:1fr!important;gap:28px;}
+#view-haevichi #reservation .login-updated-grid .login-mobile-preview {width:190px;justify-self:center;}
+}

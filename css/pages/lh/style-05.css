@@ -1,0 +1,1 @@
+#lhStrip::-webkit-scrollbar{display:none}#lhStrip.is-drag{cursor:grabbing}#lhStrip.is-drag a{pointer-events:none}#stripNext,#stripPrev{cursor:pointer;font-family:inherit}#stripPrev:disabled{cursor:default}

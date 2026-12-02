@@ -1,0 +1,236 @@
+/* LH case-study interaction refinements 2026-11-11. Scoped outside hero and signature. */
+#view-lh [data-frame-id="124:16295"] [data-node-id="124:16303"],
+#view-lh [data-frame-id="124:16295"] [data-node-id="124:16305"],
+#view-lh [data-frame-id="124:16295"] [data-node-id="124:16307"],
+#view-lh [data-frame-id="124:16295"] [data-node-id="124:16309"],
+#view-lh [data-frame-id="124:16295"] [data-node-id="124:16311"],
+#view-lh [data-frame-id="124:16295"] [data-node-id="124:16313"]{
+ animation:lhCaseTagFloat var(--lh-card-speed,6.5s) ease-in-out var(--lh-card-delay,0s) infinite alternate;
+ will-change:translate;
+}
+@keyframes lhCaseTagFloat{from{translate:-9px 16px}to{translate:11px -27px}}
+/* Problem illustrations appear in staggered order once on entry. */
+#view-lh [data-frame-id="124:16295"] .lh-case-reveal{opacity:0;translate:0 64px;transition:opacity 1.05s ease,translate 1.25s cubic-bezier(.16,1,.3,1)}
+#view-lh [data-frame-id="124:16295"] .lh-case-reveal.lh-case-visible{opacity:1;translate:0 0}
+#view-lh [data-frame-id="124:16295"] .lh-case-reveal.lh-case-visible.lh-case-drift{
+ animation:lhCaseIllustrationFloat 8.3s ease-in-out var(--lh-illustration-delay,0s) infinite alternate;
+}
+@keyframes lhCaseIllustrationFloat{from{translate:-4px 4px}to{translate:4px -14px}}
+/* Keep two continuous persona strips full bleed to actual viewport edge. */
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer{position:absolute;inset:0;left:0!important;right:0!important;width:100%!important;max-width:none!important;height:100%;overflow:hidden;z-index:4;pointer-events:none}
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer .lh-persona-lane{left:0!important;right:0!important;width:100%!important;max-width:none!important;height:calc(150px * var(--lh-layout-scale,1));overflow:hidden;pointer-events:auto}
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer .lh-persona-track{scale:var(--lh-layout-scale,1);transform-origin:top left}
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer .lh-persona-lane[data-lane="top"]{top:calc(327px * var(--lh-layout-scale,1))!important}
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer .lh-persona-lane[data-lane="bottom"]{top:calc(525px * var(--lh-layout-scale,1))!important}
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer .lh-persona-track:hover{animation-play-state:paused}
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer .lh-persona-lane[data-lane="top"] .lh-persona-track{margin-left:0;animation-delay:-7s}
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer .lh-persona-lane[data-lane="bottom"] .lh-persona-track{margin-left:0;animation-delay:-19s}
+/* Gentle, independent guide card motion: wrapper has the original 1920px coordinate system. */
+#view-lh [data-frame-id="124:16498"] .lh-guide-card-float{
+ display:block!important;position:absolute!important;left:0!important;top:0!important;
+ width:1920px!important;height:1105px!important;pointer-events:none!important;
+ translate:0 0;animation:lhGuideCardFloat var(--lh-guide-duration,9s) ease-in-out var(--lh-guide-delay,0s) infinite alternate;
+}
+#view-lh [data-frame-id="124:16498"] .lh-guide-card-float [data-lh-guide-action],
+#view-lh [data-frame-id="124:16498"] .lh-guide-card-float button{pointer-events:auto!important}
+@keyframes lhGuideCardFloat{from{translate:0 3px}to{translate:0 -5px}}
+/* Typography now fits inside its white card, including the longest first line. */
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16505"]{width:348px!important;max-width:348px;min-width:0}
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16507"]{min-width:0;max-width:100%}
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16508"]{
+ gap:8px!important;justify-content:space-between!important;min-width:0;width:100%;
+}
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16509"]{
+ font-size:27px!important;letter-spacing:-.03em!important;white-space:nowrap;
+}
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16510"]{font-size:10px!important;white-space:nowrap;flex-shrink:0}
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16511"],
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16514"],
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16517"],
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16520"],
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16523"],
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16526"],
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16529"]{max-width:100%;gap:10px;min-width:0}
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action]{cursor:pointer!important;transition:filter .2s ease,box-shadow .2s ease,opacity .2s ease}
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action]:hover,
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action]:focus-visible{filter:brightness(.93);box-shadow:0 3px 9px #0056b31c}
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action].lh-guide-selected{outline:2px solid #0056b3!important;outline-offset:2px}
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action]:focus-visible{outline:2px solid #0056b3!important;outline-offset:3px}
+#view-lh .lh-guide-toast{position:absolute;top:900px;left:850px;z-index:30;pointer-events:none;max-width:360px;padding:13px 18px;border-radius:10px;background:#102b4d;color:#fff;font:600 14px/1.4 Pretendard,sans-serif;box-shadow:0 10px 25px #002c6029;opacity:0;translate:0 8px;transition:opacity .25s ease,translate .25s ease}
+#view-lh .lh-guide-toast.is-on{opacity:1;translate:0 0}
+/* Publishing phone borders are no longer persistent. Only the hovered phone is emphasized. */
+#view-lh [data-frame-id="124:16915"] #lhStrip [data-name$="홈"],
+#view-lh [data-frame-id="124:16915"] #lhStrip [data-name*="·"]{
+ border-color:transparent!important;outline:none!important;
+}
+#view-lh [data-frame-id="124:16915"] #lhStrip .lh-live-mockup{outline:0!important}
+#view-lh [data-frame-id="124:16915"] #lhStrip .lh-publish-phone{
+ border-color:transparent!important;outline:0!important;
+ transition:translate .38s cubic-bezier(.22,.8,.2,1),box-shadow .38s ease,filter .38s ease!important;
+ transform-origin:center center;
+}
+#view-lh [data-frame-id="124:16915"] #lhStrip .lh-publish-phone:hover,
+#view-lh [data-frame-id="124:16915"] #lhStrip .lh-publish-phone:focus-within,
+#view-lh [data-frame-id="124:16915"] #lhStrip .lh-publish-phone.lh-publish-hover{
+ translate:0 -11px!important;box-shadow:0 24px 45px rgba(0,74,160,.22)!important;filter:brightness(1.02);
+}
+@media(prefers-reduced-motion:reduce){
+#view-lh [data-frame-id="124:16295"] [data-node-id^="124:1630"],
+#view-lh [data-frame-id="124:16295"] [data-node-id="124:16311"],
+#view-lh [data-frame-id="124:16295"] [data-node-id="124:16313"],
+#view-lh [data-frame-id="124:16498"] .lh-guide-card-float{animation:none!important}
+#view-lh [data-frame-id="124:16295"] .lh-case-reveal{opacity:1!important;translate:none!important;transition:none!important;animation:none!important}
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer .lh-persona-track{animation:none!important}
+#view-lh [data-frame-id="124:16915"] #lhStrip .lh-publish-phone{transition:none!important}
+}
+
+/* 2026-11-11 update: a single full-width semicircle, unbroken at both ends.
+   Two exported SVG half-ellipses are hidden in both the design and its background copy.
+   The dome meets the existing lower gradient precisely at y=1077. */
+#view-lh [data-frame-id="124:16295"] img[src$="../../assets/images/lh-figma/9b5f297200b2aa4932a868a6a043be4f092fb7be.svg"],
+#view-lh [data-frame-id="124:16295"] img[src$="../../assets/images/lh-figma/e24ce22404c0ea98abfb59e82c62cc9dd700a7c9.svg"]{visibility:hidden!important}
+/* One continuous dome belongs to the full-width background, not the 1920px content frame. */
+#view-lh [data-frame-id="124:16295"]{background:#fff!important}
+#view-lh [data-frame-id="124:16295"] .lh-design-frame > [data-node-id="124:16295"]{
+ background-color:transparent!important;
+}
+#view-lh [data-frame-id="124:16295"] .lh-design-frame > [data-node-id="124:16295"]::before{
+ content:none!important;display:none!important;
+}
+#view-lh [data-frame-id="124:16295"] .lh-section-backdrop::before{
+ content:"";display:block;position:absolute;pointer-events:none;
+ left:0;right:0;width:100%;top:calc(350px * var(--lh-layout-scale,1));
+ height:calc(727px * var(--lh-layout-scale,1));background:#c5d8fb;
+ border-radius:50% 50% 0 0 / 100% 100% 0 0;
+}
+/* The persona marquee and its background reach both actual viewport edges. */
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer{
+ width:100%!important;left:0!important;right:0!important;max-width:none!important;
+}
+/* Duplicate only the existing scene image at original scale, mirroring at its
+   borders. Unlike an edge blur or image stretch, actual scenery fills each side. */
+#view-lh [data-frame-id="124:16332"]{background:#f9fbff!important}
+#view-lh [data-frame-id="124:16332"] .lh-design-frame > [data-node-id="124:16332"]{
+ background-color:transparent!important;
+}
+#view-lh [data-frame-id="124:16332"] [data-node-id="124:16334"],
+#view-lh [data-frame-id="124:16332"] .lh-edge-tone{display:none!important}
+#view-lh [data-frame-id="124:16332"] .lh-background-plane::before,
+#view-lh [data-frame-id="124:16332"] .lh-background-plane::after{
+ content:"";position:absolute;top:418px;width:1983px;height:793px;pointer-events:none;
+ background-image:url("../../assets/images/lh-figma/adcd0f6ae8d4df60273c03e852741485e8006861.png");
+ background-size:cover;background-position:center;
+ transform:scaleX(-1);
+}
+#view-lh [data-frame-id="124:16332"] .lh-background-plane::before{left:-2015px}
+#view-lh [data-frame-id="124:16332"] .lh-background-plane::after{left:1951px}
+#view-lh [data-frame-id="124:16332"] #lh-persona-carousel-layer .lh-persona-lane{
+ box-sizing:border-box;width:100%!important;left:0!important;right:0!important;
+ background:transparent!important;
+}
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16504"]{
+ height:730px!important;
+}
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16505"]{
+ height:auto!important;min-height:430px;overflow:visible!important;
+}
+#view-lh [data-frame-id="124:16498"] [data-node-id="124:16529"]{
+ margin-bottom:0!important;
+}
+/* All samples are live controls: no explanation bubble/toast. */
+#view-lh [data-frame-id="124:16498"] .lh-guide-toast{display:none!important}
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action]{
+ pointer-events:auto!important;touch-action:manipulation;
+ transition:background-color .22s ease,box-shadow .22s ease,filter .22s ease,outline-color .22s ease,scale .22s ease;
+}
+/* Do not draw a blue outline on clicks. Real component state is painted within each control. */
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action]{
+ outline:0!important;
+}
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action]:focus-visible{
+ outline:2px solid #0056b3!important;outline-offset:2px;
+}
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action].lh-guide-tapped{
+ scale:.96;filter:brightness(.88);
+}
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action]:active{scale:.95}
+@media(prefers-reduced-motion:reduce){
+#view-lh [data-frame-id="124:16498"] [data-lh-guide-action]{transition:none!important}
+}
+
+
+/* Figma style-guide component preview — interactive states matching LH app UI. */
+#view-lh [data-frame-id="124:16498"] .lh-demo-choice,
+#view-lh [data-frame-id="124:16498"] .lh-demo-nav,
+#view-lh [data-frame-id="124:16498"] .lh-demo-checkbox{
+ cursor:pointer!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-choice{
+ background:#e4e7ec!important;border-color:transparent!important;
+ transition:background-color .22s ease,color .22s ease,filter .22s ease!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-choice p{
+ color:#727b86!important;transition:color .22s ease!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-choice.is-active{
+ background:#0056b3!important;border-color:#0056b3!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-choice.is-active p{color:#fff!important}
+#view-lh [data-frame-id="124:16498"] .lh-demo-choice:hover:not(.is-active){background:#d9e8fc!important}
+#view-lh [data-frame-id="124:16498"] .lh-demo-nav{
+ border:0!important;outline:0!important;
+ transition:background-color .22s ease!important;border-radius:4px;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-nav p{
+ transition:color .22s ease!important;color:#525252!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-nav img{
+ filter:grayscale(1) brightness(.7);transition:filter .22s ease!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-nav.is-active p,
+#view-lh [data-frame-id="124:16498"] .lh-demo-nav:hover p{
+ color:#0056b3!important;font-weight:700!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-nav.is-active img,
+#view-lh [data-frame-id="124:16498"] .lh-demo-nav:hover img{
+ filter:brightness(0) saturate(100%) invert(25%) sepia(89%) saturate(3000%) hue-rotate(199deg) brightness(87%) contrast(103%);
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-checkbox{
+ background:#fff!important;border:1px solid #79c000!important;border-radius:4px;
+ display:flex!important;align-items:center;justify-content:center;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-checkbox.is-checked{
+ background:#79c000!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-checkbox:not(.is-checked) img{visibility:hidden!important}
+#view-lh [data-frame-id="124:16498"] .lh-demo-checkbox.is-checked:empty::after{
+ content:"✓";font:bold 16px/1 sans-serif;color:white;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-switch{
+ width:26.633px!important;height:12.737px!important;border-radius:999px!important;
+ background:#d6dce0!important;position:relative!important;overflow:visible!important;
+ border:0!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-switch img{visibility:hidden!important}
+#view-lh [data-frame-id="124:16498"] .lh-demo-switch::after{
+ content:"";position:absolute;top:1.7px;left:2px;width:9.3px;height:9.3px;
+ border-radius:50%;background:#fff;box-shadow:0 1px 2px #1b2b3333;
+ transition:transform .22s ease!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-switch[aria-checked="true"]{
+ background:#0056b3!important;
+}
+#view-lh [data-frame-id="124:16498"] .lh-demo-switch[aria-checked="true"]::after{
+ transform:translateX(13px);
+}
+#view-lh [data-frame-id="124:16498"] .lh-guide-demo-pressed{
+ filter:brightness(.91)!important;scale:.985;
+}
+#view-lh [data-frame-id="124:16498"] .lh-guide-swatch.is-picked{
+ filter:saturate(1.12) brightness(.96);
+}
+@media(prefers-reduced-motion:reduce){
+#view-lh [data-frame-id="124:16498"] .lh-demo-nav img,
+#view-lh [data-frame-id="124:16498"] .lh-demo-switch::after,
+#view-lh [data-frame-id="124:16498"] .lh-demo-choice{transition:none!important}
+}

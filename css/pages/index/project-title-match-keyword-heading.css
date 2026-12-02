@@ -1,0 +1,12 @@
+/* Match the Project heading to the Keyword section's .v-title typography. */
+#works .project-title {
+  font-family: 'Bricolage Grotesque', 'Arial Black', sans-serif !important;
+  font-size: clamp(58px, 8vw, 148px) !important;
+  font-weight: 900 !important;
+  line-height: .82 !important;
+  letter-spacing: -.075em !important;
+  text-transform: uppercase !important;
+}
+@media (max-width: 760px) {
+  #works .project-title { font-size: 17vw !important; }
+}

@@ -1,0 +1,115 @@
+/* === V17: simpler pull handle + impatient shutter hover === */
+.shutter-curtain .shutter-handle-ui{
+  bottom:12px!important;
+  width:230px!important;
+  height:150px!important;
+  margin-left:-115px!important;
+  overflow:visible!important;
+}
+.shutter-curtain .css-handle-body{
+  bottom:4px!important;
+  width:178px!important;
+  height:58px!important;
+}
+.css-handle-shell{
+  border-radius:20px!important;
+  background:linear-gradient(180deg,#ff7540 0%,#ef511f 48%,#cf3712 100%)!important;
+  border:1.5px solid rgba(133,34,12,.9)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,224,202,.70),
+    inset 0 -3px 5px rgba(101,20,4,.28),
+    0 2px 0 rgba(111,24,6,.45),
+    0 7px 13px rgba(92,21,5,.18)!important;
+  overflow:visible!important;
+}
+.css-handle-shell::before{
+  inset:3px 8px auto!important;
+  height:14px!important;
+  opacity:.38!important;
+}
+.css-handle-shell::after{display:none!important}
+.css-handle-highlight,
+.css-screw,
+.css-grip-dots,
+.css-grip-gloss{display:none!important}
+.css-grip{
+  left:17px!important;
+  right:17px!important;
+  top:13px!important;
+  bottom:13px!important;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,#8b210b 0%,#9f280d 48%,#c13a16 100%)!important;
+  border:1.5px solid rgba(126,29,8,.9)!important;
+  box-shadow:
+    inset 0 5px 8px rgba(66,10,0,.55),
+    inset 0 -2px 3px rgba(255,123,68,.18),
+    0 1px 0 rgba(255,173,126,.26)!important;
+}
+.css-grip::before{
+  left:18%!important;right:18%!important;top:8px!important;height:2px!important;
+  background:rgba(255,147,96,.18)!important;
+}
+.css-grip::after{
+  content:""!important;
+  left:50%!important;right:auto!important;bottom:7px!important;
+  width:34px!important;height:2px!important;translate:-50% 0!important;
+  border-radius:99px!important;background:rgba(80,15,2,.35)!important;
+}
+.css-pull-cue{
+  bottom:51px!important;
+  width:78px!important;
+  height:77px!important;
+}
+.css-pull-cue::before,
+.cue-dot,
+.cue-spark{display:none!important}
+.cue-chevron{
+  width:22px!important;
+  height:22px!important;
+  border-left-width:3px!important;
+  border-top-width:3px!important;
+  opacity:.88;
+  filter:none!important;
+}
+.cue-chevron-a{top:10px!important}
+.cue-chevron-b{top:30px!important}
+.cue-line{
+  top:49px!important;
+  width:1.5px!important;
+  height:27px!important;
+  opacity:.58!important;
+  background:linear-gradient(180deg,rgba(255,247,239,.88),rgba(255,247,239,0))!important;
+}
+.shutter-bottom{height:34px!important}
+.shutter-bottom span{display:none!important}
+
+/* Keep the button calm. The shutter does the impatient motion instead. */
+.shutter-handle-ui:hover .css-handle-shell{
+  transform:translateY(-3px) scale(1.008)!important;
+  filter:brightness(1.035)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,229,210,.76),
+    inset 0 -3px 5px rgba(101,20,4,.28),
+    0 2px 0 rgba(111,24,6,.45),
+    0 10px 17px rgba(92,21,5,.22)!important;
+}
+.shutter-handle-ui:hover .cue-chevron-a{animation:quickCue .64s ease-in-out infinite!important}
+.shutter-handle-ui:hover .cue-chevron-b{animation:quickCue .64s .12s ease-in-out infinite!important}
+.shutter-handle-ui:hover .cue-line{animation:quickLine .64s ease-in-out infinite!important}
+@keyframes quickCue{
+  0%,100%{opacity:.34;translate:0 5px}
+  45%{opacity:1;translate:0 -4px}
+}
+@keyframes quickLine{
+  0%,100%{opacity:.22;transform:scaleY(.72);transform-origin:bottom}
+  50%{opacity:.78;transform:scaleY(1.08);transform-origin:bottom}
+}
+@media(max-width:760px){
+  .shutter-curtain .shutter-handle-ui{width:190px!important;height:126px!important;margin-left:-95px!important;bottom:8px!important}
+  .shutter-curtain .css-handle-body{width:150px!important;height:50px!important;bottom:3px!important}
+  .css-handle-shell{border-radius:17px!important}
+  .css-grip{left:14px!important;right:14px!important;top:11px!important;bottom:11px!important;border-radius:12px!important}
+  .css-pull-cue{bottom:44px!important;height:68px!important}
+  .cue-chevron{width:19px!important;height:19px!important}
+  .cue-chevron-a{top:8px!important}.cue-chevron-b{top:25px!important}.cue-line{top:43px!important;height:24px!important}
+}

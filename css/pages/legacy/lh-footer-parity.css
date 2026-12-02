@@ -1,0 +1,6 @@
+/* Footer parity with HAEVICHI; LH case only. */
+#view-lh>footer{background:#111114!important;color:#fff!important;border-top:1px solid rgba(255,255,255,.14)!important;}
+#view-lh>footer .footer-mark{color:rgba(255,255,255,.5)!important;}
+#view-lh>footer .footer-mark a{color:#fff!important;}
+#view-lh>footer .footer-links a{color:rgba(255,255,255,.7)!important;text-decoration:none;}
+#view-lh>footer .footer-links a:hover{color:#8fb9dc!important;}

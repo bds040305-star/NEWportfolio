@@ -1,0 +1,19 @@
+/* Refined project heading: smaller, lighter Inter typography */
+.project-title{
+  font-family:Inter, sans-serif !important;
+  font-size:clamp(68px,8.5vw,142px) !important;
+  font-weight:500 !important;
+  line-height:.96 !important;
+  letter-spacing:-.065em !important;
+}
+/* Keep the Tool / Skills section clearly distinct with a clean white canvas */
+.tool-flow-section,
+.tool-flow-sticky{
+  background:#fff !important;
+}
+.tool-flow-halo{
+  background:radial-gradient(circle,rgba(255,111,48,.055) 0%,rgba(255,111,48,.018) 38%,rgba(255,255,255,0) 72%) !important;
+}
+@media(max-width:700px){
+  .project-title{font-size:clamp(56px,12vw,88px) !important;font-weight:500 !important;letter-spacing:-.06em !important;}
+}

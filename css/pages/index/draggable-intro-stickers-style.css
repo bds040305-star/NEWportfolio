@@ -1,0 +1,32 @@
+/* === Intro draggable stickers: peel → move → stick === */
+.shutter-curtain .tool-sticker{
+  pointer-events:auto!important;
+  cursor:grab!important;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-user-drag:none;
+  transform-origin:50% 50%!important;
+}
+.shutter-curtain .tool-sticker img{
+  pointer-events:none!important;
+  -webkit-user-drag:none;
+  user-select:none;
+}
+.shutter-curtain .tool-sticker.is-dragging{
+  cursor:grabbing!important;
+  filter:drop-shadow(0 18px 12px rgba(78,18,4,.34)) drop-shadow(0 4px 2px rgba(255,199,158,.18))!important;
+}
+.shutter-curtain .tool-sticker.is-dragging .sticker-float{
+  animation-play-state:paused!important;
+  transform:translate3d(0,-7px,0) rotate(-1.2deg) scale(1.035)!important;
+  transition:transform .12s ease-out;
+}
+.shutter-curtain .tool-sticker.is-sticking .sticker-float{
+  animation-play-state:paused!important;
+}
+@media (hover:hover){
+  .shutter-curtain .tool-sticker:not(.is-dragging):hover{
+    filter:drop-shadow(0 11px 7px rgba(92,24,7,.28))!important;
+  }
+}

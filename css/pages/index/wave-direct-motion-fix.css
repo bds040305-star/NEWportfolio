@@ -1,0 +1,27 @@
+.character-img.wave{
+  --waveScale:.72;
+  --waveY:18px;
+  --waveRot:-2deg;
+  transform:
+    translate3d(0,var(--waveY),0)
+    scale(var(--waveScale))
+    rotate(var(--waveRot))!important;
+  transform-origin:50% 82%!important;
+  will-change:transform,opacity!important;
+}
+
+/* On the MAIN hero, wave is the actual visible character. */
+body.wave-main-active .character-img.wave{
+  opacity:1!important;
+  visibility:visible!important;
+}
+body.wave-main-active .character-img.front,
+body.wave-main-active .character-img.side,
+body.wave-main-active .character-img.back{
+  opacity:0!important;
+}
+
+/* make sure the image itself, not only its parent, receives the motion */
+body.wave-main-active .character-img.wave.active{
+  opacity:1!important;
+}

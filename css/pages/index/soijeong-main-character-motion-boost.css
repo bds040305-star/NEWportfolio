@@ -1,0 +1,10 @@
+.soi-monkey-rig,
+.soi-monkey-float,
+.soi-monkey-rig .character{
+  transform-origin:50% 82%!important;
+  will-change:transform!important;
+}
+.soi-monkey-rig .character{
+  pointer-events:auto!important;
+  cursor:pointer!important;
+}

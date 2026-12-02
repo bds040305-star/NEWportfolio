@@ -1,0 +1,12 @@
+/* Apple TV: black app tile + logo only */
+#dasom-os .dos-file[data-project="apple"] .dos-app-icon.project-real-icon {
+  background-color:#111216 !important;
+  background-image:url('../../../assets/images/portfolio-media/15ee2d86d06d6d8f3b76d719.webp') !important;
+  background-repeat:no-repeat !important;
+  background-position:center !important;
+  background-size:68% auto !important;
+  box-shadow:0 10px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+#dasom-os .dos-file[data-project="apple"] .dos-app-icon.project-real-icon img {
+  display:none !important;
+}

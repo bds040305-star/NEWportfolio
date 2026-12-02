@@ -8,7 +8,8 @@
   const header = document.querySelector('.site-bar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (window.parent !== window) header.hidden = true;
+  const embedded = window.parent !== window;
+  if (embedded) header.hidden = true;
 
   function showCover() {
     if (intro.hidden || intro.classList.contains('apple-intro--closing')) return;
@@ -44,6 +45,16 @@
 
     const startupTimeout = window.setTimeout(showCover, 7000);
     video.addEventListener('playing', () => window.clearTimeout(startupTimeout), { once: true });
-    video.play().catch(showCover);
+  }
+
+  if (embedded) {
+    window.parent.postMessage({ type: 'apple-case-ready' }, window.location.origin);
+  }
+  if (!intro.hidden) {
+    requestAnimationFrame(() => {
+      if (!intro.hidden && !intro.classList.contains('apple-intro--closing')) {
+        video.play().catch(showCover);
+      }
+    });
   }
 })();

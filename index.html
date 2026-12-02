@@ -3334,7 +3334,7 @@ body.case-overlay-open,body.project-confirm-open{overflow:hidden!important}
     return raw + scrollFix;
   }
 
-  const APPLE_CASE_STANDALONE = "apple-detail.html?v=20261202-fidelity";
+  const APPLE_CASE_STANDALONE = "apple-detail.html?v=project-intro";
   const WELLS_CASE_STANDALONE = "wells-detail.html?v=20261124-type";
   async function openCase(key){
     if(key==='haevichi'){
@@ -3411,6 +3411,12 @@ body.case-overlay-open,body.project-confirm-open{overflow:hidden!important}
     }
   }
 
+  window.addEventListener('message', (event) => {
+    if (event.origin === location.origin && event.source === frame.contentWindow &&
+        event.data?.type === 'apple-case-ready' && overlay.getAttribute('aria-hidden') === 'false') {
+      overlay.classList.add('is-loaded');
+    }
+  });
   window.addEventListener('message',(e)=>{if(e.source===frame.contentWindow && e.data && e.data.type==='apple-case-close'){ const btn=document.getElementById('caseStudyClose'); if(btn)btn.click(); }});
   window.addEventListener('message',(e)=>{if(e.origin===location.origin && e.source===frame.contentWindow && e.data && e.data.type==='haevichi-case-close')closeBtn.click();});
   window.addEventListener('message',(e)=>{if(e.source===frame.contentWindow && e.data && e.data.type==='wells-case-close'){ const btn=document.getElementById('caseStudyClose'); if(btn)btn.click(); }});

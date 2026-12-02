@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script id="portfolio-intro-fresh-boot">
-  // EVERY top-level page load, including F5 / Ctrl+R, starts at the intro video.
+  // EVERY top-level page load, including F5 / Ctrl+R, starts at the shutter.
   // Disable native restoration before the browser parses its scrollable sections.
   (() => {
     if (window.self !== window.top) return; // leave embedded case-study frames alone
@@ -35,7 +35,6 @@
     window.addEventListener('scroll',onScroll,{passive:true});
     document.addEventListener('DOMContentLoaded',() => {
       forceTop();
-      if (released) return;
       watcher = new MutationObserver(() => {
         if (document.body.classList.contains('vertical-ready')) release();
         else forceTop();
@@ -1883,7 +1882,7 @@ body.wave-main-active .character-img.wave.active{
 
 <link rel="stylesheet" href="assets/portfolio-chrome/chrome.css?v=compact-footer-icon">
 <link rel="stylesheet" href="assets/hero-about/hero-about.css?v=compact-footer">
-  <link rel="stylesheet" href="assets/portfolio-layout/layout.css?v=intro-video">
+  <link rel="stylesheet" href="assets/portfolio-layout/layout.css?v=about-navigation">
 <style id="book-about-live-style">
 .book-about-live {
   display: none;
@@ -2118,66 +2117,8 @@ body.wave-main-active .character-img.wave.active{
   margin-bottom: .35em;
 }
 </style>
-  <style>
-    #portfolio-intro-video {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      max-width: none;
-      max-height: none;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      overflow: hidden;
-      background: #000;
-    }
-    #portfolio-intro-video video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    #intro > .window-stage { display: none !important; }
-    html:has(#portfolio-intro-video[open]) { overflow: hidden; }
-  </style>
 </head>
 <body>
-  <dialog id="portfolio-intro-video" aria-label="포트폴리오 인트로 영상">
-    <video muted playsinline preload="auto" src="assets/portfolio-media/portfolio-intro.mp4"></video>
-  </dialog>
-  <script>
-  (() => {
-    const intro = document.getElementById('portfolio-intro-video');
-    const video = intro.querySelector('video');
-    let stallTimeout;
-    const showHero = () => {
-      clearTimeout(stallTimeout);
-      video.removeEventListener('timeupdate', watchPlayback);
-      video.pause();
-      if (intro.open) intro.close();
-      window.scrollTo({top: 0, left: 0, behavior: 'instant'});
-      document.body.classList.add('vertical-ready');
-    };
-    const watchPlayback = () => {
-      clearTimeout(stallTimeout);
-      stallTimeout = setTimeout(showHero, 10000);
-    };
-
-    if (window.self !== window.top) {
-      showHero();
-      return;
-    }
-
-    intro.addEventListener('cancel', (event) => event.preventDefault());
-    video.addEventListener('ended', showHero, {once: true});
-    video.addEventListener('error', showHero, {once: true});
-    video.addEventListener('timeupdate', watchPlayback);
-    intro.showModal();
-    watchPlayback();
-    video.play().catch(showHero);
-  })();
-  </script>
 <header id="ds-fixed-nav" aria-label="포트폴리오 메뉴">
  <div class="ds-bar">
   <a href="#intro" data-ds-dest="intro" class="ds-logo" aria-label="포트폴리오 맨 위로 이동"><img class="ds-robot-logo" src="assets/hero-about/b4a2f.png" width="101" height="77" alt="다솜 원숭이 로고"></a>
@@ -2593,10 +2534,9 @@ body.wave-main-active .character-img.wave.active{
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => gsap.utils.toArray(selector);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let introTimeline;
 let hatchTimeline;
-let hasEntered = document.body.classList.contains('vertical-ready');
-const introVideo = document.getElementById('portfolio-intro-video');
-introVideo.addEventListener('close', () => { hasEntered = true; }, {once: true});
+let hasEntered = false;
 let heroProgressCurrent = 0;
 let heroProgressTarget = 0;
 let heroFrameState = "front";
@@ -2638,6 +2578,70 @@ function startHatchMotion(){
     .to('.shutter-bottom', {x:-.8, duration:.06, ease:'none'}, '<')
     .to('.shutter-handle-ui', {x:-1.2, duration:.06, ease:'none'}, '<')
     .to(['.shutter-slats','.shutter-bottom','.shutter-handle-ui'], {x:0, y:0, rotation:0, scaleX:1, scaleY:1, duration:.16, ease:'power2.out'});
+}
+
+function resetIntro() {
+  hasEntered = false;
+  // Scroll while the page is still scrollable; only then lock the intro.
+  window.dispatchEvent(new Event('portfolio:reset-smooth-scroll'));
+  if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+  window.scrollTo({left:0,top:0,behavior:'instant'});
+  document.body.classList.remove('vertical-ready');
+  if (introTimeline) introTimeline.kill();
+  if (hatchTimeline) { hatchTimeline.kill(); hatchTimeline = null; }
+  gsap.killTweensOf('*');
+  gsap.set('.window-stage', { display: 'block', opacity: 1 });
+  gsap.set('.shutter-curtain', { yPercent: 0 });
+  gsap.set('.shutter-box', { y: 0, opacity: 1 });
+  gsap.set('.title-blur', { opacity: 0, filter: 'blur(10px)' });
+  gsap.set('.title-sharp', { clipPath: 'inset(0 100% 0 0)' });
+  gsap.set('.intro-copy', { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0 });
+  gsap.set(['.intro-kicker', '.intro-role'], { opacity: 0, y: 12 });
+  gsap.set('.shutter-handle-ui', { opacity: 0, y: 18 });
+  gsap.set('.tool-sticker', { opacity: 0, scale: .4, rotation: () => gsap.utils.random(-24, 24) });
+  gsap.set('.character-zone', { opacity: 0, x: 0, y: 130, scale: .86 });
+  gsap.set('.hero-mini-label', { opacity: 0, y: 8 });
+  gsap.set('.character', { x: 0, y: 0, rotation: 0, scale: 1 });
+  gsap.set(['.ear-copy', '.led-eye'], { opacity: 0 });
+  setCharacterFrame('back');
+  resetStickerPlacements();
+
+  heroProgressCurrent = 0;
+  heroProgressTarget = 0;
+  projectDragX = 0;
+  heroFrameState = 'front';
+  gsap.set('.studio', { clearProps:'filter' });
+  gsap.set('.studio', { backgroundPosition:'50% 50%' });
+  gsap.set('.soi-header', {opacity:0});
+  gsap.set('.soi-copy', {opacity:0, x:80});
+  gsap.set('.soi-projects', {opacity:0});
+  gsap.set('.soi-project-track', {clearProps:'transform'});
+  gsap.set(['.soi-stage-label','.soi-drag','.soi-progress'], {opacity:0});
+  gsap.set('.soi-progress i', {height:0});
+  gsap.set('.soi-vignette', {backgroundColor:'rgba(39,22,12,0)'});
+  $('.soi-projects')?.classList.remove('is-live');
+  $('.studio')?.classList.remove('soi-active');
+  $('.soi-project-modal')?.classList.remove('open');
+}
+
+
+function playIntro() {
+  resetIntro();
+  if (reduceMotion) {
+    gsap.set('.title-blur', { opacity: 1 });
+    gsap.set('.title-sharp', { clipPath: 'inset(0 0% 0 0)' });
+    gsap.set(['.intro-kicker', '.intro-role', '.tool-sticker'], { opacity: 1, y: 0, scale: 1 });
+    gsap.set('.shutter-handle-ui', { opacity: 1, y: 0 });
+    return;
+  }
+  introTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .to('.tool-sticker', { opacity: 1, scale: 1, rotation: (i, el) => getComputedStyle(el).getPropertyValue('--r'), duration: .65, stagger: { each: .09, from: 'random' }, ease: 'back.out(1.8)' })
+    .to(['.intro-kicker', '.intro-role'], { opacity: 1, y: 0, duration: .55, stagger: .1 }, '-=.2')
+    .to('.title-blur', { opacity: 1, filter: 'blur(6px)', duration: .45 }, '-=.3')
+    .to('.title-sharp', { clipPath: 'inset(0 0% 0 0)', duration: 1.35, ease: 'power2.inOut' }, '-=.1')
+    .to('.title-blur', { opacity: .08, filter: 'blur(1px)', duration: .35 }, '-=.28')
+    .to('.shutter-handle-ui', { opacity: 1, y: 0, duration: .5 }, '-=.15')
+    .call(startHatchMotion);
 }
 
 function enterStudio() {
@@ -2962,6 +2966,8 @@ $('.soi-modal-close').addEventListener('click',()=>{const m=$('.soi-project-moda
 $('.soi-project-modal').addEventListener('click',(e)=>{if(e.target.classList.contains('soi-project-modal'))$('.soi-modal-close').click()});
 
 // Disabled pointer-following parallax; the character stays in its layout position.
+
+window.addEventListener('load', playIntro);
 
 </script>
 

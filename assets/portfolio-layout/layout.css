@@ -231,7 +231,7 @@ body #works .project-marquee-viewport {
   }
 }
 
-/* Keep the studio behind the legacy shutter during its opening. */
+/* Let the shutter uncover Contents instead of the old studio scene. */
 body.portfolio-opening #intro {
   z-index: 1100 !important;
   height: 0 !important;
@@ -245,7 +245,8 @@ body.portfolio-opening #intro .window-stage {
   z-index: 1001;
 }
 
-body.portfolio-opening #intro .studio {
+body.portfolio-opening #intro .studio,
+body.vertical-ready #intro {
   display: none !important;
 }
 

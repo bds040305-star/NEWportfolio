@@ -1,0 +1,215 @@
+.wf-explore {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 57.8cqw;
+  padding: 8.1cqw 12.8cqw 4cqw;
+  background: #fff;
+  color: #0e261a;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-explore-header {
+  position: relative;
+  z-index: 1;
+  max-width: 31cqw;
+  word-break: keep-all;
+}
+
+.wf-explore p {
+  margin: 0;
+}
+
+.wf-explore-header > p:last-child {
+  font: 500 max(.84cqw, .875rem)/1.55 "Noto Sans KR", sans-serif;
+}
+
+.wf-explore-content {
+  display: block;
+}
+
+.wf-explore-phone {
+  position: absolute;
+  margin: 0;
+}
+
+.wf-explore-phone > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wf-explore-structure {
+  top: 2.92cqw;
+  left: 43.4cqw;
+  width: 33.94cqw;
+}
+
+.wf-explore-control {
+  top: 31.59cqw;
+  left: 34.52cqw;
+  width: 14.83cqw;
+}
+
+.wf-explore-screen {
+  position: absolute;
+  inset: 3.8% 17.9% 2.9%;
+  border-radius: 12% / 5.5%;
+}
+
+.wf-explore-control .wf-explore-screen {
+  inset: 9.8% 17.7% 3%;
+}
+
+.wf-explore .wf-launch {
+  max-width: calc(100% - 12px);
+  min-height: 32px;
+  right: 6px;
+  bottom: 6px;
+  padding: 4px 8px;
+  font-size: .75rem;
+}
+
+.wf-explore .wf-live.is-active .wf-launch {
+  bottom: auto;
+}
+
+.wf-explore-tip {
+  position: absolute;
+  z-index: 1;
+  width: 18cqw;
+  pointer-events: none;
+}
+
+.wf-explore-tip p {
+  display: grid;
+  min-height: 4.3cqw;
+  place-items: center;
+  padding: .25rem .5rem;
+  box-sizing: border-box;
+  color: #fff;
+  background: #1b2a21;
+  border-radius: 999px;
+  text-align: center;
+  font: 500 max(.84cqw, .75rem)/1.4 "Noto Sans KR", sans-serif;
+}
+
+.wf-explore-tip p::after {
+  position: absolute;
+  top: 4cqw;
+  right: 22%;
+  border: .42rem solid transparent;
+  border-top-color: #1b2a21;
+  border-right-color: #1b2a21;
+  content: "";
+}
+
+.wf-explore-tip img {
+  display: block;
+  height: auto;
+  margin-top: .6cqw;
+}
+
+.wf-explore-tip-control {
+  top: 31.91cqw;
+  left: 14.01cqw;
+}
+
+.wf-explore-tip-control img {
+  width: 6.24cqw;
+  margin-left: 13.23cqw;
+}
+
+.wf-explore-tip-structure {
+  top: 32.53cqw;
+  left: 69.61cqw;
+}
+
+.wf-explore-tip-structure img {
+  width: 13.11cqw;
+  margin-left: 5.01cqw;
+}
+
+.wf-explore-panel {
+  position: absolute;
+  top: 41.25cqw;
+  left: 12.8cqw;
+  width: max(21.4cqw, 210px);
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+.wf-explore-panel h3 {
+  font-size: max(1.25cqw, 1rem);
+  line-height: 1.35;
+}
+
+.wf-explore-panel p {
+  font-size: max(.74cqw, .75rem);
+}
+
+.wf-explore-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  margin-block: .6cqw;
+  padding: .25rem;
+  border-radius: .75rem;
+  background: #f5f7f5;
+}
+
+.wf-explore-buttons button {
+  display: grid;
+  min-height: 36px;
+  place-items: center;
+  padding: .25rem;
+  border: 0;
+  border-inline-end: 1px solid #d7dce2;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wf-explore-buttons button:first-child {
+  border-radius: .65rem;
+  background: #e0e8df;
+}
+
+.wf-explore-buttons button:last-child { border: 0; }
+.wf-explore-buttons button:hover { background: #e0e8df; }
+
+.wf-explore-buttons img {
+  width: max(2.25cqw, 22px);
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .wf-explore { padding: 2.5rem 6cqw; }
+  .wf-explore-header { max-width: none; }
+  .wf-explore-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .wf-explore-phone,
+  .wf-explore-tip,
+  .wf-explore-panel {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+
+  .wf-explore-structure { grid-column: 2; grid-row: 2; }
+  .wf-explore-control { grid-column: 1; grid-row: 2; }
+  .wf-explore-tip-control { grid-column: 1; grid-row: 1; }
+  .wf-explore-tip-structure { grid-column: 2; grid-row: 1; }
+  .wf-explore-panel { grid-column: 1 / -1; }
+  .wf-explore-tip p { min-height: 3rem; }
+  .wf-explore-tip p::after { top: 2.8rem; }
+  .wf-explore-tip img {
+    width: min(52%, 7rem);
+    margin: .5rem auto 0;
+  }
+  .wf-explore-buttons button { min-height: 44px; }
+  .wf-explore .wf-launch { opacity: 1; }
+}

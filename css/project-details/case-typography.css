@@ -58,8 +58,7 @@ body .design-middle .section-head--center { text-align: center; }
 body .apple-haevichi-hero .p-hook { max-width: 1212px; }
 
 body .hae-research .hae-ia-title { font: var(--case-subheading); }
-body :is(.wf-barrier-card, .wf-reflection-notes li) h3 { font: var(--case-card-title); }
-body :is(.wf-barrier-card) p { font: var(--case-body); }
+body .wf-reflection-notes li h3 { font: var(--case-card-title); }
 body .design-middle :is(.card .k, .apple-feature-ey) { font: var(--case-caption); }
 body #view-lh .lh-editorial-subheading { font: var(--case-card-title); }
 body #view-lh .lh-editorial-body { font: var(--case-body); }

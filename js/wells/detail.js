@@ -37,15 +37,13 @@ for(const el of page.querySelectorAll('[data-node-id]')){if(el.childElementCount
 for(const el of page.querySelectorAll('button'))if(!el.hasAttribute('type'))el.type='button';
 action(node('113:10448'),'스마트 제어 직접 체험',()=>{scrollToNode('113:9300');control?.open()});
 for(const [id,tab,label] of [['113:9632','power','전원'],['113:9635','mode','모드'],['113:9638','light','조명'],['113:9641','lock','잠금'],['113:9646','timer','예약']])action(node(id),label+' 스마트 제어 체험',()=>{if(control){control.route='/control?tab='+tab;control.open();control.button.focus({preventScroll:true});scrollToNode('113:9579');}});
-for(const [id,dest,label] of [['113:10373','113:13916','재배 기록'],['113:10376','113:11550','수확 도감'],['113:10370','113:9300','내 기기 관리']])action(node(id),label+' 확인',()=>scrollToNode(dest));
 let ctx=null,pinMedia=null;
 if(!design&&!reduced&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);ctx=gsap.context(()=>{
- const titles=['113:8937','113:8993','113:9050','113:9184','113:9286','113:10165','113:10340','113:10415','113:11827'];
+ const titles=['113:8937','113:8993','113:9050','113:9184','113:9286','113:10165','113:10415','113:11827'];
  for(const id of titles){const e=node(id);if(!e)continue;gsap.fromTo(e,{clipPath:'inset(0 0 100% 0)',y:24},{clipPath:'inset(0 0 0% 0)',y:0,duration:.85,ease:'power3.out',clearProps:'clipPath,transform',scrollTrigger:{trigger:e,start:'top 94%',once:true}});}
  for(const id of ['113:9052','113:9084','113:9143','113:9149','113:9157','113:9285','113:10106','113:10158','113:10161']){const e=node(id);if(!e)continue;gsap.from(e,{opacity:0,y:38,duration:.75,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 94%',once:true}});}
  for(const id of ['113:9090','113:11792','113:11796','113:9655','113:10451']){const e=node(id);if(!e)continue;e.classList.add('wf-pami');gsap.from(e,{y:22,rotation:-3,opacity:.35,duration:1,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 96%',once:true}});on(e,'pointerenter',()=>gsap.to(e,{rotation:2,y:-6,duration:.3}));on(e,'pointerleave',()=>gsap.to(e,{rotation:0,y:0,duration:.45,clearProps:'transform'}));on(e,'pointermove',ev=>{const r=e.getBoundingClientRect();gsap.to(e,{rotation:(ev.clientX-r.left-r.width/2)/r.width*4,duration:.35,overwrite:'auto'})});}
  for(const id of ['113:10348','113:10455']){const e=node(id);if(e)gsap.from(e,{y:35,opacity:.5,duration:.9,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 98%',once:true}});}
- const background=node('113:10341')?.querySelector('img');if(background)gsap.fromTo(background,{y:18},{y:0,ease:'none',scrollTrigger:{trigger:node('113:10338'),start:'top bottom',end:'bottom bottom',scrub:.5},onComplete:()=>gsap.set(background,{clearProps:'transform'})});
  // The Wells hero (#wells-section-8) lives inside an absolute-positioned
  // 1920px Figma canvas. Pinning its inner background with pinSpacing:false
  // detached it from the adjacent white section on scroll, creating a hard cut.

@@ -1,0 +1,118 @@
+.wf-mypage {
+  box-sizing: border-box;
+  padding: 7.81cqw 12.63cqw 9.5cqw;
+  color: #173126;
+  background: #edf5ed;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-mypage-header {
+  text-align: center;
+  word-break: keep-all;
+}
+
+.wf-mypage p { margin: 0; }
+
+.wf-mypage-content {
+  position: relative;
+  display: block;
+  margin-top: 4.2cqw;
+}
+
+.wf-mypage-content picture,
+.wf-mypage-content picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wf-mypage-callout {
+  position: absolute;
+  box-sizing: border-box;
+  width: 23.62%;
+  min-height: 16%;
+  display: grid;
+  place-content: center;
+  gap: .25rem;
+  padding: .5rem;
+  border-radius: 1.25cqw;
+  background: rgb(255 255 255 / .55);
+  color: #14231c;
+  text-align: center;
+}
+
+.wf-mypage-status { top: 13.3%; right: .8%; }
+
+.wf-mypage-callout h3 { font-size: max(1.67cqw, 1rem); }
+.wf-mypage-callout p { font-size: max(.84cqw, .65rem); }
+
+.wf-mypage-records {
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wf-mypage-links { display: contents; }
+
+.wf-mypage-links a {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  color: transparent;
+  text-decoration: none;
+}
+
+.wf-mypage-device { inset: 67.7% 36.8% 27.1% 36.8%; border-radius: 999px; }
+.wf-mypage-journal { inset: 76.5% 50.5% 13.4% 35.2%; border-radius: .55rem; }
+.wf-mypage-harvest { inset: 76.5% 35.2% 13.4% 50.5%; border-radius: .55rem; }
+
+.wf-mypage-links a:is(:hover, :focus-visible) {
+  outline: 3px solid #19673b;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .wf-mypage { padding: 2.5rem 6cqw; }
+
+  .wf-mypage-content {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    margin-top: 1.5rem;
+  }
+
+  .wf-mypage-content picture { max-width: 22rem; }
+  .wf-mypage-callout p { font-size: .875rem; }
+
+  .wf-mypage-callout {
+    position: static;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    padding: .85rem;
+    border-radius: .75rem;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .wf-mypage-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+  }
+
+  .wf-mypage-links a {
+    position: static;
+    min-height: 44px;
+    padding-inline: .85rem;
+    border-radius: .55rem;
+    background: #176b34;
+    color: #fff;
+  }
+}

@@ -10,7 +10,7 @@
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
   const APPLE_CASE_STANDALONE = "apple-detail.html?v=project-intro";
-  const WELLS_CASE_STANDALONE = "wells-detail.html?v=20261203-purchase-font";
+  const WELLS_CASE_STANDALONE = "wells-detail.html?v=20261203-style-components-24";
   async function openCase(key){
     if(key==='haevichi'){
       overlay.classList.remove('is-loaded');

@@ -110,27 +110,61 @@
 .wf-style-glass dl > div:nth-child(3) { background: rgb(255 255 255 / 78%); }
 .wf-style-glass dl > div:nth-child(4) { background: #fff; }
 
-.wf-style-examples { grid-area: examples; display: grid; grid-template-columns: 1fr 1.2fr; align-items: start; }
-.wf-style-examples > div { display: grid; justify-items: start; }
-.wf-style-examples :is(button, a) {
+.wf-style-examples {
+  --wf-style-component-gap: 24px;
+  grid-area: examples;
   display: grid;
-  place-items: center;
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: .5rem;
-  background: transparent;
-  cursor: pointer;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: start;
+  justify-items: center;
+  gap: var(--wf-style-component-gap);
 }
-.wf-style-examples img { display: block; width: auto; max-width: 100%; height: auto; }
-.wf-style-example-link { position: relative; }
-.wf-style-example-link img + img { position: absolute; width: var(--wf-style-label-width, 56.19%); }
-.wf-style-example-link + .wf-style-example-link { --wf-style-label-width: 44.39%; }
-.wf-style-finishes { margin-top: .6rem; }
-.wf-style-finishes [aria-pressed="true"] { outline: 1px solid #267240; outline-offset: -1px; }
-.wf-style-glass-card { width: 100%; }
+
+.wf-style-example-stack {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: var(--wf-style-component-gap);
+}
+
+.wf-style-component {
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid #cbd8d0;
+  border-radius: 999px;
+  color: #173126;
+  background: #fff;
+  font: 500 .875rem/1.4 "Noto Sans KR", sans-serif;
+  text-align: center;
+  text-decoration: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:is(button, a).wf-style-component { cursor: pointer; }
+.wf-style-component--primary { border-color: #217536; background: #217536; color: #fff; }
+.wf-style-component--secondary { border-color: #eaf5ed; background: #eaf5ed; }
+.wf-style-component--outline { border-color: #217536; color: #217536; }
+.wf-style-component--finish { width: 5.25rem; font-size: .75rem; }
+.wf-style-finishes [aria-pressed="true"] { border-color: #267240; box-shadow: inset 0 0 0 1px #267240; }
+.wf-style-component--link { width: 10rem; box-shadow: 0 7px 18px rgb(23 49 38 / 10%); }
+.wf-style-glass-card {
+  width: 12rem;
+  min-height: 6.125rem;
+  gap: .35rem;
+  border-radius: 1.25rem;
+  background: #f7faf8;
+  box-shadow: 0 10px 13px rgb(23 49 38 / 8%);
+}
+.wf-style-glass-card p + p { color: #4a6355; font-size: .75rem; }
 .wf-style-message { grid-column: 1 / -1; font-size: .75rem; }
 .wf-style-message:not(:empty) { margin-top: .45rem; }
+.wf-style-examples .wf-style-message { text-align: center; }
+.wf-style-message:empty { position: absolute; }
 
 .wf-style :is(button, a):focus-visible {
   outline: 3px solid #195f3b;
@@ -210,8 +244,7 @@
   .wf-style-type { padding: 1rem; }
   .wf-style-swatch { padding: .5rem; }
   .wf-style-color ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wf-style-examples { width: min(100%, 25rem); }
-  .wf-style-examples :is(button, a) { min-height: 44px; }
+  .wf-style-examples { width: min(100%, 25rem); margin-inline: auto; }
   .wf-style-character { grid-template-columns: 1fr; gap: .8rem; padding: 1.2rem; }
   .wf-style-character-art {
     grid-template-columns: minmax(0, 1fr);
@@ -229,11 +262,6 @@
 .wf-style-swatch { height: 100%; }
 
 @media (min-width: 901px) {
-  .wf-style-examples > div > button:first-child img { width: 4.75cqw; }
-  .wf-style-examples > div > button:nth-child(2) img { width: 5.52cqw; }
-  .wf-style-examples > div > button:nth-child(3) img { width: 4.85cqw; }
-  .wf-style-finishes img { width: 4.32cqw; }
-  .wf-style-examples :is(button, a) { min-height: 24px; }
   .wf-style > header .wf-section-title { font-size: 1.15cqw; line-height: 1.27; }
   .wf-style-panel .wf-section-title { font-size: .89cqw; line-height: 1.4; }
   .wf-style-color { min-height: 13.18cqw; padding: 1.05cqw; }
@@ -241,7 +269,6 @@
   .wf-style-glass dl { gap: .55cqw; font-size: .63cqw; line-height: 1.45; }
   .wf-style-glass dl > div { padding: .41cqw; }
   .wf-style-color .wf-section-title { margin-bottom: .83cqw; }
-  .wf-style-finishes { margin-top: 1.1cqw; }
   .wf-style-character-copy { align-self: start; padding-block: 5cqw 2cqw; }
   .wf-style-character .wf-section-title { margin-inline-start: .52cqw; }
   .wf-style-type li { font-size: .59cqw; line-height: 1.3; }

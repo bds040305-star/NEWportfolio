@@ -4,7 +4,7 @@
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  padding: 8.23cqw 12.45cqw max(1.5rem, 4.5cqw);
+  padding: 5.52cqw var(--wf-content-inset) max(1.5rem, 10.8cqw);
   color: #fff;
 
   font-family: Roboto, "Noto Sans KR", sans-serif;
@@ -32,7 +32,6 @@
 
 .wf-strategy-glow,
 .wf-strategy-ellipse {
-  height: 60.33cqw;
   position: absolute;
   z-index: -1;
   pointer-events: none;
@@ -48,11 +47,10 @@
 }
 
 .wf-strategy-ellipse {
-  height: 60.33cqw;
   width: calc(100% + 2 * var(--wf-side-bleed));
   max-width: none;
   left: calc(-1 * var(--wf-side-bleed));
-  top: 24.69cqw;
+  top: 21.46cqw;
 }
 
 .wf-strategy .wf-section-kicker {
@@ -78,7 +76,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5.05cqw;
-  margin: 19.77cqw 0 0;
+  margin: 13.13cqw 0 0;
   padding: 0;
   list-style: none;
 }
@@ -120,6 +118,7 @@
 }
 
 .wf-strategy-after {
+  gap: max(.4rem, .73cqw);
   min-height: 18.8cqw;
   padding: max(1rem, 1.72cqw) .9rem 1.15cqw;
   color: #21202a;
@@ -131,6 +130,7 @@
   font-weight: 700;
   line-height: 1.25;
   word-break: keep-all;
+  text-wrap: balance;
 }
 
 .wf-strategy-pair .wf-strategy-label {
@@ -163,6 +163,7 @@
 @media (max-width: 767px) {
   .wf-strategy { padding: 2.5rem 6cqw 1.5rem; }
   .wf-strategy-content { margin-top: 1rem; }
+  .wf-strategy-ellipse { top: 11rem; }
   .wf-strategy-pairs {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.4rem;

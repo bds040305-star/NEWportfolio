@@ -138,41 +138,43 @@
 
 .wf-style-character {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 32.4cqw;
+  grid-template-columns: minmax(0, 1fr) 30.99cqw;
   gap: 2cqw;
   align-items: center;
   min-height: 24.6cqw;
   margin-top: 5cqw;
-  padding-inline: 5cqw 3cqw;
-  border-radius: max(.75rem, .8cqw);
+  padding-inline: 4.9cqw 4.53cqw;
+  border-radius: max(.75rem, 1.15cqw);
   background: #60ab78;
-  color: #10281b;
+  color: #fff;
 }
 
 .wf-style-character-copy {
   font-family: Pretendard, "Noto Sans KR", sans-serif;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 1px #173126;
 }
 
 .wf-style-character .wf-section-title {
-  margin-bottom: max(.65rem, 2cqw);
+  margin-bottom: max(.65rem, 2.5cqw);
   font-size: max(3.68cqw, 1.65rem);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .wf-style-character-copy p {
-  font-size: max(1.45cqw, .875rem);
+  font-size: max(1.66cqw, .875rem);
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.2;
   word-break: keep-all;
 }
 
 .wf-style-character-art {
   position: relative;
   display: grid;
-  grid-template-columns: 37.6% minmax(0, 1fr);
+  grid-template-columns: 12.19cqw minmax(0, 1fr);
   align-items: start;
-  gap: 2%;
+  transform: translateY(-.34cqw);
 }
 .wf-style-character-art::before {
   position: absolute;
@@ -182,20 +184,27 @@
   pointer-events: none;
   content: "";
 }
-.wf-style-pami { position: relative; width: 100%; height: auto; }
+.wf-style-pami {
+  position: relative;
+  width: 19.53cqw;
+  max-width: none;
+  height: auto;
+  margin-inline-start: -.73cqw;
+}
 .wf-style-character .wf-style-speech {
   box-sizing: border-box;
   position: relative;
-  min-height: max(3rem, 4.12cqw);
-  margin-top: 4.3cqw;
-  padding: max(.48rem, .65cqw) .25rem .9rem;
-  word-break: keep-all;
-  background: url("../../assets/images/wells/style-guide/speech.svg") center / 100% 100% no-repeat;
-  color: #14291e;
+  aspect-ratio: 234 / 79;
+  margin-top: 4.69cqw;
+  padding: .89cqw .45cqw 0;
+  background: url("../../assets/images/wells/style-guide/speech.svg") top center / contain no-repeat;
+  color: #28352b;
   text-align: center;
-  font-size: max(1.04cqw, .74rem);
+  font: 400 1.094cqw/1.5 "Noto Sans KR", sans-serif;
+  letter-spacing: -.03em;
+  white-space: nowrap;
 }
-.wf-style-speech strong { color: #176b28; }
+.wf-style-speech strong { color: #007d1d; }
 
 @media (max-width: 900px) {
   .wf-style { padding: 2.5rem 6cqw; }
@@ -210,7 +219,21 @@
   .wf-style-examples { width: min(100%, 25rem); }
   .wf-style-examples :is(button, a) { min-height: 44px; }
   .wf-style-character { grid-template-columns: 1fr; gap: .8rem; padding: 1.2rem; }
-  .wf-style-character-art { width: min(100%, 22rem); margin-inline: auto; }
+  .wf-style-character-art {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    width: min(100%, 22rem);
+    margin-inline: auto;
+    transform: none;
+  }
+  .wf-style-character .wf-style-speech {
+    z-index: 1;
+    width: min(100%, 14.625rem);
+    margin: 0;
+    padding: .75rem .25rem 0;
+    font-size: clamp(.75rem, 3.7cqw, 1rem);
+  }
+  .wf-style-pami { width: min(65%, 14rem); margin-inline-start: 0; }
 }
 
 .wf-style-type-medium { --wf-style-weight: 500; --wf-style-line: 1.33; }
@@ -240,4 +263,11 @@
   .wf-style-examples :is(button, a) { min-height: 24px; }
   .wf-style-color { padding: 1.05cqw; }
   .wf-style-type li { font-size: max(.59cqw, .6rem); }
+}
+
+@media (prefers-contrast: more) {
+  .wf-style-character-copy {
+    color: #10281b;
+    -webkit-text-stroke: 0;
+  }
 }

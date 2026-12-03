@@ -132,29 +132,25 @@
   overflow: clip;
   display: grid;
   place-content: center;
-  gap: max(.7rem, 2.55cqw);
+  gap: max(.7rem, 2.29cqw);
   box-sizing: border-box;
   min-height: 13.76cqw;
   margin-top: 5.2cqw;
   padding: 1.5rem;
   border-radius: max(.85rem, 1.74cqw);
-  color: #0e261a;
+  color: #fff;
   background: #60ab78;
   text-align: center;
 }
 
-.wf-purchase-goal .wf-section-title {
-  font-family: Roboto, sans-serif;
-  font-size: max(1.67cqw, 1rem);
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.wf-purchase-goal p {
-  word-break: keep-all;
+.wf-purchase-goal :is(.wf-section-title, p) {
+  font-family: "42dot Sans", "Noto Sans KR", sans-serif;
   font-size: max(1.77cqw, 1rem);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
+  word-break: keep-all;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 1px #173126;
 }
 
 .wf-purchase-ring {
@@ -207,4 +203,11 @@
   .wf-purchase-goal { margin-top: 1.5rem; padding: 1.15rem; }
   .wf-purchase-art { margin-top: 3rem; }
   .wf-purchase-mascot { width: 26%; }
+}
+
+@media (prefers-contrast: more) {
+  .wf-purchase-goal :is(.wf-section-title, p) {
+    color: #0e261a;
+    -webkit-text-stroke: 0;
+  }
 }

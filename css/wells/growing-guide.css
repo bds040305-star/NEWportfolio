@@ -1,0 +1,127 @@
+.wf-guide {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 85.05cqw;
+  padding: 9.9cqw 11.88cqw 4cqw;
+  background:
+    url("../../assets/images/wells/5f9f2c16f92005136579ad104699ea4a20f017c3.svg") 34cqw -29cqw / 123cqw auto no-repeat,
+    url("../../assets/images/wells/b9a1fe62641e5ffb56619ecc13a16cb97f53a96a.svg") 12cqw 27cqw / 81cqw auto no-repeat,
+    url("../../assets/images/wells/growing-guide/arc-bottom.png") center bottom / 100% auto no-repeat,
+    url("../../assets/images/wells/growing-guide/arc-top.png") center bottom / 100% auto no-repeat,
+    #131517;
+  color: #fff;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-guide p { margin: 0; }
+.wf-guide-header .wf-section-kicker { color: #8ad7a5; }
+.wf-guide-header > p:last-child { font-size: max(.84cqw, .875rem); }
+.wf-guide-content { display: block; }
+.wf-guide-bubbles, .wf-guide-device, .wf-guide-phone, .wf-guide-pami { position: absolute; }
+
+.wf-guide-bubbles { top: 32.13cqw; left: 11.88cqw; width: 34.7cqw; }
+
+.wf-guide-bubbles p {
+  display: grid;
+  min-height: 4.79cqw;
+  width: 21cqw;
+  place-content: center;
+  padding-inline: .5rem;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: max(.84cqw, .75rem);
+  background: url("../../assets/images/wells/d9febc0df08af591f7af4170de636e284e480c91.svg") center / 100% 100% no-repeat;
+  color: #14231c;
+}
+
+.wf-guide-bubbles p + p {
+  margin: .65cqw 0 0 auto;
+  background-image: url("../../assets/images/lh-figma/65fb938e118e7de70e3716006e2bf0f56d48c156.svg");
+  color: #fff;
+}
+
+.wf-guide-device { top: 55.2cqw; left: 15.46cqw; width: 26.3cqw; }
+.wf-guide-device h3 { margin-bottom: 1.3cqw; font-size: max(1.25cqw, 1rem); }
+
+.wf-guide-card { position: relative; }
+
+.wf-guide-card a {
+  position: absolute;
+  inset: auto 6% 8% 6%;
+  display: grid;
+  place-content: center;
+  min-height: max(26px, 3cqw);
+  border: 1px solid #52675b;
+  border-radius: 3rem;
+  background: white;
+  color: #253b2c;
+  font-size: max(.7cqw, .75rem);
+  text-decoration: none;
+}
+
+.wf-guide-card img, .wf-guide-phone img { display: block; width: 100%; height: auto; }
+
+.wf-guide-pami {
+  inset: 42.86cqw auto auto 25.94cqw;
+  width: 18.94cqw;
+  height: auto;
+  pointer-events: none;
+}
+
+.wf-guide-phone { inset: 9cqw auto auto 49cqw; width: 44.95cqw; margin: 0; }
+
+.wf-guide-screen {
+  position: absolute;
+  inset: 4% 18% 7%;
+  border-radius: 11% / 5%;
+}
+
+.wf-guide-phone figcaption { text-align: center; }
+.wf-guide-phone figcaption a {
+  display: inline-block;
+  padding: .55rem .8rem;
+  color: #b8edca;
+  border-radius: .55rem;
+  background: #172821;
+}
+
+@media (max-width: 850px) {
+  .wf-guide { padding: 2.5rem 6cqw; }
+  .wf-guide-content {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .wf-guide-bubbles, .wf-guide-device, .wf-guide-phone, .wf-guide-pami { position: relative; inset: auto; }
+  .wf-guide-bubbles, .wf-guide-device, .wf-guide-phone { width: min(100%, 24rem); }
+  .wf-guide-device h3 { margin-bottom: .65rem; }
+  .wf-guide-bubbles p { min-height: 3rem; width: 65%; }
+  .wf-guide-pami { display: none; }
+  .wf-guide-card a { min-height: 44px; }
+  .wf-guide-screen .wf-launch { opacity: 1; }
+}
+
+@media (min-width: 851px) {
+  .wf-guide-device h3::after {
+    display: inline-block;
+    width: 3.3cqw;
+    margin-inline-start: .65rem;
+    border-top: 1px solid #ffffff80;
+    vertical-align: middle;
+    content: "";
+  }
+
+  .wf-guide-card {
+    width: 115%;
+    margin-inline-start: -7.5%;
+    margin-top: -1.5cqw;
+  }
+
+  .wf-guide-card a {
+    inset: 70.5% 12% 13.5%;
+    border-color: transparent;
+    background: transparent;
+    color: transparent;
+  }
+}

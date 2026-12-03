@@ -1,0 +1,78 @@
+.wf-account {
+  box-sizing: border-box;
+  padding: 8.59cqw 10cqw 4.5cqw;
+  background: #fff;
+  color: #1b2a21;
+  text-align: center;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-account-header { word-break: keep-all; }
+.wf-account-header p { margin: 0; }
+
+.wf-account-header .wf-section-title span { color: #267240; }
+
+.wf-account-header > p:last-child {
+  font: 500 max(.84cqw, .875rem)/1.55 "Noto Sans KR", sans-serif;
+}
+
+.wf-account-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  gap: 2cqw;
+  width: min(100%, 66cqw);
+  margin: 2.25cqw auto 0;
+}
+
+.wf-account-stage {
+  width: min(100%, 18.18cqw);
+  margin: 0;
+}
+
+.wf-account-phone { position: relative; }
+
+.wf-account-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wf-account-screen {
+  position: absolute;
+  inset: 5% 17% 3%;
+  border-radius: 12% / 6%;
+}
+
+.wf-account-stage figcaption { margin-top: .65rem; }
+.wf-account-stage h3 { font-size: max(.84cqw, .875rem); }
+
+.wf-account-stage a {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 1.15em;
+  border-radius: 999px;
+  background: #064a14;
+  color: #fff;
+  text-decoration: none;
+}
+
+.wf-account-stage a:focus-visible {
+  outline: 3px solid #267240;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+@media (max-width: 700px) {
+  .wf-account { padding: 2.5rem 6cqw; }
+  .wf-account-stages {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  .wf-account-stage { width: min(85%, 14rem); }
+  .wf-account-screen .wf-launch { opacity: 1; }
+}

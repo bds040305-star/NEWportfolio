@@ -48,7 +48,6 @@
   padding-block: var(--wf-space-start, 0) var(--wf-space-end, 0);
   background-color: var(--wf-scene-color, transparent);
 }
-#wells-section-13 { --wf-space-start: 48px; --wf-space-end: 76px; --wf-scene-color: #fff; }
 #wells-section-7 { --wf-space-start: 42px; --wf-space-end: 70px; --wf-scene-color: #fff; }
 #wells-reflection { --wf-space-start: 32px; --wf-space-end: 64px; --wf-scene-color: #f0f6ef; }
 #wells-section-16 { --wf-space-start: 52px; --wf-space-end: 40px; --wf-scene-color: #fff; }
@@ -59,26 +58,5 @@
   font-size: 27px;
   line-height: 42px;
 }
-
-/* The three account mockups are symmetric about the middle phone. */
-#wells-section-13 .wf-content-plane {
-  transform: translateX(960px) scale(.973) translateX(-985.5px);
-}
-#wells-section-13 :is(
-  [data-node-id="113:10105"], [data-node-id="113:10165"], [data-node-id="113:10164"]
-) {
-  left: 265.5px;
-  width: 1440px;
-  height: auto;
-  text-align: center;
-}
-#wells-section-13 [data-node-id="113:10164"] { line-height: 1.5; }
-#wells-section-13 :is([data-node-id="113:10204"], [data-node-id="113:10206"], [data-node-id="113:10208"]) {
-  translate: -50% 0;
-}
-#wells-section-13 [data-node-id="113:10204"] { left: 550.66px; }
-#wells-section-13 [data-node-id="113:10206"] { left: 985.5px; }
-#wells-section-13 [data-node-id="113:10208"] { left: 1420.34px; }
-#wells-section-13 [data-node-id="113:10165"] { line-height: 1.2; }
 
 /* A single translucent surface carries both the text and the motion. */

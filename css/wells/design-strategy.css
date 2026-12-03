@@ -1,13 +1,25 @@
+#wf-page { --wf-journey-surface: #202528; }
+
 .wf-strategy {
   position: relative;
   isolation: isolate;
   overflow: clip;
   box-sizing: border-box;
-  padding: 8.23cqw 12.45cqw 12.55cqw;
+  padding: 8.23cqw 12.45cqw max(1.5rem, 4.5cqw);
   color: #fff;
-  background: #23272c;
+  background: linear-gradient(#23272c 65%, var(--wf-journey-surface));
   font-family: Roboto, "Noto Sans KR", sans-serif;
   text-align: center;
+}
+
+.wf-strategy::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: max(4rem, 13cqw);
+  background: linear-gradient(transparent, var(--wf-journey-surface));
+  pointer-events: none;
+  content: "";
 }
 
 .wf-strategy-glow,
@@ -138,7 +150,7 @@
 }
 
 @media (max-width: 767px) {
-  .wf-strategy { padding: 2.5rem 6cqw; }
+  .wf-strategy { padding: 2.5rem 6cqw 1.5rem; }
   .wf-strategy-content { margin-top: 1rem; }
   .wf-strategy-pairs {
     grid-template-columns: minmax(0, 1fr);

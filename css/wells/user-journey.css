@@ -1,8 +1,8 @@
 .wf-journey {
   box-sizing: border-box;
-  padding: 6.09cqw 12.71cqw 3.75cqw;
+  padding: max(1.5rem, 2.5cqw) 12.71cqw 3.75cqw;
   color: #fff;
-  background: #202528;
+  background: var(--wf-journey-surface, #202528);
   font-family: Roboto, "Noto Sans KR", sans-serif;
 }
 
@@ -59,34 +59,75 @@
 
 .wf-journey-transcript ol {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .75rem;
   margin: 1rem 0 0;
-  padding-inline-start: 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: journey-step;
 }
 
 .wf-journey-transcript li {
-  padding: .75rem;
-  border-radius: .375rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #3b4944;
+  border-radius: .6rem;
   background: #293331;
+  counter-increment: journey-step;
+}
+
+.wf-journey-transcript h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.wf-journey-transcript h3::before {
+  margin-inline-end: .55rem;
+  color: #9cdeb5;
+  font-size: .8125rem;
+  content: counter(journey-step, decimal-leading-zero) / "";
+}
+
+.wf-journey-point {
+  display: grid;
+  gap: .2rem;
+  margin: .65rem 0 0;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid #45534d;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.wf-journey-point span {
+  color: #a9e4be;
+  font-size: .75rem;
+  font-weight: 600;
 }
 
 .wf-journey-transcript dl {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: .5rem .75rem;
-  margin: .5rem 0 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .3rem .65rem;
+  margin: .75rem 0 0;
+  color: #c9d5cf;
+  font-size: .8125rem;
+  line-height: 1.55;
 }
 
-.wf-journey-transcript dt {
-  font-weight: 700;
-}
+.wf-journey-transcript dt { font-weight: 500; }
 
 .wf-journey-transcript dd {
   margin: 0;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1150px) {
+  .wf-journey-transcript ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
-  .wf-journey {
-    padding: 2.5rem 6cqw;
-  }
+  .wf-journey { padding: 1.5rem 6cqw 2.5rem; }
+  .wf-journey-transcript ol { grid-template-columns: minmax(0, 1fr); }
 }

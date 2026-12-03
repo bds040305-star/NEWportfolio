@@ -1,0 +1,63 @@
+.wf-mid-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 25.26cqw;
+  overflow: clip;
+  background: linear-gradient(to top, #173126 3.532%, #001d11);
+}
+
+.wf-mid-hero-header { display: block; }
+
+.wf-mid-hero .wf-section-title {
+  position: absolute;
+  inset: 5.57cqw 0 auto;
+  display: grid;
+  grid-template-columns: 45.1cqw 1fr;
+  padding-inline: 12.5cqw;
+  color: #388363;
+  font: 400 11.75cqw/1.2 "Protest Strike", sans-serif;
+  white-space: nowrap;
+}
+
+@supports (background-clip: text) {
+  .wf-mid-hero .wf-section-title span {
+    background: linear-gradient(#367c5f, #328361);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.wf-mid-hero-art {
+  display: block;
+  position: absolute;
+  inset: 3.02cqw auto 0 33.8cqw;
+  width: 32.4cqw;
+}
+
+.wf-mid-hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .wf-mid-hero { min-height: 33cqw; }
+
+  .wf-mid-hero .wf-section-title {
+    inset-block-start: 8cqw;
+    padding-inline: 5cqw;
+    grid-template-columns: 55cqw 1fr;
+  }
+
+  .wf-mid-hero-art {
+    inset: auto auto 0 29cqw;
+    width: 42cqw;
+  }
+}
+
+@media (forced-colors: active) {
+  .wf-mid-hero .wf-section-title span {
+    background: none;
+    color: CanvasText;
+  }
+}

@@ -106,8 +106,7 @@
   background: #417450;
 }
 
-.wf-purchase-pair h3,
-.wf-purchase-goal h3 {
+.wf-purchase-pair h3 {
   font-weight: 700;
   font-size: max(1.67cqw, 1rem);
   line-height: 1.3;
@@ -133,7 +132,7 @@
   overflow: clip;
   display: grid;
   place-content: center;
-  gap: max(.7rem, 2vw);
+  gap: max(.7rem, 2.55cqw);
   box-sizing: border-box;
   min-height: 13.76cqw;
   margin-top: 5.2cqw;
@@ -144,7 +143,15 @@
   text-align: center;
 }
 
+.wf-purchase-goal .wf-section-title {
+  font-family: Roboto, sans-serif;
+  font-size: max(1.67cqw, 1rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 .wf-purchase-goal p {
+  word-break: keep-all;
   font-size: max(1.77cqw, 1rem);
   font-weight: 700;
   line-height: 1.4;

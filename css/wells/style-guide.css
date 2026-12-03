@@ -138,22 +138,45 @@
 
 .wf-style-character {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: minmax(0, 1fr) 32.4cqw;
+  gap: 2cqw;
   align-items: center;
   min-height: 24.6cqw;
   margin-top: 5cqw;
   padding-inline: 5cqw 3cqw;
-  border-radius: .85rem;
+  border-radius: max(.75rem, .8cqw);
   background: #60ab78;
   color: #10281b;
 }
 
-.wf-style-character .wf-section-title { margin-bottom: 2cqw; font-size: max(3.68cqw, 1.65rem); }
-.wf-style-character p { font-size: max(1.45cqw, .875rem); word-break: keep-all; }
-.wf-style-character-art { position: relative; display: grid; grid-template-columns: .72fr 1fr; align-items: start; }
+.wf-style-character-copy {
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+}
+
+.wf-style-character .wf-section-title {
+  margin-bottom: max(.65rem, 2cqw);
+  font-size: max(3.68cqw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wf-style-character-copy p {
+  font-size: max(1.45cqw, .875rem);
+  font-weight: 500;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.wf-style-character-art {
+  position: relative;
+  display: grid;
+  grid-template-columns: 37.6% minmax(0, 1fr);
+  align-items: start;
+  gap: 2%;
+}
 .wf-style-character-art::before {
   position: absolute;
-  inset: auto -10% -27% 15%;
+  inset: auto -5% -27% 15%;
   height: 65%;
   background: url("../../assets/images/wells/37aede656ee6375ddb72738f7e4bbaccd091b6a7.svg") center / contain no-repeat;
   pointer-events: none;
@@ -164,8 +187,9 @@
   box-sizing: border-box;
   position: relative;
   min-height: max(3rem, 4.12cqw);
-  margin-top: 4cqw;
-  padding: .55rem .25rem .9rem;
+  margin-top: 4.3cqw;
+  padding: max(.48rem, .65cqw) .25rem .9rem;
+  word-break: keep-all;
   background: url("../../assets/images/wells/style-guide/speech.svg") center / 100% 100% no-repeat;
   color: #14291e;
   text-align: center;

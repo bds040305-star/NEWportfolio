@@ -45,6 +45,8 @@
   padding: 2.08cqw 2.5cqw;
 }
 
+.wf-style-type .wf-section-title { margin-bottom: 48px; }
+
 .wf-style-type ul { display: grid; gap: max(.25rem, .6cqw); }
 
 .wf-style-type li {

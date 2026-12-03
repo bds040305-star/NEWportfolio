@@ -156,8 +156,6 @@
   font-weight: 700;
   line-height: 1.35;
   word-break: keep-all;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 1px #173126;
 }
 
 .wf-purchase-ring {
@@ -190,7 +188,7 @@
 .wf-purchase-mascot {
   position: absolute;
   z-index: 1;
-  bottom: 13.2cqw;
+  bottom: 11.95cqw;
   right: var(--wf-content-inset);
   width: 21.04%;
   pointer-events: none;
@@ -215,6 +213,5 @@
 @media (prefers-contrast: more) {
   .wf-purchase-goal :is(.wf-section-title, p) {
     color: #0e261a;
-    -webkit-text-stroke: 0;
   }
 }

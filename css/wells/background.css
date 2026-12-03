@@ -191,6 +191,8 @@
   display: grid;
   place-items: center;
   margin-top: -3.4cqw;
+  margin-inline: calc(-1 * var(--wf-side-bleed));
+  width: auto;
   background: linear-gradient(to bottom, #9dc7aa 50%, #1e2226 50%);
 }
 

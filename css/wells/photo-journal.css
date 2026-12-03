@@ -1,10 +1,19 @@
 .wf-photo {
+  isolation: isolate;
   position: relative;
-  overflow: clip;
   padding-top: 7.03cqw;
   color: #14452b;
-  background: linear-gradient(#fff, #719c7a);
+
   font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-photo::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0 calc(-1 * var(--wf-side-bleed));
+  background: linear-gradient(#fff, #719c7a);
+  pointer-events: none;
+  content: "";
 }
 
 .wf-photo-header {
@@ -33,8 +42,8 @@
 .wf-photo-arrow { inset: 16.7cqw auto auto 49.8cqw; width: max(9px, .89cqw); }
 .wf-photo-pami { inset: auto auto 0 10.73cqw; width: 18.75cqw; }
 .wf-photo-collage {
-  inset: auto 0 -3cqw auto;
-  width: 56cqw;
+  inset: auto calc(-1 * var(--wf-side-bleed)) -3cqw auto;
+  width: calc(56cqw + var(--wf-side-bleed));
   z-index: -1;
   opacity: .83;
 }

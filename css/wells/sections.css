@@ -46,9 +46,32 @@
 }
 
 
+/* Scenes run edge to edge. The inner frame keeps the original 1920px
+   coordinate system, with a 1440px content area and 240px design gutters. */
 #wf-page > .wf-responsive-section {
-  width: min(100vw, calc(1920px * var(--wf-page-scale, 1)));
+  display: flow-root;
+  width: 100%;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.wf-section-frame {
+  width: 100%;
+  max-width: 1920px;
   margin-inline: auto;
-  zoom: calc(1 / var(--wf-page-scale, 1));
   container-type: inline-size;
 }
+
+.wf-section-frame > * {
+  --wf-content-inset: 12.5cqw;
+  --wf-side-bleed: max(0px, (100vw - 100cqw) / 2);
+}
+
+#wells-contribution { background: #eff7f0; }
+#wells-section-1 { background: #9dc7aa; }
+#wells-section-2 { background: #1e2226; }
+#wells-section-3 { background: #f6f7f3; }
+#wells-section-5 { background: var(--wf-journey-surface, #202528); }
+#wells-section-10 { background: #111c1b; }
+#wells-section-14 { background: #edf5ed; }
+#wells-reflection { background: #f0f6ef; }

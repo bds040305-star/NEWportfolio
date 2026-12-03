@@ -4,7 +4,6 @@
   box-sizing: border-box;
   min-height: 81.77cqw;
   padding: 9.11cqw 12.76cqw 0;
-  overflow: clip;
   background: #111c1b;
   color: #fff;
   font-family: Roboto, "Noto Sans KR", sans-serif;
@@ -49,11 +48,11 @@
 }
 
 .wf-harvest-growth .wf-harvest-art {
-  inset: 26.35cqw auto auto 0;
-  width: 51.72cqw;
+  inset: 26.35cqw auto auto var(--wf-content-inset);
+  width: calc(51.72cqw - var(--wf-content-inset));
   height: 41.2cqw;
   box-sizing: border-box;
-  border-radius: 0 2.64cqw 2.64cqw 0;
+  border-radius: 2.64cqw;
   background: linear-gradient(#5f8d7c, #295343);
 }
 
@@ -71,7 +70,7 @@
   height: auto;
 }
 
-.wf-harvest-growth img { left: 9.74cqw; width: 31.46cqw; }
+.wf-harvest-growth img { left: 0; width: 31.46cqw; }
 .wf-harvest-history img { left: 4.7cqw; width: 28.7cqw; }
 
 .wf-harvest-connector,
@@ -85,8 +84,10 @@
 .wf-harvest-connector-history { inset: 51.05cqw auto auto 32.45cqw; width: 26.46cqw; }
 .wf-harvest-panorama {
   z-index: -1;
-  inset: auto 0 0;
-  width: 100%;
+  height: 34.81cqw;
+  inset: auto calc(-1 * var(--wf-side-bleed)) 0;
+  width: calc(100% + 2 * var(--wf-side-bleed));
+  max-width: none;
   opacity: .57;
 }
 

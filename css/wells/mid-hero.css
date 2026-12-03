@@ -2,8 +2,15 @@
   position: relative;
   isolation: isolate;
   min-height: 25.26cqw;
-  overflow: clip;
+}
+
+.wf-mid-hero::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0 calc(-1 * var(--wf-side-bleed));
   background: linear-gradient(to top, #173126 3.532%, #001d11);
+  pointer-events: none;
+  content: "";
 }
 
 .wf-mid-hero-header { display: block; }

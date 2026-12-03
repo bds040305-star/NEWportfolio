@@ -2,12 +2,7 @@
 if(window.__wellsDetail)return;window.__wellsDetail=true;
 const page=document.getElementById('wf-page'),abort=new AbortController(),signal=abort.signal;
 const node=id=>page.querySelector('[data-node-id="'+id+'"]');
-function fit() {
-  const scale = Math.min(1, document.documentElement.clientWidth / 1920);
-  page.style.zoom = scale;
-  page.style.setProperty('--wf-page-scale', scale);
-  window.ScrollTrigger?.refresh();
-}fit();window.addEventListener('resize',fit,{signal});
+window.addEventListener('resize', () => window.ScrollTrigger?.refresh(), { signal });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,design=new URLSearchParams(location.search).has('design');
 const liveBase='https://bds040305-star.github.io/wells/';let currentLive=null;
 const on=(el,event,fn)=>el?.addEventListener(event,fn,{signal});
@@ -26,7 +21,6 @@ const item={host,layer,button,route,label,frame:null,timer:0,close(){clearTimeou
 // screens remain the native Figma prototypes below; their unpublished routes are not invented.
 const structure=live('113:9316','/structure','제품 구조'),control=live('113:9579','/control?tab=temperature','스마트 제어'),login=live('113:10166','/login','로그인'),chat=live('113:10455','/chat','팜이 상담');
 const scrollToNode=id=>node(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'center'});
-for(const section of page.querySelectorAll('.wf-section')){const s=getComputedStyle(section.firstElementChild);section.style.setProperty('--wf-edge-background',s.backgroundImage==='none'?s.backgroundColor:s.backgroundImage);}
 function pressed(el){if(!el)return;el.classList.add('wf-pressed');el.setAttribute('aria-pressed','true');setTimeout(()=>{el.classList.remove('wf-pressed');el.setAttribute('aria-pressed','false')},650);}
 on(node('113:11767'),'click',event=>{
   if(!structure||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;

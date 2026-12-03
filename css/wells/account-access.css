@@ -1,6 +1,6 @@
 .wf-account {
   box-sizing: border-box;
-  padding: 8.59cqw 10cqw 4.5cqw;
+  padding: 8.59cqw var(--wf-content-inset) 4.5cqw;
   background: #fff;
   color: #1b2a21;
   text-align: center;

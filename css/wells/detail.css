@@ -1,5 +1,5 @@
 /* Layout coordinates are taken from Portfolio / 113:15657, not the older case study. */
-html{scroll-behavior:smooth}body{margin:0;background:#fff;overflow-x:hidden}#wf-page{position:relative;width:1920px;height:24374px;margin:0 auto;isolation:isolate}.wf-section{position:absolute;left:0;width:1920px}.wf-section>div{width:100%;height:100%}
+html{scroll-behavior:smooth}body{margin:0;background:#fff;overflow-x:hidden}#wf-page{position:relative;isolation:isolate}
 [class~="contents"]{pointer-events:none}[class~="contents"]>*{pointer-events:auto}
 [class*="bg-gradient-"]{background-image:linear-gradient(var(--wf-direction,to bottom),var(--wf-from,transparent) var(--wf-from-pos,0%),var(--wf-to,transparent) var(--wf-to-pos,100%))}
 [class~="bg-gradient-to-t"]{--wf-direction:to top}[class~="bg-gradient-to-b"]{--wf-direction:to bottom}[class~="bg-gradient-to-r"]{--wf-direction:to right}
@@ -37,7 +37,6 @@ html{scroll-behavior:smooth}body{margin:0;background:#fff;overflow-x:hidden}#wf-
 
 [data-node-id]:hover>.wf-live .wf-launch{opacity:1}
 
-@media(min-width:1921px){.wf-section::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(960px - 50vw);width:100vw;background:var(--wf-edge-background,white);pointer-events:none}}
 
 [class~="opacity-70"]{opacity:0.7}
 [class~="opacity-57"]{opacity:0.57}

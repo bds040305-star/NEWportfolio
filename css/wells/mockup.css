@@ -1,17 +1,25 @@
 .wf-mockup {
+  isolation: isolate;
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
   justify-items: center;
   box-sizing: border-box;
   height: 56.25cqw;
-  overflow: clip;
   padding-top: 5.42cqw;
+}
+
+.wf-mockup::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0 calc(-1 * var(--wf-side-bleed));
   background:
     url("../../assets/images/wells/ba8b4c6ea86dd5307c3518b24bb476397d7cc77e.svg") center -5.47cqw / 67.14cqw no-repeat,
     url("../../assets/images/wells/3757ec107182c6f2372371e70596c39810ae6e8d.svg") center 5.42cqw / 45.36cqw no-repeat,
     url("../../assets/images/haevichi/eb7f38f70465689d6330150e693a4f4bf7c6da50.svg") center 11.15cqw / 33.96cqw no-repeat,
     linear-gradient(#14161a, #1d4333);
+  pointer-events: none;
+  content: "";
 }
 
 .wf-mockup-header,
@@ -65,8 +73,9 @@
   .wf-mockup {
     height: auto;
     padding: 1.5rem 6cqw .75rem;
-    background-size: 110cqw, 82cqw, 62cqw, auto;
   }
+
+  .wf-mockup::before { background-size: 110cqw, 82cqw, 62cqw, auto; }
 
   .wf-mockup-logo {
     width: 38cqw;

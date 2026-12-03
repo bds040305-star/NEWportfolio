@@ -1,12 +1,20 @@
 .wf-purchase {
   position: relative;
   isolation: isolate;
-  overflow: clip;
   box-sizing: border-box;
   padding-block-start: 9.13cqw;
   color: #0e261a;
-  background: #f6f7f3;
+
   font-family: "42dot Sans", "Noto Sans KR", sans-serif;
+}
+
+.wf-purchase::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0 calc(-1 * var(--wf-side-bleed));
+  background: #f6f7f3;
+  pointer-events: none;
+  content: "";
 }
 
 .wf-purchase p { margin: 0; }
@@ -163,12 +171,17 @@
   height: auto;
 }
 
-.wf-purchase-soil { width: 100%; }
+.wf-purchase-soil {
+  width: calc(100% + 2 * var(--wf-side-bleed));
+  max-width: none;
+  height: 28.5cqw;
+  margin-inline: calc(-1 * var(--wf-side-bleed));
+}
 .wf-purchase-mascot {
   position: absolute;
   z-index: 1;
   bottom: 13.2cqw;
-  right: 7.8%;
+  right: var(--wf-content-inset);
   width: 21.04%;
   pointer-events: none;
 }

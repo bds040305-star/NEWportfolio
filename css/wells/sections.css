@@ -67,11 +67,11 @@
   --wf-side-bleed: max(0px, (100vw - 100cqw) / 2);
 }
 
-#wells-contribution { background: #eff7f0; }
-#wells-section-1 { background: #9dc7aa; }
-#wells-section-2 { background: #1e2226; }
-#wells-section-3 { background: #f6f7f3; }
-#wells-section-5 { background: var(--wf-journey-surface, #202528); }
-#wells-section-10 { background: #111c1b; }
-#wells-section-14 { background: #edf5ed; }
-#wells-reflection { background: #f0f6ef; }
+#wells-contribution { --wf-scene-color: #eff7f0; }
+#wells-section-1 { --wf-scene-color: #9dc7aa; }
+#wells-section-2 { --wf-scene-color: #1e2226; }
+#wells-section-3 { --wf-scene-color: #f6f7f3; }
+#wells-section-5 { --wf-scene-color: var(--wf-journey-surface, #202528); }
+#wells-section-10 { --wf-scene-color: #111c1b; }
+#wells-section-14 { --wf-scene-color: #edf5ed; }
+#wells-reflection { --wf-scene-color: #f0f6ef; }

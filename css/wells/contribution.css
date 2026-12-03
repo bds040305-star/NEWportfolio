@@ -1,6 +1,7 @@
 .wf-contribution {
   box-sizing: border-box;
-  padding: 6.52cqw 12.32cqw 5.75cqw 13.05cqw;
+  min-height: 42.19cqw;
+  padding: var(--wf-heading-inset) var(--wf-content-inset) 5.75cqw;
   background: #eff7f0;
   color: #0e261a;
   font-family: Roboto, "Noto Sans KR", sans-serif;
@@ -29,7 +30,7 @@
 
 .wf-contribution-summary {
   color: #42505d;
-  font: 400 max(1.56cqw, .9375rem)/1.5 "42dot Sans", "Noto Sans KR", sans-serif;
+  font: 400 max(1.25cqw, .9375rem)/1.5 "42dot Sans", "Noto Sans KR", sans-serif;
 }
 
 .wf-contribution-mark {

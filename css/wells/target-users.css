@@ -1,6 +1,6 @@
 .wf-target-users {
   box-sizing: border-box;
-  padding: 8.23cqw 12.35cqw 8.48cqw 12.81cqw;
+  padding: var(--wf-heading-inset) 12.35cqw 4.8cqw 12.81cqw;
   color: #fff;
   background: #1e2226;
   font-family: Roboto, "Noto Sans KR", sans-serif;

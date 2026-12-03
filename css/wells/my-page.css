@@ -1,6 +1,6 @@
 .wf-mypage {
   box-sizing: border-box;
-  padding: 7.81cqw 12.63cqw 9.5cqw;
+  padding: var(--wf-heading-inset) 12.63cqw 12.1cqw;
   color: #173126;
   background: #edf5ed;
   font-family: Roboto, "Noto Sans KR", sans-serif;

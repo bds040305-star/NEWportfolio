@@ -56,14 +56,25 @@ if(!design&&!reduced&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(Scr
 },page);}
 for(const id of ['113:9052','113:9143','113:9149','113:9157']){const e=node(id);if(e)e.classList.add('wf-card');}
 const reflectionTop = page.querySelector('.wf-reflection-top');
-if (reflectionTop && !reduced && 'IntersectionObserver' in window) {
-  const topObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    reflectionTop.classList.add('is-floating');
-    topObserver.disconnect();
-  }, { threshold: 0.5 });
-  topObserver.observe(reflectionTop);
-  on(window, 'pagehide', () => topObserver.disconnect());
+if (reflectionTop) {
+  let pendingFrame = 0;
+  const updateTopButton = () => {
+    pendingFrame = 0;
+    const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+    reflectionTop.classList.toggle('is-floating', scrollRange > 0 && window.scrollY >= scrollRange / 2);
+  };
+  const requestTopUpdate = () => {
+    if (!pendingFrame) pendingFrame = requestAnimationFrame(updateTopButton);
+  };
+  window.addEventListener('scroll', requestTopUpdate, { passive: true, signal });
+  on(window, 'resize', requestTopUpdate);
+  const layoutObserver = new ResizeObserver(requestTopUpdate);
+  layoutObserver.observe(page);
+  on(window, 'pagehide', () => {
+    layoutObserver.disconnect();
+    cancelAnimationFrame(pendingFrame);
+  });
+  updateTopButton();
 }
 on(window,'keydown',e=>{if(e.key==='Escape')currentLive?.close()});
 on(window,'pagehide',()=>{currentLive?.close();pinMedia?.revert();ctx?.revert();abort.abort();});

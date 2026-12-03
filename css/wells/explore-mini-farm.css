@@ -2,7 +2,7 @@
   position: relative;
   box-sizing: border-box;
   min-height: 57.8cqw;
-  padding: 8.1cqw 12.8cqw 4cqw;
+  padding: var(--wf-heading-inset) 12.8cqw 4cqw;
   background: #fff;
   color: #0e261a;
   font-family: Roboto, "Noto Sans KR", sans-serif;

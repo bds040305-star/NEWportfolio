@@ -1,6 +1,6 @@
 .wf-journey {
   box-sizing: border-box;
-  padding: max(1.5rem, 2.5cqw) 12.71cqw 3.75cqw;
+  padding: max(1.5rem, var(--wf-heading-inset)) 12.71cqw 3.75cqw;
   color: #fff;
   background: var(--wf-journey-surface, #202528);
   font-family: Roboto, "Noto Sans KR", sans-serif;

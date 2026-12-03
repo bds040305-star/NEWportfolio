@@ -1,8 +1,8 @@
 .wf-reflection {
   position: relative;
   box-sizing: border-box;
-  min-height: 52.04cqw;
-  padding: 8.96cqw 12.66cqw 4.4cqw;
+  min-height: 49.22cqw;
+  padding: var(--wf-heading-inset) 12.66cqw 4.4cqw;
   background: #f0f6ef;
   color: #1b2a21;
   font-family: Roboto, "Noto Sans KR", sans-serif;
@@ -39,12 +39,29 @@
 }
 
 .wf-reflection-top {
-  position: absolute;
-  inset: 42.34375cqw 14.270833cqw auto auto;
+  position: fixed;
+  z-index: 10;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
   display: block;
-  width: max(48px, 4.84375cqw);
+  width: clamp(3.5rem, 4.85vw, 93px);
   border-radius: 50%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity .28s, transform .28s, visibility .28s;
 }
+
+.wf-reflection-top.is-floating,
+.wf-reflection-top:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.wf-reflection-top img { display: block; width: 100%; height: auto; }
 
 .wf-reflection-top:focus-visible {
   outline: 3px solid #267240;
@@ -56,6 +73,10 @@
   .wf-reflection-top.is-floating:not(:focus-visible) img {
     animation: wf-reflection-top-float 2.4s ease-in-out 2;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-reflection-top { transform: none; transition: none; }
 }
 
 @keyframes wf-reflection-top-float {
@@ -98,8 +119,7 @@
   .wf-reflection-note-copy span { display: block; margin-top: .65rem; font-size: .75rem; }
 
   .wf-reflection-top {
-    position: static;
-    width: 4.25rem;
-    margin: 1.25rem 0 0 auto;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
   }
 }

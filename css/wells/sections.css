@@ -63,6 +63,7 @@
 }
 
 .wf-section-frame > * {
+  --wf-heading-inset: 5.208333cqw;
   --wf-content-inset: 12.5cqw;
   --wf-side-bleed: max(0px, (100vw - 100cqw) / 2);
 }

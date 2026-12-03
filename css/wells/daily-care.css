@@ -24,10 +24,10 @@
 
 .wf-daily-scene {
   position: relative;
-  min-height: 91cqw;
+  min-height: 83.4cqw;
 }
 
-.wf-daily-journal { min-height: 83cqw; }
+.wf-daily-journal { min-height: 81.86cqw; }
 .wf-daily .wf-section-kicker,
 .wf-daily-accent { color: #8ad7a5; }
 
@@ -48,7 +48,7 @@
   position: absolute;
 }
 
-.wf-daily-care-header { inset: 15.73cqw auto auto 12.86cqw; }
+.wf-daily-care-header { inset: var(--wf-heading-inset) auto auto 12.86cqw; }
 .wf-daily-journal-header { inset: 14.89cqw auto auto 50cqw; }
 
 .wf-daily-care-phone,
@@ -57,7 +57,7 @@
   height: auto;
 }
 
-.wf-daily-care-phone { inset: 15.73cqw auto auto 48.9cqw; }
+.wf-daily-care-phone { inset: 9.69cqw auto auto 48.9cqw; }
 .wf-daily-journal-phone { inset: 1.5cqw auto auto 6.51cqw; }
 
 .wf-daily-pami {

@@ -7,7 +7,8 @@
 
 .wf-overview {
   box-sizing: border-box;
-  padding: 6.37cqw 12.5cqw 3.03cqw;
+  min-height: 31.2cqw;
+  padding: var(--wf-heading-inset) 12.5cqw 3.03cqw;
   background: #fff;
   color: #0e261a;
   font-family: Roboto, "Noto Sans KR", sans-serif;

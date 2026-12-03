@@ -4,7 +4,7 @@
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  padding: 5.52cqw var(--wf-content-inset) max(1.5rem, 10.8cqw);
+  padding: var(--wf-heading-inset) var(--wf-content-inset) max(1.5rem, 8.4cqw);
   color: #fff;
 
   font-family: Roboto, "Noto Sans KR", sans-serif;

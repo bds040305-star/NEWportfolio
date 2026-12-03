@@ -12,7 +12,7 @@
 .wf-photo-showcase {
   position: relative;
   isolation: isolate;
-  padding-top: 7.03cqw;
+  padding-top: var(--wf-heading-inset);
 }
 
 .wf-photo-showcase::before {

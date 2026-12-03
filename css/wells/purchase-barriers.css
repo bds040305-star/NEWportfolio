@@ -9,7 +9,7 @@
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  padding-block-start: 9.13cqw;
+  padding-block-start: var(--wf-heading-inset);
   color: #0e261a;
 
   font-family: "42dot Sans Wells", "Noto Sans KR", sans-serif;
@@ -33,7 +33,7 @@
 }
 
 .wf-purchase-header { font-family: Roboto, "Noto Sans KR", sans-serif; }
-.wf-purchase-content { display: block; margin-block-start: 7.2cqw; }
+.wf-purchase-content { display: block; margin-block-start: 4.4cqw; }
 
 .wf-purchase-halo,
 .wf-purchase-ring {
@@ -175,7 +175,7 @@
 
 .wf-purchase-art {
   position: relative;
-  margin-top: 3cqw;
+  margin-top: 1.8cqw;
 }
 
 .wf-purchase-soil,

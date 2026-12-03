@@ -28,10 +28,13 @@ const structure=live('113:9316','/structure','제품 구조'),control=live('113:
 const scrollToNode=id=>node(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'center'});
 for(const section of page.querySelectorAll('.wf-section')){const s=getComputedStyle(section.firstElementChild);section.style.setProperty('--wf-edge-background',s.backgroundImage==='none'?s.backgroundColor:s.backgroundImage);}
 function pressed(el){if(!el)return;el.classList.add('wf-pressed');el.setAttribute('aria-pressed','true');setTimeout(()=>{el.classList.remove('wf-pressed');el.setAttribute('aria-pressed','false')},650);}
-for(const id of ['113:11762','113:11763','113:11764'])action(node(id),node(id)?.textContent.trim()||'버튼 체험',()=>pressed(node(id)));
-action(node('113:11765'),'가상 재배 화면 체험',()=>scrollToNode('113:10685'));
-action(node('113:11767'),'제품 구조 보기',()=>{scrollToNode('113:9300');structure?.open()});
-for(const id of ['113:11769','113:11771','113:11773'])action(node(id),node(id)?.textContent.trim()+' 색상 선택',()=>{for(const n of ['113:11769','113:11771','113:11773']){node(n)?.classList.toggle('wf-pressed',n===id);node(n)?.setAttribute('aria-pressed',String(n===id));}});
+on(node('113:11767'),'click',event=>{
+  if(!structure||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  structure.open();
+  structure.button.focus({preventScroll:true});
+  scrollToNode('113:9316');
+});
 // Preserve the authored sample swatches. Clicking copies their actual color token.
 for(const el of page.querySelectorAll('[data-node-id]')){if(el.childElementCount===0&&/^#[0-9A-F]{6}$/i.test(el.textContent.trim()))action(el,el.textContent.trim()+' 색상 복사',()=>{navigator.clipboard?.writeText(el.textContent.trim()).then(()=>pressed(el)).catch(()=>{});});}
 for(const el of page.querySelectorAll('button'))if(!el.hasAttribute('type'))el.type='button';
@@ -49,7 +52,7 @@ if(!design&&!reduced&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(Scr
  const titles=['113:8937','113:8993','113:9050','113:9184','113:9286','113:11827'];
  for(const id of titles){const e=node(id);if(!e)continue;gsap.fromTo(e,{clipPath:'inset(0 0 100% 0)',y:24},{clipPath:'inset(0 0 0% 0)',y:0,duration:.85,ease:'power3.out',clearProps:'clipPath,transform',scrollTrigger:{trigger:e,start:'top 94%',once:true}});}
  for(const id of ['113:9052','113:9084','113:9143','113:9149','113:9157','113:9285']){const e=node(id);if(!e)continue;gsap.from(e,{opacity:0,y:38,duration:.75,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 94%',once:true}});}
- for(const id of ['113:9090','113:11792','113:11796','113:9655']){const e=node(id);if(!e)continue;e.classList.add('wf-pami');gsap.from(e,{y:22,rotation:-3,opacity:.35,duration:1,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 96%',once:true}});on(e,'pointerenter',()=>gsap.to(e,{rotation:2,y:-6,duration:.3}));on(e,'pointerleave',()=>gsap.to(e,{rotation:0,y:0,duration:.45,clearProps:'transform'}));on(e,'pointermove',ev=>{const r=e.getBoundingClientRect();gsap.to(e,{rotation:(ev.clientX-r.left-r.width/2)/r.width*4,duration:.35,overwrite:'auto'})});}
+ for(const id of ['113:9090','113:11796','113:9655']){const e=node(id);if(!e)continue;e.classList.add('wf-pami');gsap.from(e,{y:22,rotation:-3,opacity:.35,duration:1,ease:'power2.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 96%',once:true}});on(e,'pointerenter',()=>gsap.to(e,{rotation:2,y:-6,duration:.3}));on(e,'pointerleave',()=>gsap.to(e,{rotation:0,y:0,duration:.45,clearProps:'transform'}));on(e,'pointermove',ev=>{const r=e.getBoundingClientRect();gsap.to(e,{rotation:(ev.clientX-r.left-r.width/2)/r.width*4,duration:.35,overwrite:'auto'})});}
  for(const id of ['113:10348']){const e=node(id);if(e)gsap.from(e,{y:35,opacity:.5,duration:.9,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:e,start:'top 98%',once:true}});}
  // The Wells hero (#wells-section-8) lives inside an absolute-positioned
  // 1920px Figma canvas. Pinning its inner background with pinSpacing:false

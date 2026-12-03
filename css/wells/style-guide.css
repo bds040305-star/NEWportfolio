@@ -1,0 +1,219 @@
+.wf-style {
+  box-sizing: border-box;
+  padding: 7.97cqw 12.5cqw 5.9cqw;
+  background: #fff;
+  color: #173126;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+.wf-style > header,
+.wf-style-content { display: block; }
+
+.wf-style > header .wf-section-title,
+.wf-style-panel .wf-section-title {
+  font-size: max(.89cqw, .875rem);
+  color: #267240;
+}
+
+.wf-style > header .wf-section-title { font-size: max(1.15cqw, 1rem); }
+.wf-style :is(p, ul, dl, dd, figure) { margin: 0; }
+.wf-style ul { padding: 0; list-style: none; }
+
+.wf-style-content { margin-top: 4.3cqw; }
+
+.wf-style-grid {
+  display: grid;
+  grid-template-columns: 36.74% 29.1% 1fr;
+  grid-template-areas: "type color color" "type glass examples" "type . examples";
+  align-items: start;
+  gap: 1.65cqw 2.34cqw;
+}
+
+.wf-style-panel {
+  box-sizing: border-box;
+  padding: max(1rem, 1.05cqw);
+  border-radius: max(.8rem, 1.11cqw);
+  background: #f0f7f3;
+}
+
+.wf-style-panel .wf-section-title { margin-bottom: .65rem; }
+
+.wf-style-type {
+  grid-area: type;
+  min-height: 33.33cqw;
+  padding: 2.08cqw 2.5cqw;
+}
+
+.wf-style-type ul { display: grid; gap: max(.25rem, .6cqw); }
+
+.wf-style-type li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, minmax(max-content, .27fr));
+  align-items: baseline;
+  gap: .35rem;
+  font-size: max(.59cqw, .69rem);
+}
+
+.wf-style-type li span:first-child {
+  font-size: max(calc(var(--wf-style-size) * 1cqw / 19.2), .75rem);
+  font-weight: var(--wf-style-weight, 400);
+  line-height: var(--wf-style-line, 1.4);
+}
+
+.wf-style-type-42 { --wf-style-size: 42; --wf-style-weight: 700; --wf-style-line: 1.14; }
+.wf-style-type-36 { --wf-style-size: 36; --wf-style-weight: 700; --wf-style-line: 1.22; }
+.wf-style-type-28 { --wf-style-size: 28; --wf-style-weight: 700; --wf-style-line: 1.36; }
+.wf-style-type-24 { --wf-style-size: 24; --wf-style-weight: 700; --wf-style-line: 1.33; }
+.wf-style-type-20 { --wf-style-size: 20; --wf-style-weight: 700; }
+.wf-style-type-17 { --wf-style-size: 17; --wf-style-weight: 500; }
+.wf-style-type-16 { --wf-style-size: 16; --wf-style-weight: 500; --wf-style-line: 1.625; }
+.wf-style-type-14 { --wf-style-size: 14; --wf-style-line: 1.57; }
+.wf-style-type-12 { --wf-style-size: 12; }
+.wf-style-type-15 { --wf-style-size: 15; --wf-style-weight: 500; --wf-style-line: 1.47; }
+.wf-style-type-11 { --wf-style-size: 11; --wf-style-line: 1.27; }
+
+.wf-style-color { grid-area: color; }
+.wf-style-color ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
+
+.wf-style-swatch {
+  display: grid;
+  width: 100%;
+  min-height: max(44px, 3.95cqw);
+  align-content: center;
+  padding: .3rem;
+  border: 1px solid rgb(23 49 38 / .15);
+  border-radius: .55rem;
+  background: var(--wf-style-swatch);
+  color: var(--wf-style-label, #152a20);
+  font: 500 max(.63cqw, .625rem)/1.3 "Noto Sans KR", sans-serif;
+  overflow-wrap: anywhere;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wf-style-swatch-1 { --wf-style-swatch: #2f8f4e; --wf-style-label: #000; }
+.wf-style-swatch-2 { --wf-style-swatch: #8ad7a5; }
+.wf-style-swatch-3 { --wf-style-swatch: #b7e04a; }
+.wf-style-swatch-4 { --wf-style-swatch: #173126; --wf-style-label: #fff; }
+.wf-style-swatch-5 { --wf-style-swatch: #6c7b74; --wf-style-label: #000; }
+.wf-style-swatch-6 { --wf-style-swatch: #f5f7f5; }
+.wf-style-swatch-7 { --wf-style-swatch: #fff; }
+.wf-style-swatch-8 { --wf-style-swatch: #eaf5ed; }
+.wf-style-swatch-9 { --wf-style-swatch: #d7dce2; }
+.wf-style-swatch-10 { --wf-style-swatch: #b7c0c8; }
+
+.wf-style-glass { grid-area: glass; padding-inline: max(.8rem, 2.8cqw); }
+.wf-style-glass dl { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; font-size: max(.63cqw, .75rem); }
+.wf-style-glass dl > div { border: 1px solid #d6dedb; border-radius: .5rem; padding: .4rem; background: rgb(255 255 255 / 58%); }
+.wf-style-glass dl > div:nth-child(2) { background: rgb(255 255 255 / 68%); }
+.wf-style-glass dl > div:nth-child(3) { background: rgb(255 255 255 / 78%); }
+.wf-style-glass dl > div:nth-child(4) { background: #fff; }
+
+.wf-style-examples { grid-area: examples; display: grid; grid-template-columns: 1fr 1.2fr; align-items: start; }
+.wf-style-examples > div { display: grid; justify-items: start; }
+.wf-style-examples :is(button, a) {
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: .5rem;
+  background: transparent;
+  cursor: pointer;
+}
+.wf-style-examples img { display: block; width: auto; max-width: 100%; height: auto; }
+.wf-style-example-link { position: relative; }
+.wf-style-example-link img + img { position: absolute; width: 55%; }
+.wf-style-finishes { margin-top: .6rem; }
+.wf-style-finishes [aria-pressed="true"] { outline: 1px solid #267240; outline-offset: -1px; }
+.wf-style-glass-card { width: 100%; }
+.wf-style-message { grid-column: 1 / -1; font-size: .75rem; }
+.wf-style-message:not(:empty) { margin-top: .45rem; }
+
+.wf-style :is(button, a):focus-visible {
+  outline: 3px solid #195f3b;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.wf-style-character {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  min-height: 24.6cqw;
+  margin-top: 5cqw;
+  padding-inline: 5cqw 3cqw;
+  border-radius: .85rem;
+  background: #60ab78;
+  color: #10281b;
+}
+
+.wf-style-character .wf-section-title { margin-bottom: 2cqw; font-size: max(3.68cqw, 1.65rem); }
+.wf-style-character p { font-size: max(1.45cqw, .875rem); word-break: keep-all; }
+.wf-style-character-art { position: relative; display: grid; grid-template-columns: .72fr 1fr; align-items: start; }
+.wf-style-character-art::before {
+  position: absolute;
+  inset: auto -10% -27% 15%;
+  height: 65%;
+  background: url("../../assets/images/wells/37aede656ee6375ddb72738f7e4bbaccd091b6a7.svg") center / contain no-repeat;
+  pointer-events: none;
+  content: "";
+}
+.wf-style-pami { position: relative; width: 100%; height: auto; }
+.wf-style-character .wf-style-speech {
+  box-sizing: border-box;
+  position: relative;
+  min-height: max(3rem, 4.12cqw);
+  margin-top: 4cqw;
+  padding: .55rem .25rem .9rem;
+  background: url("../../assets/images/wells/style-guide/speech.svg") center / 100% 100% no-repeat;
+  color: #14291e;
+  text-align: center;
+  font-size: max(1.04cqw, .74rem);
+}
+.wf-style-speech strong { color: #176b28; }
+
+@media (max-width: 900px) {
+  .wf-style { padding: 2.5rem 6cqw; }
+  .wf-style-content { margin-top: 1.5rem; }
+  .wf-style-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "type" "color" "glass" "examples";
+    gap: 1rem;
+  }
+  .wf-style-type { padding: 1rem; }
+  .wf-style-color ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wf-style-examples { width: min(100%, 25rem); }
+  .wf-style-examples :is(button, a) { min-height: 44px; }
+  .wf-style-character { grid-template-columns: 1fr; gap: .8rem; padding: 1.2rem; }
+  .wf-style-character-art { width: min(100%, 22rem); margin-inline: auto; }
+}
+
+.wf-style-type-medium { --wf-style-weight: 500; --wf-style-line: 1.33; }
+
+.wf-style-speech strong { position: relative; }
+.wf-style-speech strong::after {
+  position: absolute;
+  bottom: 76%;
+  left: -4px;
+  width: 20px;
+  height: 12px;
+  background:
+    url("../../assets/images/wells/6ba23e9e4e9b3231280c137ce8ac24ea9f39521e.svg") 1px 6px / 5px auto no-repeat,
+    url("../../assets/images/wells/4a9849ce18e11ad1ca8f9e8426a109563c948971.svg") 7px 3px / 5px auto no-repeat,
+    url("../../assets/images/wells/f530abdec3474d66006ce1fe89268748e9cb9531.svg") 13px 3px / 5px auto no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+.wf-style-swatch { height: 100%; }
+
+@media (min-width: 901px) {
+  .wf-style-examples > div > button:first-child img { width: 4.75cqw; }
+  .wf-style-examples > div > button:nth-child(2) img { width: 5.52cqw; }
+  .wf-style-examples > div > button:nth-child(3) img { width: 4.85cqw; }
+  .wf-style-finishes img { width: 4.32cqw; }
+  .wf-style-examples :is(button, a) { min-height: 24px; }
+  .wf-style-color { padding: 1.05cqw; }
+  .wf-style-type li { font-size: max(.59cqw, .6rem); }
+}

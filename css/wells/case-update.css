@@ -22,12 +22,6 @@
 #wf-page { height: auto; }
 #wf-page > .wf-section { position: relative; left: auto; }
 
-#wells-section-7 :is(
-  [data-node-id="113:11778"], [data-node-id="113:11779"],
-  [data-node-id="113:11785"], [data-node-id="113:11786"], [data-node-id="113:11787"],
-  [data-node-id="113:11788"], [data-node-id="113:11789"], [data-node-id="113:11790"],
-  [data-node-id="113:11791"], [data-node-id="113:11792"]
-) { margin-top: -142px; }
 
 /* Center the 1440px content area within the 1920px artboard. The scene
    backgrounds sit outside the transformed foreground layer. */
@@ -48,7 +42,6 @@
   padding-block: var(--wf-space-start, 0) var(--wf-space-end, 0);
   background-color: var(--wf-scene-color, transparent);
 }
-#wells-section-7 { --wf-space-start: 42px; --wf-space-end: 70px; --wf-scene-color: #fff; }
 #wells-reflection { --wf-space-start: 32px; --wf-space-end: 64px; --wf-scene-color: #f0f6ef; }
 #wells-section-16 { --wf-space-start: 52px; --wf-space-end: 40px; --wf-scene-color: #fff; }
 .wf-copy-accent { color: #2f8f4e; }

@@ -1,19 +1,13 @@
+#wells-section-12 {
+  background-image: linear-gradient(#fff, #719c7a);
+}
+
 .wf-photo {
   isolation: isolate;
   position: relative;
   padding-top: 7.03cqw;
   color: #14452b;
-
   font-family: Roboto, "Noto Sans KR", sans-serif;
-}
-
-.wf-photo::before {
-  position: absolute;
-  z-index: -2;
-  inset: 0 calc(-1 * var(--wf-side-bleed));
-  background: linear-gradient(#fff, #719c7a);
-  pointer-events: none;
-  content: "";
 }
 
 .wf-photo-header {

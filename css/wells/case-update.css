@@ -25,13 +25,6 @@
   padding-block: var(--wf-space-start, 0) var(--wf-space-end, 0);
   background-color: var(--wf-scene-color, transparent);
 }
-#wells-section-16 { --wf-space-start: 52px; --wf-space-end: 40px; --wf-scene-color: #fff; }
 .wf-copy-accent { color: #2f8f4e; }
-#wells-section-16 .wf-takeaway-copy {
-  top: 472px;
-  width: 1150px;
-  font-size: 27px;
-  line-height: 42px;
-}
 
 /* A single translucent surface carries both the text and the motion. */

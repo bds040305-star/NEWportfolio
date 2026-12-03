@@ -1,0 +1,94 @@
+.wf-reflection {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 52.04cqw;
+  padding: 8.96cqw 12.66cqw 4.4cqw;
+  background: #f0f6ef;
+  color: #1b2a21;
+  font-family: Roboto, "Noto Sans KR", sans-serif;
+}
+
+.wf-reflection p { margin: 0; }
+.wf-reflection-lead { font: 500 max(.84cqw, .875rem)/1.55 "Noto Sans KR", sans-serif; }
+.wf-reflection-content { display: block; }
+
+.wf-reflection-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wf-reflection-notes li {
+  position: absolute;
+  width: 21.67cqw;
+}
+
+.wf-reflection-notes li:nth-child(1) { inset: 22.24cqw auto auto 19.01cqw; }
+.wf-reflection-notes li:nth-child(2) { inset: 30.93cqw auto auto 38.54cqw; z-index: 1; }
+.wf-reflection-notes li:nth-child(3) { inset: 19.43cqw auto auto 54.9cqw; }
+
+.wf-reflection-content img { display: block; width: 100%; height: auto; }
+
+.wf-reflection-note-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wf-reflection-top {
+  position: absolute;
+  inset: 37.86cqw 12.98cqw auto auto;
+  display: block;
+  width: max(56px, 9.27cqw);
+  border-radius: 50%;
+}
+
+.wf-reflection-top:focus-visible {
+  outline: 3px solid #267240;
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+@media (max-width: 950px), (forced-colors: active) {
+  .wf-reflection { min-height: 0; padding: 2.5rem 6cqw; }
+
+  .wf-reflection-notes {
+    display: grid;
+    gap: .85rem;
+    margin-top: 1.25rem;
+  }
+
+  .wf-reflection-notes li {
+    position: static;
+    width: auto;
+    padding: 1rem;
+    box-shadow: 0 4px 8px rgb(23 49 38 / 13%);
+    background: #a7d9f9;
+  }
+
+  .wf-reflection-notes li:nth-child(2) { background: #afebbb; }
+  .wf-reflection-notes li:nth-child(3) { background: #aff2ef; }
+  .wf-reflection-notes img { display: none; }
+
+  .wf-reflection-note-copy {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font: 400 .9375rem/1.55 "Noto Sans KR", sans-serif;
+  }
+
+  .wf-reflection-note-copy h3 { margin-bottom: .4rem; font-size: 1rem; }
+  .wf-reflection-note-copy span { display: block; margin-top: .65rem; font-size: .75rem; }
+
+  .wf-reflection-top {
+    position: static;
+    width: 4.25rem;
+    margin: 1.25rem 0 0 auto;
+  }
+}

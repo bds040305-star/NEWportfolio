@@ -40,9 +40,9 @@
 
 .wf-reflection-top {
   position: absolute;
-  inset: 37.86cqw 12.98cqw auto auto;
+  inset: 42.34375cqw 14.270833cqw auto auto;
   display: block;
-  width: max(56px, 9.27cqw);
+  width: max(48px, 4.84375cqw);
   border-radius: 50%;
 }
 
@@ -50,6 +50,17 @@
   outline: 3px solid #267240;
   outline-offset: 4px;
   box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wf-reflection-top.is-floating:not(:focus-visible) img {
+    animation: wf-reflection-top-float 2.4s ease-in-out 2;
+  }
+}
+
+@keyframes wf-reflection-top-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
 }
 
 @media (max-width: 950px), (forced-colors: active) {

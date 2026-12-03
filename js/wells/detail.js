@@ -55,6 +55,16 @@ if(!design&&!reduced&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(Scr
  // The rest of the scroll reveals and the interactive product remain intact.
 },page);}
 for(const id of ['113:9052','113:9143','113:9149','113:9157']){const e=node(id);if(e)e.classList.add('wf-card');}
+const reflectionTop = page.querySelector('.wf-reflection-top');
+if (reflectionTop && !reduced && 'IntersectionObserver' in window) {
+  const topObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    reflectionTop.classList.add('is-floating');
+    topObserver.disconnect();
+  }, { threshold: 0.5 });
+  topObserver.observe(reflectionTop);
+  on(window, 'pagehide', () => topObserver.disconnect());
+}
 on(window,'keydown',e=>{if(e.key==='Escape')currentLive?.close()});
 on(window,'pagehide',()=>{currentLive?.close();pinMedia?.revert();ctx?.revert();abort.abort();});
 window.__wells={node,abort,slots,ctx,reduced,design};

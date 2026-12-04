@@ -96,14 +96,6 @@
   outline-offset: 4px;
 }
 
-.apple-contribution__next {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: .45em;
-}
-
 @media (max-width: 700px) {
   .fig-page { --apple-contribution-height: 40rem; }
 

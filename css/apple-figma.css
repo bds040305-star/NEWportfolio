@@ -36,6 +36,7 @@ html, body { overflow-x: clip; }
   clip-path: inset(0 min(0px, calc((100cqw - 100vw) / 2)));
 }
 #apple-hero:focus { outline: none; }
+#apple-heading-4-51826 { margin: 0; }
 .fig-text a { text-decoration: none; }
 .fig-text a:hover, .fig-text a:focus-visible { text-decoration: underline; }
 

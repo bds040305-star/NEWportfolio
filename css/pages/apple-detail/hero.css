@@ -27,7 +27,7 @@
 
 .apple-cover__inner {
   display: grid;
-  grid-template-areas: "art" "heading" "details" "next";
+  grid-template-areas: "art" "heading" "details";
   justify-items: center;
   width: min(86cqw, calc(100vw - 36px));
   margin-inline: auto;
@@ -95,19 +95,3 @@
 }
 
 .apple-cover__details dd { margin: .2em 0 0; }
-
-.apple-cover__next {
-  grid-area: next;
-  display: inline-flex;
-  align-items: center;
-  gap: .45em;
-  min-height: 44px;
-  padding: .35em .75em;
-  border-radius: .4em;
-  color: #e4e8ff;
-  text-decoration: none;
-  font-size: .875rem;
-}
-
-.apple-cover__next:is(:hover, :focus-visible) { background: #ffffff1a; }
-.apple-cover__next:focus-visible { outline: 2px solid #b8bcff; outline-offset: 2px; }

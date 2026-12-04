@@ -46,14 +46,19 @@
 .wf-mypage-callout h3 { font-size: max(1.67cqw, 1rem); }
 .wf-mypage-callout p { font-size: max(.84cqw, .65rem); }
 
-.wf-mypage-records {
-  width: 1px;
-  min-height: 0;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.wf-mypage-records { bottom: 8.2%; left: 6%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wf-mypage-callout {
+    animation: wf-mypage-float 4.6s ease-in-out infinite;
+  }
+
+  .wf-mypage-records { animation-delay: -2s; }
+}
+
+@keyframes wf-mypage-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
 }
 
 .wf-mypage-links { display: contents; }
@@ -96,8 +101,6 @@
     height: auto;
     padding: .85rem;
     border-radius: .75rem;
-    clip-path: none;
-    white-space: normal;
   }
 
   .wf-mypage-links {

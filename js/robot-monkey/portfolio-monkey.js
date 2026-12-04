@@ -1,4 +1,4 @@
-import { mountRobotMonkey } from './robot-monkey.js?v=form-lighting';
+import { mountRobotMonkey } from './robot-monkey.js?v=delivered-model';
 import { followPortfolioScroll } from './monkey-scroll.js?v=paper-both-ways';
 
 const host = document.getElementById('dasom-monkey-3d');
@@ -8,7 +8,7 @@ if (host) {
     zoom: .77,
     mouseLift: true,
     optimizeGuide: true,
-    randomMotions: ['wave', 'eat', 'scratch', 'dance']
+    randomMotions: ['wave', 'eat', 'dance']
   }).then(api => {
     window.robotMonkey = api;
     return api;

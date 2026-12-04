@@ -49,7 +49,7 @@ export async function mountRobotMonkey(host, options = {}) {
   let gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling;
   try {
     [gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling] = await Promise.all([
-      loader.loadAsync(new URL('../../assets/models/robot-monkey/robot-monkey.glb?v=skin-dance-land', import.meta.url).href),
+      loader.loadAsync(new URL('../../assets/models/robot-monkey/robot-monkey.glb?v=delivered-model', import.meta.url).href),
       textures.loadAsync(new URL('../../assets/images/robot-monkey/face-atlas.png?v=skin-dance-land', import.meta.url).href),
       textures.loadAsync(new URL('../../assets/images/robot-monkey/face-mask.png', import.meta.url).href),
       fetch(new URL('../../assets/data/robot-monkey/eat-banana.json', import.meta.url)).then(response => {
@@ -73,7 +73,7 @@ export async function mountRobotMonkey(host, options = {}) {
         if (!response.ok) throw new Error('Landing face schedule is missing.');
         return response.json();
       }),
-      mouseLift ? fetch(new URL('../../assets/data/robot-monkey/drag-struggle.json', import.meta.url)).then(response => {
+      mouseLift ? fetch(new URL('../../assets/data/robot-monkey/drag-struggle.json?v=delivered-model', import.meta.url)).then(response => {
         if (!response.ok) throw new Error('Lift face schedule is missing.');
         return response.json();
       }) : null
@@ -194,7 +194,7 @@ export async function mountRobotMonkey(host, options = {}) {
   const mixer = new THREE.AnimationMixer(model);
   const actions = new Map(gltf.animations.map(clip => [clip.name, mixer.clipAction(clip)]));
   for (const clip of Object.values(motionNames)) {
-    if (!actions.has(clip)) throw new Error(`Missing animation: ${clip}`);
+    if (clip !== motionNames.scratch && !actions.has(clip)) throw new Error(`Missing animation: ${clip}`);
   }
   let currentAction, actionName = 'idle', expression = 0, manualBlink = null;
   let autoBlink = true, speaking = false, brightness = 1, faceTimer;
@@ -239,6 +239,7 @@ export async function mountRobotMonkey(host, options = {}) {
     const clipName = motionNames[name] || name;
     if (held !== (clipName === motionNames.lift)) return api;
     const next = actions.get(clipName);
+    if (!next && clipName === motionNames.scratch) return api;
     if (!next) throw new RangeError(`Unknown animation: ${name}`);
     if (next === currentAction && next.isRunning()) return api;
     if (currentAction) currentAction.fadeOut(.18);
@@ -262,10 +263,12 @@ export async function mountRobotMonkey(host, options = {}) {
   mixer.addEventListener('finished', event => { if (event.action === currentAction) play('idle'); });
   function greet() { return play('wave'); }
   function eatBanana() { if (actionName !== 'eat') setExpression('neutral'); return play('eat'); }
-  const randomMotions = options.randomMotions ?? ['eat', 'scratch'];
-  if (!Array.isArray(randomMotions) || !randomMotions.length || randomMotions.some(name => !['eat', 'scratch', 'wave', 'dance'].includes(name))) {
+  const requestedMotions = options.randomMotions ?? ['eat', 'scratch'];
+  if (!Array.isArray(requestedMotions) || !requestedMotions.length || requestedMotions.some(name => !['eat', 'scratch', 'wave', 'dance'].includes(name))) {
     throw new RangeError('randomMotions must contain eat, scratch, wave or dance.');
   }
+  const availableMotions = requestedMotions.filter(name => actions.has(motionNames[name]));
+  const randomMotions = availableMotions.length ? availableMotions : ['eat'];
   function scratchHead() { return play('scratch'); }
   function playRandom() {
     if (['eat', 'scratch', 'wave', 'legacyWave', 'dance', 'land'].includes(actionName) && currentAction.isRunning()) return api;

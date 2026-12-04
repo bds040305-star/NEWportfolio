@@ -212,6 +212,9 @@ button.wf-style-component { cursor: pointer; }
 
 .wf-style-character-copy {
   color: #fff;
+  background: #2d6943;
+  border-radius: .5rem;
+  box-shadow: 0 0 0 .45rem #2d6943;
   font-family: Pretendard, "Noto Sans KR", sans-serif;
 }
 

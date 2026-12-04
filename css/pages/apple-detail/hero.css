@@ -1,0 +1,113 @@
+
+.fig-page {
+  --apple-cover-height: max(56.25cqw, 630px);
+  --apple-cover-offset: calc(var(--apple-cover-height) - 65.20833cqw);
+}
+
+@media (max-width: 540px) {
+  .fig-page { --apple-cover-height: 530px; }
+}
+
+.fig-page::before {
+  height: calc(1955.67708cqw + var(--apple-cover-offset));
+}
+
+#apple-hero {
+  inset: 0 0 auto;
+  height: var(--apple-cover-height);
+  margin-top: 0;
+  display: grid;
+  align-items: center;
+  background: radial-gradient(ellipse at 63% 46%, #26374e 0%, #131923 52%, #0b0d12 100%);
+}
+
+#apple-hero ~ .fig-section {
+  margin-top: calc(-56.25cqw + var(--apple-cover-offset));
+}
+
+.apple-cover__inner {
+  display: grid;
+  grid-template-areas: "art" "heading" "details" "next";
+  justify-items: center;
+  width: min(86cqw, calc(100vw - 36px));
+  margin-inline: auto;
+  padding-block: 3.5rem 1.5rem;
+  gap: clamp(12px, 1.1cqw, 22px);
+}
+
+.apple-cover__art {
+  grid-area: art;
+  position: relative;
+  display: grid;
+  width: 100%;
+  justify-items: end;
+  align-items: center;
+}
+
+.apple-cover__mark {
+  position: absolute;
+  z-index: 0;
+  inset: auto auto auto 2%;
+  width: 32%;
+  height: auto;
+  opacity: .48;
+}
+
+.apple-cover__devices {
+  position: relative;
+  width: 81%;
+  height: auto;
+}
+
+.apple-cover__heading {
+  grid-area: heading;
+  text-align: center;
+}
+
+.apple-cover__heading h1 {
+  margin: 0 0 .3em;
+  font: 700 clamp(1.9rem, 3.2cqw, 4rem)/1.05 "42dot Sans", sans-serif;
+  color: #a9adff;
+}
+
+.apple-cover__heading p {
+  margin: 0;
+  color: #f6f7fb;
+  font: 700 clamp(.95rem, 1.38cqw, 1.65rem)/1.45 "42dot Sans", sans-serif;
+  word-break: keep-all;
+}
+
+.apple-cover__details {
+  grid-area: details;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .8rem clamp(1rem, 3cqw, 4rem);
+  margin: 0;
+  text-align: center;
+  font: 400 clamp(.82rem, 1cqw, 1.15rem)/1.5 "42dot Sans", sans-serif;
+}
+
+.apple-cover__details dt {
+  color: #bac3d5;
+  font-size: .83em;
+  letter-spacing: .08em;
+}
+
+.apple-cover__details dd { margin: .2em 0 0; }
+
+.apple-cover__next {
+  grid-area: next;
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 44px;
+  padding: .35em .75em;
+  border-radius: .4em;
+  color: #e4e8ff;
+  text-decoration: none;
+  font-size: .875rem;
+}
+
+.apple-cover__next:is(:hover, :focus-visible) { background: #ffffff1a; }
+.apple-cover__next:focus-visible { outline: 2px solid #b8bcff; outline-offset: 2px; }

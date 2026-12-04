@@ -10,7 +10,7 @@
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
   const APPLE_CASE_STANDALONE = "apple-detail.html?v=project-intro";
-  const WELLS_CASE_STANDALONE = "wells-detail.html?v=20261204-hero-live";
+  const WELLS_CASE_STANDALONE = "wells-detail.html?v=20261204-card-demo";
   async function openCase(key){
     if(key==='haevichi'){
       overlay.classList.remove('is-loaded');
@@ -160,10 +160,6 @@
       return;
     }
 
-    if (e.target.closest('.project-info-toggle')) {
-      e.preventDefault();e.stopImmediatePropagation();
-      window.portfolioChrome?.toggleDescription(card);return;
-    }
     const key = card.dataset.case;
     if (!['haevichi', 'lh', 'apple', 'wells'].includes(key)) return;
     e.preventDefault();

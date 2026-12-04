@@ -67,31 +67,5 @@ listen(dialog,'close',()=>{
  if(Math.abs(scrollY-savedScroll)>1)window.scrollTo({top:savedScroll,behavior:'instant'});
  syncFloat();
 });
-function toggleDescription(card){
- const open=!card.classList.contains('pc-description-open');
- document.querySelectorAll('.pc-description-open').forEach(other=>{if(other!==card){other.classList.remove('pc-description-open');other.querySelector('.project-info-toggle')?.setAttribute('aria-expanded','false')}});
- card.classList.toggle('pc-description-open',open);
- const button=card.querySelector('.project-info-toggle');button.setAttribute('aria-expanded',String(open));button.textContent=open?'설명 닫기':'설명 보기';
- fitDescriptions();
-}
-function fitDescriptions(){
- document.querySelectorAll('#works .v-project-card').forEach(card=>{
-  card.classList.remove('pc-description-scroll');const overlay=card.querySelector('.project-tile-overlay');
-  if(overlay&&overlay.scrollHeight>overlay.clientHeight+1)card.classList.add('pc-description-scroll');
- });
-}
-listen(document,'pointerdown',event=>{
- if(!event.target.closest('.v-project-card'))document.querySelectorAll('.pc-description-open').forEach(card=>{card.classList.remove('pc-description-open');const b=card.querySelector('.project-info-toggle');b?.setAttribute('aria-expanded','false');if(b)b.textContent='설명 보기'});
-});
-listen(document,'keydown',event=>{
- if(event.key==='Escape')document.querySelectorAll('.pc-description-open').forEach(card=>{card.classList.remove('pc-description-open');const b=card.querySelector('.project-info-toggle');b?.setAttribute('aria-expanded','false');if(b)b.textContent='설명 보기'});
-});
-// A keyboard user can scroll a long description while Enter on the card still opens its detail page.
-listen(document,'keydown',event=>{
- const card=event.target.closest?.('.v-project-card');if(!card||event.target!==card)return;
- if(event.key==='ArrowDown'||event.key==='ArrowUp'){const panel=card.querySelector('.project-tile-overlay');if(panel.scrollHeight>panel.clientHeight){event.preventDefault();panel.scrollTop+=event.key==='ArrowDown'?48:-48;}}
-});
-const cardsObserver=new ResizeObserver(fitDescriptions);document.querySelectorAll('#works .v-project-card').forEach(card=>cardsObserver.observe(card));
-document.fonts.ready.then(fitDescriptions);
-window.portfolioChrome={toggleDescription,get state(){return{outsideHero:outside,floating:!!floating&&!floating.paused(),dialog:dialog.open}},destroy(){life.abort();readyObserver.disconnect();resizeObserver.disconnect();footerObserver.disconnect();heroObserver?.disconnect();cardsObserver.disconnect();floating?.kill()}};
+window.portfolioChrome={get state(){return{outsideHero:outside,floating:!!floating&&!floating.paused(),dialog:dialog.open}},destroy(){life.abort();readyObserver.disconnect();resizeObserver.disconnect();footerObserver.disconnect();heroObserver?.disconnect();floating?.kill()}};
 })();

@@ -66,7 +66,6 @@
 .character-hint{color:#fff;background:rgba(74,38,17,.58);padding:7px 11px;border-radius:999px;opacity:.86;backdrop-filter:blur(6px)}
 @media(max-width:760px){.studio{background-position:58% center}.character-zone{left:-3vw;bottom:-2vh;width:52vw;height:50vh}.character-hint{left:54%;bottom:7%;font-size:7px}}
 
-
 /* === Intro sticker pack + interactive shutter handle override === */
 .tool-sticker{
   position:absolute;z-index:9;display:block!important;width:auto!important;height:auto!important;
@@ -126,7 +125,6 @@
   .sticker-a{left:4%;top:12%;width:62px!important;height:62px!important}.sticker-b{right:4%;top:12%;width:68px!important;height:68px!important}.sticker-c{left:8%;top:38%;width:60px!important;height:60px!important}.sticker-d{right:8%;top:38%;width:58px!important;height:58px!important}.sticker-e{left:4%;top:62%;width:58px!important;height:58px!important}.sticker-f{right:3%;top:61%;width:82px!important;height:54px!important}.sticker-g,.sticker-h,.sticker-i,.sticker-j{display:none!important}
 }
 
-
 /* === V2: white logo + hatch-style shutter motion === */
 /* The supplied Dasom artwork stays intact, but its visible pixels are recolored white. */
 .masked-title img{
@@ -180,7 +178,6 @@
   .shutter-handle-ui{bottom:55px}.handle-body{width:126px;height:54px}.handle-recess b{width:78px;height:25px;top:11px}.handle-arrows{bottom:59px}
 }
 
-
 /* === Figma intro match: exact die-cut sticker placement === */
 .shutter-curtain{overflow:hidden}
 .tool-sticker{position:absolute!important;z-index:8!important;background:transparent!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 6px 4px rgba(107,27,6,.24))!important;opacity:0;transform:rotate(var(--r)) scale(.72);will-change:transform,opacity}
@@ -233,7 +230,6 @@
   .character-zone{left:-3vw!important;width:64vw!important;height:58vh!important}
 }
 
-
 /* === V4 sticker scale fix: match supplied Figma reference === */
 /* Earlier .tool-sticker used width:auto!important, so some source images were rendering at their native huge size.
    Force every sticker to the intended reference size here. */
@@ -268,8 +264,6 @@
 /* V5: keep center logo pinned while the shutter starts opening */
 .intro-copy{transform:none!important;transform-origin:50% 50%!important;will-change:opacity!important}
 
-
-
 /* === V6 MAIN HERO: supplied blurred studio + supplied monkey assets === */
 .studio{
   background-image:linear-gradient(rgba(52,31,17,.06),rgba(52,31,17,.06)),url("../../../assets/images/portfolio-media/82d3b33eb5feafe89878ce7b.webp")!important;
@@ -298,7 +292,6 @@
   .character-zone{bottom:-9vh!important;width:112vw!important;height:92vh!important}
   .hero-mini-label{bottom:18px;font-size:7px}
 }
-
 
 /* === V7 / SOIJEONG-INSPIRED MAIN HERO INTERACTION === */
 /* Interaction language follows the reference's sequence: immersive hero -> scroll transition -> selectable/drag content. */
@@ -352,7 +345,6 @@
  .soi-header{left:16px;right:16px;top:16px}.soi-header-meta{display:none}.soi-copy{left:8%;top:20%;width:84vw}.soi-copy h2{font-size:15vw}.soi-copy p{max-width:72vw;font-size:11px}.soi-projects{height:34vh;bottom:60px}.soi-project-track{left:0;padding-left:14vw;padding-right:14vw;transform:translate3d(0,120%,0)}.soi-card{width:68vw;max-width:300px}.soi-stage-label{left:16px;bottom:18px}.soi-drag{right:16px;bottom:18px}.soi-progress{right:10px}.soi-cursor{display:none}.studio.soi-active{cursor:auto}
 }
 
-
 /* === V8 VERTICAL LONG-FORM PORTFOLIO === */
 html{scroll-behavior:smooth;background:#f3eadf}
 body{overflow:hidden!important;background:#f3eadf}
@@ -370,7 +362,6 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
 .v-title{margin:0;font:900 clamp(58px,8vw,148px)/.82 'Bricolage Grotesque','Arial Black',sans-serif;letter-spacing:-.075em;text-transform:uppercase}
 .v-title .outline{display:block;color:transparent;-webkit-text-stroke:1.3px currentColor}
 .v-desc{max-width:530px;margin:24px 0 0;font-size:14px;line-height:1.75;color:rgba(23,19,16,.66)}
-
 
 /* 01 — horizontal draggable project showcase */
 .v-order{
@@ -421,18 +412,7 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
 .v-project-card.project-tile:hover,.v-project-card.project-tile:focus-visible{transform:translateY(-6px);box-shadow:0 28px 52px rgba(10,10,10,.18)}
 .project-tile-bg{position:absolute;inset:0}
 .project-tile-bg::before{content:'';position:absolute;inset:0;background:var(--project-overlay,linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.2)))}
-.project-tile-overlay{
-  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;
-  padding:34px 30px 30px;background:linear-gradient(180deg,rgba(10,10,10,.05) 14%,rgba(12,12,12,.76) 72%,rgba(10,10,10,.88) 100%);
-  opacity:0;transform:translateY(14px);transition:opacity .28s ease,transform .28s ease;
-}
-.v-project-card.project-tile:hover .project-tile-overlay,
-.v-project-card.project-tile:focus-visible .project-tile-overlay,
-.v-project-card.project-tile.is-active .project-tile-overlay{opacity:1;transform:translateY(0)}
-.project-tile-title{margin:0;font:700 clamp(19px,1.8vw,30px)/1.18 'Pretendard Variable','DM Sans',sans-serif;letter-spacing:-.03em;color:#fff}
-.project-tile-meta{font-size:12px;font-weight:700;letter-spacing:-.02em;color:#f3f3f3;opacity:.96}
-.project-tile-desc{margin:0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.82)}
-.project-tile-tools{font-size:12px;line-height:1.5;color:rgba(255,255,255,.76)}
+
 .project-card-badge{
   position:absolute;left:24px;top:22px;z-index:2;display:inline-flex;align-items:center;gap:7px;
   min-width:36px;height:36px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.16);
@@ -497,13 +477,10 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
   .project-marquee-mask{width:18vw}
   .project-marquee-track{gap:18px;padding:0 18px}
   .v-project-card.project-tile{flex-basis:86vw;height:58vw;max-height:360px;border-radius:24px}
-  .project-tile-overlay{padding:22px 20px 20px;gap:10px}
-  .project-tile-title{font-size:20px}
-  .project-tile-desc,.project-tile-tools{font-size:12px}
+
   .project-card-badge,.project-card-arrow{width:38px;height:38px;left:18px;top:18px}
   .project-card-arrow{left:auto;right:18px}
 }
-
 
 /* 02 — Project Keywords */
 .v-keywords{min-height:105vh;background:#ffffff;color:#171717;display:flex;flex-direction:column;justify-content:center;padding-left:0;padding-right:0}
@@ -558,7 +535,6 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
  .v-section{padding-left:18px;padding-right:18px}.v-order{padding-top:92px}.v-project-card{min-height:420px;border-radius:26px}.v-project-card h3{font-size:15vw}.v-title{font-size:17vw}.v-story-copy p{font-size:14px}.v-story-figure{height:46vh}.portfolio-case{border-radius:28px;min-height:580px}.portfolio-case h3{font-size:18vw}.process-step{grid-template-columns:54px 1fr;gap:16px}.process-step .num{font-size:28px}.v-contact h2{font-size:22vw}
 }
 
-
 /* === V12: premium shutter handle redesign === */
 .shutter-handle-ui{z-index:32!important;bottom:12px!important;width:300px!important;height:152px!important;pointer-events:auto}
 .handle-body{width:186px!important;height:82px!important;filter:drop-shadow(0 10px 18px rgba(93,24,7,.28)) drop-shadow(0 2px 0 rgba(255,193,150,.24))!important;transform-origin:50% 80%}
@@ -579,7 +555,6 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
 @keyframes handlePrompt{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-4px) rotate(-1.2deg)}}
 .shutter-bottom strong{font-size:10px!important;letter-spacing:.30em!important;font-weight:900!important;color:#fff7ef!important;text-shadow:0 1px 0 rgba(116,26,7,.3)}
 @media(max-width:760px){.shutter-handle-ui{width:220px!important;height:126px!important;bottom:10px!important}.handle-body{width:146px!important;height:66px!important}.handle-recess b{width:92px!important;height:34px!important;top:16px!important}.handle-arrows{bottom:76px!important;height:82px!important}.handle-arrows::after{font-size:8px!important}.handle-arrows i{font-size:24px!important}.shutter-bottom strong{font-size:8px!important;letter-spacing:.24em!important}}
-
 
 /* === V13: generated premium pull-handle art applied to intro === */
 .shutter-handle-ui{
@@ -693,7 +668,6 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
   }
 }
 
-
 /* === V14: center premium handle + remove bottom label === */
 .shutter-handle-ui{
   left:50%!important;
@@ -714,7 +688,6 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
   object-position:center bottom!important;
 }
 .shutter-bottom strong{display:none!important}
-
 
 /* === V15: force true center for premium handle === */
 .shutter-curtain .shutter-handle-ui{
@@ -763,7 +736,6 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
     height:201px!important;
   }
 }
-
 
 /* =========================================================
    V16 — PURE CSS PREMIUM SHUTTER HANDLE
@@ -1168,8 +1140,6 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
   .css-handle-shell{border-radius:30px}
 }
 
-
-
 /* === HERO UPDATE: use reference image 2 with softer blur === */
 .studio{
   background:none !important;
@@ -1203,8 +1173,6 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
     background-position:54% center !important;
   }
 }
-
-
 
 /* === HERO PATCH: match softer blur and remove black oval === */
 .studio{
@@ -1245,7 +1213,6 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
     filter:blur(7px) !important;
   }
 }
-
 
 /* === User requested hero refinement: softer background blur, no dark circular overlay === */
 .studio::before{

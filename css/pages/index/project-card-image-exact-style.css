@@ -12,12 +12,28 @@
 .v-project-card.project-tile:hover,.v-project-card.project-tile:focus-visible{transform:translateY(-5px)!important;box-shadow:0 22px 48px rgba(0,0,0,.14)!important}
 .project-card-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important;transform:scale(1.001)!important;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .35s ease!important}
 .v-project-card.project-tile:hover .project-card-art,.v-project-card.project-tile:focus-visible .project-card-art,.v-project-card.project-tile.is-active .project-card-art{transform:scale(1.025)!important;filter:brightness(.55)!important}
-.project-tile-overlay{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:13px!important;padding:42px 38px!important;background:linear-gradient(90deg,rgba(9,9,9,.72) 0%,rgba(9,9,9,.55) 48%,rgba(9,9,9,.35) 100%)!important;opacity:0!important;transform:none!important;transition:opacity .28s ease!important;z-index:3!important}
-.v-project-card.project-tile:hover .project-tile-overlay,.v-project-card.project-tile:focus-visible .project-tile-overlay,.v-project-card.project-tile.is-active .project-tile-overlay{opacity:1!important}
-.project-tile-title{margin:0!important;font:500 clamp(20px,1.6vw,28px)/1.28 'Pretendard Variable','DM Sans',sans-serif!important;letter-spacing:-.025em!important;color:#fff!important}
-.project-tile-meta{font-size:13px!important;font-weight:700!important;line-height:1.5!important;letter-spacing:-.02em!important;color:#fff!important}
-.project-tile-desc{margin:4px 0 0!important;max-width:95%!important;font-size:12.5px!important;line-height:1.72!important;color:rgba(255,255,255,.84)!important}
-.project-tile-tools{margin-top:4px!important;font-size:11.5px!important;line-height:1.5!important;color:rgba(255,255,255,.74)!important}
+
+.project-card-demo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #141414;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.project-card-demo.is-visible { opacity: 1; }
+#works .v-project-card.project-tile:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card-demo { transition: none; }
+}
+
 .project-card-badge,.project-card-arrow,.project-tile-bg,.project-brand-mark,.lh-shape,.poster-grid,.apple-logo{display:none!important}
 @media(max-width:1100px){
   .v-project-card.project-tile{flex-basis:clamp(310px,42vw,410px)!important;width:clamp(310px,42vw,410px)!important;height:clamp(310px,42vw,410px)!important}
@@ -29,6 +45,5 @@
   .project-subtitle{font-size:clamp(22px,6.2vw,32px)!important}
   .project-marquee-track{gap:18px!important;padding:0 18px!important}
   .v-project-card.project-tile{flex-basis:82vw!important;width:82vw!important;height:82vw!important;max-width:380px!important;max-height:380px!important;border-radius:22px!important}
-  .project-tile-overlay{padding:28px 24px!important;gap:10px!important}
-  .project-tile-title{font-size:21px!important}.project-tile-meta{font-size:12px!important}.project-tile-desc{font-size:11.5px!important}.project-tile-tools{font-size:10.5px!important}
+
 }

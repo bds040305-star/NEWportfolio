@@ -58,6 +58,17 @@ for(const id of ['113:9052','113:9143','113:9149','113:9157']){const e=node(id);
 const heroScreen = page.querySelector('.wf-hero-phone-screen');
 if (heroScreen) {
   const heroFrame = heroScreen.querySelector('iframe');
+  // Both project pages are served from the same GitHub Pages origin.
+  const hideHeroScrollbar = () => {
+    const framedPage = heroFrame.contentDocument;
+    if (!framedPage?.head || framedPage.getElementById('portfolio-hide-scrollbar')) return;
+    const style = framedPage.createElement('style');
+    style.id = 'portfolio-hide-scrollbar';
+    style.textContent = 'html, body, * { scrollbar-width: none !important; } ::-webkit-scrollbar { display: none !important; }';
+    framedPage.head.append(style);
+  };
+  on(heroFrame, 'load', hideHeroScrollbar);
+  hideHeroScrollbar();
   const mobileViewport = 390;
   const fitHeroFrame = () => {
     const scale = heroScreen.clientWidth / mobileViewport;

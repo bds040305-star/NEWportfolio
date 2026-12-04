@@ -23,13 +23,4 @@
       exampleStatus.textContent = `${button.dataset.styleExample} 버튼을 선택했어요.`;
     });
   }
-
-  const finishes = examples.querySelectorAll('.wf-style-finishes button');
-  for (const finish of finishes) {
-    finish.addEventListener('click', () => {
-      for (const option of finishes) {
-        option.setAttribute('aria-pressed', String(option === finish));
-      }
-    });
-  }
 })();

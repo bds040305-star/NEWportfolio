@@ -12,16 +12,10 @@ function live(id,route,label){const host=node(id);if(!host)return;const layer=do
 const item={host,layer,button,route,label,frame:null,timer:0,close(){clearTimeout(this.timer);this.frame?.remove();this.frame=null;layer.querySelector('.wf-fallback')?.remove();layer.classList.remove('is-active');button.textContent='직접 체험';button.setAttribute('aria-label',label+' 직접 체험');if(currentLive===item)currentLive=null;},open(){currentLive?.close();currentLive=item;layer.classList.add('is-active');button.textContent='체험 닫기';button.setAttribute('aria-label',label+' 체험 닫기');const frame=document.createElement('iframe');frame.title=label+' — 기존 퍼블리싱 사이트';frame.setAttribute('allow','fullscreen');frame.referrerPolicy='strict-origin-when-cross-origin';const w=host.clientWidth,h=host.clientHeight,scale=w/390;frame.style.height=h/scale+'px';frame.style.transform='scale('+scale+')';const url=liveBase+'#'+this.route;frame.src=url;frame.addEventListener('load',()=>{clearTimeout(item.timer);layer.dataset.loaded='true';},{once:true});frame.addEventListener('error',failed,{once:true});item.frame=frame;layer.prepend(frame);item.timer=setTimeout(failed,20000);function failed(){if(!item.frame)return;item.frame.remove();const notice=document.createElement('div');notice.className='wf-fallback';notice.textContent='목업 내부 연결을 확인할 수 없습니다.';const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='사이트 직접 체험하기 ↗';notice.append(link);layer.append(notice);}}};on(button,'click',e=>{e.stopPropagation();item.frame?item.close():item.open()});slots.push(item);return item;}
 // Only published screens are embedded. Daily care, diary, My Page and photo-record
 // screens remain the native Figma prototypes below; their unpublished routes are not invented.
-const structure=live('113:9316','/structure','제품 구조'),control=live('113:9579','/control?tab=temperature','스마트 제어'),login=live('113:10166','/login','로그인'),chat=live('113:10455','/chat','팜이 상담');
+live('113:9316','/structure','제품 구조');
+const control=live('113:9579','/control?tab=temperature','스마트 제어'),login=live('113:10166','/login','로그인'),chat=live('113:10455','/chat','팜이 상담');
 const scrollToNode=id=>node(id)?.scrollIntoView({behavior:reduced?'instant':'smooth',block:'center'});
 function pressed(el){if(!el)return;el.classList.add('wf-pressed');el.setAttribute('aria-pressed','true');setTimeout(()=>{el.classList.remove('wf-pressed');el.setAttribute('aria-pressed','false')},650);}
-on(node('113:11767'),'click',event=>{
-  if(!structure||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();
-  structure.open();
-  structure.button.focus({preventScroll:true});
-  scrollToNode('113:9316');
-});
 // Preserve the authored sample swatches. Clicking copies their actual color token.
 for(const el of page.querySelectorAll('[data-node-id]')){if(el.childElementCount===0&&/^#[0-9A-F]{6}$/i.test(el.textContent.trim()))action(el,el.textContent.trim()+' 색상 복사',()=>{navigator.clipboard?.writeText(el.textContent.trim()).then(()=>pressed(el)).catch(()=>{});});}
 for(const el of page.querySelectorAll('button'))if(!el.hasAttribute('type'))el.type='button';

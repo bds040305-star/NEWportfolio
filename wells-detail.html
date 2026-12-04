@@ -33,9 +33,9 @@
 <link rel="stylesheet" href="css/wells/growing-guide.css?v=20261203-wells-layout-refresh">
 <link rel="stylesheet" href="css/wells/account-access.css?v=20261203-wells-layout-refresh">
 <link rel="stylesheet" href="css/wells/mid-hero.css?v=20261203-wide-layout">
-<link rel="stylesheet" href="css/wells/style-guide.css?v=20261204-primary-white">
+<link rel="stylesheet" href="css/wells/style-guide.css?v=20261204-example-states">
 <link rel="stylesheet" href="css/wells/project-reflection.css?v=20261203-wells-layout-refresh">
-<link rel="stylesheet" href="css/wells/project-takeaway.css?v=20261204-project-nav">
+<link rel="stylesheet" href="css/wells/project-takeaway.css?v=20261204-figma-takeaway">
 <link rel="stylesheet" href="css/pages/wells-detail/element-styles.css?v=20261202-overview" media="not all" data-element-styles>
 </head>
 <body>
@@ -826,14 +826,14 @@
             <button type="button" class="wf-style-component wf-style-component--secondary" data-style-example="자세히 보기" aria-label="자세히 보기 버튼 예시">자세히 보기</button>
             <button type="button" class="wf-style-component wf-style-component--outline" data-style-example="취소하기" aria-label="취소하기 버튼 예시">취소하기</button>
             <div class="wf-style-example-stack wf-style-finishes" role="group" aria-label="제품 색상 예시">
-              <button type="button" class="wf-style-component wf-style-component--finish" aria-label="WHITE 색상" aria-pressed="true"><span lang="en">WHITE</span></button>
-              <button type="button" class="wf-style-component wf-style-component--finish" aria-label="GREEN 색상" aria-pressed="false"><span lang="en">GREEN</span></button>
-              <button type="button" class="wf-style-component wf-style-component--finish" aria-label="SILVER 색상" aria-pressed="false"><span lang="en">SILVER</span></button>
+              <button type="button" class="wf-style-component wf-style-component--finish" data-style-example="WHITE" aria-label="WHITE 색상 예시"><span lang="en">WHITE</span></button>
+              <button type="button" class="wf-style-component wf-style-component--finish" data-style-example="GREEN" aria-label="GREEN 색상 예시"><span lang="en">GREEN</span></button>
+              <button type="button" class="wf-style-component wf-style-component--finish" data-style-example="SILVER" aria-label="SILVER 색상 예시"><span lang="en">SILVER</span></button>
             </div>
           </div>
           <div class="wf-style-example-stack">
-            <a class="wf-style-component wf-style-component--primary wf-style-component--link" href="#wells-section-11"><span><span lang="en">GROW GAME</span> 시작</span></a>
-            <a class="wf-style-component wf-style-component--link" href="#wells-section-9" data-node-id="113:11767">제품 정보 보기</a>
+            <div class="wf-style-component wf-style-component--primary wf-style-component--cta"><span><span lang="en">GROW GAME</span> 시작</span></div>
+            <div class="wf-style-component wf-style-component--cta" data-node-id="113:11767">제품 정보 보기</div>
             <div class="wf-style-component wf-style-glass-card" lang="en">
               <p>Glass Card</p>
               <p>White 68% · Blur 28</p>
@@ -948,10 +948,10 @@
 <script src="js/shared/apply-element-styles.js"></script>
 <script src="js/vendor/gsap-3.12.5.min.js"></script>
 <script src="js/vendor/ScrollTrigger-3.12.5.min.js"></script>
-<script src="js/wells/detail.js?v=20261204-project-nav"></script>
+<script src="js/wells/detail.js?v=20261204-example-states"></script>
 <script src="js/project-details/motion.js?v=20261123-11" defer></script>
 <script src="js/wells/daily-care.js" defer></script>
 <script src="js/wells/photo-journal.js" defer></script>
-<script src="js/wells/style-guide.js" defer></script>
+<script src="js/wells/style-guide.js?v=20261204-example-states" defer></script>
 </body>
 </html>

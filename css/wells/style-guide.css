@@ -161,13 +161,23 @@
   overflow-wrap: anywhere;
 }
 
-:is(button, a).wf-style-component { cursor: pointer; }
-.wf-style-component--primary { border-color: #217536; background: #217536; color: #fff; }
-.wf-style-component--secondary { border-color: #eaf5ed; background: #eaf5ed; }
-.wf-style-component--outline { border-color: #217536; color: #217536; }
+button.wf-style-component { cursor: pointer; }
+.wf-style-component--primary:is(.wf-style-component--cta, :focus-visible, :active) {
+  border-color: #217536;
+  background: #217536;
+  color: #fff;
+}
+.wf-style-component--secondary:is(:focus-visible, :active) { border-color: #eaf5ed; background: #eaf5ed; }
+.wf-style-component--outline:is(:focus-visible, :active) { border-color: #217536; color: #217536; }
 .wf-style-component--finish { width: 5.25rem; font-size: .75rem; }
-.wf-style-finishes [aria-pressed="true"] { border-color: #267240; box-shadow: inset 0 0 0 1px #267240; }
-.wf-style-component--link { width: 10rem; box-shadow: 0 7px 18px rgb(23 49 38 / 10%); }
+.wf-style-component--finish:is(:focus-visible, :active) { border-color: #267240; }
+@media (hover: hover) {
+  button.wf-style-component--primary:hover { border-color: #217536; background: #217536; color: #fff; }
+  .wf-style-component--secondary:hover { border-color: #eaf5ed; background: #eaf5ed; }
+  .wf-style-component--outline:hover { border-color: #217536; color: #217536; }
+  .wf-style-component--finish:hover { border-color: #267240; box-shadow: inset 0 0 0 1px #267240; }
+}
+.wf-style-component--cta { width: 10rem; box-shadow: 0 7px 18px rgb(23 49 38 / 10%); }
 .wf-style-glass-card {
   width: 12rem;
   min-height: 6.125rem;

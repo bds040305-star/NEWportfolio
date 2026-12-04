@@ -90,3 +90,39 @@ html, body { overflow-x: clip; }
 .fig-device-logo { object-fit: contain; object-position: left center; }
 [data-figma-node="4:51456"] { background-size: 12.83% 100% !important; background-position: left top !important; }
 .fig-inline-logo { width: auto; height: .8em; vertical-align: -.05em; }
+
+/* The exported title component uses the same proportions in each case study section. */
+.fig-page {
+  --apple-section-label-size: 1.66667cqw;
+  --apple-section-title-size: 2.91667cqw;
+  --apple-section-lead-size: 1.5625cqw;
+}
+
+.fig-section > .fig-layer > [data-figma-node$=";894:32039"] > span,
+:is(.apple-contribution__header, .apple-overview__heading) > p:first-child {
+  font-size: var(--apple-section-label-size) !important;
+  line-height: 1.3125 !important;
+  font-weight: 700 !important;
+}
+
+.fig-section > .fig-layer > [data-figma-node$=";894:32040"] > span,
+:is(.apple-contribution__header, .apple-overview__heading) > h2 {
+  font-size: var(--apple-section-title-size) !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+}
+
+:is(.apple-contribution__header, .apple-overview__heading) > p:last-child {
+  color: #d5ddec;
+  font-size: var(--apple-section-lead-size);
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  /* These two reflowing sections have room for readable minimum type sizes. */
+  :is(.apple-contribution, .apple-overview) {
+    --apple-section-label-size: max(.85rem, 1.66667cqw);
+    --apple-section-title-size: max(1.65rem, 2.91667cqw);
+    --apple-section-lead-size: max(.95rem, 1.5625cqw);
+  }
+}

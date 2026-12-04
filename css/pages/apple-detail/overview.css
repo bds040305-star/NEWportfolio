@@ -38,40 +38,31 @@
 
 .apple-overview__heading p:first-child {
   color: #b7baff;
-  font-size: clamp(.85rem, 1.2cqw, 1.4rem);
-  font-weight: 700;
-  letter-spacing: .06em;
 }
 
-.apple-overview__heading h2 {
-  font-size: clamp(1.65rem, 3.15cqw, 3.75rem);
-  line-height: 1.2;
-}
-
-.apple-overview__heading p:last-child,
 .apple-overview__details p {
   color: #d5ddec;
   font-size: clamp(.95rem, 1.2cqw, 1.4rem);
   line-height: 1.55;
 }
 
-.apple-overview__details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .9rem clamp(1rem, 2.75cqw, 3.25rem);
-}
+.apple-overview__details { display: grid; }
 
 .apple-overview__details section {
-  padding-top: clamp(.7rem, 1.25cqw, 1.5rem);
+  display: grid;
+  grid-template-columns: minmax(7em, .3fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .45rem clamp(1rem, 2.75cqw, 3.25rem);
+  padding-block: clamp(.7rem, 1.25cqw, 1.5rem);
   border-top: 1px solid #515d73;
 }
 
 .apple-overview__details h3 {
-  margin-bottom: .45rem;
-  font-size: clamp(1.05rem, 1.35cqw, 1.6rem);
+  color: #b7baff;
+  font-size: var(--apple-section-label-size);
 }
 
 @media (max-width: 700px) {
   .fig-page { --apple-overview-height: 36rem; }
-  .apple-overview__details { grid-template-columns: 1fr; }
+  .apple-overview__details section { grid-template-columns: 1fr; }
 }

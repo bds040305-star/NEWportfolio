@@ -43,17 +43,8 @@
 
 .apple-contribution__header p:first-child {
   color: #b7baff;
-  font-size: clamp(.85rem, 1.2cqw, 1.4rem);
-  font-weight: 700;
-  letter-spacing: .06em;
 }
 
-.apple-contribution__header h2 {
-  font-size: clamp(1.65rem, 3.15cqw, 3.75rem);
-  line-height: 1.2;
-}
-
-.apple-contribution__header p:last-child,
 .apple-contribution__role p:last-child {
   color: #d5ddec;
   font-size: clamp(.95rem, 1.2cqw, 1.4rem);

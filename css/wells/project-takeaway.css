@@ -31,7 +31,7 @@
 .wf-takeaway-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem;
+  gap: clamp(.75rem, 1.25cqw, 1.5rem);
   margin-top: max(1.25rem, 3cqw);
 }
 
@@ -108,10 +108,9 @@
 }
 
 .wf-takeaway-footer .wf-takeaway-back { color: #545e57; }
-.wf-takeaway-back img { transform: rotate(-135deg); }
+.wf-takeaway-back img { transform: rotate(180deg); }
 .wf-takeaway-next { display: grid; text-align: left; }
 .wf-takeaway-next > span { color: #545e57; font-size: .75rem; }
-.wf-takeaway-next img { transform: rotate(45deg); }
 
 .wf-takeaway a:focus-visible {
   outline: 3px solid #267240;

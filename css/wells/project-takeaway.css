@@ -108,7 +108,6 @@
 }
 
 .wf-takeaway-footer .wf-takeaway-back { color: #545e57; }
-.wf-takeaway-back img { transform: rotate(180deg); }
 .wf-takeaway-next { display: grid; text-align: left; }
 .wf-takeaway-next > span { color: #545e57; font-size: .75rem; }
 

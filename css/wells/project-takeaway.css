@@ -100,16 +100,15 @@
   text-decoration: none;
 }
 
-.wf-takeaway-back,
-.wf-takeaway-next strong {
+.wf-takeaway-footer strong {
   display: inline-flex;
   align-items: center;
   gap: .3rem;
 }
 
-.wf-takeaway-footer .wf-takeaway-back { color: #545e57; }
-.wf-takeaway-next { display: grid; text-align: left; }
-.wf-takeaway-next > span { color: #545e57; font-size: .75rem; }
+.wf-takeaway-footer a { display: grid; align-content: start; gap: .25rem; }
+.wf-takeaway-footer a > span { color: #545e57; font-size: .75rem; }
+.wf-takeaway-footer strong img { flex: none; }
 
 .wf-takeaway a:focus-visible {
   outline: 3px solid #267240;

@@ -7,13 +7,6 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,design=new 
 const liveBase='https://bds040305-star.github.io/wells/';let currentLive=null;
 const on=(el,event,fn)=>el?.addEventListener(event,fn,{signal});
 function action(el,label,fn){if(!el)return;el.classList.add('wf-action');if(el.tagName!=='BUTTON'&&el.tagName!=='A'){if(!el.hasAttribute('role'))el.setAttribute('role','button');el.tabIndex=0;on(el,'keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e)}});}el.setAttribute('aria-label',label);on(el,'click',fn);}
-for (const id of ['113:11848']) {
-  on(node(id), 'click', event => {
-    if (parent === window || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    parent.postMessage({ type: 'wells-case-close' }, location.origin);
-  });
-}
 const slots=[];
 function live(id,route,label){const host=node(id);if(!host)return;const layer=document.createElement('div');layer.className='wf-live';layer.dataset.route=route;const button=document.createElement('button');button.type='button';button.className='wf-launch';button.textContent='직접 체험';button.setAttribute('aria-label',label+' 직접 체험');layer.append(button);host.append(layer);
 const item={host,layer,button,route,label,frame:null,timer:0,close(){clearTimeout(this.timer);this.frame?.remove();this.frame=null;layer.querySelector('.wf-fallback')?.remove();layer.classList.remove('is-active');button.textContent='직접 체험';button.setAttribute('aria-label',label+' 직접 체험');if(currentLive===item)currentLive=null;},open(){currentLive?.close();currentLive=item;layer.classList.add('is-active');button.textContent='체험 닫기';button.setAttribute('aria-label',label+' 체험 닫기');const frame=document.createElement('iframe');frame.title=label+' — 기존 퍼블리싱 사이트';frame.setAttribute('allow','fullscreen');frame.referrerPolicy='strict-origin-when-cross-origin';const w=host.clientWidth,h=host.clientHeight,scale=w/390;frame.style.height=h/scale+'px';frame.style.transform='scale('+scale+')';const url=liveBase+'#'+this.route;frame.src=url;frame.addEventListener('load',()=>{clearTimeout(item.timer);layer.dataset.loaded='true';},{once:true});frame.addEventListener('error',failed,{once:true});item.frame=frame;layer.prepend(frame);item.timer=setTimeout(failed,20000);function failed(){if(!item.frame)return;item.frame.remove();const notice=document.createElement('div');notice.className='wf-fallback';notice.textContent='목업 내부 연결을 확인할 수 없습니다.';const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='사이트 직접 체험하기 ↗';notice.append(link);layer.append(notice);}}};on(button,'click',e=>{e.stopPropagation();item.frame?item.close():item.open()});slots.push(item);return item;}

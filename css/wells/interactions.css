@@ -1,0 +1,44 @@
+.wf-reading-progress {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #267240;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #wf-page.wf-interactions :is(.wf-background-card, .wf-target-card, .wf-reflection-notes > li) {
+    transition: translate 240ms ease-out, filter 240ms ease-out;
+  }
+
+  #wf-page.wf-interactions :is(.wf-explore-buttons button, .wf-daily-card button, .wf-photo-actions button) {
+    transition: scale 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  #wf-page.wf-interactions :is(.wf-explore-buttons button, .wf-daily-card button, .wf-photo-actions button):active {
+    scale: .97;
+  }
+
+  #wf-page.wf-interactions :is(.wf-journey-transcript, .wf-daily-editor, .wf-photo-editor)[open] > :not(summary) {
+    animation: wf-expanded-content 200ms ease-out both;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #wf-page.wf-interactions :is(.wf-background-card, .wf-target-card, .wf-reflection-notes > li):hover {
+    translate: 0 -2px;
+    filter: drop-shadow(0 5px 8px rgb(16 42 25 / 12%));
+  }
+
+  #wf-page.wf-interactions :is(.wf-explore-buttons button, .wf-daily-card button, .wf-photo-actions button):hover {
+    box-shadow: 0 4px 10px rgb(16 42 25 / 17%);
+  }
+}
+
+@keyframes wf-expanded-content {
+  from { opacity: .8; }
+  to { opacity: 1; }
+}

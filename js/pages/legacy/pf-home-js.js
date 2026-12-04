@@ -4,6 +4,7 @@
   const studio=home.querySelector('.ed-studio-hero');
   const stage=home.querySelector('.ed-workspace-wrap');
   const caption=home.querySelector('.ed-mode-caption');
+  if (!studio || !stage || !caption) return;
   const modeButtons=[...home.querySelectorAll('[data-mode]')];
   const workspaces=[...home.querySelectorAll('[data-workspace]')];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

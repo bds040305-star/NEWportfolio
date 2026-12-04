@@ -59,16 +59,16 @@ const heroScreen = page.querySelector('.wf-hero-phone-screen');
 if (heroScreen) {
   const heroFrame = heroScreen.querySelector('iframe');
   // Both project pages are served from the same GitHub Pages origin.
-  const hideHeroScrollbar = () => {
+  const lockHeroMockupScroll = () => {
     const framedPage = heroFrame.contentDocument;
-    if (!framedPage?.head || framedPage.getElementById('portfolio-hide-scrollbar')) return;
+    if (!framedPage?.head || framedPage.getElementById('portfolio-lock-hero-scroll')) return;
     const style = framedPage.createElement('style');
-    style.id = 'portfolio-hide-scrollbar';
-    style.textContent = 'html, body, * { scrollbar-width: none !important; } ::-webkit-scrollbar { display: none !important; }';
+    style.id = 'portfolio-lock-hero-scroll';
+    style.textContent = 'html, body { overflow: hidden !important; } html, body, * { scrollbar-width: none !important; } ::-webkit-scrollbar { display: none !important; }';
     framedPage.head.append(style);
   };
-  on(heroFrame, 'load', hideHeroScrollbar);
-  hideHeroScrollbar();
+  on(heroFrame, 'load', lockHeroMockupScroll);
+  lockHeroMockupScroll();
   const mobileViewport = 390;
   const fitHeroFrame = () => {
     const scale = heroScreen.clientWidth / mobileViewport;

@@ -112,8 +112,7 @@ body #works .project-title {
   text-shadow: none !important;
 }
 
-body #works .project-marquee-wrap,
-body #works .project-marquee-viewport {
+body #works .project-marquee-wrap {
   padding-block: 0 !important;
 }
 

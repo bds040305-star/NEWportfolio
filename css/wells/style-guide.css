@@ -108,7 +108,7 @@
   cursor: pointer;
 }
 
-.wf-style-swatch-1 { --wf-style-swatch: #2f8f4e; --wf-style-label: #000; }
+.wf-style-swatch-1 { --wf-style-swatch: #2f8f4e; --wf-style-label: #fff; }
 .wf-style-swatch-2 { --wf-style-swatch: #8ad7a5; }
 .wf-style-swatch-3 { --wf-style-swatch: #b7e04a; }
 .wf-style-swatch-4 { --wf-style-swatch: #173126; --wf-style-label: #fff; }

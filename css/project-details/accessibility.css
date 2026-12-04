@@ -54,30 +54,6 @@
   outline-offset: 3px;
 }
 
-.portfolio-motion-toggle {
-  padding: .6rem .85rem;
-  border: 1px solid currentColor;
-  border-radius: .5rem;
-  background: #fff;
-  color: #171717;
-  cursor: pointer;
-  font: 600 .875rem/1.4 "Noto Sans KR", sans-serif;
-}
-
-.portfolio-motion-toggle[aria-pressed="true"] {
-  background: #171717;
-  color: #fff;
-}
-
-#keywords .portfolio-motion-toggle { margin-block-start: .75rem; }
-
-
-[data-motion-paused] #keywords .keyword-row,
-[data-motion-paused] .ha-logo-track {
-  animation-play-state: paused !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-motion-toggle { display: none; }
   #keywords .keyword-row { animation: none !important; }
 }

@@ -96,6 +96,34 @@
   transform: translateX(-50%);
 }
 
+.wf-hero-phone > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wf-hero-phone-screen {
+  position: absolute;
+  inset: 4% 6.5% 0 7.5%;
+  overflow: hidden;
+  border-radius: 14% 14% 0 0 / 8% 8% 0 0;
+  pointer-events: auto;
+}
+
+.wf-hero-phone-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #f5f7f5;
+  transform-origin: top left;
+}
+
+.wf-hero-phone-screen:focus-within {
+  outline: 3px solid #b9d77a;
+  outline-offset: 2px;
+}
+
 .wf-hero-mascot {
   top: 35.47cqw;
   left: 64.22cqw;

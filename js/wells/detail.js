@@ -55,6 +55,22 @@ if(!design&&!reduced&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(Scr
  // The rest of the scroll reveals and the interactive product remain intact.
 },page);}
 for(const id of ['113:9052','113:9143','113:9149','113:9157']){const e=node(id);if(e)e.classList.add('wf-card');}
+const heroScreen = page.querySelector('.wf-hero-phone-screen');
+if (heroScreen) {
+  const heroFrame = heroScreen.querySelector('iframe');
+  const mobileViewport = 390;
+  const fitHeroFrame = () => {
+    const scale = heroScreen.clientWidth / mobileViewport;
+    if (!scale) return;
+    heroFrame.style.width = mobileViewport + 'px';
+    heroFrame.style.height = heroScreen.clientHeight / scale + 'px';
+    heroFrame.style.transform = 'scale(' + scale + ')';
+  };
+  const heroObserver = new ResizeObserver(fitHeroFrame);
+  heroObserver.observe(heroScreen);
+  fitHeroFrame();
+  on(window, 'pagehide', () => heroObserver.disconnect());
+}
 const reflectionTop = page.querySelector('.wf-reflection-top');
 if (reflectionTop) {
   let pendingFrame = 0;

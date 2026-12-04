@@ -118,12 +118,12 @@
     const text = node(id); if (!text) return;
     const el = mockupButton(text); el.dataset.haeAction = 'select-room'; el.dataset.room = roomNames[index % 3];
     el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-pressed', 'false');
-    el.setAttribute('aria-label', roomNames[index % 3] + ' 비교 목록에 담기 — Figma 시안');
+    el.setAttribute('aria-label', el.textContent.trim() + ' · ' + roomNames[index % 3] + ' 객실 비교');
   });
   ['113:13633', '113:13788'].forEach(id => {
     const text = node(id); if (!text) return;
     const el = mockupButton(text); el.dataset.haeAction = 'compare'; el.setAttribute('role', 'button'); el.tabIndex = 0;
-    el.setAttribute('aria-label', '선택 객실 비교 시안 확대');
+    el.setAttribute('aria-label', el.textContent.trim() + ' · 선택 객실 비교 시안 확대');
   });
   const status = document.createElement('span'); status.className = 'hae-sr-only'; status.setAttribute('aria-live', 'polite'); page.append(status);
   ['113:12067', '113:12073', '113:12081'].forEach(id => {

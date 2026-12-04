@@ -1,5 +1,5 @@
 /* Keep the previous hero image and hover behavior; blend only the lower edge. */
-#view-home main{background:#0c0d10!important}
+#view-home [role="main"]{background:#0c0d10!important}
 #view-home .ed-studio-hero{background:#0c0d10!important}
 #view-home .cinema-cover{filter:brightness(.9) saturate(.8);mask-image:none;-webkit-mask-image:none}
 #view-home .cinema-hover-cover{mask-image:none;-webkit-mask-image:none;transition:opacity .35s ease}

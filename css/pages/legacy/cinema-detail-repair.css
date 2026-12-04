@@ -5,7 +5,7 @@
 #view-home .hy-monitor-screen,#view-home .hy-phone-screen{opacity:1!important;filter:none!important}
 #view-home .pf-row{border:0!important;background:transparent!important}
 #view-home .pf-projects{background:transparent!important;position:relative}
-#view-home main{background:radial-gradient(ellipse 55% 450px at 78% 1100px,rgba(87,120,161,.065),transparent 85%),#0c0d10}
+#view-home [role="main"]{background:radial-gradient(ellipse 55% 450px at 78% 1100px,rgba(87,120,161,.065),transparent 85%),#0c0d10}
 #view-home .ed-studio-hero{border:0!important;box-shadow:none!important}
 #view-home .cinema-cover{filter:brightness(.97) saturate(.8);mask-image:linear-gradient(#000 0%,#000 66%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 66%,transparent 100%)}
 #view-home .cinema-hover-cover{mask-image:none;-webkit-mask-image:none}

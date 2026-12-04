@@ -5,13 +5,25 @@
   const confirmDialog=document.getElementById('projectDetailConfirm');
   const confirmTitle=document.getElementById('projectDetailConfirmTitle');
   const confirmAccept=document.getElementById('projectDetailConfirmAccept');
+  const confirmCancel=confirmDialog.querySelector('.project-detail-confirm__cancel');
+  const pageRegions=document.querySelectorAll('body > header, #portfolio-main, #contact');
   const cards=[...document.querySelectorAll('.v-project-card')];
   const keys=['haevichi','lh','apple', 'wells'];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
   const APPLE_CASE_STANDALONE = "apple-detail.html?v=project-intro";
   const WELLS_CASE_STANDALONE = "wells-detail.html?v=20261204-hero-scroll-lock";
+  let opener;
+  function setBackgroundInert(inert) {
+    pageRegions.forEach(region => { region.inert = inert; });
+  }
+  function restoreProjectFocus() {
+    setBackgroundInert(false);
+    opener?.focus({preventScroll:true});
+    opener=null;
+  }
   async function openCase(key){
+    overlay.inert=false;
     if(key==='haevichi'){
       overlay.classList.remove('is-loaded');
       overlay.style.display='block';
@@ -88,32 +100,44 @@
   });
   let pendingCaseKey=null;
   const caseTitles={haevichi:'해비치 호텔앤리조트 제주',lh:'LH 청약플러스',apple:'Apple TV',wells:'Wells Mini Farm'};
-  function showConfirm(key){
+  function showConfirm(key, card){
+    opener=cards.find(item=>item.dataset.case===key && item.tabIndex>=0) || card;
     pendingCaseKey=key;
     if(confirmTitle) confirmTitle.textContent=caseTitles[key]||'선택한 프로젝트';
+    setBackgroundInert(true);
+    confirmDialog.inert=false;
     confirmDialog.classList.add('is-open');
     confirmDialog.setAttribute('aria-hidden','false');
     document.body.classList.add('project-confirm-open');
     if(confirmAccept) confirmAccept.focus({preventScroll:true});
   }
-  function hideConfirm(){
+  function hideConfirm(restoreFocus=true){
     confirmDialog.classList.remove('is-open');
+    confirmDialog.inert=true;
     confirmDialog.setAttribute('aria-hidden','true');
     document.body.classList.remove('project-confirm-open');
     pendingCaseKey=null;
+    if(restoreFocus) restoreProjectFocus();
   }
-  confirmDialog.querySelectorAll('[data-confirm-cancel]').forEach(btn=>btn.addEventListener('click',hideConfirm));
+  confirmDialog.querySelectorAll('[data-confirm-cancel]').forEach(btn=>btn.addEventListener('click',()=>hideConfirm()));
   confirmAccept.addEventListener('click',function(){
     const key=pendingCaseKey;
-    hideConfirm();
-    if(key) openCase(key);
+    hideConfirm(!key);
+    if(!key) return;
+    openCase(key);
+    closeBtn.focus({preventScroll:true});
   });
 
   function closeCase(){
     overlay.classList.remove('is-open','is-loaded');
+    overlay.inert=true;
     overlay.setAttribute('aria-hidden','true');
     document.body.classList.remove('case-overlay-open');
-    setTimeout(()=>{overlay.style.display='none';frame.removeAttribute('srcdoc');frame.src='about:blank'},300);
+    restoreProjectFocus();
+    setTimeout(()=>{
+      if(!overlay.inert) return;
+      overlay.style.display='none';frame.removeAttribute('srcdoc');frame.src='about:blank';
+    },300);
   }
 
   // Project cards: use one click path only. The old pointerup handler opened
@@ -165,11 +189,24 @@
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
-    showConfirm(key);
+    showConfirm(key, card);
   }, true);
 
 
   closeBtn.addEventListener('click',closeCase);
+  frame.addEventListener('load',()=>{
+    if(overlay.inert || !frame.contentDocument) return;
+    frame.contentWindow.addEventListener('keydown',event=>{
+      if(event.key==='Escape' && !event.defaultPrevented && !event.target.closest?.('dialog,[role="dialog"]')){
+        closeCase();
+      }
+    });
+  });
+  confirmDialog.addEventListener('keydown',e=>{
+    if(e.key!=='Tab') return;
+    e.preventDefault();
+    (document.activeElement===confirmAccept ? confirmCancel : confirmAccept).focus();
+  });
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&confirmDialog.classList.contains('is-open')) hideConfirm();
     else if(e.key==='Escape'&&overlay.classList.contains('is-open')) closeCase();

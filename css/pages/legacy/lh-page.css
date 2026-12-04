@@ -515,3 +515,8 @@
   .pf-js #view-lh .lh-reveal{ opacity:1; transform:none; transition:none; }
   #view-lh .lh-in{ animation:none; }
 }
+
+#view-lh .lh-strip-item { position: relative; }
+#view-lh .lh-strip-cap { color: inherit; text-decoration: none; }
+#view-lh .lh-strip-cap::after { content: ""; position: absolute; inset: 0; }
+#view-lh .lh-strip-item:focus-within .lh-strip-view { outline: 2px solid var(--lh-b); outline-offset: 3px; }

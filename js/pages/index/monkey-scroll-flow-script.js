@@ -10,7 +10,6 @@
   const toolFlow = document.getElementById('toolFlow');
   const works = document.getElementById('works');
   const projectTitle = document.querySelector('.project-title');
-  const ghostMonkey = document.getElementById('sharedFlowMonkey');
 
   if(
     !heroZone || !character || !wave || !side || !bridge || !toolFlow ||
@@ -19,7 +18,6 @@
   ) return;
 
   gsap.registerPlugin(ScrollTrigger);
-  if(ghostMonkey) ghostMonkey.style.display = 'none';
 
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   const lerp = (a,b,t) => a + (b-a)*t;

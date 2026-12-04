@@ -9,6 +9,38 @@
   function $$(s, r){ return [].slice.call((r || root).querySelectorAll(s)); }
   function clamp(v,a,b){ return Math.min(b, Math.max(a,v)); }
 
+  function connectTabs(tabs, panels, onChange){
+    tabs.forEach(function(tab, index){
+      tab.addEventListener('click', function(){
+        tabs.forEach(function(candidate){
+          var selected = candidate === tab;
+          candidate.classList.toggle('is-active', selected);
+          candidate.setAttribute('aria-selected', selected);
+          candidate.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach(function(panel, panelIndex){
+          var selected = panelIndex === index;
+          panel.classList.toggle('is-on', selected);
+          panel.hidden = !selected;
+        });
+        if(onChange) onChange(index);
+      });
+      tab.addEventListener('keydown', function(event){
+        var next;
+        switch(event.key){
+          case 'ArrowRight': next = (index + 1) % tabs.length; break;
+          case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+          case 'Home': next = 0; break;
+          case 'End': next = tabs.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        tabs[next].focus();
+        tabs[next].click();
+      });
+    });
+  }
+
   /* ---------- 스크롤 등장 ---------- */
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
@@ -108,16 +140,11 @@
     document.addEventListener('pointerdown', function(e){ if(!flowDev.contains(e.target)) flowScreen.classList.remove('is-live'); });
   }
 
-  flowTabs.forEach(function(t){
-    t.addEventListener('click', function(){
-      var n = +t.getAttribute('data-flow');
-      flowTabs.forEach(function(x){ var on = x === t; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on); });
-      flowTargets.forEach(function(el){ el.classList.toggle('is-on', +el.getAttribute('data-flow-img') === n); });
-      $('#lhFlowText').textContent = flowText[n];
-      var pane = paneOf(n);
-      if(pane && flowOpen) flowOpen.href = FLOW_BASE + pane.getAttribute('data-page');
-      loadPane(n);
-    });
+  connectTabs(flowTabs, flowTargets, function(n){
+    $('#lhFlowText').textContent = flowText[n];
+    var pane = paneOf(n);
+    if(pane && flowOpen) flowOpen.href = FLOW_BASE + pane.getAttribute('data-page');
+    loadPane(n);
   });
 
   /* ---------- 09 퍼블리싱: 실제 화면 가로 스트립 ---------- */
@@ -187,13 +214,7 @@
   /* ---------- 디자인 제안 탭 ---------- */
   var propTabs = $$('[data-prop]');
   var propPanels = $$('[data-prop-panel]');
-  propTabs.forEach(function(t){
-    t.addEventListener('click', function(){
-      var n = t.getAttribute('data-prop');
-      propTabs.forEach(function(x){ var on = x === t; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on); });
-      propPanels.forEach(function(p){ p.classList.toggle('is-on', p.getAttribute('data-prop-panel') === n); });
-    });
-  });
+  connectTabs(propTabs, propPanels);
 
   /* ============================================================
      가족 서명 프로토타입

@@ -1,0 +1,83 @@
+.portfolio-sr-only,
+.portfolio-skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.portfolio-skip-link:focus {
+  position: fixed;
+  inset: .75rem auto auto .75rem;
+  z-index: 2147483647;
+  padding: .65rem 1rem;
+  border: 2px solid currentColor;
+  background: #fff;
+  color: #171717;
+}
+
+/* Darken text from the case-study artwork while preserving its swatches. */
+#hae-page :is([class~="text-[#6e7c86]"], [class~="text-[#75828b]"],
+  [class~="text-[#999]"], [class*="text-[color:var(--newhaevichi"][class*=",#808080)"],
+  [class*="text-[color:var(--newhaevichi"][class*=",#b3b3b3)"],
+  [data-node-id="113:11541"], [data-node-id="113:12059"]) {
+  color: #5c6870;
+}
+
+#hae-page [data-node-id="113:11960"] { color: #242424; }
+
+#view-lh :is([class~="text-[#90c320]"], [class~="text-[#659e00]"],
+  [class*="text-[color:var(--lh-color-accent"]) {
+  color: #456800;
+}
+
+#view-lh :is([class~="text-[#a0a0a0]"], [class~="text-[#797979]"],
+  [data-node-id="124:16918"], .lh-strip-cap em) {
+  color: #545e68;
+}
+
+#view-lh :is([data-node-id="124:16589"], [data-node-id="124:16593"], [data-node-id="124:16828"]) {
+  color: #505862 !important;
+}
+
+#view-lh :is([data-node-id="743:8592"], [data-node-id="743:8601"]) {
+  background-color: #14689f;
+}
+
+
+:is(.portfolio-skip-link, #portfolio-main button, #portfolio-main a):focus-visible {
+  outline: 3px solid #174d87;
+  outline-offset: 3px;
+}
+
+.portfolio-motion-toggle {
+  padding: .6rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  background: #fff;
+  color: #171717;
+  cursor: pointer;
+  font: 600 .875rem/1.4 "Noto Sans KR", sans-serif;
+}
+
+.portfolio-motion-toggle[aria-pressed="true"] {
+  background: #171717;
+  color: #fff;
+}
+
+#keywords .portfolio-motion-toggle { margin-block-start: .75rem; }
+
+
+[data-motion-paused] #keywords .keyword-row,
+[data-motion-paused] .ha-logo-track {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-motion-toggle { display: none; }
+  #keywords .keyword-row { animation: none !important; }
+}

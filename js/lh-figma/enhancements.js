@@ -259,7 +259,9 @@
     const showDemo=() => { signature.refresh(); };
     const control=(id,label,action) => {
       const el=node(id); if(!el) return;
-      el.setAttribute('role','button'); el.setAttribute('aria-label',label); el.tabIndex=0;
+      el.setAttribute('role','button');
+      if (label) el.setAttribute('aria-label',label);
+      el.tabIndex=0;
       el.classList.add('lh-sign-control');
       el.addEventListener('click',action);
       el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action();}});
@@ -267,15 +269,15 @@
     let channel='카카오톡';
     control('124:16826','카카오톡 선택',()=>{channel='카카오톡';setText('I124:16833;538:7106','카카오톡으로 보내기');});
     control('124:16828','문자 선택',()=>{channel='문자';setText('I124:16833;538:7106','문자로 보내기');});
-    control('124:16833','신청자 서명 요청 보내기',()=>signature.request(channel));
+    control('124:16833',null,()=>signature.request(channel));
     control('124:16834','신청자 서명 요청 링크 복사하기',async()=>{
       const url=new URL(location.href);url.hash='family-signature-demo';
       signature.request(channel);
       try { await navigator.clipboard.writeText(url.href); }
       catch { const input=document.createElement('textarea');input.value=url.href;document.body.appendChild(input);input.select();document.execCommand('copy');input.remove(); }
     });
-    control('124:16807','신청자 서명 진행 현황',()=>{if(signature.state().sent) showDemo();else {node('124:16816').style.visibility='visible';node('124:16817').style.visibility='visible';}});
-    control('124:16893','가족 서명 요청 확인 및 서명하기',()=>{
+    control('124:16807',null,()=>{if(signature.state().sent) showDemo();else {node('124:16816').style.visibility='visible';node('124:16817').style.visibility='visible';}});
+    control('124:16893',null,()=>{
       if(!signature.state().sent) return;
       signature.open(); showDemo();
     });

@@ -60,8 +60,11 @@
 <link rel="stylesheet" id="book-experience-style" href="css/pages/index/book-experience-style.css">
 <link rel="stylesheet" id="book-experience-album-style" href="css/pages/index/book-experience-album-style.css">
 <link rel="stylesheet" href="css/pages/index/element-styles.css" media="not all" data-element-styles>
+<link rel="stylesheet" href="css/project-details/accessibility.css">
+<script src="js/project-details/motion-preference.js" defer></script>
 </head>
 <body>
+<a class="portfolio-skip-link" href="#intro">본문 바로가기</a>
 <header id="ds-fixed-nav" aria-label="포트폴리오 메뉴">
  <div class="ds-bar">
   <a href="#intro" data-ds-dest="intro" class="ds-logo" aria-label="포트폴리오 맨 위로 이동"><img class="ds-robot-logo" src="assets/images/hero-about/b4a2f.png" width="101" height="77" alt="다솜 원숭이 로고"></a>
@@ -78,7 +81,8 @@
  </div>
 </header>
 
-  <main class="intro" id="intro">
+  <main id="portfolio-main">
+  <div class="intro" id="intro" tabindex="-1">
     <section class="studio ha-restored" aria-label="다솜의 작업실">
       <div class="sun-glow"></div>
 <div data-node-id="310:5723" data-name="Section" data-element-style="1" class="ha-hero-plane" aria-hidden="true"><img alt="" src="assets/images/hero-about/2c44a.png" data-element-style="2" decoding="async" draggable="false"><div data-node-id="310:5724" data-name="빈티지 오렌지 다솜 로고 1" data-element-style="3"><img alt="" src="assets/images/hero-about/fae7e.png" data-element-style="2" decoding="async" draggable="false"></div><div data-node-id="310:5725" data-element-style="4"><div data-element-style="5"><div data-name="투명 배경 메이크업 콜라주-7 1" data-element-style="6"><img alt="" src="assets/images/hero-about/2d740.png" data-element-style="2" decoding="async" draggable="false"></div></div></div><div data-node-id="310:5726" data-name="빈티지 UX_UI 디자인 도구 콜라주 1" data-element-style="7"><img alt="" src="assets/images/hero-about/a7981.png" data-element-style="2" decoding="async" draggable="false"></div><div data-node-id="310:5727" data-element-style="8"><div data-element-style="9"><div data-name="빈티지 주방 콜라주 스티커-1 1" data-element-style="10"><img alt="" src="assets/images/hero-about/6ad21.png" data-element-style="2" decoding="async" draggable="false"></div></div></div><div data-node-id="310:5728" data-element-style="11"><div data-element-style="12"><div data-name="특수분장 FX 프로스테틱 콜라주-10 1" data-element-style="13"><img alt="" src="assets/images/hero-about/e3fe6.png" data-element-style="2" decoding="async" draggable="false"></div></div></div></div>
@@ -111,7 +115,7 @@
 
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-mini-label">SCROLL DOWN</div>
-      <div class="character-zone" aria-label="다솜의 캐릭터">
+      <div class="character-zone" role="group" aria-label="다솜의 캐릭터">
         <div class="character" id="character">
           <img loading="lazy" decoding="async" class="character-img back active" src="assets/images/portfolio-media/273f58b0d6bc7334837e0120.webp" alt="원숭이 로봇 뒷모습">
           <img loading="lazy" decoding="async" class="character-img side" src="assets/images/portfolio-media/b6774a2da71be2daefb78616.webp" alt="원숭이 로봇 옆모습">
@@ -151,8 +155,8 @@
           <div class="tool-sticker sticker-gsap" aria-hidden="true"><div class="sticker-float"><img loading="lazy" decoding="async" src="assets/images/portfolio-media/83f2f50c77cb3d9618dd6eeb.webp" alt="GSAP"></div></div>
           <div class="tool-sticker sticker-tmdb" aria-hidden="true"><div class="sticker-float"><img loading="lazy" decoding="async" src="assets/images/portfolio-media/6ac06e7a6fdb2c0428a7811d.webp" alt="TMDB"></div></div>
 
-          <div class="shutter-handle-ui" aria-label="셔터 손잡이. 잡아 당겨 위로 올리세요.">
-            <div class="handle-body css-handle-body" role="button" tabindex="0" aria-label="셔터 손잡이를 잡아 끌어 올리기">
+          <div class="shutter-handle-ui">
+            <div class="handle-body css-handle-body" role="button" tabindex="0" aria-label="Click me · 셔터 열기">
               <div class="css-pull-cue" aria-hidden="true">
                 <span class="cue-dot"></span>
                 <span class="cue-chevron cue-chevron-a"></span>
@@ -193,14 +197,13 @@
         <p class="intro-role">UI/UX DESIGNER × FRONTEND</p>
       </div>
     </section>
-  </main>
+  </div>
 
 
   <!-- V10: legacy hero project scene removed; only the vertical project section remains -->
 
 
   <!-- V19: one centered monkey moves seamlessly from orange into the white toolkit section -->
-  <img loading="lazy" decoding="async" class="shared-flow-monkey" id="sharedFlowMonkey" alt="다솜 로봇 원숭이 캐릭터">
 
   <section class="portfolio-contents" id="contents" aria-labelledby="contents-title">
     <h2 class="portfolio-display" id="contents-title" tabindex="-1">CONTENTS</h2>
@@ -235,7 +238,7 @@
         </div>
         <div class="book-about-page book-about-right">
           <div class="book-about-history">
-            <section>
+            <section aria-label="EDUCATION">
               <h3>EDUCATION</h3>
               <ul>
                 <li>김해여자고등학교 졸업 (2023)</li>
@@ -243,7 +246,7 @@
                 <li><a href="https://gn.ezenac.co.kr/">이젠아카데미 DX교육센터</a> (2026.06.30~12.15)</li>
               </ul>
             </section>
-            <section>
+            <section aria-label="CERTIFICATES">
               <h3>CERTIFICATES</h3>
               <ul>
                 <li>퍼스널컬러교육지도사 (2024.05)</li>
@@ -253,7 +256,7 @@
                 <li>미용사(메이크업) (2023.12)</li>
               </ul>
             </section>
-            <section>
+            <section aria-label="AWARDS · ACTIVITIES">
               <h3>AWARDS · ACTIVITIES</h3>
               <ul>
                 <li>국제바디아트콘테스트 월드 그랑프리 특수분장 (2024.07)</li>
@@ -261,7 +264,7 @@
               </ul>
             </section>
           </div>
-          <section class="book-about-tools">
+          <section class="book-about-tools" aria-label="Tools">
             <h3>Tools</h3>
             <div><h4>DESIGN</h4><ul><li data-element-style="14">Figma (상)</li><li data-element-style="15">Photoshop (중)</li><li data-element-style="16">Illustrator (중)</li></ul></div>
             <div><h4>FRONT-END</h4><ul><li data-element-style="17">VS Code (중)</li><li data-element-style="18">HTML (상)</li><li data-element-style="19">CSS (상)</li><li data-element-style="20">JavaScript (중)</li><li data-element-style="21">GSAP (상)</li><li data-element-style="22">three.js (중)</li></ul></div>
@@ -273,7 +276,7 @@
         <div class="book-about-page book-about-left">
           <div class="book-experience-copy">
             <h3>EXPERIENCE</h3>
-            <section class="experience-album-entry">
+            <section class="experience-album-entry" aria-label="특수분장을 배우던 때">
               <div class="experience-album-photos">
                   <img src="assets/images/portfolio-layout/experience/competition-1.webp" alt="대회 현장에서 특수분장 작업" loading="lazy" decoding="async">
                   <img src="assets/images/portfolio-layout/experience/competition-2.webp" alt="분장 디테일을 다듬는 모습" loading="lazy" decoding="async">
@@ -287,7 +290,7 @@
                 <p><a href="https://www.mbcbeauty.co.kr/">MBC아카데미 뷰티학원 강남점</a>에서 특수분장을 배웠어요. 2024년엔 대회에서 1위를 했고, 같은 해에 과정을 마쳤어요.</p>
               </div>
             </section>
-            <section class="experience-album-entry">
+            <section class="experience-album-entry" aria-label="손님 앞에서 요리하던 3년">
               <div class="experience-album-photos experience-album-single">
                   <img src="assets/images/portfolio-layout/experience/kitchen.webp" alt="주방에서 고기를 손질하는 모습" loading="lazy" decoding="async">
               </div>
@@ -302,7 +305,7 @@
         <div class="book-about-page book-about-right">
           <div class="book-experience-copy">
             <h3>WHY UX/UI</h3>
-            <section class="experience-album-entry">
+            <section class="experience-album-entry" aria-label="아이들 패션 화보 촬영">
               <div class="experience-album-photos">
                   <img src="assets/images/portfolio-layout/experience/salon.webp" alt="메이크업 숍 근무 현장" loading="lazy" decoding="async">
                   <img src="assets/images/portfolio-layout/experience/studio.webp" alt="촬영 준비 현장" loading="lazy" decoding="async">
@@ -317,7 +320,7 @@
                 <p>메이크업 숍에서 일하던 때, 아이들 패션 화보 촬영에 참여했어요. 현장에서 헤어와 메이크업을 맡았어요.</p>
               </div>
             </section>
-            <section class="experience-album-entry">
+            <section class="experience-album-entry" aria-label="청약 앱을 쓰다가 시작한 UX/UI">
               <div class="experience-album-photos experience-album-single">
                   <img src="assets/images/portfolio-layout/project-lh.png" alt="청약플러스 UX/UI 프로젝트" loading="lazy" decoding="async">
               </div>
@@ -348,17 +351,18 @@
   </section>
 
 
-    <section class="v-section v-keywords" id="keywords">
-      <h2 class="portfolio-display"><span>WHAT I DO</span></h2>
+    <section class="v-section v-keywords" id="keywords" aria-labelledby="keywords-title">
+      <h2 class="portfolio-display" id="keywords-title"><span>WHAT I DO</span></h2>
       <p class="portfolio-skills-caption">디자인과 개발 사이를 오가며, 실제로 움직이는 화면을 만듭니다.</p>
+      <button class="portfolio-motion-toggle" type="button" data-motion-toggle aria-pressed="false">자동 움직임 멈춤</button>
       <div class="keyword-cloud v-reveal">
         <div class="keyword-row">
           <span class="keyword-chip hot">UI/UX</span><span class="keyword-chip">Figma</span><span class="keyword-chip new">React</span><span class="keyword-chip">GSAP</span><span class="keyword-chip">Three.js</span><span class="keyword-chip">Accessibility</span><span class="keyword-chip">Design System</span><span class="keyword-chip">Responsive Web</span><span class="keyword-chip">Prototype</span><span class="keyword-chip">Visual Design</span><span class="keyword-chip hot">Motion Design</span><span class="keyword-chip new">WebGL</span><span class="keyword-chip">Interaction Design</span><span class="keyword-chip">Micro-interactions</span><span class="keyword-chip">User Research</span><span class="keyword-chip">Wireframing</span><span class="keyword-chip">Design Tokens</span><span class="keyword-chip">Framer Motion</span>
-          <span class="keyword-chip hot">UI/UX</span><span class="keyword-chip">Figma</span><span class="keyword-chip new">React</span><span class="keyword-chip">GSAP</span><span class="keyword-chip">Three.js</span><span class="keyword-chip">Accessibility</span><span class="keyword-chip">Design System</span><span class="keyword-chip">Responsive Web</span><span class="keyword-chip">Prototype</span><span class="keyword-chip">Visual Design</span><span class="keyword-chip hot">Motion Design</span><span class="keyword-chip new">WebGL</span><span class="keyword-chip">Interaction Design</span><span class="keyword-chip">Micro-interactions</span><span class="keyword-chip">User Research</span><span class="keyword-chip">Wireframing</span><span class="keyword-chip">Design Tokens</span><span class="keyword-chip">Framer Motion</span>
+          <span aria-hidden="true" class="keyword-chip hot">UI/UX</span><span aria-hidden="true" class="keyword-chip">Figma</span><span aria-hidden="true" class="keyword-chip new">React</span><span aria-hidden="true" class="keyword-chip">GSAP</span><span aria-hidden="true" class="keyword-chip">Three.js</span><span aria-hidden="true" class="keyword-chip">Accessibility</span><span aria-hidden="true" class="keyword-chip">Design System</span><span aria-hidden="true" class="keyword-chip">Responsive Web</span><span aria-hidden="true" class="keyword-chip">Prototype</span><span aria-hidden="true" class="keyword-chip">Visual Design</span><span aria-hidden="true" class="keyword-chip hot">Motion Design</span><span aria-hidden="true" class="keyword-chip new">WebGL</span><span aria-hidden="true" class="keyword-chip">Interaction Design</span><span aria-hidden="true" class="keyword-chip">Micro-interactions</span><span aria-hidden="true" class="keyword-chip">User Research</span><span aria-hidden="true" class="keyword-chip">Wireframing</span><span aria-hidden="true" class="keyword-chip">Design Tokens</span><span aria-hidden="true" class="keyword-chip">Framer Motion</span>
         </div>
         <div class="keyword-row reverse">
           <span class="keyword-chip">HTML/CSS</span><span class="keyword-chip">JavaScript</span><span class="keyword-chip new">Zustand</span><span class="keyword-chip">TMDB API</span><span class="keyword-chip">ScrollTrigger</span><span class="keyword-chip hot">Interaction</span><span class="keyword-chip">GitHub</span><span class="keyword-chip">User Flow</span><span class="keyword-chip">Information Architecture</span><span class="keyword-chip">Frontend</span><span class="keyword-chip hot">Creative Coding</span><span class="keyword-chip">Animation</span><span class="keyword-chip">Component Design</span><span class="keyword-chip">API Integration</span><span class="keyword-chip">Performance</span><span class="keyword-chip">Mobile UX</span><span class="keyword-chip">Storytelling</span><span class="keyword-chip">Prototyping</span>
-          <span class="keyword-chip">HTML/CSS</span><span class="keyword-chip">JavaScript</span><span class="keyword-chip new">Zustand</span><span class="keyword-chip">TMDB API</span><span class="keyword-chip">ScrollTrigger</span><span class="keyword-chip hot">Interaction</span><span class="keyword-chip">GitHub</span><span class="keyword-chip">User Flow</span><span class="keyword-chip">Information Architecture</span><span class="keyword-chip">Frontend</span><span class="keyword-chip hot">Creative Coding</span><span class="keyword-chip">Animation</span><span class="keyword-chip">Component Design</span><span class="keyword-chip">API Integration</span><span class="keyword-chip">Performance</span><span class="keyword-chip">Mobile UX</span><span class="keyword-chip">Storytelling</span><span class="keyword-chip">Prototyping</span>
+          <span aria-hidden="true" class="keyword-chip">HTML/CSS</span><span aria-hidden="true" class="keyword-chip">JavaScript</span><span aria-hidden="true" class="keyword-chip new">Zustand</span><span aria-hidden="true" class="keyword-chip">TMDB API</span><span aria-hidden="true" class="keyword-chip">ScrollTrigger</span><span aria-hidden="true" class="keyword-chip hot">Interaction</span><span aria-hidden="true" class="keyword-chip">GitHub</span><span aria-hidden="true" class="keyword-chip">User Flow</span><span aria-hidden="true" class="keyword-chip">Information Architecture</span><span aria-hidden="true" class="keyword-chip">Frontend</span><span aria-hidden="true" class="keyword-chip hot">Creative Coding</span><span aria-hidden="true" class="keyword-chip">Animation</span><span aria-hidden="true" class="keyword-chip">Component Design</span><span aria-hidden="true" class="keyword-chip">API Integration</span><span aria-hidden="true" class="keyword-chip">Performance</span><span aria-hidden="true" class="keyword-chip">Mobile UX</span><span aria-hidden="true" class="keyword-chip">Storytelling</span><span aria-hidden="true" class="keyword-chip">Prototyping</span>
         </div>
       </div>
       <div class="skills-monkey-rest" aria-hidden="true"></div>
@@ -376,32 +380,32 @@
 
   <div class="vertical-main" id="verticalMain">
 
-    <section class="v-section v-order" id="works">
+    <section class="v-section v-order" id="works" aria-labelledby="works-title">
       <div class="project-marquee-head v-reveal">
-        <h2 class="project-title"><span>PROJECTS</span></h2>
+        <h2 class="project-title" id="works-title"><span>PROJECTS</span></h2>
       </div>
       <div class="project-marquee-wrap v-reveal">
-        <div class="project-marquee-viewport" id="projectMarqueeViewport" aria-label="프로젝트 가로 스크롤 영역">
+        <div class="project-marquee-viewport" id="projectMarqueeViewport" role="region" aria-label="프로젝트 가로 스크롤 영역">
           <div class="project-marquee-track" id="projectMarqueeTrack">
-            <article class="v-project-card project-tile apple" data-project="Apple TV" data-case="apple" data-url="#apple" tabindex="0" role="button" aria-label="Apple TV 프로젝트 열기">
+            <button type="button" class="v-project-card project-tile apple" data-project="Apple TV" data-case="apple" data-url="#apple" aria-label="Apple TV 프로젝트 열기">
               <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-media/d29a160b3d56c948110a3f6b.webp" alt="Apple TV 프로젝트 대표 이미지">
               <video class="project-card-demo" data-src="assets/video/project-demos/apple.mp4" preload="none" muted playsinline aria-hidden="true"></video>
-</article>
+</button>
 
-            <article class="v-project-card project-tile haevichi" data-project="HAEVICHI Hotel &amp; Resort JEJU" data-case="haevichi" data-url="#haevichi" tabindex="0" role="button" aria-label="해비치 호텔 앤 리조트 제주 프로젝트 열기">
+            <button type="button" class="v-project-card project-tile haevichi" data-project="HAEVICHI Hotel &amp; Resort JEJU" data-case="haevichi" data-url="#haevichi" aria-label="해비치 호텔 앤 리조트 제주 프로젝트 열기">
               <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-media/250179164bbbd7830801171b.webp" alt="해비치 호텔 앤 리조트 제주 프로젝트 대표 이미지">
               <video class="project-card-demo" data-src="assets/video/project-demos/haevichi.mp4" preload="none" muted playsinline aria-hidden="true"></video>
-</article>
+</button>
 
-            <article class="v-project-card project-tile lh" data-project="LH청약 플러스" data-case="lh" data-url="#lh" tabindex="0" role="button" aria-label="LH 청약 플러스 프로젝트 열기">
+            <button type="button" class="v-project-card project-tile lh" data-project="LH청약 플러스" data-case="lh" data-url="#lh" aria-label="LH 청약 플러스 프로젝트 열기">
               <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-layout/project-lh.png" alt="LH 청약 플러스 프로젝트 대표 이미지">
               <video class="project-card-demo" data-src="assets/video/project-demos/lh.mp4" preload="none" muted playsinline aria-hidden="true"></video>
-</article>
+</button>
 
-            <article class="v-project-card project-tile wells" data-project="교원 웰스 미니팜" data-case="wells" data-url="#" tabindex="0" role="button" aria-label="교원 웰스 미니팜 프로젝트 열기">
+            <button type="button" class="v-project-card project-tile wells" data-project="교원 웰스 미니팜" data-case="wells" data-url="#" aria-label="교원 웰스 미니팜 프로젝트 열기">
               <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-layout/project-wells.png" alt="교원 웰스 미니팜 프로젝트 대표 이미지">
               <video class="project-card-demo" data-src="assets/video/project-demos/wells.mp4" preload="none" muted playsinline aria-hidden="true"></video>
-</article>
+</button>
           </div>
         </div>
       </div>
@@ -424,25 +428,27 @@
       </ul>
     </section>
 
+  </div>
+  </main>
+
     <footer id="contact" aria-label="연락처 및 외부 링크">
     <section class="ha-logo-bar" id="dasomLogoBar" aria-label="DASOM 로고 바"><div class="ha-logo-track"><div class="ha-logo-group"><div class="ha-logo-pair"><img src="assets/images/hero-about/b4a2f.png" width="129" height="129" alt="" decoding="async"><span>DASOM</span></div><div class="ha-logo-pair"><img src="assets/images/hero-about/b4a2f.png" width="129" height="129" alt="" decoding="async"><span>DASOM</span></div><div class="ha-logo-pair"><img src="assets/images/hero-about/b4a2f.png" width="129" height="129" alt="" decoding="async"><span>DASOM</span></div><div class="ha-logo-pair"><img src="assets/images/hero-about/b4a2f.png" width="129" height="129" alt="" decoding="async"><span>DASOM</span></div><div class="ha-logo-pair"><img src="assets/images/hero-about/b4a2f.png" width="129" height="129" alt="" decoding="async"><span>DASOM</span></div><div class="ha-logo-pair"><img src="assets/images/hero-about/b4a2f.png" width="129" height="129" alt="" decoding="async"><span>DASOM</span></div></div></div></section>
       <div class="pc-footer">
   <a class="pc-logo" href="#intro" data-pc-top aria-label="포트폴리오 맨 위로"><img src="assets/images/header-robot-logo.svg" width="101" height="77" alt="다솜 원숭이 로고"></a>
   <div class="pc-footer-actions">
-    <a href="assets/images/resume.png" target="_blank" rel="noopener noreferrer" data-pc-action="Resume" aria-label="이력서 새 탭에서 보기">Resume <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24 25 7M8 7h17v17"/></svg></a>
+    <a href="assets/images/resume.png" target="_blank" rel="noopener noreferrer" data-pc-action="Resume" aria-label="Resume · 이력서 새 탭에서 보기">Resume <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24 25 7M8 7h17v17"/></svg></a>
     <a href="mailto:bds040305@gmail.com" data-pc-action="Email">Email <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 6h28v20H2Z M2 6l14 12L30 6"/></svg></a>
     <a href="https://github.com/bds040305-star" target="_blank" rel="noopener noreferrer" data-pc-action="GitHub">GitHub <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24 25 7M8 7h17v17"/></svg></a>
-    <a href="#contact" data-pc-action="Figma" data-unavailable aria-label="Figma, 연결 준비 중">Figma <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24 25 7M8 7h17v17"/></svg><small>준비 중</small></a>
+    <a href="#contact" data-pc-action="Figma" data-unavailable aria-label="Figma 준비 중">Figma <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24 25 7M8 7h17v17"/></svg><small>준비 중</small></a>
   </div>
   <p class="pc-copyright">© 2026 DASOM. ALL RIGHTS RESERVED.</p>
       </div>
     </footer>
-  </div>
 
   <div class="soi-project-modal" aria-hidden="true">
     <div class="soi-modal-card">
       <div class="soi-modal-top"><span>Selected project</span><span>↗</span></div>
-      <h4 class="soi-modal-title">HAEVICHI JEJU</h4>
+      <h3 class="soi-modal-title">HAEVICHI JEJU</h3>
       <div class="soi-modal-actions"><button type="button" class="soi-modal-close">STAY HERE</button><a class="soi-modal-open" href="#">VIEW CASE STUDY ↗</a></div>
     </div>
   </div>
@@ -453,15 +459,15 @@
   <script src="js/pages/index/script-02.js"></script>
 
 <!-- V11: all case studies embedded in this ONE HTML file -->
-<div id="caseStudyOverlay" aria-hidden="true">
+<div id="caseStudyOverlay" inert role="dialog" aria-modal="true" aria-label="프로젝트 상세 페이지" aria-hidden="true">
   <button id="caseStudyClose" type="button" aria-label="프로젝트 목록으로 돌아가기">← PROJECTS</button>
   <div id="caseStudyLoading"><span></span><p>PROJECT LOADING</p></div>
-  <iframe id="caseStudyFrame" title="프로젝트 상세 페이지" scrolling="yes"></iframe>
+  <iframe id="caseStudyFrame" title="프로젝트 상세 페이지"></iframe>
 </div>
 <link rel="stylesheet" id="case-study-overlay-style" href="css/pages/index/case-study-overlay-style.css">
-<div id="projectDetailConfirm" class="project-detail-confirm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projectDetailConfirmTitle">
-  <button class="project-detail-confirm__backdrop" type="button" data-confirm-cancel aria-label="팝업 닫기"></button>
-  <section class="project-detail-confirm__panel">
+<div id="projectDetailConfirm" inert class="project-detail-confirm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projectDetailConfirmTitle">
+  <button class="project-detail-confirm__backdrop" type="button" data-confirm-cancel tabindex="-1" aria-label="팝업 닫기"></button>
+  <div class="project-detail-confirm__panel">
     <p class="project-detail-confirm__eyebrow">PROJECT DETAILS</p>
     <h2 id="projectDetailConfirmTitle">상세페이지를 볼까요?</h2>
     <p class="project-detail-confirm__description">선택한 프로젝트의 작업 과정과 상세 내용을 확인할 수 있어요.</p>
@@ -469,13 +475,13 @@
       <button type="button" class="project-detail-confirm__cancel" data-confirm-cancel>아니요, 돌아가기</button>
       <button type="button" class="project-detail-confirm__accept" id="projectDetailConfirmAccept">네, 상세페이지 보기 <span aria-hidden="true">↗</span></button>
     </div>
-  </section>
+  </div>
 </div>
 <link rel="stylesheet" id="project-detail-confirm-style" href="css/pages/index/project-detail-confirm-style.css">
-<script src="js/pages/index/project-detail-overlay.js?v=20261204-hero-scroll-lock"></script>
+<script src="js/pages/index/project-detail-overlay.js?v=20261204-keyboard"></script>
 
 
-<script id="project-marquee-behaviour" src="js/pages/index/project-marquee-behaviour.js?v=card-demo"></script>
+<script id="project-marquee-behaviour" src="js/pages/index/project-marquee-behaviour.js?v=20261204-keyboard"></script>
 
 
 
@@ -492,7 +498,7 @@
 
 
 <div id="monkeySpeechBubble" class="monkey-speech-bubble" aria-live="polite"></div>
-<div id="monkeyVoiceHint" class="monkey-voice-hint">HOVER · MONKEY VOICE</div>
+<div id="monkeyVoiceHint" aria-hidden="true" class="monkey-voice-hint">HOVER · MONKEY VOICE</div>
 
 
 <script id="monkey-cute-voice-script" src="js/pages/index/monkey-cute-voice-script.js"></script>
@@ -555,7 +561,7 @@
 <link rel="stylesheet" id="project-title-tool-white-refinement" href="css/pages/index/project-title-tool-white-refinement.css">
 
 
-<link rel="stylesheet" id="keyword-row-clarity-fullwidth-fix" href="css/pages/index/keyword-row-clarity-fullwidth-fix.css">
+<link rel="stylesheet" id="keyword-row-clarity-fullwidth-fix" href="css/pages/index/keyword-row-clarity-fullwidth-fix.css?v=20261204-contrast">
 
 
 <link rel="stylesheet" id="project-title-requested-override" href="css/pages/index/project-title-requested-override.css">

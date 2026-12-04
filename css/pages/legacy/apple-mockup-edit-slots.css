@@ -27,7 +27,7 @@
 #view-apple-tv .ax-slot-extra{min-height:330px}
 #view-apple-tv .ax-final{padding-top:85px!important;padding-bottom:0!important;margin-bottom:0!important}
 #view-apple-tv .ax-final .ax-end-link{margin-bottom:0!important}
-#view-apple-tv main{margin-bottom:0!important;padding-bottom:0!important}
+#view-apple-tv [role="main"]{margin-bottom:0!important;padding-bottom:0!important}
 #view-apple-tv .ax-final::after{display:none!important}
 @media(max-width:1000px){#view-apple-tv .ax-hero-content{padding-top:110px!important}#view-apple-tv .ax-title-line{max-width:53vw}#view-apple-tv .ax-slot-hero{width:46vw;right:3vw;height:36vh;min-height:260px}}
 @media(max-width:700px){#view-apple-tv .ax-hero{min-height:720px!important}#view-apple-tv .ax-title-line{max-width:100%;font-size:.7em}#view-apple-tv .ax-hero-content{padding:98px 7vw 6vh!important}#view-apple-tv .ax-hero-foot{margin-bottom:0}#view-apple-tv .ax-slot-hero{top:54%;right:6%;left:6%;width:88%;height:260px;min-height:0;transform:translateY(-25%)}#view-apple-tv .ax-slot-hero .ax-slot-base{display:none}#view-apple-tv .ax-mockup-grid{grid-template-columns:1fr}#view-apple-tv .ax-slot-screen{min-height:300px}}

@@ -5,7 +5,12 @@
   track.dataset.marqueeReady='true';
 
   const baseCards=[...track.children];
-  baseCards.forEach(card=>track.appendChild(card.cloneNode(true)));
+  baseCards.forEach(card=>{
+    const copy=card.cloneNode(true);
+    copy.tabIndex=-1;
+    copy.setAttribute('aria-hidden','true');
+    track.appendChild(copy);
+  });
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let activeDemo;
@@ -20,7 +25,7 @@
     if (!demo) return;
 
     function playDemo() {
-      if (reducedMotion.matches || activeDemo === demo) return;
+      if (reducedMotion.matches || document.documentElement.hasAttribute('data-motion-paused') || activeDemo === demo) return;
       stopDemo();
       activeDemo = demo;
       if (!demo.hasAttribute('src')) demo.src = demo.dataset.src;
@@ -112,7 +117,8 @@
   }
 
   function tick(){
-    if(!dragging && !paused && track.dataset.userHoverPause !== 'true' && !track.matches(':focus-within')){
+    if(!reducedMotion.matches && !document.documentElement.hasAttribute('data-motion-paused') &&
+      !dragging && !paused && track.dataset.userHoverPause !== 'true' && !track.matches(':focus-within')){
       offset -= AUTO_SPEED;
       normalize();
       render();

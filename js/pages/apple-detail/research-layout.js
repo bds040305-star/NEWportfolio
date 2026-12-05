@@ -1,12 +1,18 @@
 (() => {
-  const research = document.getElementById('apple-research');
-  const page = research.closest('.fig-page');
+  const page = document.getElementById('apple-main');
+  const sections = page.querySelectorAll('#apple-research, #apple-persona');
 
   // Later sections still use exported canvas positions.
-  const syncHeight = () => {
-    page.style.setProperty('--apple-research-height', `${research.offsetHeight}px`);
-  };
+  function syncHeight(section) {
+    page.style.setProperty(`--${section.id}-height`, `${section.offsetHeight}px`);
+  }
 
-  syncHeight();
-  new ResizeObserver(syncHeight).observe(research);
+  const observer = new ResizeObserver(entries => {
+    for (const { target } of entries) syncHeight(target);
+  });
+
+  for (const section of sections) {
+    syncHeight(section);
+    observer.observe(section);
+  }
 })();

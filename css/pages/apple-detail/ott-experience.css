@@ -1,0 +1,57 @@
+.fig-page {
+  --apple-ott-offset: calc(var(--apple-ott-experience-height, 68.80209cqw) - 68.80209cqw);
+}
+
+.fig-page::before {
+  height: calc(1955.67708cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset) + var(--apple-ott-offset));
+}
+
+#apple-ott-experience.fig-section {
+  inset: 822.86458cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  background: linear-gradient(180deg, #101114, #263344 53%, #08090b);
+  color: #fff;
+  font-family: "SF Pro", -apple-system, Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#apple-ott-experience ~ .fig-section {
+  margin-top: calc(-56.25cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset) + var(--apple-ott-offset));
+}
+
+.apple-ott-experience__inner { width: min(1440px, 75cqw, calc(100vw - 36px)); margin-inline: auto; }
+.apple-ott-experience :is(h2, p, figure) { margin: 0; }
+
+.apple-ott-experience__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+  max-width: 1200px;
+  margin: 0 auto clamp(2rem, 3.33333cqw, 64px);
+  text-align: center;
+}
+
+.apple-ott-experience__header > p:first-child {
+  color: #c8c8c8;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-ott-experience__header h2 {
+  font: 700 clamp(1.875rem, 2.96875cqw, 57px)/1.1228 Roboto, Pretendard, "Noto Sans KR", sans-serif;
+  letter-spacing: -.25px;
+}
+
+.apple-ott-experience__header p:last-child { font-size: 1rem; line-height: 1.3125; }
+
+.apple-ott-experience__preview {
+  border: 1px solid #525252;
+  border-radius: clamp(10px, .9375cqw, 18px);
+  overflow: hidden;
+  background: #151515;
+}
+
+.apple-ott-experience__preview img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 1000px) {
+  .apple-ott-experience__inner { width: calc(100vw - 36px); }
+}

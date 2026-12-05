@@ -1,0 +1,115 @@
+.fig-page {
+  --apple-flow-offset: calc(var(--apple-user-flow-height, 44.27083cqw) - 44.27083cqw);
+}
+
+.fig-page::before {
+  height: calc(1955.67708cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset));
+}
+
+#apple-user-flow.fig-section {
+  inset: 586.40625cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  color: #fff;
+  font-family: "SF Pro", -apple-system, Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#apple-user-flow.fig-section::before {
+  background:
+    url("../../../assets/images/apple-figma/user-flow-arc.png") center 14.73958cqw / 100% auto no-repeat,
+    linear-gradient(180deg, #101114, #20242a 53%, #101114);
+}
+
+#apple-user-flow ~ .fig-section {
+  margin-top: calc(-56.25cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset));
+}
+
+.apple-flow__inner {
+  width: min(1440px, 75cqw, calc(100vw - 36px));
+  margin-inline: auto;
+}
+
+.apple-flow :is(h2, h3, p, ol) { margin: 0; }
+
+.apple-flow__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+  max-width: 1200px;
+  margin-bottom: clamp(2rem, 3.33333cqw, 64px);
+}
+
+.apple-flow__header > p:first-child {
+  color: #c8c8c8;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-flow__header h2 {
+  font: 700 clamp(1.875rem, 2.96875cqw, 57px)/1.1228 Roboto, Pretendard, "Noto Sans KR", sans-serif;
+  letter-spacing: -.25px;
+}
+
+.apple-flow__header p:last-child { font-size: 1rem; line-height: 1.3125; }
+
+.apple-flow__routes { display: grid; gap: clamp(1.75rem, 3.125cqw, 60px); }
+
+.apple-flow__row {
+  display: grid;
+  grid-template-columns: minmax(64px, 12%) minmax(0, 1fr);
+  align-items: center;
+}
+
+.apple-flow__row h3 {
+  padding-inline-start: clamp(0px, 1.66667cqw, 32px);
+  color: #8193ff;
+  font-size: clamp(1.125rem, 1.77083cqw, 34px);
+  font-weight: 510;
+}
+
+.apple-flow__row #apple-flow-mls { color: #ff6562; }
+
+.apple-flow__steps {
+  --flow-step-gap: clamp(1rem, 3.95833cqw, 76px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--flow-step-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.apple-flow__steps li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(3.75rem, 4.58333cqw, 88px);
+  padding: .75rem .45rem;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 50%);
+  font: 400 clamp(1rem, 1.45833cqw, 28px)/1.2857 Roboto, Pretendard, sans-serif;
+  text-align: center;
+}
+
+.apple-flow__steps li:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: calc(100% + var(--flow-step-gap) / 2);
+  top: 50%;
+  width: 12px;
+  height: 21px;
+  background: #7d8cff;
+  mask: url("../../../assets/images/apple-figma/user-flow-chevron.svg") center / contain no-repeat;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+@media (max-width: 700px) {
+  .apple-flow__inner { width: calc(100vw - 36px); }
+  .apple-flow__row { grid-template-columns: 1fr; gap: .75rem; }
+  .apple-flow__row h3 { padding-inline-start: 0; }
+  .apple-flow__steps { --flow-step-gap: 1rem; grid-template-columns: 1fr; }
+  .apple-flow__steps li:not(:last-child)::after {
+    inset-inline-start: 50%;
+    top: calc(100% + var(--flow-step-gap) / 2);
+    height: 14px;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}

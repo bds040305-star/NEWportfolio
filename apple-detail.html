@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/pages/apple-detail/persona.css?v=section-flow">
 <link rel="stylesheet" href="css/pages/apple-detail/design-direction.css">
 <link rel="stylesheet" href="css/pages/apple-detail/information-architecture.css">
+<link rel="stylesheet" href="css/pages/apple-detail/user-flow.css">
 </head>
 <body>
 <a class="portfolio-skip-link" href="#apple-main">본문 바로가기</a>
@@ -308,27 +309,35 @@
     </figure>
   </div>
 </section>
-<section class="fig-section" data-figma-node="4:51858" data-element-style="559" aria-labelledby="apple-heading-4-51858">
-  <h2 class="portfolio-sr-only" id="apple-heading-4-51858">User Flow — OTT &amp; MLS</h2><div class="fig-layer" data-figma-node="4:51859" data-element-style="560"></div>
-<div class="fig-layer" data-figma-node="4:51860" data-element-style="561"><div class="fig-layer fig-text" data-figma-node="I4:51860;998:33" data-element-style="562"><span data-element-style="563">OTT</span></div></div>
-<div class="fig-layer" data-figma-node="4:51862" data-element-style="564"><div class="fig-layer" data-figma-node="4:51863" data-element-style="565"><div class="fig-layer fig-text" data-figma-node="4:51864" data-element-style="566"><span data-element-style="404">홈 진입</span></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:51865" data-element-style="567"><span data-element-style="568">→</span></div>
-<div class="fig-layer" data-figma-node="4:51866" data-element-style="569"><div class="fig-layer fig-text" data-figma-node="4:51867" data-element-style="570"><span data-element-style="404">취향·검색</span></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:51868" data-element-style="571"><span data-element-style="568">→</span></div>
-<div class="fig-layer" data-figma-node="4:51869" data-element-style="572"><div class="fig-layer fig-text" data-figma-node="4:51870" data-element-style="573"><span data-element-style="404">작품 상세</span></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:51871" data-element-style="574"><span data-element-style="568">→</span></div>
-<div class="fig-layer" data-figma-node="4:51872" data-element-style="575"><div class="fig-layer fig-text" data-figma-node="4:51873" data-element-style="576"><span data-element-style="404">시청</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:51874" data-element-style="577"><div class="fig-layer fig-text" data-figma-node="I4:51874;998:33" data-element-style="562"><span data-element-style="578">MLS</span></div></div>
-<div class="fig-layer" data-figma-node="4:51875" data-element-style="579"><div class="fig-layer" data-figma-node="4:51876" data-element-style="565"><div class="fig-layer fig-text" data-figma-node="4:51877" data-element-style="580"><span data-element-style="404">스포츠 전환</span></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:51878" data-element-style="567"><span data-element-style="568">→</span></div>
-<div class="fig-layer" data-figma-node="4:51879" data-element-style="569"><div class="fig-layer fig-text" data-figma-node="4:51880" data-element-style="581"><span data-element-style="404">경기 탐색</span></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:51881" data-element-style="571"><span data-element-style="568">→</span></div>
-<div class="fig-layer" data-figma-node="4:51882" data-element-style="572"><div class="fig-layer fig-text" data-figma-node="4:51883" data-element-style="573"><span data-element-style="404">경기 상세</span></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:51884" data-element-style="574"><span data-element-style="568">→</span></div>
-<div class="fig-layer" data-figma-node="4:51885" data-element-style="575"><div class="fig-layer fig-text" data-figma-node="4:51886" data-element-style="582"><span data-element-style="404">라이브·다시보기</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:51889" data-element-style="583"><div class="fig-layer fig-text" data-figma-node="I4:51889;894:32039" data-element-style="257"><span data-element-style="584">USER FLOW</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:51889;894:32040" data-element-style="259"><span data-element-style="260">콘텐츠를 찾고 시청하기까지</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:51889;894:32041" data-element-style="558"><span data-element-style="429">영화와 스포츠의 대표 이용 과정을 비교했습니다.</span></div></div></section>
+<section class="fig-section apple-flow" data-figma-node="4:51858" id="apple-user-flow" tabindex="-1" aria-labelledby="apple-heading-4-51858">
+  <div class="apple-flow__inner">
+    <header class="apple-flow__header">
+      <p lang="en">USER FLOW</p>
+      <h2 id="apple-heading-4-51858">콘텐츠를 찾고 시청하기까지</h2>
+      <p>영화와 스포츠의 대표 이용 과정을 비교했습니다.</p>
+    </header>
+    <div class="apple-flow__routes">
+      <section class="apple-flow__row" aria-labelledby="apple-flow-ott">
+        <h3 id="apple-flow-ott" lang="en">OTT</h3>
+        <ol class="apple-flow__steps" role="list">
+          <li>홈 진입</li>
+          <li>취향·검색</li>
+          <li>작품 상세</li>
+          <li>시청</li>
+        </ol>
+      </section>
+      <section class="apple-flow__row" aria-labelledby="apple-flow-mls">
+        <h3 id="apple-flow-mls" lang="en">MLS</h3>
+        <ol class="apple-flow__steps" role="list">
+          <li>스포츠 전환</li>
+          <li>경기 탐색</li>
+          <li>경기 상세</li>
+          <li>라이브·다시보기</li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</section>
 <section class="fig-section" data-figma-node="4:51890" data-element-style="585" id="apple-style-guide" aria-labelledby="apple-heading-4-51890">
   <h2 class="portfolio-sr-only" id="apple-heading-4-51890">Apple TV · Style Guide</h2><div class="fig-layer" data-figma-node="4:51891" data-element-style="586"><div class="fig-layer fig-text" data-figma-node="4:51892" data-element-style="587"><span data-element-style="588">모바일 기준 - Header</span></div>
 <div class="fig-layer fig-text" data-figma-node="4:51893" data-element-style="589"><span data-element-style="588">OTT - 콘텐츠 상세 카드</span></div>
@@ -3671,6 +3680,6 @@ Brand</span></div></div>
 <script src="js/shared/apply-element-styles.js"></script>
 <script src="js/pages/apple-detail/script-01.js"></script>
 <script src="js/apple-case-interactive.js?v=project-intro"></script>
-<script src="js/pages/apple-detail/research-layout.js?v=information-architecture"></script>
+<script src="js/pages/apple-detail/research-layout.js?v=user-flow"></script>
 </body>
 </html>

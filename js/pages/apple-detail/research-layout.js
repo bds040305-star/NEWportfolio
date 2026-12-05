@@ -1,10 +1,10 @@
 (() => {
   const page = document.getElementById('apple-main');
-  const sections = page.querySelectorAll('#apple-research, #apple-persona, #apple-design-direction, #apple-information-architecture, #apple-user-flow, #apple-style-guide');
+  const sections = page.querySelectorAll('#apple-research, #apple-persona, #apple-design-direction, #apple-information-architecture, #apple-user-flow, #apple-style-guide, #apple-service-switch, #apple-login-authentication');
 
   // Later sections still use exported canvas positions.
   function syncHeight(section) {
-    page.style.setProperty(`--${section.id}-height`, `${section.offsetHeight}px`);
+    page.style.setProperty(`--${section.id}-height`, `${section.getBoundingClientRect().height}px`);
   }
 
   const observer = new ResizeObserver(entries => {
@@ -15,4 +15,12 @@
     syncHeight(section);
     observer.observe(section);
   }
+
+  const preview = page.querySelector('.apple-switch__ott');
+  const syncPreview = () => {
+    const width = preview.getBoundingClientRect().width;
+    preview.style.setProperty('--apple-switch-preview-scale', width / 455);
+  };
+  syncPreview();
+  new ResizeObserver(syncPreview).observe(preview);
 })();

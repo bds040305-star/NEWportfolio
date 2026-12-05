@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="css/pages/apple-detail/information-architecture.css">
 <link rel="stylesheet" href="css/pages/apple-detail/user-flow.css">
 <link rel="stylesheet" href="css/pages/apple-detail/style-guide.css">
+<link rel="stylesheet" href="css/pages/apple-detail/service-switch.css">
+<link rel="stylesheet" href="css/pages/apple-detail/login-authentication.css">
 </head>
 <body>
 <a class="portfolio-skip-link" href="#apple-main">본문 바로가기</a>
@@ -483,18 +485,28 @@
     </div>
   </div>
 </section>
-<section class="fig-section" data-figma-node="4:49193" data-element-style="832" aria-labelledby="apple-heading-4-49193">
-  <h2 class="portfolio-sr-only" id="apple-heading-4-49193">Common Experience — Dual Toggle</h2><div class="fig-layer" data-figma-node="4:49196" data-element-style="833"><div class="fig-layer" data-figma-node="4:49197" data-element-style="834"></div>
-<div class="fig-layer" data-figma-node="4:49198" data-element-style="835"></div>
-<div class="fig-layer" data-figma-node="4:49199" data-element-style="836"><div class="fig-layer" data-figma-node="4:49200" data-element-style="837"></div>
-<div class="fig-layer" data-figma-node="4:49201" data-element-style="838"></div></div>
-<div class="fig-layer" data-figma-node="4:49202" data-element-style="839"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 25.76 36.441" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49203" data-element-style="840"><div class="fig-layer fig-text" data-figma-node="4:49204" data-element-style="841"><span data-element-style="8">명확한 모드 구분</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49205" data-element-style="842"><span data-element-style="296">현재 선택한 콘텐츠 영역을 한눈에 확인</span></div></div>
-<div class="fig-layer" data-figma-node="4:49206" data-element-style="843"><div class="fig-layer fig-text" data-figma-node="4:49207" data-element-style="844"><span data-element-style="8">빠른 전환</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49208" data-element-style="845"><span data-element-style="296">OTT와 MLS를 간편하게 전환</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49209" data-element-style="846"><div class="fig-layer" data-figma-node="4:49210" data-element-style="847"><div class="fig-layer" data-figma-node="4:49211" data-element-style="848"></div>
-<div class="fig-layer" data-figma-node="4:49212" data-element-style="849"></div>
+<section class="fig-section apple-switch" data-figma-node="4:49193" id="apple-service-switch" tabindex="-1" aria-labelledby="apple-heading-4-49193">
+  <div class="apple-switch__inner">
+    <header class="apple-switch__header">
+      <p lang="en">SERVICE SWITCH</p>
+      <h2 id="apple-heading-4-49193">버튼 하나로 영화와 축구를 전환해요.</h2>
+      <p>각 서비스의 전용 홈 화면으로 바로 이동합니다.</p>
+    </header>
+    <div class="apple-switch__body">
+      <div class="apple-switch__features">
+        <section>
+          <img src="assets/images/apple-figma/service-switch-mode.svg" width="74" height="74" alt="" loading="lazy">
+          <div><h3>명확한 모드 구분</h3><p>현재 선택한 콘텐츠 영역을 한눈에 확인</p></div>
+        </section>
+        <section>
+          <img src="assets/images/apple-figma/service-switch-fast.svg" width="74" height="74" alt="" loading="lazy">
+          <div><h3>빠른 전환</h3><p>OTT와 MLS를 간편하게 전환</p></div>
+        </section>
+      </div>
+      <figure class="apple-switch__ott" role="img" aria-label="Apple TV 모드 홈 화면 예시. 상단에서 Apple TV가 선택되어 있으며 작품 배너와 이어보기 목록을 보여줍니다.">
+        <div class="apple-switch__canvas" aria-hidden="true" inert>
+<div class="fig-layer apple-switch__ott-drawing" data-figma-node="4:49209" data-element-style="846"><div class="fig-layer" data-figma-node="4:49210" data-element-style="847"><div class="fig-layer" data-figma-node="4:49211" data-element-style="848"></div>
+<div class="fig-layer" data-figma-node="4:49212" data-element-style="849"><strong class="apple-switch__ott-title">슬로 호시스</strong></div>
 <div class="fig-layer" data-figma-node="4:49213" data-element-style="850"><div class="fig-layer" data-figma-node="4:49214" data-element-style="851"><div class="fig-layer" data-figma-node="4:49215" data-element-style="852"><div class="fig-layer" data-figma-node="4:49216" data-element-style="853"><div class="fig-layer fig-text" data-figma-node="I4:49216;2863:41133" data-element-style="854"><span data-element-style="855">15+</span></div></div>
 <div class="fig-layer" data-figma-node="4:49217" data-element-style="856"><div class="fig-layer fig-text" data-figma-node="I4:49217;2863:41091" data-element-style="857"><span data-element-style="858">TV 프로그램</span></div></div>
 <div class="fig-layer" data-figma-node="4:49218" data-element-style="859"><div class="fig-layer fig-text" data-figma-node="I4:49218;2863:41091" data-element-style="860"><span data-element-style="858">스릴러</span></div></div>
@@ -744,474 +756,52 @@
 <div class="fig-layer fig-text" data-figma-node="I4:49333;2234:24170" data-element-style="1157"><span data-element-style="1158">tv</span></div>
 <div class="fig-layer fig-text" data-figma-node="I4:49333;2234:24175" data-element-style="1159"><span data-element-style="1160">개인정보 처리방침     이용 약관     접근성     대한민국 · 한국어</span></div>
 <div class="fig-layer fig-text" data-figma-node="I4:49333;2234:24176" data-element-style="1161"><span data-element-style="1162">Copyright © Apple Inc. 모든 권리 보유.</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49334" data-element-style="1163"><div class="fig-layer" data-figma-node="4:49335" data-element-style="1164"><div class="fig-layer" data-figma-node="4:49336" data-element-style="1165"><div class="fig-layer" data-figma-node="I4:49336;2921:29840" data-element-style="1166"><div class="fig-layer" data-figma-node="I4:49336;2921:29835" data-element-style="1167"><div class="fig-layer fig-text" data-figma-node="I4:49336;2921:29835;2908:29758" data-element-style="1168"><span data-element-style="1169">● LIVE   ·   프리미어리그</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49336;2921:29835;2908:29759" data-element-style="1170"><span data-element-style="922">애틀란타   3 : 3   토론토</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49336;2921:29835;2908:29760" data-element-style="1171"><span data-element-style="1172">후반 87분   ·   진행중</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49336;2921:29839" data-element-style="1173"><div class="fig-layer" data-figma-node="I4:49336;2891:12052" data-element-style="1174"><div class="fig-layer" data-figma-node="I4:49336;2891:12059" data-element-style="1175"><div class="fig-layer" data-figma-node="I4:49336;2891:12053" data-element-style="1176"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.249 2.999" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49336;2891:12054" data-element-style="1177"><span data-element-style="869">경기 시청</span></div></div></div>
-<div class="fig-layer" data-figma-node="I4:49336;2891:12056" data-element-style="1178"><div class="fig-layer fig-text" data-figma-node="I4:49336;2891:12058" data-element-style="1179"><span data-element-style="1180">경기 정보</span></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49337" data-element-style="1181"><div class="fig-layer" data-figma-node="4:49338" data-element-style="1182"><div class="fig-layer fig-text" data-figma-node="4:49339" data-element-style="1183"><span data-element-style="1184">라이브  </span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49340" data-element-style="1185"><span data-element-style="1186">전체 보기  →</span></div></div>
-<div class="fig-layer" data-figma-node="4:49341" data-element-style="1187"><div class="fig-layer" data-figma-node="4:49342" data-element-style="1188"><div class="fig-layer" data-figma-node="I4:49342;2902:7025" data-element-style="1189"></div>
-<div class="fig-layer" data-figma-node="I4:49342;2902:7133" data-element-style="1190"><div class="fig-layer" data-figma-node="I4:49342;2902:7027" data-element-style="1191"><div class="fig-layer" data-figma-node="I4:49342;2902:7027;2891:12103" data-element-style="1192"><div class="fig-layer" data-figma-node="I4:49342;2902:7027;2891:12103;1861:11410" data-element-style="1193"></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49342;2902:7027;2891:12105" data-element-style="1194"><span data-element-style="858">MA</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49342;2902:7132" data-element-style="1195"><div class="fig-layer fig-text" data-figma-node="I4:49342;2902:7031" data-element-style="1196"><span data-element-style="1197">2</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49342;2902:7029" data-element-style="1198"><span data-element-style="869">전반 44분</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49342;2902:7032" data-element-style="1199"><span data-element-style="1197">0</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49342;2902:7033" data-element-style="1200"><div class="fig-layer" data-figma-node="I4:49342;2902:7033;2891:12103" data-element-style="1192"><div class="fig-layer" data-figma-node="I4:49342;2902:7033;2891:12103;1861:12038" data-element-style="1201"></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49342;2902:7033;2891:12105" data-element-style="1202"><span data-element-style="858">SD</span></div></div></div>
-<div class="fig-layer" data-figma-node="I4:49342;2902:7097" data-element-style="1203"><div class="fig-layer" data-figma-node="I4:49342;2902:7097;1861:11144" data-element-style="1204"><div class="fig-layer" data-figma-node="I4:49342;2902:7097;1861:11145" data-element-style="1205"><div class="fig-layer" data-figma-node="I4:49342;2902:7097;1861:11145;1843:10736" data-element-style="1206"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.75 0.75" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="I4:49342;2902:7097;1861:11145;1843:10737" data-element-style="1207"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.749 1.749" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="I4:49342;2902:7097;1861:11145;1843:10738" data-element-style="1208"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.749 2.749" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49342;2902:7097;1861:11146" data-element-style="1209"><span data-element-style="858">LIVE</span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49343" data-element-style="1210"><div class="fig-layer" data-figma-node="I4:49343;2902:7025" data-element-style="1211"></div>
-<div class="fig-layer" data-figma-node="I4:49343;2902:7133" data-element-style="1190"><div class="fig-layer" data-figma-node="I4:49343;2902:7027" data-element-style="1191"><div class="fig-layer" data-figma-node="I4:49343;2902:7027;2891:12103" data-element-style="1192"><div class="fig-layer" data-figma-node="I4:49343;2902:7027;2891:12103;1875:18777" data-element-style="1212"></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49343;2902:7027;2891:12105" data-element-style="1202"><span data-element-style="858">SJ</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49343;2902:7132" data-element-style="1213"><div class="fig-layer fig-text" data-figma-node="I4:49343;2902:7031" data-element-style="1196"><span data-element-style="1197">2</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49343;2902:7029" data-element-style="1214"><span data-element-style="869">후반 71분</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49343;2902:7032" data-element-style="1215"><span data-element-style="1197">2</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49343;2902:7033" data-element-style="1216"><div class="fig-layer" data-figma-node="I4:49343;2902:7033;2891:12103" data-element-style="1192"><div class="fig-layer" data-figma-node="I4:49343;2902:7033;2891:12103;1875:20325" data-element-style="1217"></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49343;2902:7033;2891:12105" data-element-style="1218"><span data-element-style="858">COL</span></div></div></div>
-<div class="fig-layer" data-figma-node="I4:49343;2902:7097" data-element-style="1203"><div class="fig-layer" data-figma-node="I4:49343;2902:7097;1861:11144" data-element-style="1204"><div class="fig-layer" data-figma-node="I4:49343;2902:7097;1861:11145" data-element-style="1205"><div class="fig-layer" data-figma-node="I4:49343;2902:7097;1861:11145;1843:10736" data-element-style="1206"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.75 0.75" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="I4:49343;2902:7097;1861:11145;1843:10737" data-element-style="1207"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.749 1.749" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="I4:49343;2902:7097;1861:11145;1843:10738" data-element-style="1208"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.749 2.749" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49343;2902:7097;1861:11146" data-element-style="1209"><span data-element-style="858">LIVE</span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49344" data-element-style="1219"><div class="fig-layer" data-figma-node="I4:49344;2902:7025" data-element-style="1220"></div>
-<div class="fig-layer" data-figma-node="I4:49344;2902:7133" data-element-style="1190"><div class="fig-layer" data-figma-node="I4:49344;2902:7027" data-element-style="1191"><div class="fig-layer" data-figma-node="I4:49344;2902:7027;2891:12103" data-element-style="1192"><div class="fig-layer" data-figma-node="I4:49344;2902:7027;2891:12103;1861:11413" data-element-style="1221"></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49344;2902:7027;2891:12105" data-element-style="1218"><span data-element-style="858">TOR</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49344;2902:7132" data-element-style="1213"><div class="fig-layer fig-text" data-figma-node="I4:49344;2902:7031" data-element-style="1196"><span data-element-style="1197">2</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49344;2902:7029" data-element-style="1198"><span data-element-style="869">전반 29분</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49344;2902:7032" data-element-style="1222"><span data-element-style="1197">1</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49344;2902:7033" data-element-style="1216"><div class="fig-layer" data-figma-node="I4:49344;2902:7033;2891:12103" data-element-style="1192"><div class="fig-layer" data-figma-node="I4:49344;2902:7033;2891:12103;1875:20330" data-element-style="1223"></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49344;2902:7033;2891:12105" data-element-style="1218"><span data-element-style="858">D.C.</span></div></div></div>
-<div class="fig-layer" data-figma-node="I4:49344;2902:7097" data-element-style="1203"><div class="fig-layer" data-figma-node="I4:49344;2902:7097;1861:11144" data-element-style="1204"><div class="fig-layer" data-figma-node="I4:49344;2902:7097;1861:11145" data-element-style="1205"><div class="fig-layer" data-figma-node="I4:49344;2902:7097;1861:11145;1843:10736" data-element-style="1206"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.75 0.75" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="I4:49344;2902:7097;1861:11145;1843:10737" data-element-style="1207"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.749 1.749" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="I4:49344;2902:7097;1861:11145;1843:10738" data-element-style="1208"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.749 2.749" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49344;2902:7097;1861:11146" data-element-style="1209"><span data-element-style="858">LIVE</span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49345" data-element-style="1224"><div class="fig-layer" data-figma-node="I4:49345;2902:7025" data-element-style="1225"></div>
-<div class="fig-layer" data-figma-node="I4:49345;2902:7133" data-element-style="1190"><div class="fig-layer" data-figma-node="I4:49345;2902:7027" data-element-style="1191"><div class="fig-layer" data-figma-node="I4:49345;2902:7027;2891:12103" data-element-style="1192"><div class="fig-layer" data-figma-node="I4:49345;2902:7027;2891:12103;1875:15660" data-element-style="1226"></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49345;2902:7027;2891:12105" data-element-style="1202"><span data-element-style="858">NE</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49345;2902:7132" data-element-style="1213"><div class="fig-layer fig-text" data-figma-node="I4:49345;2902:7031" data-element-style="1196"><span data-element-style="1197">3</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49345;2902:7029" data-element-style="1214"><span data-element-style="869">전반 21분</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49345;2902:7032" data-element-style="1215"><span data-element-style="1197">2</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49345;2902:7033" data-element-style="1216"><div class="fig-layer" data-figma-node="I4:49345;2902:7033;2891:12103" data-element-style="1192"><div class="fig-layer" data-figma-node="I4:49345;2902:7033;2891:12103;1875:12876" data-element-style="1227"></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49345;2902:7033;2891:12105" data-element-style="1228"><span data-element-style="858">RBNY</span></div></div></div>
-<div class="fig-layer" data-figma-node="I4:49345;2902:7097" data-element-style="1203"><div class="fig-layer" data-figma-node="I4:49345;2902:7097;1861:11144" data-element-style="1204"><div class="fig-layer" data-figma-node="I4:49345;2902:7097;1861:11145" data-element-style="1205"><div class="fig-layer" data-figma-node="I4:49345;2902:7097;1861:11145;1843:10736" data-element-style="1206"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.75 0.75" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="I4:49345;2902:7097;1861:11145;1843:10737" data-element-style="1207"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.749 1.749" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="I4:49345;2902:7097;1861:11145;1843:10738" data-element-style="1208"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.749 2.749" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49345;2902:7097;1861:11146" data-element-style="1209"><span data-element-style="858">LIVE</span></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49346" data-element-style="1229"><div class="fig-layer" data-figma-node="4:49347" data-element-style="1230"><div class="fig-layer fig-text" data-figma-node="4:49348" data-element-style="1231"><span data-element-style="1184">예정된 경기</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49349" data-element-style="1232"><span data-element-style="1233">전체 보기  →</span></div></div>
-<div class="fig-layer" data-figma-node="4:49350" data-element-style="1234"><div class="fig-layer" data-figma-node="4:49351" data-element-style="1235"><div class="fig-layer" data-figma-node="I4:49351;2921:30042" data-element-style="1235"><div class="fig-layer" data-figma-node="I4:49351;2921:30042;2921:29930" data-element-style="1236"></div></div>
-<div class="fig-layer" data-figma-node="I4:49351;2921:30251" data-element-style="1237"><div class="fig-layer" data-figma-node="I4:49351;2921:30043" data-element-style="1238"><div class="fig-layer" data-figma-node="I4:49351;2921:30044" data-element-style="1239"><div class="fig-layer fig-text" data-figma-node="I4:49351;2921:30044;2921:29909" data-element-style="1240"><span data-element-style="1241">11월 8일 · 오전 6:00</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49351;2921:30045" data-element-style="1242"><div class="fig-layer fig-text" data-figma-node="I4:49351;2921:30045;2349:17712" data-element-style="1243"><span data-element-style="1244">tv</span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49351;2921:30022" data-element-style="1245"><span data-element-style="889">뉴욕 vs. 애틀란타</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49352" data-element-style="1246"><div class="fig-layer" data-figma-node="I4:49352;2921:30042" data-element-style="1235"><div class="fig-layer" data-figma-node="I4:49352;2921:30042;2921:29889" data-element-style="1247"></div></div>
-<div class="fig-layer" data-figma-node="I4:49352;2921:30251" data-element-style="1237"><div class="fig-layer" data-figma-node="I4:49352;2921:30043" data-element-style="1238"><div class="fig-layer" data-figma-node="I4:49352;2921:30044" data-element-style="1239"><div class="fig-layer fig-text" data-figma-node="I4:49352;2921:30044;2921:29909" data-element-style="1248"><span data-element-style="1241">11월 8일 · 오전 10:00</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49352;2921:30045" data-element-style="1242"><div class="fig-layer fig-text" data-figma-node="I4:49352;2921:30045;2349:17712" data-element-style="1243"><span data-element-style="1244">tv</span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49352;2921:30022" data-element-style="1245"><span data-element-style="889">올랜도 vs. 뉴욕</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49353" data-element-style="1249"><div class="fig-layer" data-figma-node="I4:49353;2921:30042" data-element-style="1235"><div class="fig-layer" data-figma-node="I4:49353;2921:30042;2921:29890" data-element-style="1250"></div></div>
-<div class="fig-layer" data-figma-node="I4:49353;2921:30251" data-element-style="1237"><div class="fig-layer" data-figma-node="I4:49353;2921:30043" data-element-style="1238"><div class="fig-layer" data-figma-node="I4:49353;2921:30044" data-element-style="1239"><div class="fig-layer fig-text" data-figma-node="I4:49353;2921:30044;2921:29909" data-element-style="1240"><span data-element-style="1241">11월 9일 · 오전 3:00</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49353;2921:30045" data-element-style="1242"><div class="fig-layer fig-text" data-figma-node="I4:49353;2921:30045;2349:17712" data-element-style="1243"><span data-element-style="1244">tv</span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49353;2921:30022" data-element-style="1245"><span data-element-style="889">몽레알 vs. 내슈빌</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49354" data-element-style="1251"><div class="fig-layer" data-figma-node="I4:49354;2921:30042" data-element-style="1235"><div class="fig-layer" data-figma-node="I4:49354;2921:30042;2921:29891" data-element-style="1252"></div></div>
-<div class="fig-layer" data-figma-node="I4:49354;2921:30251" data-element-style="1237"><div class="fig-layer" data-figma-node="I4:49354;2921:30043" data-element-style="1238"><div class="fig-layer" data-figma-node="I4:49354;2921:30044" data-element-style="1239"><div class="fig-layer fig-text" data-figma-node="I4:49354;2921:30044;2921:29909" data-element-style="1240"><span data-element-style="1241">11월 9일 · 오전 6:30</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49354;2921:30045" data-element-style="1242"><div class="fig-layer fig-text" data-figma-node="I4:49354;2921:30045;2349:17712" data-element-style="1243"><span data-element-style="1244">tv</span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49354;2921:30022" data-element-style="1245"><span data-element-style="889">콜롬버스 vs. 토론토</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49355" data-element-style="1253"><div class="fig-layer" data-figma-node="I4:49355;2921:30042" data-element-style="1235"><div class="fig-layer" data-figma-node="I4:49355;2921:30042;2921:29930" data-element-style="1236"></div></div>
-<div class="fig-layer" data-figma-node="I4:49355;2921:30251" data-element-style="1237"><div class="fig-layer" data-figma-node="I4:49355;2921:30043" data-element-style="1238"><div class="fig-layer" data-figma-node="I4:49355;2921:30044" data-element-style="1239"><div class="fig-layer fig-text" data-figma-node="I4:49355;2921:30044;2921:29909" data-element-style="1240"><span data-element-style="1241">11월 8일 · 오전 6:00</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49355;2921:30045" data-element-style="1242"><div class="fig-layer fig-text" data-figma-node="I4:49355;2921:30045;2349:17712" data-element-style="1243"><span data-element-style="1244">tv</span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49355;2921:30022" data-element-style="1245"><span data-element-style="889">뉴욕 vs. 애틀란타</span></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49356" data-element-style="1254"><div class="fig-layer" data-figma-node="4:49357" data-element-style="1255"><div class="fig-layer" data-figma-node="4:49358" data-element-style="1230"><div class="fig-layer fig-text" data-figma-node="4:49359" data-element-style="1256"><span data-element-style="1184">숏폼</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49360" data-element-style="1257"><span data-element-style="1233">전체 보기  →</span></div></div>
-<div class="fig-layer" data-figma-node="4:49361" data-element-style="1258"><div class="fig-layer" data-figma-node="4:49362" data-element-style="1259"><div class="fig-layer" data-figma-node="4:49363" data-element-style="1260"></div>
-<div class="fig-layer" data-figma-node="4:49364" data-element-style="1261"></div>
-<div class="fig-layer" data-figma-node="4:49365" data-element-style="1262"><div class="fig-layer" data-figma-node="4:49366" data-element-style="1263"><div class="fig-layer" data-figma-node="4:49367" data-element-style="1264"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49368" data-element-style="1265"><span data-element-style="1266">MLS</span></div></div>
-<div class="fig-layer" data-figma-node="4:49369" data-element-style="1267"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.999 2.499" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49370" data-element-style="1268"><div class="fig-layer" data-figma-node="4:49371" data-element-style="1269"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.499 2.999" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49372" data-element-style="1270"><div class="fig-layer" data-figma-node="4:49373" data-element-style="1271"><div class="fig-layer" data-figma-node="4:49374" data-element-style="1272"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 3.394 2.816" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="4:49376" data-element-style="1273"><span data-element-style="1274">12.8만</span></div></div>
-<div class="fig-layer" data-figma-node="4:49377" data-element-style="1275"><div class="fig-layer" data-figma-node="4:49378" data-element-style="1276"><div class="fig-layer" data-figma-node="4:49379" data-element-style="1277"><div class="fig-layer" data-figma-node="4:49380" data-element-style="1278"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49381" data-element-style="1279"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49382" data-element-style="1280"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49383" data-element-style="1281"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.209 1.83" preserveAspectRatio="none"></svg></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49384" data-element-style="1282"><div class="fig-layer fig-text" data-figma-node="4:49385" data-element-style="1283"><span data-element-style="1284">HOU</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49386" data-element-style="1285"><span data-element-style="1286">수비진을 뚫는 드리블</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49387" data-element-style="1287"><span data-element-style="1288">휴스턴 vs. 오스틴 · 0:24</span></div></div>
-<div class="fig-layer" data-figma-node="4:49388" data-element-style="1289"><div class="fig-layer" data-figma-node="4:49389" data-element-style="1290"></div></div></div>
-<div class="fig-layer" data-figma-node="4:49390" data-element-style="1291"><div class="fig-layer" data-figma-node="4:49391" data-element-style="1292"></div>
-<div class="fig-layer" data-figma-node="4:49392" data-element-style="1293"><div class="fig-layer" data-figma-node="4:49393" data-element-style="1268"><div class="fig-layer" data-figma-node="4:49394" data-element-style="1269"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.499 2.999" preserveAspectRatio="none"></svg></div></div></div>
-<div class="fig-layer" data-figma-node="4:49395" data-element-style="1262"><div class="fig-layer" data-figma-node="4:49396" data-element-style="1263"><div class="fig-layer" data-figma-node="4:49397" data-element-style="1294"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49398" data-element-style="1265"><span data-element-style="1266">MLS</span></div></div>
-<div class="fig-layer" data-figma-node="4:49399" data-element-style="1267"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.999 2.499" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49400" data-element-style="1270"><div class="fig-layer" data-figma-node="4:49401" data-element-style="1271"><div class="fig-layer" data-figma-node="4:49402" data-element-style="1272"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 3.394 2.816" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="4:49404" data-element-style="1273"><span data-element-style="1274">12.8만</span></div></div>
-<div class="fig-layer" data-figma-node="4:49405" data-element-style="1275"><div class="fig-layer" data-figma-node="4:49406" data-element-style="1295"><div class="fig-layer" data-figma-node="4:49407" data-element-style="1296"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49408" data-element-style="1297"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49409" data-element-style="1298"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49410" data-element-style="1299"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.209 1.83" preserveAspectRatio="none"></svg></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49411" data-element-style="1300"><div class="fig-layer fig-text" data-figma-node="4:49412" data-element-style="1301"><span data-element-style="1284">HOU</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49413" data-element-style="1302"><span data-element-style="1303">골보다 짜릿한 완벽 수비</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49414" data-element-style="1304"><span data-element-style="1288">휴스턴 vs. 오스틴 · 0:24</span></div></div>
-<div class="fig-layer" data-figma-node="4:49415" data-element-style="1289"><div class="fig-layer" data-figma-node="4:49416" data-element-style="1290"></div></div></div>
-<div class="fig-layer" data-figma-node="4:49417" data-element-style="1305"><div class="fig-layer" data-figma-node="4:49418" data-element-style="1306"></div>
-<div class="fig-layer" data-figma-node="4:49419" data-element-style="1293"></div>
-<div class="fig-layer" data-figma-node="4:49420" data-element-style="1262"><div class="fig-layer" data-figma-node="4:49421" data-element-style="1263"><div class="fig-layer" data-figma-node="4:49422" data-element-style="1294"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49423" data-element-style="1265"><span data-element-style="1266">MLS</span></div></div>
-<div class="fig-layer" data-figma-node="4:49424" data-element-style="1267"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.999 2.499" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49425" data-element-style="1268"><div class="fig-layer" data-figma-node="4:49426" data-element-style="1269"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.499 2.999" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49427" data-element-style="1270"><div class="fig-layer" data-figma-node="4:49428" data-element-style="1271"><div class="fig-layer" data-figma-node="4:49429" data-element-style="1272"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 3.394 2.816" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="4:49431" data-element-style="1273"><span data-element-style="1274">12.8만</span></div></div>
-<div class="fig-layer" data-figma-node="4:49432" data-element-style="1275"><div class="fig-layer" data-figma-node="4:49433" data-element-style="1295"><div class="fig-layer" data-figma-node="4:49434" data-element-style="1296"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49435" data-element-style="1297"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49436" data-element-style="1298"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49437" data-element-style="1299"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.209 1.83" preserveAspectRatio="none"></svg></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49438" data-element-style="1307"><div class="fig-layer fig-text" data-figma-node="4:49439" data-element-style="1283"><span data-element-style="1284">HOU</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49440" data-element-style="1308"><span data-element-style="1303">승부를 뒤집은 한 방</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49441" data-element-style="1309"><span data-element-style="1288">휴스턴 vs. 오스틴 · 0:24</span></div></div>
-<div class="fig-layer" data-figma-node="4:49442" data-element-style="1289"><div class="fig-layer" data-figma-node="4:49443" data-element-style="1290"></div></div></div>
-<div class="fig-layer" data-figma-node="4:49444" data-element-style="1310"><div class="fig-layer" data-figma-node="4:49445" data-element-style="1311"></div>
-<div class="fig-layer" data-figma-node="4:49447" data-element-style="1262"><div class="fig-layer" data-figma-node="4:49448" data-element-style="1263"><div class="fig-layer" data-figma-node="4:49449" data-element-style="1294"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49450" data-element-style="1265"><span data-element-style="1266">MLS</span></div></div>
-<div class="fig-layer" data-figma-node="4:49451" data-element-style="1267"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.999 2.499" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49452" data-element-style="1268"><div class="fig-layer" data-figma-node="4:49453" data-element-style="1269"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.499 2.999" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49454" data-element-style="1270"><div class="fig-layer" data-figma-node="4:49455" data-element-style="1271"><div class="fig-layer" data-figma-node="4:49456" data-element-style="1272"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 3.394 2.816" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="4:49458" data-element-style="1273"><span data-element-style="1274">12.8만</span></div></div>
-<div class="fig-layer" data-figma-node="4:49459" data-element-style="1275"><div class="fig-layer" data-figma-node="4:49460" data-element-style="1312"><div class="fig-layer" data-figma-node="4:49461" data-element-style="1296"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49462" data-element-style="1297"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49463" data-element-style="1298"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49464" data-element-style="1299"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.209 1.83" preserveAspectRatio="none"></svg></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49465" data-element-style="1313"><div class="fig-layer fig-text" data-figma-node="4:49466" data-element-style="1314"><span data-element-style="1315">HOU</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49467" data-element-style="1316"><span data-element-style="1303">이걸 막아? 기적의 선방</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49468" data-element-style="1317"><span data-element-style="1318">휴스턴 vs. 오스틴 · 0:24</span></div></div>
-<div class="fig-layer" data-figma-node="4:49469" data-element-style="1289"><div class="fig-layer" data-figma-node="4:49470" data-element-style="1290"></div></div></div>
-<div class="fig-layer" data-figma-node="4:49471" data-element-style="1319"><div class="fig-layer" data-figma-node="4:49472" data-element-style="1320"></div>
-<div class="fig-layer" data-figma-node="4:49473" data-element-style="1293"></div>
-<div class="fig-layer" data-figma-node="4:49474" data-element-style="1262"><div class="fig-layer" data-figma-node="4:49475" data-element-style="1263"><div class="fig-layer" data-figma-node="4:49476" data-element-style="1294"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49477" data-element-style="1265"><span data-element-style="1266">MLS</span></div></div>
-<div class="fig-layer" data-figma-node="4:49478" data-element-style="1267"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.999 2.499" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49479" data-element-style="1268"><div class="fig-layer" data-figma-node="4:49480" data-element-style="1269"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.499 2.999" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49481" data-element-style="1270"><div class="fig-layer" data-figma-node="4:49482" data-element-style="1271"><div class="fig-layer" data-figma-node="4:49483" data-element-style="1272"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 3.394 2.816" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="4:49485" data-element-style="1273"><span data-element-style="1274">12.8만</span></div></div>
-<div class="fig-layer" data-figma-node="4:49486" data-element-style="1275"><div class="fig-layer" data-figma-node="4:49487" data-element-style="1295"><div class="fig-layer" data-figma-node="4:49488" data-element-style="1296"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49489" data-element-style="1297"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49490" data-element-style="1298"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49491" data-element-style="1321"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.209 1.83" preserveAspectRatio="none"></svg></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49492" data-element-style="1313"><div class="fig-layer fig-text" data-figma-node="4:49493" data-element-style="1314"><span data-element-style="1315">HOU</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49494" data-element-style="1316"><span data-element-style="1303">이 타이밍! 완벽한 헤딩</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49495" data-element-style="1317"><span data-element-style="1318">휴스턴 vs. 오스틴 · 0:24</span></div></div>
-<div class="fig-layer" data-figma-node="4:49496" data-element-style="1289"><div class="fig-layer" data-figma-node="4:49497" data-element-style="1290"></div></div></div>
-<div class="fig-layer" data-figma-node="4:49498" data-element-style="1322"><div class="fig-layer" data-figma-node="4:49499" data-element-style="1323"></div>
-<div class="fig-layer" data-figma-node="4:49500" data-element-style="1293"></div>
-<div class="fig-layer" data-figma-node="4:49501" data-element-style="1262"><div class="fig-layer" data-figma-node="4:49502" data-element-style="1263"><div class="fig-layer" data-figma-node="4:49503" data-element-style="1294"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49504" data-element-style="1265"><span data-element-style="1266">MLS</span></div></div>
-<div class="fig-layer" data-figma-node="4:49505" data-element-style="1267"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.999 2.499" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49506" data-element-style="1268"><div class="fig-layer" data-figma-node="4:49507" data-element-style="1269"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.499 2.999" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49508" data-element-style="1270"><div class="fig-layer" data-figma-node="4:49509" data-element-style="1271"><div class="fig-layer" data-figma-node="4:49510" data-element-style="1272"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 3.394 2.816" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="4:49512" data-element-style="1273"><span data-element-style="1274">12.8만</span></div></div>
-<div class="fig-layer" data-figma-node="4:49513" data-element-style="1275"><div class="fig-layer" data-figma-node="4:49514" data-element-style="1295"><div class="fig-layer" data-figma-node="4:49515" data-element-style="1296"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49516" data-element-style="1324"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49517" data-element-style="1298"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49518" data-element-style="1299"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.209 1.83" preserveAspectRatio="none"></svg></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49519" data-element-style="1325"><div class="fig-layer fig-text" data-figma-node="4:49520" data-element-style="1314"><span data-element-style="1315">HOU</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49521" data-element-style="1326"><span data-element-style="1327">골 넣고 텐션 폭발!</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49522" data-element-style="1328"><span data-element-style="1318">휴스턴 vs. 오스틴 · 0:24</span></div></div>
-<div class="fig-layer" data-figma-node="4:49523" data-element-style="1289"><div class="fig-layer" data-figma-node="4:49524" data-element-style="1290"></div></div></div>
-<div class="fig-layer" data-figma-node="4:49525" data-element-style="1329"><div class="fig-layer" data-figma-node="4:49526" data-element-style="1330"></div>
-<div class="fig-layer" data-figma-node="4:49527" data-element-style="1293"></div>
-<div class="fig-layer" data-figma-node="4:49528" data-element-style="1262"><div class="fig-layer" data-figma-node="4:49529" data-element-style="1263"><div class="fig-layer" data-figma-node="4:49530" data-element-style="1294"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49531" data-element-style="1265"><span data-element-style="1266">MLS</span></div></div>
-<div class="fig-layer" data-figma-node="4:49532" data-element-style="1267"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.999 2.499" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49533" data-element-style="1268"><div class="fig-layer" data-figma-node="4:49534" data-element-style="1269"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.499 2.999" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49535" data-element-style="1331"><div class="fig-layer" data-figma-node="4:49536" data-element-style="1332"><div class="fig-layer" data-figma-node="4:49537" data-element-style="1272"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 3.394 2.816" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="4:49539" data-element-style="1333"><span data-element-style="1334">12.8만</span></div></div>
-<div class="fig-layer" data-figma-node="4:49540" data-element-style="1335"><div class="fig-layer" data-figma-node="4:49541" data-element-style="1336"><div class="fig-layer" data-figma-node="4:49542" data-element-style="1296"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49543" data-element-style="1324"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49544" data-element-style="1337"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49545" data-element-style="1299"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.209 1.83" preserveAspectRatio="none"></svg></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49546" data-element-style="1338"><div class="fig-layer fig-text" data-figma-node="4:49547" data-element-style="1314"><span data-element-style="1315">HOU</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49548" data-element-style="1339"><span data-element-style="1303">한 번의 터치로 열린 골문</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49549" data-element-style="1340"><span data-element-style="1318">휴스턴 vs. 오스틴 · 0:24</span></div></div>
-<div class="fig-layer" data-figma-node="4:49550" data-element-style="1289"><div class="fig-layer" data-figma-node="4:49551" data-element-style="1290"></div></div></div>
-<div class="fig-layer" data-figma-node="4:49552" data-element-style="1341"><div class="fig-layer" data-figma-node="4:49553" data-element-style="1260"></div>
-<div class="fig-layer" data-figma-node="4:49554" data-element-style="1261"></div>
-<div class="fig-layer" data-figma-node="4:49555" data-element-style="1262"><div class="fig-layer" data-figma-node="4:49556" data-element-style="1263"><div class="fig-layer" data-figma-node="4:49557" data-element-style="1264"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49558" data-element-style="1265"><span data-element-style="1266">MLS</span></div></div>
-<div class="fig-layer" data-figma-node="4:49559" data-element-style="1267"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.999 2.499" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49560" data-element-style="1268"><div class="fig-layer" data-figma-node="4:49561" data-element-style="1269"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.499 2.999" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer" data-figma-node="4:49562" data-element-style="1270"><div class="fig-layer" data-figma-node="4:49563" data-element-style="1271"><div class="fig-layer" data-figma-node="4:49564" data-element-style="1272"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 3.394 2.816" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="4:49566" data-element-style="1273"><span data-element-style="1274">12.8만</span></div></div>
-<div class="fig-layer" data-figma-node="4:49567" data-element-style="1275"><div class="fig-layer" data-figma-node="4:49568" data-element-style="1276"><div class="fig-layer" data-figma-node="4:49569" data-element-style="1277"><div class="fig-layer" data-figma-node="4:49570" data-element-style="1296"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49571" data-element-style="1279"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49572" data-element-style="1342"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 0.796 0.803" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49573" data-element-style="1281"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 1.209 1.83" preserveAspectRatio="none"></svg></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49574" data-element-style="1282"><div class="fig-layer fig-text" data-figma-node="4:49575" data-element-style="1283"><span data-element-style="1284">HOU</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49576" data-element-style="1285"><span data-element-style="1286">수비진을 뚫는 드리블</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49577" data-element-style="1287"><span data-element-style="1288">휴스턴 vs. 오스틴 · 0:24</span></div></div>
-<div class="fig-layer" data-figma-node="4:49578" data-element-style="1289"><div class="fig-layer" data-figma-node="4:49579" data-element-style="1290"></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49580" data-element-style="1343"><div class="fig-layer" data-figma-node="4:49581" data-element-style="1344"><div class="fig-layer" data-figma-node="4:49582" data-element-style="1345"><div class="fig-layer" data-figma-node="4:49583" data-element-style="1346"><div class="fig-layer fig-text" data-figma-node="4:49584" data-element-style="1347"><span data-element-style="1184">관심있는 구단</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49585" data-element-style="1348"><span data-element-style="1349">좋아하는 팀을 등록하면 경기 알림과 일정을 빠르게 확인할 수 있어요.</span></div></div>
-<div class="fig-layer" data-figma-node="4:49586" data-element-style="1350"><div class="fig-layer fig-text" data-figma-node="I4:49586;2940:17002" data-element-style="1351"><span data-element-style="1172">전체 구단 보기(COUNT)</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49587" data-element-style="1352"><div class="fig-layer" data-figma-node="4:49588" data-element-style="1353"><div class="fig-layer" data-figma-node="4:49589" data-element-style="1354"><div class="fig-layer" data-figma-node="4:49590" data-element-style="1355"><div class="fig-layer" data-figma-node="4:49591" data-element-style="1356"><div class="fig-layer" data-figma-node="4:49592" data-element-style="1357"></div>
-<div class="fig-layer" data-figma-node="4:49593" data-element-style="1358"><div class="fig-layer fig-text" data-figma-node="I4:49593;1821:7549" data-element-style="1359"><span data-element-style="1360">댈러스</span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:49594" data-element-style="1361"><span data-element-style="1362">＋</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49595" data-element-style="1363"><div class="fig-layer" data-figma-node="4:49596" data-element-style="1355"><div class="fig-layer" data-figma-node="4:49597" data-element-style="1356"><div class="fig-layer" data-figma-node="4:49598" data-element-style="1364"></div>
-<div class="fig-layer" data-figma-node="4:49599" data-element-style="1358"><div class="fig-layer fig-text" data-figma-node="I4:49599;1821:7561" data-element-style="1359"><span data-element-style="1360">오스틴</span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:49600" data-element-style="1365"><span data-element-style="1362">＋</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49601" data-element-style="1366"><div class="fig-layer" data-figma-node="4:49602" data-element-style="1355"><div class="fig-layer" data-figma-node="4:49603" data-element-style="1367"><div class="fig-layer" data-figma-node="4:49604" data-element-style="1368"></div>
-<div class="fig-layer" data-figma-node="4:49605" data-element-style="1369"><div class="fig-layer fig-text" data-figma-node="I4:49605;1821:7583" data-element-style="1370"><span data-element-style="1360">콜럼버스</span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:49606" data-element-style="1371"><span data-element-style="1362">＋</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49607" data-element-style="1372"><div class="fig-layer" data-figma-node="4:49608" data-element-style="1355"><div class="fig-layer" data-figma-node="4:49609" data-element-style="1373"><div class="fig-layer" data-figma-node="4:49610" data-element-style="1374"></div>
-<div class="fig-layer" data-figma-node="4:49611" data-element-style="1375"><div class="fig-layer fig-text" data-figma-node="I4:49611;1821:7587" data-element-style="1376"><span data-element-style="1360">마이애미</span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:49612" data-element-style="1361"><span data-element-style="1362">＋</span></div></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49613" data-element-style="1377"><div class="fig-layer" data-figma-node="4:49614" data-element-style="1378"><div class="fig-layer fig-text" data-figma-node="4:49615" data-element-style="1379"><span data-element-style="1184">리그 순위</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49616" data-element-style="1380"><span data-element-style="53">전체 보기  →</span></div></div>
-<div class="fig-layer" data-figma-node="4:49617" data-element-style="1381"><div class="fig-layer" data-figma-node="4:49618" data-element-style="1382"><div class="fig-layer" data-figma-node="4:49619" data-element-style="1383"><div class="fig-layer" data-figma-node="4:49620" data-element-style="1384"><div class="fig-layer" data-figma-node="4:49621" data-element-style="1385"><div class="fig-layer" data-figma-node="4:49622" data-element-style="1386"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49623" data-element-style="1387"><span data-element-style="1388">동부 컨퍼런스</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49624" data-element-style="1389"><div class="fig-layer" data-figma-node="4:49625" data-element-style="1390"><div class="fig-layer" data-figma-node="4:49626" data-element-style="1391"><div class="fig-layer fig-text" data-figma-node="4:49627" data-element-style="1392"><span data-element-style="1393">1</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49628" data-element-style="1394"><span data-element-style="1393">2</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49629" data-element-style="1395"><span data-element-style="1393">3</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49630" data-element-style="1396"><span data-element-style="1393">4</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49631" data-element-style="1397"><span data-element-style="1393">5</span></div></div>
-<div class="fig-layer" data-figma-node="4:49632" data-element-style="1398"><div class="fig-layer fig-text" data-figma-node="4:49633" data-element-style="1399"><span data-element-style="1400">클럽</span></div>
-<div class="fig-layer" data-figma-node="4:49634" data-element-style="1401"><div class="fig-layer" data-figma-node="4:49635" data-element-style="1402"><div class="fig-layer" data-figma-node="4:49636" data-element-style="1403"></div>
-<div class="fig-layer" data-figma-node="4:49637" data-element-style="1404"><div class="fig-layer fig-text" data-figma-node="I4:49637;1821:7591" data-element-style="1359"><span data-element-style="1405">내슈빌</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49638" data-element-style="1406"><div class="fig-layer" data-figma-node="4:49639" data-element-style="1407"></div>
-<div class="fig-layer" data-figma-node="4:49640" data-element-style="1408"><div class="fig-layer fig-text" data-figma-node="I4:49640;1821:7587" data-element-style="1376"><span data-element-style="1405">마이애미</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49641" data-element-style="1409"><div class="fig-layer" data-figma-node="4:49642" data-element-style="1410"></div>
-<div class="fig-layer" data-figma-node="4:49643" data-element-style="1411"><div class="fig-layer fig-text" data-figma-node="I4:49643;1821:7579" data-element-style="1412"><span data-element-style="1405">뉴잉글랜드</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49644" data-element-style="1413"><div class="fig-layer" data-figma-node="4:49645" data-element-style="1414"></div>
-<div class="fig-layer" data-figma-node="4:49646" data-element-style="1404"><div class="fig-layer fig-text" data-figma-node="I4:49646;1821:7553" data-element-style="1359"><span data-element-style="1405">시카고</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49647" data-element-style="1415"><div class="fig-layer" data-figma-node="4:49648" data-element-style="1416"></div>
-<div class="fig-layer" data-figma-node="4:49649" data-element-style="1404"><div class="fig-layer fig-text" data-figma-node="I4:49649;1821:7567" data-element-style="1359"><span data-element-style="1405">샬럿</span></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49650" data-element-style="1417"><div class="fig-layer" data-figma-node="4:49651" data-element-style="1418"><div class="fig-layer fig-text" data-figma-node="4:49652" data-element-style="1419"><span data-element-style="1400">경기</span></div>
-<div class="fig-layer" data-figma-node="4:49653" data-element-style="1420"><div class="fig-layer fig-text" data-figma-node="4:49654" data-element-style="1421"><span data-element-style="1400">30</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49655" data-element-style="1422"><span data-element-style="1400">30</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49656" data-element-style="1423"><span data-element-style="1400">30</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49657" data-element-style="1424"><span data-element-style="1400">30</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49658" data-element-style="1425"><span data-element-style="1400">30</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49659" data-element-style="1426"><div class="fig-layer fig-text" data-figma-node="4:49660" data-element-style="1427"><span data-element-style="1400">승</span></div>
-<div class="fig-layer" data-figma-node="4:49661" data-element-style="1428"><div class="fig-layer fig-text" data-figma-node="4:49662" data-element-style="1427"><span data-element-style="1400">20</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49663" data-element-style="1429"><span data-element-style="1400">15</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49664" data-element-style="1430"><span data-element-style="1400">16</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49665" data-element-style="1431"><span data-element-style="1400">14</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49666" data-element-style="1432"><span data-element-style="1400">13</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49667" data-element-style="1433"><div class="fig-layer fig-text" data-figma-node="4:49668" data-element-style="1427"><span data-element-style="1400">무</span></div>
-<div class="fig-layer" data-figma-node="4:49669" data-element-style="1428"><div class="fig-layer fig-text" data-figma-node="4:49670" data-element-style="1427"><span data-element-style="1400">7</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49671" data-element-style="1429"><span data-element-style="1400">10</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49672" data-element-style="1430"><span data-element-style="1400">4</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49673" data-element-style="1431"><span data-element-style="1400">6</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49674" data-element-style="1432"><span data-element-style="1400">8</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49675" data-element-style="1434"><div class="fig-layer fig-text" data-figma-node="4:49676" data-element-style="1427"><span data-element-style="1400">패</span></div>
-<div class="fig-layer" data-figma-node="4:49677" data-element-style="1428"><div class="fig-layer fig-text" data-figma-node="4:49678" data-element-style="1427"><span data-element-style="1400">3</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49679" data-element-style="1429"><span data-element-style="1400">5</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49680" data-element-style="1430"><span data-element-style="1400">10</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49681" data-element-style="1431"><span data-element-style="1400">10</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49682" data-element-style="1432"><span data-element-style="1400">9</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49683" data-element-style="1435"><div class="fig-layer fig-text" data-figma-node="4:49684" data-element-style="1419"><span data-element-style="1400">승점</span></div>
-<div class="fig-layer" data-figma-node="4:49685" data-element-style="1420"><div class="fig-layer fig-text" data-figma-node="4:49686" data-element-style="1421"><span data-element-style="1400">67</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49687" data-element-style="1422"><span data-element-style="1400">55</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49688" data-element-style="1423"><span data-element-style="1400">52</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49689" data-element-style="1424"><span data-element-style="1400">48</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49690" data-element-style="1425"><span data-element-style="1400">47</span></div></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49691" data-element-style="1436"><div class="fig-layer" data-figma-node="4:49692" data-element-style="1383"><div class="fig-layer" data-figma-node="4:49693" data-element-style="1384"><div class="fig-layer" data-figma-node="4:49694" data-element-style="1385"><div class="fig-layer" data-figma-node="4:49695" data-element-style="1386"></div>
-<div class="fig-layer fig-text" data-figma-node="4:49696" data-element-style="1387"><span data-element-style="1388">서부 컨퍼런스</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49697" data-element-style="1437"></div>
-<div class="fig-layer" data-figma-node="4:49698" data-element-style="1438"><div class="fig-layer" data-figma-node="4:49699" data-element-style="1390"><div class="fig-layer" data-figma-node="4:49700" data-element-style="1391"><div class="fig-layer fig-text" data-figma-node="4:49701" data-element-style="1392"><span data-element-style="1393">1</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49702" data-element-style="1394"><span data-element-style="1393">2</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49703" data-element-style="1395"><span data-element-style="1393">3</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49704" data-element-style="1396"><span data-element-style="1393">4</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49705" data-element-style="1397"><span data-element-style="1393">5</span></div></div>
-<div class="fig-layer" data-figma-node="4:49706" data-element-style="1398"><div class="fig-layer fig-text" data-figma-node="4:49707" data-element-style="1399"><span data-element-style="1393">클럽</span></div>
-<div class="fig-layer" data-figma-node="4:49708" data-element-style="1401"><div class="fig-layer" data-figma-node="4:49709" data-element-style="1402"><div class="fig-layer" data-figma-node="4:49710" data-element-style="1439"></div>
-<div class="fig-layer" data-figma-node="4:49711" data-element-style="1404"><div class="fig-layer fig-text" data-figma-node="I4:49711;1821:7969" data-element-style="1359"><span data-element-style="1405">벤쿠버</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49712" data-element-style="1440"><div class="fig-layer" data-figma-node="4:49713" data-element-style="1441"></div>
-<div class="fig-layer" data-figma-node="4:49714" data-element-style="1442"><div class="fig-layer fig-text" data-figma-node="I4:49714;1821:7551" data-element-style="1443"><span data-element-style="1405">세인트루이스</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49715" data-element-style="1409"><div class="fig-layer" data-figma-node="4:49716" data-element-style="1444"></div>
-<div class="fig-layer" data-figma-node="4:49717" data-element-style="1404"><div class="fig-layer fig-text" data-figma-node="I4:49717;1821:7549" data-element-style="1359"><span data-element-style="1405">댈러스</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49718" data-element-style="1413"><div class="fig-layer" data-figma-node="4:49719" data-element-style="1445"></div>
-<div class="fig-layer" data-figma-node="4:49720" data-element-style="1404"><div class="fig-layer fig-text" data-figma-node="I4:49720;1821:7585" data-element-style="1359"><span data-element-style="1405">산호세</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49721" data-element-style="1415"><div class="fig-layer" data-figma-node="4:49722" data-element-style="1446"></div>
-<div class="fig-layer" data-figma-node="4:49723" data-element-style="1404"><div class="fig-layer fig-text" data-figma-node="I4:49723;1821:7589" data-element-style="1359"><span data-element-style="1405">휴스턴</span></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49724" data-element-style="1417"><div class="fig-layer" data-figma-node="4:49725" data-element-style="1418"><div class="fig-layer fig-text" data-figma-node="4:49726" data-element-style="1419"><span data-element-style="1400">경기</span></div>
-<div class="fig-layer" data-figma-node="4:49727" data-element-style="1420"><div class="fig-layer fig-text" data-figma-node="4:49728" data-element-style="1421"><span data-element-style="1400">30</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49729" data-element-style="1422"><span data-element-style="1400">30</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49730" data-element-style="1423"><span data-element-style="1400">30</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49731" data-element-style="1424"><span data-element-style="1400">30</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49732" data-element-style="1425"><span data-element-style="1400">30</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49733" data-element-style="1426"><div class="fig-layer fig-text" data-figma-node="4:49734" data-element-style="1427"><span data-element-style="1400">승</span></div>
-<div class="fig-layer" data-figma-node="4:49735" data-element-style="1428"><div class="fig-layer fig-text" data-figma-node="4:49736" data-element-style="1427"><span data-element-style="1400">16</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49737" data-element-style="1429"><span data-element-style="1400">14</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49738" data-element-style="1430"><span data-element-style="1400">14</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49739" data-element-style="1431"><span data-element-style="1400">13</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49740" data-element-style="1432"><span data-element-style="1400">13</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49741" data-element-style="1433"><div class="fig-layer fig-text" data-figma-node="4:49742" data-element-style="1427"><span data-element-style="1400">무</span></div>
-<div class="fig-layer" data-figma-node="4:49743" data-element-style="1428"><div class="fig-layer fig-text" data-figma-node="4:49744" data-element-style="1427"><span data-element-style="1400">7</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49745" data-element-style="1429"><span data-element-style="1400">9</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49746" data-element-style="1430"><span data-element-style="1400">9</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49747" data-element-style="1431"><span data-element-style="1400">9</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49748" data-element-style="1432"><span data-element-style="1400">8</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49749" data-element-style="1434"><div class="fig-layer fig-text" data-figma-node="4:49750" data-element-style="1427"><span data-element-style="1400">패</span></div>
-<div class="fig-layer" data-figma-node="4:49751" data-element-style="1428"><div class="fig-layer fig-text" data-figma-node="4:49752" data-element-style="1427"><span data-element-style="1400">7</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49753" data-element-style="1429"><span data-element-style="1400">7</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49754" data-element-style="1430"><span data-element-style="1400">7</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49755" data-element-style="1431"><span data-element-style="1400">8</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49756" data-element-style="1432"><span data-element-style="1400">9</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49757" data-element-style="1435"><div class="fig-layer fig-text" data-figma-node="4:49758" data-element-style="1419"><span data-element-style="1400">승점</span></div>
-<div class="fig-layer" data-figma-node="4:49759" data-element-style="1420"><div class="fig-layer fig-text" data-figma-node="4:49760" data-element-style="1421"><span data-element-style="1400">55</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49761" data-element-style="1422"><span data-element-style="1400">51</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49762" data-element-style="1423"><span data-element-style="1400">51</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49763" data-element-style="1424"><span data-element-style="1400">48</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49764" data-element-style="1425"><span data-element-style="1400">47</span></div></div></div></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49765" data-element-style="1447"><div class="fig-layer" data-figma-node="4:49766" data-element-style="1230"><div class="fig-layer fig-text" data-figma-node="4:49767" data-element-style="1448"><span data-element-style="1184">경기 다시보기</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49768" data-element-style="1449"><span data-element-style="1233">전체 보기  →</span></div></div>
-<div class="fig-layer" data-figma-node="4:49769" data-element-style="1450"><div class="fig-layer" data-figma-node="4:49770" data-element-style="1451"><div class="fig-layer" data-figma-node="I4:49770;3355:47025" data-element-style="1452"><div class="fig-layer" data-figma-node="I4:49770;3355:47025;3355:47000" data-element-style="1453"></div></div>
-<div class="fig-layer" data-figma-node="I4:49770;3355:26247" data-element-style="1454"><div class="fig-layer fig-text" data-figma-node="I4:49770;3355:47079" data-element-style="1455"><span data-element-style="1169">Colorado Rapids</span></div>
-<div class="fig-layer" data-figma-node="I4:49770;3353:24710" data-element-style="1456"><div class="fig-layer" data-figma-node="I4:49770;3353:24711" data-element-style="1457"><div class="fig-layer" data-figma-node="I4:49770;3353:24711;1999:25615" data-element-style="1458"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.996 3.259" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49770;3353:24712" data-element-style="1459"><span data-element-style="1460">캔자스시티 · 경기 보러가기 </span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49771" data-element-style="1461"><div class="fig-layer" data-figma-node="I4:49771;3355:47025" data-element-style="1452"><div class="fig-layer" data-figma-node="I4:49771;3355:47025;3355:47001" data-element-style="1462"></div></div>
-<div class="fig-layer" data-figma-node="I4:49771;3355:26247" data-element-style="1454"><div class="fig-layer fig-text" data-figma-node="I4:49771;3355:47079" data-element-style="1455"><span data-element-style="1169">Chicago Fire FC</span></div>
-<div class="fig-layer" data-figma-node="I4:49771;3353:24710" data-element-style="1463"><div class="fig-layer" data-figma-node="I4:49771;3353:24711" data-element-style="1457"><div class="fig-layer" data-figma-node="I4:49771;3353:24711;1999:25615" data-element-style="1458"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.996 3.259" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49771;3353:24712" data-element-style="1464"><span data-element-style="1460">시카고 · 경기 보러가기 </span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49772" data-element-style="1465"><div class="fig-layer" data-figma-node="I4:49772;3355:47025" data-element-style="1452"><div class="fig-layer" data-figma-node="I4:49772;3355:47025;3355:47002" data-element-style="1466"></div></div>
-<div class="fig-layer" data-figma-node="I4:49772;3355:26247" data-element-style="1454"><div class="fig-layer fig-text" data-figma-node="I4:49772;3355:47079" data-element-style="1455"><span data-element-style="1169">Portland Timbers</span></div>
-<div class="fig-layer" data-figma-node="I4:49772;3353:24710" data-element-style="1467"><div class="fig-layer" data-figma-node="I4:49772;3353:24711" data-element-style="1457"><div class="fig-layer" data-figma-node="I4:49772;3353:24711;1999:25615" data-element-style="1458"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.996 3.259" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49772;3353:24712" data-element-style="1468"><span data-element-style="1460">포틀랜드 · 경기 보러가기 </span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49773" data-element-style="1469"><div class="fig-layer" data-figma-node="I4:49773;3355:47025" data-element-style="1452"><div class="fig-layer" data-figma-node="I4:49773;3355:47025;3355:47003" data-element-style="1470"></div></div>
-<div class="fig-layer" data-figma-node="I4:49773;3355:26247" data-element-style="1454"><div class="fig-layer fig-text" data-figma-node="I4:49773;3355:47079" data-element-style="1455"><span data-element-style="1169">New York Red Bulls</span></div>
-<div class="fig-layer" data-figma-node="I4:49773;3353:24710" data-element-style="1463"><div class="fig-layer" data-figma-node="I4:49773;3353:24711" data-element-style="1457"><div class="fig-layer" data-figma-node="I4:49773;3353:24711;1999:25615" data-element-style="1458"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.996 3.259" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49773;3353:24712" data-element-style="1464"><span data-element-style="1460">레드불 · 경기 보러가기 </span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49774" data-element-style="1471"><div class="fig-layer" data-figma-node="I4:49774;3355:47025" data-element-style="1452"><div class="fig-layer" data-figma-node="I4:49774;3355:47025;3355:47004" data-element-style="1472"></div></div>
-<div class="fig-layer" data-figma-node="I4:49774;3355:26247" data-element-style="1454"><div class="fig-layer fig-text" data-figma-node="I4:49774;3355:47079" data-element-style="1455"><span data-element-style="1169">Columbus Crew</span></div>
-<div class="fig-layer" data-figma-node="I4:49774;3353:24710" data-element-style="1467"><div class="fig-layer" data-figma-node="I4:49774;3353:24711" data-element-style="1457"><div class="fig-layer" data-figma-node="I4:49774;3353:24711;1999:25615" data-element-style="1458"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.996 3.259" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49774;3353:24712" data-element-style="1468"><span data-element-style="1460">콜럼버스 · 경기 보러가기 </span></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49775" data-element-style="1473"><div class="fig-layer" data-figma-node="4:49776" data-element-style="1474"><div class="fig-layer fig-text" data-figma-node="4:49777" data-element-style="1475"><span data-element-style="1184">하이라이트</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49778" data-element-style="1476"><span data-element-style="1233">전체 보기  →</span></div></div>
-<div class="fig-layer" data-figma-node="4:49779" data-element-style="1477"><div class="fig-layer" data-figma-node="4:49780" data-element-style="1478"><div class="fig-layer" data-figma-node="I4:49780;2902:7377" data-element-style="1479"></div>
-<div class="fig-layer" data-figma-node="I4:49780;2908:29124" data-element-style="1480"><div class="fig-layer" data-figma-node="I4:49780;2908:29124;2902:7412" data-element-style="1481"><div class="fig-layer fig-text" data-figma-node="I4:49780;2908:29124;2902:7413" data-element-style="1482"><span data-element-style="1483">Goal: C.Espinoza vs. ATL, 79’</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49780;2908:29124;3216:17734" data-element-style="1484"><div class="fig-layer fig-text" data-figma-node="I4:49780;2908:29124;3216:17735" data-element-style="1485"><span data-element-style="1486">집요한 압박으로 유도한 턴오버가 크리스티안의 빠른
-역습 득점으로 이어진다.</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49780;2908:29124;2902:7415" data-element-style="1487"><div class="fig-layer" data-figma-node="I4:49780;2908:29124;2902:7419" data-element-style="1176"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.249 2.999" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49780;2908:29124;2902:7417" data-element-style="1488"><span data-element-style="1460">하이라이트 · 1분 </span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49781" data-element-style="1489"><div class="fig-layer" data-figma-node="I4:49781;2902:7377" data-element-style="1490"></div>
-<div class="fig-layer" data-figma-node="I4:49781;2908:29124" data-element-style="1480"><div class="fig-layer" data-figma-node="I4:49781;2908:29124;2902:7412" data-element-style="1481"><div class="fig-layer fig-text" data-figma-node="I4:49781;2908:29124;2902:7413" data-element-style="1491"><span data-element-style="1483">Milestone Moment</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49781;2908:29124;3216:17734" data-element-style="1484"><div class="fig-layer fig-text" data-figma-node="I4:49781;2908:29124;3216:17735" data-element-style="1485"><span data-element-style="1486">집요한 압박으로 유도한 턴오버가 크리스티안의 빠른
-역습 득점으로 이어진다.</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49781;2908:29124;2902:7415" data-element-style="1492"><div class="fig-layer" data-figma-node="I4:49781;2908:29124;2902:7419" data-element-style="1176"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.249 2.999" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49781;2908:29124;2902:7417" data-element-style="1493"><span data-element-style="1460">인터뷰 · 5분 </span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49782" data-element-style="1494"><div class="fig-layer" data-figma-node="I4:49782;2902:7377" data-element-style="1495"></div>
-<div class="fig-layer" data-figma-node="I4:49782;2908:29124" data-element-style="1480"><div class="fig-layer" data-figma-node="I4:49782;2908:29124;2902:7412" data-element-style="1481"><div class="fig-layer fig-text" data-figma-node="I4:49782;2908:29124;2902:7413" data-element-style="1496"><span data-element-style="1483">C.Espinoza, 10.24.26</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49782;2908:29124;3216:17734" data-element-style="1484"><div class="fig-layer fig-text" data-figma-node="I4:49782;2908:29124;3216:17735" data-element-style="1485"><span data-element-style="1486">집요한 압박으로 유도한 턴오버가 크리스티안의 빠른
-역습 득점으로 이어진다.</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49782;2908:29124;2902:7415" data-element-style="1492"><div class="fig-layer" data-figma-node="I4:49782;2908:29124;2902:7419" data-element-style="1176"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.249 2.999" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49782;2908:29124;2902:7417" data-element-style="1493"><span data-element-style="1460">인터뷰 · 1분 </span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49783" data-element-style="1497"><div class="fig-layer" data-figma-node="I4:49783;2902:7377" data-element-style="1498"></div>
-<div class="fig-layer" data-figma-node="I4:49783;2908:29124" data-element-style="1480"><div class="fig-layer" data-figma-node="I4:49783;2908:29124;2902:7412" data-element-style="1481"><div class="fig-layer fig-text" data-figma-node="I4:49783;2908:29124;2902:7413" data-element-style="1482"><span data-element-style="1483">Goal: H.Mukhtar vs. MTL, 76’</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49783;2908:29124;3216:17734" data-element-style="1484"><div class="fig-layer fig-text" data-figma-node="I4:49783;2908:29124;3216:17735" data-element-style="1485"><span data-element-style="1486">집요한 압박으로 유도한 턴오버가 크리스티안의 빠른
-역습 득점으로 이어진다.</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49783;2908:29124;2902:7415" data-element-style="1487"><div class="fig-layer" data-figma-node="I4:49783;2908:29124;2902:7419" data-element-style="1176"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.249 2.999" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49783;2908:29124;2902:7417" data-element-style="1488"><span data-element-style="1460">하이라이트 · 1분 </span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49784" data-element-style="1499"><div class="fig-layer" data-figma-node="I4:49784;2902:7377" data-element-style="1479"></div>
-<div class="fig-layer" data-figma-node="I4:49784;2908:29124" data-element-style="1480"><div class="fig-layer" data-figma-node="I4:49784;2908:29124;2902:7412" data-element-style="1481"><div class="fig-layer fig-text" data-figma-node="I4:49784;2908:29124;2902:7413" data-element-style="1482"><span data-element-style="1483">Goal: C.Espinoza vs. ATL, 79’</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49784;2908:29124;3216:17734" data-element-style="1484"><div class="fig-layer fig-text" data-figma-node="I4:49784;2908:29124;3216:17735" data-element-style="1485"><span data-element-style="1486">집요한 압박으로 유도한 턴오버가 크리스티안의 빠른
-역습 득점으로 이어진다.</span></div></div>
-<div class="fig-layer" data-figma-node="I4:49784;2908:29124;2902:7415" data-element-style="1487"><div class="fig-layer" data-figma-node="I4:49784;2908:29124;2902:7419" data-element-style="1176"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 2.249 2.999" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49784;2908:29124;2902:7417" data-element-style="1488"><span data-element-style="1460">하이라이트 · 1분 </span></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49785" data-element-style="1500"><div class="fig-layer" data-figma-node="4:49786" data-element-style="1474"><div class="fig-layer fig-text" data-figma-node="4:49787" data-element-style="1501"><span data-element-style="1184">추천 시리즈</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49788" data-element-style="1476"><span data-element-style="1233">전체 보기  →</span></div></div>
-<div class="fig-layer" data-figma-node="4:49789" data-element-style="1502"><div class="fig-layer" data-figma-node="4:49790" data-element-style="1503"><div class="fig-layer" data-figma-node="I4:49790;2908:29778" data-element-style="1503"><div class="fig-layer" data-figma-node="I4:49790;2908:29778;2952:41240" data-element-style="1504"></div></div>
-<div class="fig-layer" data-figma-node="I4:49790;2908:29779" data-element-style="1505"><div class="fig-layer fig-text" data-figma-node="I4:49790;2908:29779;2908:29758" data-element-style="1506"><span data-element-style="1507">TV프로그램 · 스포츠 · 뉴스</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49790;2908:29779;2908:29759" data-element-style="1508"><span data-element-style="1169">GAME CHANGERS</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49790;2908:29779;2908:29760" data-element-style="1509"><span data-element-style="1510">Insiders,teammates,and deven rivals discuss the greats of today&#x27;s MLS.</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49791" data-element-style="1511"><div class="fig-layer" data-figma-node="I4:49791;2908:29778" data-element-style="1512"></div>
-<div class="fig-layer" data-figma-node="I4:49791;2908:29779" data-element-style="1505"><div class="fig-layer fig-text" data-figma-node="I4:49791;2908:29779;2908:29758" data-element-style="1513"><span data-element-style="1507">TV프로그램 · 스포츠</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49791;2908:29779;2908:29759" data-element-style="1514"><span data-element-style="1169">EVERY COAL!</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49791;2908:29779;2908:29760" data-element-style="1509"><span data-element-style="1510">A recap of the bikes, bangers, breakaways, and everything in between-if it went in, it’s here.</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49792" data-element-style="1515"><div class="fig-layer" data-figma-node="I4:49792;2908:29778" data-element-style="1516"></div>
-<div class="fig-layer" data-figma-node="I4:49792;2908:29779" data-element-style="1505"><div class="fig-layer fig-text" data-figma-node="I4:49792;2908:29779;2908:29758" data-element-style="1506"><span data-element-style="1507">TV프로그램 · 스포츠 · 뉴스</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49792;2908:29779;2908:29759" data-element-style="1517"><span data-element-style="1169">PLAYER PROFILES</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49792;2908:29779;2908:29760" data-element-style="1509"><span data-element-style="1510">Tack a look at the league’s brighteat stars-from new faces to favorites.</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49793" data-element-style="1518"><div class="fig-layer" data-figma-node="I4:49793;2908:29778" data-element-style="1519"></div>
-<div class="fig-layer" data-figma-node="I4:49793;2908:29779" data-element-style="1505"><div class="fig-layer fig-text" data-figma-node="I4:49793;2908:29779;2908:29758" data-element-style="1513"><span data-element-style="1507">TV프로그램 · 스포츠</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49793;2908:29779;2908:29759" data-element-style="1520"><span data-element-style="1169">The Best Of MLS</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49793;2908:29779;2908:29760" data-element-style="1509"><span data-element-style="1510">Dive into incredible saves, volleys,nutmegs,goals,and more heart-racing action.</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49794" data-element-style="1521"><div class="fig-layer" data-figma-node="I4:49794;2908:29778" data-element-style="1503"><div class="fig-layer" data-figma-node="I4:49794;2908:29778;2952:41240" data-element-style="1504"></div></div>
-<div class="fig-layer" data-figma-node="I4:49794;2908:29779" data-element-style="1505"><div class="fig-layer fig-text" data-figma-node="I4:49794;2908:29779;2908:29758" data-element-style="1506"><span data-element-style="1507">TV프로그램 · 스포츠 · 뉴스</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49794;2908:29779;2908:29759" data-element-style="1508"><span data-element-style="1169">GAME CHANGERS</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49794;2908:29779;2908:29760" data-element-style="1509"><span data-element-style="1510">Insiders,teammates,and deven rivals discuss the greats of today&#x27;s MLS.</span></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49795" data-element-style="1522"><div class="fig-layer" data-figma-node="I4:49795;2234:24171" data-element-style="1152"><div class="fig-layer fig-text" data-figma-node="I4:49795;2234:24172" data-element-style="1153"><span data-element-style="1154">이용 가이드  ›</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49795;2234:24173" data-element-style="1155"><span data-element-style="1154">자주 묻는 질문  ›</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49795;2234:24174" data-element-style="1156"><span data-element-style="1154">지원  ›</span></div></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49795;2234:24170" data-element-style="1157"><span data-element-style="1158">tv</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49795;2234:24175" data-element-style="1159"><span data-element-style="1160">개인정보 처리방침     이용 약관     접근성     대한민국 · 한국어</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49795;2234:24176" data-element-style="1161"><span data-element-style="1162">Copyright © Apple Inc. 모든 권리 보유.</span></div></div>
-<div class="fig-layer" data-figma-node="4:49796" data-element-style="1523"><div class="fig-layer" data-figma-node="4:49797" data-element-style="1524"><div class="fig-layer" data-figma-node="4:49798" data-element-style="1525"><div class="fig-layer" data-figma-node="4:49799" data-element-style="1526"><div class="fig-layer fig-text" data-figma-node="I4:49799;2349:17708" data-element-style="879"><span data-element-style="880">tv</span></div></div>
-<div class="fig-layer" data-figma-node="4:49800" data-element-style="1527"><div class="fig-layer" data-figma-node="4:49801" data-element-style="1528"><div class="fig-layer fig-text" data-figma-node="I4:49801;2891:10926" data-element-style="892"><span data-element-style="1529">Apple TV</span></div></div>
-<div class="fig-layer" data-figma-node="4:49802" data-element-style="1530"><div class="fig-layer fig-text" data-figma-node="I4:49802;2891:10901" data-element-style="894"><span data-element-style="889">Sport</span></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49803" data-element-style="1531"><div class="fig-layer" data-figma-node="4:49804" data-element-style="1532"><div class="fig-layer" data-figma-node="4:49805" data-element-style="882"><div class="fig-layer" data-figma-node="I4:49805;2874:27171" data-element-style="883"><div class="fig-layer" data-figma-node="I4:49805;2851:39918" data-element-style="884"></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49805;2835:39914" data-element-style="885"><span data-element-style="886">작품 · 인물 · 장르</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49806" data-element-style="887"><div class="fig-layer fig-text" data-figma-node="I4:49806;2851:39924" data-element-style="888"><span data-element-style="889">S</span></div></div></div></div></div></div></div>
-<div class="fig-layer" data-figma-node="4:49808" data-element-style="425"><div class="fig-layer fig-text" data-figma-node="I4:49808;894:32039" data-element-style="257"><span data-element-style="258">SERVICE SWITCH</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49808;894:32040" data-element-style="259"><span data-element-style="260">버튼 하나로 영화와 축구를 전환해요.</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49808;894:32041" data-element-style="558"><span data-element-style="429">각 서비스의 전용 홈 화면으로 바로 이동합니다.</span></div></div></section>
-<section class="fig-section" data-figma-node="4:49918" data-element-style="1533" aria-labelledby="apple-heading-4-49918">
-  <h2 class="portfolio-sr-only" id="apple-heading-4-49918">Common Experience — Login &amp; Authentication</h2><div class="fig-layer" data-figma-node="4:49919" data-element-style="1534"></div>
-<div class="fig-layer" data-figma-node="4:49920" data-element-style="1535"></div>
-<div class="fig-layer" data-figma-node="4:49921" data-element-style="1536"></div>
-<div class="fig-layer" data-figma-node="4:49922" data-element-style="1537"><div class="fig-layer" data-figma-node="4:49923" data-element-style="1538"><div class="fig-layer fig-text" data-figma-node="I4:49923;2765:6002" data-element-style="1539"><span data-element-style="1540">계속</span></div></div>
-<div class="fig-layer" data-figma-node="4:49924" data-element-style="1541"><div class="fig-layer" data-figma-node="I4:49924;2772:11977" data-element-style="1542"></div></div>
-<div class="fig-layer" data-figma-node="4:49925" data-element-style="1543"><div class="fig-layer fig-text" data-figma-node="4:49926" data-element-style="1544"><span data-element-style="1545">로그인</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49927" data-element-style="1546"><span data-element-style="1547">Apple 계정으로 Apple TV를 이용하세요.</span></div></div>
-<div class="fig-layer" data-figma-node="4:49928" data-element-style="1548"><div class="fig-layer fig-text" data-figma-node="4:49929" data-element-style="1549"><span data-element-style="1547">이메일 또는 전화번호</span></div></div>
-<div class="fig-layer" data-figma-node="4:49930" data-element-style="1550"><div class="fig-layer fig-text" data-figma-node="4:49931" data-element-style="1551"><span data-element-style="1547">비밀번호</span></div></div>
-<div class="fig-layer" data-figma-node="4:49932" data-element-style="1552"><div class="fig-layer fig-text" data-figma-node="4:49933" data-element-style="1553"><span data-element-style="1554">비밀번호를 잊으셨나요?</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49934" data-element-style="1555"><span data-element-style="1554">새 Apple 계정 만들기</span></div></div>
-<div class="fig-layer" data-figma-node="4:49935" data-element-style="1556"><div class="fig-layer fig-text" data-figma-node="4:49936" data-element-style="1557"><span data-element-style="1558">Apple TV 구독 플랜 보기</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49937" data-element-style="1559"><div class="fig-layer" data-figma-node="4:49938" data-element-style="1560"><div class="fig-layer fig-text" data-figma-node="I4:49938;2765:6002" data-element-style="1561"><span data-element-style="1562">계속</span></div></div>
-<div class="fig-layer" data-figma-node="4:49939" data-element-style="1563"><div class="fig-layer" data-figma-node="I4:49939;2772:11977" data-element-style="1564"></div></div>
-<div class="fig-layer" data-figma-node="4:49940" data-element-style="1565"><div class="fig-layer fig-text" data-figma-node="4:49941" data-element-style="1566"><span data-element-style="1545">인증번호를 보냈습니다.</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49942" data-element-style="1567"><span data-element-style="1547">Apple@apple.com 으로 6자리 인증번호를 보냈습니다.
-메일함에서 확인 후 아래에 입력하세요.</span></div></div>
-<div class="fig-layer" data-figma-node="4:49943" data-element-style="1568"><div class="fig-layer" data-figma-node="4:49944" data-element-style="1569"></div>
-<div class="fig-layer" data-figma-node="4:49945" data-element-style="1570"></div>
-<div class="fig-layer" data-figma-node="4:49946" data-element-style="1571"></div>
-<div class="fig-layer" data-figma-node="4:49947" data-element-style="1572"></div>
-<div class="fig-layer" data-figma-node="4:49948" data-element-style="1573"></div>
-<div class="fig-layer" data-figma-node="4:49949" data-element-style="1574"></div></div>
-<div class="fig-layer" data-figma-node="4:49950" data-element-style="1575"><div class="fig-layer fig-text" data-figma-node="4:49951" data-element-style="1576"><span data-element-style="1554">인증번호 재전송</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49952" data-element-style="1577"><span data-element-style="1554">다른 이메일 사용</span></div></div>
-<div class="fig-layer" data-figma-node="4:49953" data-element-style="1578"><div class="fig-layer fig-text" data-figma-node="4:49954" data-element-style="1579"><span data-element-style="1558">인증하고 계속</span></div></div></div>
-<div class="fig-layer" data-figma-node="4:49955" data-element-style="1580"><div class="fig-layer" data-figma-node="4:49956" data-element-style="1581"><div class="fig-layer fig-text" data-figma-node="I4:49956;2765:6002" data-element-style="1582"><span data-element-style="1583">계속</span></div></div>
-<div class="fig-layer" data-figma-node="4:49957" data-element-style="1584"><div class="fig-layer" data-figma-node="I4:49957;2772:11977" data-element-style="1585"></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:49958" data-element-style="1586"><span data-element-style="1545">인증 완료</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49959" data-element-style="1587"><span data-element-style="1547">로그인이 완료되었 습니다.
-이제 Apple TV를 이용할 수 있습니다.</span></div>
-<div class="fig-layer" data-figma-node="4:49960" data-element-style="1588"><div class="fig-layer fig-text" data-figma-node="4:49961" data-element-style="1589"><span data-element-style="1554">문제가 있나요?</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49962" data-element-style="1590"><span data-element-style="1554">나중에</span></div></div>
-<div class="fig-layer" data-figma-node="4:49963" data-element-style="1591"><div class="fig-layer fig-text" data-figma-node="4:49964" data-element-style="1592"><span data-element-style="1558">7일 무료구독 시작하기 </span></div></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:49965" data-element-style="1593"><span data-element-style="1594">01</span></div>
-<div class="fig-layer" data-figma-node="4:49966" data-element-style="1595"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 84.808 84.808" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49967" data-element-style="1596"><div class="fig-layer" data-figma-node="4:49968" data-element-style="1597"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 12.743 33.534" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49969" data-element-style="1598"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 20.791 0.01" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49970" data-element-style="1599"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 8.048 16.096" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:49971" data-element-style="1600"><span data-element-style="1601">로그인</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49972" data-element-style="1602"><span data-element-style="1603">계정 정보 입력</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49973" data-element-style="1604"><span data-element-style="1594">02</span></div>
-<div class="fig-layer" data-figma-node="4:49974" data-element-style="1605"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 84.808 84.808" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49975" data-element-style="1606"><div class="fig-layer" data-figma-node="4:49976" data-element-style="1607"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 38.899 28.168" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49977" data-element-style="1608"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 36.216 13.413" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:49978" data-element-style="1609"><span data-element-style="1601">이메일 인증</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49979" data-element-style="1610"><span data-element-style="1603">인증번호 입력</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49980" data-element-style="1611"><span data-element-style="1594">03</span></div>
-<div class="fig-layer" data-figma-node="4:49981" data-element-style="1612"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 84.808 84.808" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49982" data-element-style="1613"><div class="fig-layer" data-figma-node="4:49983" data-element-style="1614"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 38.899 38.899" preserveAspectRatio="none"></svg></div>
-<div class="fig-layer" data-figma-node="4:49984" data-element-style="1615"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 22.803 16.767" preserveAspectRatio="none"></svg></div></div>
-<div class="fig-layer fig-text" data-figma-node="4:49985" data-element-style="1616"><span data-element-style="1601">인증 완료</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:49986" data-element-style="1617"><span data-element-style="1603">서비스 이용 시작</span></div>
-<div class="fig-layer" data-figma-node="4:49988" data-element-style="425"><div class="fig-layer fig-text" data-figma-node="I4:49988;894:32039" data-element-style="257"><span data-element-style="258">LOGIN &amp; AUTHENTICATION</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49988;894:32040" data-element-style="259"><span data-element-style="260">처음 이용하는 순간도 어렵지 않게</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:49988;894:32041" data-element-style="558"><span data-element-style="429">계정 입력부터 이메일 인증까지 단계별로 안내합니다.</span></div></div></section>
+        </div>
+      </figure>
+      <figure class="apple-switch__mls">
+        <img src="assets/images/apple-figma/service-switch-mls.png" width="455" height="304" alt="Sport 모드 홈 화면 예시. 상단에서 Sport가 선택되어 있으며 축구 경기 배너와 라이브 경기 목록을 보여줍니다." loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="fig-section apple-auth" data-figma-node="4:49918" id="apple-login-authentication" tabindex="-1" aria-labelledby="apple-heading-4-49918">
+  <div class="apple-auth__inner">
+    <header class="apple-auth__header">
+      <p lang="en">LOGIN &amp; AUTHENTICATION</p>
+      <h2 id="apple-heading-4-49918">처음 이용하는 순간도 어렵지 않게</h2>
+      <p>계정 입력부터 이메일 인증까지 단계별로 안내합니다.</p>
+    </header>
+    <ol class="apple-auth__steps" role="list">
+      <li>
+        <figure>
+          <img src="assets/images/apple-figma/authentication-login.png" width="904" height="1142" alt="" loading="lazy" decoding="async">
+          <figcaption class="portfolio-sr-only">
+            <h3>01 · 로그인</h3>
+            <p>이메일 또는 전화번호와 비밀번호를 입력합니다. 비밀번호 찾기, Apple 계정 만들기, 구독 플랜 보기 옵션이 표시됩니다.</p>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/images/apple-figma/authentication-email.png" width="904" height="1142" alt="" loading="lazy" decoding="async">
+          <figcaption class="portfolio-sr-only">
+            <h3>02 · 이메일 인증</h3>
+            <p>이메일로 받은 6자리 인증번호를 입력하고 인증을 진행합니다. 인증번호 재전송과 다른 이메일 사용 옵션이 표시됩니다.</p>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/images/apple-figma/authentication-complete.png" width="904" height="1142" alt="" loading="lazy" decoding="async">
+          <figcaption class="portfolio-sr-only">
+            <h3>03 · 인증 완료</h3>
+            <p>로그인 완료를 확인하고 서비스를 이용합니다. 7일 무료 구독 시작, 도움말, 나중에 이용 옵션이 표시됩니다.</p>
+          </figcaption>
+        </figure>
+      </li>
+    </ol>
+  </div>
+</section>
 <section class="fig-section" data-figma-node="4:49810" data-element-style="1618" aria-labelledby="apple-heading-4-49810">
   <h2 class="portfolio-sr-only" id="apple-heading-4-49810">OTT EXPERIENCE — Main</h2><div class="fig-layer" data-figma-node="4:49812" data-element-style="1619"><div class="fig-layer" data-figma-node="4:49813" data-element-style="1620"><div class="fig-layer" data-figma-node="4:49814" data-element-style="1621"><div class="fig-layer" data-figma-node="4:49815" data-element-style="1622"><div class="fig-layer" data-figma-node="4:49816" data-element-style="1623"><div class="fig-layer" data-figma-node="4:49817" data-element-style="1624"><div class="fig-layer" data-figma-node="I4:49817;2882:29437" data-element-style="1625"><div class="fig-layer" data-figma-node="I4:49817;2882:29437;2881:29421" data-element-style="1626"></div></div>
 <div class="fig-layer" data-figma-node="I4:49817;2881:29434" data-element-style="1627"></div>
@@ -3641,6 +3231,6 @@
 <script src="js/shared/apply-element-styles.js"></script>
 <script src="js/pages/apple-detail/script-01.js"></script>
 <script src="js/apple-case-interactive.js?v=project-intro"></script>
-<script src="js/pages/apple-detail/research-layout.js?v=style-guide"></script>
+<script src="js/pages/apple-detail/research-layout.js?v=login-authentication"></script>
 </body>
 </html>

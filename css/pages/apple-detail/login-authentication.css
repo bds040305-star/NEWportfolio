@@ -1,0 +1,61 @@
+.fig-page {
+  --apple-auth-offset: calc(var(--apple-login-authentication-height, 63.90625cqw) - 63.90625cqw);
+}
+
+.fig-page::before {
+  height: calc(1955.67708cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset));
+}
+
+#apple-login-authentication.fig-section {
+  inset: 758.95833cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  background: #101114;
+  color: #fff;
+  font-family: "SF Pro", -apple-system, Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#apple-login-authentication ~ .fig-section {
+  margin-top: calc(-56.25cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset));
+}
+
+.apple-auth__inner { width: min(1440px, 75cqw, calc(100vw - 36px)); margin-inline: auto; }
+.apple-auth :is(h2, h3, p, ol, figure) { margin: 0; }
+
+.apple-auth__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+  max-width: 1200px;
+  margin-bottom: clamp(2rem, 3.33333cqw, 64px);
+}
+
+.apple-auth__header > p:first-child {
+  color: #c8c8c8;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-auth__header h2 {
+  font: 700 clamp(1.875rem, 2.96875cqw, 57px)/1.1228 Roboto, Pretendard, "Noto Sans KR", sans-serif;
+  letter-spacing: -.25px;
+}
+
+.apple-auth__header p:last-child { font-size: 1rem; line-height: 1.3125; }
+
+.apple-auth__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.1875cqw, 42px);
+  padding: 0;
+  list-style: none;
+}
+
+.apple-auth__steps img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 1000px) {
+  .apple-auth__inner { width: calc(100vw - 36px); }
+}
+
+@media (max-width: 700px) {
+  .apple-auth__steps { grid-template-columns: minmax(0, 452px); justify-content: center; }
+}

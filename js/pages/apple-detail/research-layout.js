@@ -1,6 +1,6 @@
 (() => {
   const page = document.getElementById('apple-main');
-  const sections = page.querySelectorAll('#apple-research, #apple-persona');
+  const sections = page.querySelectorAll('#apple-research, #apple-persona, #apple-design-direction');
 
   // Later sections still use exported canvas positions.
   function syncHeight(section) {

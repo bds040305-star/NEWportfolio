@@ -1,0 +1,107 @@
+.fig-page {
+  --apple-device-offset: calc(var(--apple-device-screens-height, 68.02083cqw) - 68.02083cqw);
+}
+
+#apple-device-screens.fig-section {
+  inset: 1641.66667cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  background: linear-gradient(#101114, #20252d 53%, #101114);
+  color: #fff;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+
+#apple-device-screens ~ .fig-section {
+  margin-top: calc(var(--apple-fan-sibling-offset) + var(--apple-subscription-offset) + var(--apple-device-offset));
+}
+
+.apple-device-screens__inner {
+  width: min(1440px, 75cqw, calc(100vw - 36px));
+  margin-inline: auto;
+}
+
+.apple-device-screens :is(h2, p, figure) { margin: 0; }
+
+.apple-device-screens__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+  width: 83.333%;
+  margin: 0 auto clamp(1.75rem, 3.33333cqw, 64px);
+}
+
+.apple-device-screens__header p:first-child {
+  color: #c8c8c8;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-device-screens__header h2 {
+  font-size: clamp(1.875rem, 2.96875cqw, 57px);
+  line-height: 1.1228;
+  letter-spacing: -.25px;
+}
+
+.apple-device-screens__header p:last-child {
+  font-size: clamp(1rem, 1.14583cqw, 22px);
+  line-height: 1.4545;
+}
+
+.apple-device-screens__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 664fr) minmax(0, 448fr) minmax(0, 296fr);
+  gap: clamp(.5rem, .83333cqw, 16px);
+  margin-top: clamp(1.5rem, 2.5cqw, 48px);
+}
+
+.apple-device-screens figure {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: clamp(.75rem, 1.66667cqw, 32px);
+  min-width: 0;
+}
+
+.apple-device-screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.apple-device-screens__grid img {
+  aspect-ratio: var(--apple-device-image-ratio);
+  height: auto;
+  object-fit: contain;
+  contain: size;
+}
+
+.apple-device-screens__grid figure:nth-child(1) { --apple-device-image-ratio: 664 / 575; }
+.apple-device-screens__grid figure:nth-child(2) { --apple-device-image-ratio: 448 / 575; }
+.apple-device-screens__grid figure:nth-child(3) { --apple-device-image-ratio: 296 / 575; }
+
+.apple-device-screens figcaption {
+  display: grid;
+  gap: clamp(.25rem, .41667cqw, 8px);
+  text-align: center;
+}
+
+.apple-device-screens figcaption strong {
+  font: 700 clamp(1rem, 1.66667cqw, 32px)/1.2 Roboto, Pretendard, sans-serif;
+}
+
+.apple-device-screens figcaption span {
+  color: #c8c8c8;
+  font-size: clamp(.875rem, 1.14583cqw, 22px);
+  line-height: 1.4545;
+}
+
+@media (max-width: 1000px) {
+  .apple-device-screens__inner { width: calc(100vw - 36px); }
+  .apple-device-screens__header { width: 100%; }
+}
+
+@media (max-width: 700px) {
+  .apple-device-screens__grid {
+    grid-template-columns: minmax(0, 448fr) minmax(0, 296fr);
+    gap: 1.5rem .75rem;
+  }
+  .apple-device-screens__desktop { grid-column: 1 / -1; }
+}

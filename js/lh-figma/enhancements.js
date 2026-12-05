@@ -18,7 +18,7 @@
     '16': ['document-signed.html', '서명이 도착한 서류 준비'],
     '19': ['schedule.html', '내 일정']
   };
-  const sections = [...root.querySelectorAll('.figma-section')];
+  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero)')];
   for (const section of sections) {
     const originalHeight = parseFloat(section.style.height);
     const frame = document.createElement('div');
@@ -123,6 +123,9 @@
     const number = glass.dataset.name?.match(/^\d+/)?.[0];
     if (!routes[number]) continue;
     mountScreen(glass, routes[number], status.offsetTop + status.offsetHeight);
+  }
+  for (const screen of root.querySelectorAll('[data-lh-hero-preview]')) {
+    mountScreen(screen, routes[screen.dataset.lhHeroPreview], 0);
   }
   // Existing off-screen gallery cards 8 and 9 remain at their original positions.
   for (const card of root.querySelectorAll('#lhStrip a[data-page]')) {

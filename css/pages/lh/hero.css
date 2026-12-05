@@ -1,0 +1,70 @@
+#view-lh .lh-hero {
+  background: linear-gradient(90deg, #001a37, #003a7a);
+  color: #fff;
+  font-family: "42dot Sans", Pretendard, sans-serif;
+}
+
+#view-lh .lh-hero > .lh-hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 37.5%) minmax(0, 1fr);
+  align-items: center;
+  width: min(1440px, 75%);
+  min-height: min(55.1vw, 1058px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.lh-hero__inner::before {
+  position: absolute;
+  inset: 50% auto auto 0;
+  width: min(809px, 56.2%);
+  aspect-ratio: 809 / 451;
+  background: url("../../../assets/images/lh-figma/hero-motif.webp") center / contain no-repeat;
+  transform: translateY(-50%);
+  pointer-events: none;
+  content: "";
+}
+
+.lh-hero__copy { position: relative; padding-bottom: clamp(0px, 3vw, 58px); }
+.lh-hero__copy :is(h1, p, dl, dd) { margin: 0; }
+.lh-hero__copy h1 { color: #96dc23; font: 700 clamp(2rem, 2.92vw, 56px)/1.25 "42dot Sans", sans-serif; }
+.lh-hero__copy header p {
+  max-width: 17em;
+  margin-top: clamp(.55rem, 1.04vw, 20px);
+  color: #c8c8c8;
+  font-size: clamp(1rem, 1.35vw, 26px);
+  font-weight: 700;
+  line-height: 1.385;
+}
+.lh-hero__copy dl { display: grid; gap: clamp(.8rem, 1.98vw, 38px); margin-top: clamp(1.25rem, 2.45vw, 47px); }
+.lh-hero__copy dt { color: #f0f9e3; font-size: clamp(1rem, 1.5625vw, 30px); line-height: 1.5; }
+.lh-hero__copy dd { margin-top: .45em; font-size: clamp(.875rem, .8333vw, 16px); line-height: 1.5; }
+
+.lh-hero__art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 815;
+  margin: min(4.8vw, 92px) 0 0;
+}
+.lh-hero__art img { position: absolute; display: block; height: auto; pointer-events: none; }
+.lh-hero__phone--home { left: -6%; top: 0; width: 56.56%; }
+.lh-hero__phone--signed { left: 19.6%; top: 5%; width: 65.78%; }
+.lh-hero__mascot { left: 55.56%; top: 50.2%; width: 43.67%; }
+.lh-hero__screen { position: absolute; border-radius: 9% / 4%; overflow: hidden; }
+.lh-hero__screen--home { left: 4.6%; top: 5%; width: 36.44%; height: 84%; }
+.lh-hero__screen--signed { left: 34.4%; top: 11%; width: 32.6%; height: 81%; transform: rotate(10.46deg); }
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  #view-lh .lh-hero > .lh-hero__inner { width: calc(100% - 72px); padding-block: 2rem; }
+}
+
+@media (max-width: 760px) {
+  #view-lh .lh-hero > .lh-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100% - 40px);
+    padding-block: 2.75rem 1.5rem;
+  }
+  .lh-hero__copy { padding: 0; }
+  .lh-hero__art { margin-top: 1.25rem; }
+}

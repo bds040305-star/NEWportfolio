@@ -1,9 +1,9 @@
 .fig-page {
-  --apple-outcome-offset: calc(var(--apple-outcome-height, 40.36459cqw) - 40.36459cqw);
+  --apple-outcome-offset: calc(var(--apple-outcome-height, 40.15626cqw) - 40.15626cqw);
 }
 
 #apple-outcome.fig-section {
-  inset: 1853.80208cqw 0 auto;
+  inset: 1854.01041cqw 0 auto;
   padding-block: clamp(3rem, 5.20833cqw, 100px);
   background: #17191d;
   color: #fff;

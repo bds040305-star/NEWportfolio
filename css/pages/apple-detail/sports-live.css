@@ -1,0 +1,74 @@
+.fig-page {
+  --apple-live-offset: calc(var(--apple-sports-live-height, 74.11458cqw) - 74.11458cqw);
+}
+
+.fig-page::before {
+  height: calc(1955.67708cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset) + var(--apple-ott-offset) + var(--apple-ai-offset) + var(--apple-discovery-offset) + var(--apple-detail-offset) + var(--apple-upcoming-offset) + var(--apple-sports-offset) + var(--apple-sports-home-offset) + var(--apple-live-offset));
+}
+
+#apple-sports-live.fig-section {
+  inset: 1336.51042cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  background: #090a0c;
+  color: #fff;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#apple-sports-live ~ .fig-section {
+  margin-top: calc(-56.25cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset) + var(--apple-ott-offset) + var(--apple-ai-offset) + var(--apple-discovery-offset) + var(--apple-detail-offset) + var(--apple-upcoming-offset) + var(--apple-sports-offset) + var(--apple-sports-home-offset) + var(--apple-live-offset));
+}
+
+.apple-sports-live__inner { width: min(1440px, 75cqw, calc(100vw - 36px)); margin-inline: auto; }
+.apple-sports-live :is(h2, p, figure) { margin: 0; }
+
+.apple-sports-live__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+  margin-bottom: clamp(2rem, 3.33333cqw, 64px);
+}
+
+.apple-sports-live__header p:first-child {
+  color: #c8c8c8;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-sports-live__header h2 {
+  font-size: clamp(1.875rem, 2.96875cqw, 57px);
+  font-weight: 700;
+  line-height: 1.1228;
+  letter-spacing: -.25px;
+}
+
+.apple-sports-live__header p:last-child { font-size: 1rem; line-height: 1.3125; }
+
+.apple-sports-live__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 960fr) minmax(0, 416fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3.33333cqw, 64px);
+}
+
+.apple-sports-live__layout figure {
+  display: grid;
+  gap: clamp(.75rem, 1.66667cqw, 32px);
+}
+
+.apple-sports-live__layout img { display: block; width: 100%; height: auto; }
+.apple-sports-live__chat { padding-top: clamp(1rem, 2.5cqw, 48px); }
+.apple-sports-live__chat img { aspect-ratio: 416 / 656; object-fit: cover; }
+.apple-sports-live__layout figcaption {
+  font-size: clamp(1.25rem, 1.77083cqw, 34px);
+  font-weight: 500;
+  line-height: 1.2059;
+}
+
+@media (max-width: 1000px) {
+  .apple-sports-live__inner { width: calc(100vw - 36px); }
+}
+
+@media (max-width: 700px) {
+  .apple-sports-live__layout { grid-template-columns: minmax(0, 1fr); }
+  .apple-sports-live__chat { max-width: 416px; padding-top: 0; }
+}

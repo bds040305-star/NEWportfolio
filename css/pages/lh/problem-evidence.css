@@ -1,0 +1,104 @@
+#view-lh .lh-problem-evidence {
+  background:
+    linear-gradient(#c5d8fb, #fff) center clamp(440px, 46.15vw, 886px) / 100% auto no-repeat,
+    url("../../../assets/images/lh-figma/evidence-arc-blue.webp") center clamp(330px, 20.26vw, 389px) / 100% auto no-repeat,
+    url("../../../assets/images/lh-figma/evidence-arc-light.webp") center clamp(270px, 16.1vw, 309px) / 100% auto no-repeat,
+    #fff;
+  background-size: 100% 100%, 100% auto, 100% auto;
+  background-position: center clamp(450px, 46.15vw, 886px), center clamp(290px, 20.26vw, 389px), center clamp(255px, 16.1vw, 309px);
+  color: #0e261a;
+  font: 500 1rem/1.5 Roboto, Pretendard, sans-serif;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#view-lh .lh-problem-evidence > .lh-problem-evidence__inner {
+  width: min(1440px, 75%);
+  height: auto;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.21vw, 100px) clamp(4rem, 7.2vw, 138px);
+}
+
+.lh-problem-evidence .lh-intro-heading { margin-inline: auto; }
+.lh-problem-evidence :is(h3, p, ul) { margin: 0; }
+.lh-problem-evidence ul { padding: 0; list-style: none; }
+
+ul.lh-problem-evidence__tags {
+  display: flex;
+  justify-content: center;
+  gap: clamp(.5rem, 2.35vw, 45px);
+  margin-block: clamp(4rem, 11.72vw, 225px) clamp(1.5rem, 3.39vw, 65px);
+}
+
+.lh-problem-evidence__tags li {
+  display: grid;
+  place-items: center;
+  flex: 0 1 254px;
+  min-height: clamp(44px, 3.75vw, 72px);
+  padding: .45rem;
+  border: 1px solid #a4bfdf;
+  border-radius: clamp(.6rem, .94vw, 18px);
+  background: #fff;
+  color: #004fa6;
+  font: 700 clamp(.875rem, 1.25vw, 24px)/1.3 Pretendard, sans-serif;
+}
+
+.lh-problem-evidence__tags li:first-child { transform: rotate(5deg); }
+.lh-problem-evidence__tags li:last-child { transform: rotate(-5deg); }
+
+.lh-problem-evidence__card {
+  max-width: 1340px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 2.3vw, 44px);
+  border: 1px solid #aec4e0;
+  border-radius: clamp(.875rem, 1.15vw, 22px);
+  background: rgb(255 255 255 / 88%);
+}
+
+.lh-problem-evidence__card h3 { color: #525252; font-size: clamp(1rem, 1.25vw, 24px); font-weight: 500; }
+.lh-problem-evidence__card p {
+  margin-top: clamp(1rem, 1.67vw, 32px);
+  color: #111;
+  font-size: clamp(1.2rem, 1.667vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.lh-problem-evidence__card strong { color: #0969ba; }
+.lh-problem-evidence__card a { color: #414a54; text-decoration: underline; text-underline-offset: .15em; }
+.lh-problem-evidence__card a:focus-visible { outline: 2px solid #0056b3; outline-offset: 3px; }
+ul.lh-problem-evidence__sources {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem clamp(1rem, 2.04vw, 39px);
+  margin-top: clamp(1.5rem, 3.2vw, 61px);
+}
+.lh-problem-evidence__manual { display: inline-block; margin-top: clamp(1rem, 1.75vw, 34px); }
+p.lh-problem-evidence__hypothesis {
+  margin: clamp(2rem, 3.2vw, 61px) auto 0;
+  color: #003a7a;
+  font-size: clamp(1.2rem, 1.667vw, 32px);
+  font-weight: 700;
+}
+
+ul.lh-problem-evidence__questions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 46px);
+  margin-top: clamp(2rem, 2.25vw, 43px);
+}
+.lh-problem-evidence__questions img { display: block; width: min(100%, 242px); height: clamp(120px, 12.92vw, 248px); margin-inline: auto; object-fit: contain; }
+.lh-problem-evidence__questions h3 { margin-top: clamp(.5rem, 1.2vw, 23px); color: #0056b3; font-size: clamp(1.125rem, 1.875vw, 36px); line-height: 1.22; }
+.lh-problem-evidence__questions p { margin-top: clamp(.5rem, 1vw, 19px); color: #3b577d; font-weight: 700; }
+
+@media (max-width: 1100px) {
+  #view-lh .lh-problem-evidence > .lh-problem-evidence__inner { width: calc(100% - 72px); }
+}
+
+@media (max-width: 760px) {
+  #view-lh .lh-problem-evidence { background: linear-gradient(#fff 210px, #eaf1ff 300px, #fff); }
+  #view-lh .lh-problem-evidence > .lh-problem-evidence__inner { width: calc(100% - 40px); }
+  ul.lh-problem-evidence__questions { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+  ul.lh-problem-evidence__sources { display: grid; }
+}

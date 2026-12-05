@@ -1,0 +1,80 @@
+.fig-page {
+  --apple-reflection-offset: calc(var(--apple-reflection-height, 61.51041cqw) - 61.51041cqw);
+}
+
+#apple-reflection.fig-section {
+  inset: 1894.16667cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  background: #fff;
+  color: #111;
+  font: 400 1rem/1.4 "SF Pro", Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#apple-reflection ~ .fig-section {
+  margin-top: calc(var(--apple-fan-sibling-offset) + var(--apple-subscription-offset) + var(--apple-device-offset) + var(--apple-outcome-offset) + var(--apple-reflection-offset));
+}
+
+.apple-reflection__inner {
+  width: min(1440px, 75cqw, calc(100vw - 36px));
+  margin-inline: auto;
+}
+
+.apple-reflection :is(h2, h3, p, ul) { margin: 0; }
+
+.apple-reflection__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+}
+
+.apple-reflection__header p:first-child {
+  color: #4552dc;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-reflection__header h2 {
+  font: 700 clamp(1.875rem, 2.96875cqw, 57px)/1.1228 Roboto, Pretendard, sans-serif;
+  letter-spacing: -.25px;
+}
+
+ul.apple-reflection__notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 5cqw, 96px);
+  margin-top: clamp(2rem, 3.33333cqw, 64px);
+  padding: 0;
+  list-style: none;
+}
+
+.apple-reflection__notes li {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(180px, 12.5cqw, 240px);
+  padding: clamp(1rem, 1.04167cqw, 20px);
+  background: #a8daff;
+  color: #212c34;
+  font: 400 clamp(1rem, 1.06511cqw, 20.45px)/1.5 "42dot Sans", Pretendard, sans-serif;
+}
+
+.apple-reflection__notes li:nth-child(2) { background: #b3f4ef; }
+.apple-reflection__notes li:nth-child(3) { background: #b3efbd; }
+.apple-reflection__notes h3 { font: inherit; }
+.apple-reflection__notes small { margin-top: auto; padding-top: .875rem; color: #394b50; font-size: .75rem; }
+
+.apple-reflection__top {
+  display: block;
+  width: clamp(56px, 4.84375cqw, 93px);
+  margin: clamp(2rem, 3.33333cqw, 64px) 0 0 auto;
+}
+
+.apple-reflection__top img { height: auto; }
+
+@media (max-width: 1000px) {
+  .apple-reflection__inner { width: calc(100vw - 36px); }
+}
+
+@media (max-width: 700px) {
+  ul.apple-reflection__notes { grid-template-columns: 1fr; }
+  .apple-reflection__notes li { min-height: 0; }
+}

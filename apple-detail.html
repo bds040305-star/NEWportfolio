@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/pages/apple-detail/login-authentication.css">
 <link rel="stylesheet" href="css/pages/apple-detail/ott-experience.css">
 <link rel="stylesheet" href="css/pages/apple-detail/ai-recommendations.css">
+<link rel="stylesheet" href="css/pages/apple-detail/content-discovery.css">
 </head>
 <body>
 <a class="portfolio-skip-link" href="#apple-main">본문 바로가기</a>
@@ -860,17 +861,31 @@
     <p class="apple-ai__note"><span aria-hidden="true">✦<small>✦</small></span>선택에서 발견으로, 탐색 단계를 간결하게.</p>
   </div>
 </section>
-<section class="fig-section" data-figma-node="4:50123" data-element-style="2125" aria-labelledby="apple-heading-4-50123">
-  <h3 class="portfolio-sr-only" id="apple-heading-4-50123">OTT 02 · Content Discovery</h3><div class="fig-layer" data-figma-node="4:50129" data-element-style="2126"></div>
-<div class="fig-layer" data-figma-node="4:50130" data-element-style="2127"></div>
-<div class="fig-layer" data-figma-node="4:50131" data-element-style="2128"></div>
-<div class="fig-layer" data-figma-node="4:50132" data-element-style="2129"><div class="fig-layer fig-text" data-figma-node="4:50133" data-element-style="2130"><span data-element-style="8">통합 검색</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:50134" data-element-style="2131"><span data-element-style="299">작품·인물·장르를 기준으로 원하는 콘텐츠를 탐색합니다.</span></div></div>
-<div class="fig-layer" data-figma-node="4:50135" data-element-style="2132"><div class="fig-layer fig-text" data-figma-node="4:50136" data-element-style="2133"><span data-element-style="8">국내 시청 필터</span></div>
-<div class="fig-layer fig-text" data-figma-node="4:50137" data-element-style="2134"><span data-element-style="299">국내에서 시청 가능한 작품만 선별하여 제공합니다.</span></div></div>
-<div class="fig-layer" data-figma-node="4:50139" data-element-style="2135"><div class="fig-layer fig-text" data-figma-node="I4:50139;894:32039" data-element-style="257"><span data-element-style="258">CONTENT DISCOVERY</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:50139;894:32040" data-element-style="259"><span data-element-style="260">원하는 작품을 더 쉽게 찾아요.</span></div>
-<div class="fig-layer fig-text" data-figma-node="I4:50139;894:32041" data-element-style="558"><span data-element-style="429">검색과 국내 시청 가능 필터로 작품을 확인합니다.</span></div></div></section>
+<section class="fig-section apple-discovery" data-figma-node="4:50123" id="apple-content-discovery" tabindex="-1" aria-labelledby="apple-heading-4-50123">
+  <div class="apple-discovery__inner">
+    <header class="apple-discovery__header">
+      <p lang="en">CONTENT DISCOVERY</p>
+      <h2 id="apple-heading-4-50123">원하는 작품을 더 쉽게 찾아요.</h2>
+      <p>검색과 국내 시청 가능 필터로 작품을 확인합니다.</p>
+    </header>
+    <div class="apple-discovery__layout">
+      <div class="apple-discovery__search-copy">
+        <h3 id="apple-discovery-search">통합 검색</h3>
+        <p>작품·인물·장르를 기준으로 원하는 콘텐츠를 탐색합니다.</p>
+      </div>
+      <figure class="apple-discovery__search" aria-labelledby="apple-discovery-search">
+        <img src="assets/images/apple-figma/content-discovery-search.webp" width="1126" height="1170" alt="검색어 Hope의 인기 검색 결과와 TV 프로그램, 영화가 포스터 목록으로 구분된 화면." loading="lazy" decoding="async">
+      </figure>
+      <div class="apple-discovery__filter-copy">
+        <h3 id="apple-discovery-filter">국내 시청 필터</h3>
+        <p>국내에서 시청 가능한 작품만 선별하여 제공합니다.</p>
+      </div>
+      <figure class="apple-discovery__filter" aria-labelledby="apple-discovery-filter">
+        <img src="assets/images/apple-figma/content-discovery-filter.webp" width="1628" height="258" alt="국내 시청 가능 필터를 선택한 상태에서 인기 검색 결과 세 건이 표시된 화면." loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </div>
+</section>
 <section class="fig-section" data-figma-node="4:50156" data-element-style="2136" aria-labelledby="apple-heading-4-50156">
   <h3 class="portfolio-sr-only" id="apple-heading-4-50156">OTT 03 · Content Detail</h3><div class="fig-layer" data-figma-node="4:50157" data-element-style="2137"><div class="fig-layer" data-figma-node="4:50158" data-element-style="2138"><div class="fig-layer" data-figma-node="4:50159" data-element-style="2138"><div class="fig-layer" data-figma-node="4:50160" data-element-style="2138"><div class="fig-layer" data-figma-node="4:50161" data-element-style="2139"><div class="fig-layer" data-figma-node="4:50162" data-element-style="2140"></div>
 <div class="fig-layer" data-figma-node="4:50163" data-element-style="2141"></div>
@@ -2923,6 +2938,6 @@
 <script src="js/shared/apply-element-styles.js"></script>
 <script src="js/pages/apple-detail/script-01.js"></script>
 <script src="js/apple-case-interactive.js?v=project-intro"></script>
-<script src="js/pages/apple-detail/research-layout.js?v=ai-recommendations"></script>
+<script src="js/pages/apple-detail/research-layout.js?v=content-discovery"></script>
 </body>
 </html>

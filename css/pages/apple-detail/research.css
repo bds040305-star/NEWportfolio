@@ -1,0 +1,139 @@
+@font-face {
+  font-family: Roboto;
+  src: url("../../../assets/fonts/wells/overview/roboto-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.fig-page {
+  --apple-research-offset: calc(var(--apple-research-height, 85.57292cqw) - 85.57292cqw);
+}
+
+.fig-page::before {
+  height: calc(1955.67708cqw + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset));
+}
+
+#apple-research.fig-section {
+  inset: 205.625cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  min-height: 75.625cqw;
+  background: #151619;
+  color: #fff;
+  font-family: "SF Pro", -apple-system, Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#apple-research ~ .fig-section {
+  margin-top: calc(-56.25cqw + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset));
+}
+
+.apple-research__inner {
+  width: min(1440px, 75cqw, calc(100vw - 36px));
+  margin-inline: auto;
+}
+
+.apple-research :is(h2, h3, p, ul) { margin: 0; }
+.apple-research ul { padding: 0; list-style: none; }
+
+.apple-research__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+  max-width: 1200px;
+  margin-bottom: clamp(2rem, 3.33333cqw, 64px);
+}
+
+.apple-research__header > p:first-child {
+  color: #c8c8c8;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-research__header h2 {
+  font: 700 clamp(1.875rem, 2.96875cqw, 57px)/1.1228 Roboto, Pretendard, "Noto Sans KR", sans-serif;
+  letter-spacing: -.25px;
+}
+
+.apple-research__header > p:last-child,
+.apple-research__notes {
+  font-size: 1rem;
+  line-height: 1.3125;
+}
+
+.apple-research__inner :is(.apple-research__grid, .apple-research__sources) { display: grid; }
+
+.apple-research__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.29167cqw, 44px) clamp(1rem, 2.08333cqw, 40px);
+}
+
+.apple-research__card {
+  display: flex;
+  flex-direction: column;
+  gap: .375rem;
+  min-height: 223.75px;
+  padding: 22px clamp(1rem, 1.66667cqw, 32px) 12px;
+  border-radius: 18px;
+  background: #fff;
+  color: #171717;
+}
+
+.apple-research__card h3 {
+  font-size: clamp(1.125rem, 1.14583cqw, 22px);
+  line-height: 1.2727;
+}
+
+.apple-research__number {
+  display: block;
+  font-size: clamp(2.75rem, 3.95833cqw, 76px);
+  line-height: 1.2632;
+}
+
+.apple-research__card p { color: #525252; line-height: 1.3125; }
+.apple-research__card a { align-self: flex-start; margin-top: auto; color: #525252; }
+
+.apple-research a {
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
+  min-height: 24px;
+  font: 400 clamp(.875rem, .9375cqw, 18px)/1.4 "42dot Sans", Pretendard, sans-serif;
+  text-underline-offset: .18em;
+}
+
+.apple-research a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.apple-research__update {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(.5rem, .88542cqw, 17px);
+  min-height: 223.75px;
+  margin-block: clamp(1rem, 2.29167cqw, 44px);
+  padding: 28px clamp(1rem, 1.875cqw, 36px) 16px;
+  border-radius: 18px;
+  background: #5865f2;
+  text-align: center;
+}
+
+.apple-research__update > p:first-child {
+  font-size: clamp(.875rem, 1.04167cqw, 20px);
+  font-weight: 700;
+}
+
+.apple-research__update h3 {
+  font: 700 clamp(1.5rem, 2.34375cqw, 45px)/1.1556 Roboto, Pretendard, "Noto Sans KR", sans-serif;
+}
+
+.apple-research__update > p:last-of-type { line-height: 1.3125; }
+.apple-research__sources { grid-auto-flow: column; gap: .5rem 1.5rem; }
+.apple-research__sources a { color: inherit; }
+.apple-research__notes { color: #c8c8c8; }
+
+@media (max-width: 700px) {
+  .apple-research__grid { grid-template-columns: 1fr; }
+  .apple-research__inner { width: calc(100vw - 36px); }
+  .apple-research__card { min-height: auto; padding: 16px; }
+}

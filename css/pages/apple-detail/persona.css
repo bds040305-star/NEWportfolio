@@ -1,13 +1,15 @@
 .fig-page {
+  /* The exported positions still include the removed PROBLEM frame. */
+  --apple-removed-problem-height: 79.6875cqw;
   --apple-persona-offset: calc(var(--apple-persona-height, 70.3125cqw) - 70.3125cqw);
 }
 
 .fig-page::before {
-  height: calc(1955.67708cqw + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset));
+  height: calc(1955.67708cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset));
 }
 
 #apple-persona.fig-section {
-  inset: 370.88542cqw 0 auto;
+  inset: calc(370.88542cqw - var(--apple-removed-problem-height)) 0 auto;
   padding-block: clamp(3rem, 5.20833cqw, 100px);
   background: linear-gradient(180deg, #13171e, #202a38 53%, #14171d);
   font-family: "SF Pro", -apple-system, Pretendard, "Noto Sans KR", sans-serif;
@@ -17,7 +19,7 @@
 }
 
 #apple-persona ~ .fig-section {
-  margin-top: calc(-56.25cqw + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset));
+  margin-top: calc(-56.25cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset));
 }
 
 .apple-persona__inner {

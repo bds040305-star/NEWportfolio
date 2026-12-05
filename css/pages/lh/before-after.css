@@ -42,6 +42,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 292 / 595;
+  overflow: clip;
+  overflow-clip-margin: 4px;
 }
 .lh-before-after__phone > img {
   position: absolute;

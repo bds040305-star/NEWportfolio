@@ -1,0 +1,78 @@
+.fig-page {
+  --apple-detail-offset: calc(var(--apple-content-detail-height, 51.04167cqw) - 51.04167cqw);
+}
+
+.fig-page::before {
+  height: calc(1955.67708cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset) + var(--apple-ott-offset) + var(--apple-ai-offset) + var(--apple-discovery-offset) + var(--apple-detail-offset));
+}
+
+#apple-content-detail.fig-section {
+  inset: 1048.28125cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  background: #101114;
+  color: #fff;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#apple-content-detail ~ .fig-section {
+  margin-top: calc(-56.25cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset) + var(--apple-ott-offset) + var(--apple-ai-offset) + var(--apple-discovery-offset) + var(--apple-detail-offset));
+}
+
+.apple-content-detail__inner { width: min(1440px, 75cqw, calc(100vw - 36px)); margin-inline: auto; }
+.apple-content-detail :is(h2, h3, p, figure) { margin: 0; }
+
+.apple-content-detail__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+  max-width: 1200px;
+  margin-bottom: clamp(2rem, 3.33333cqw, 64px);
+}
+
+.apple-content-detail__header > p:first-child {
+  color: #c8c8c8;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-content-detail__header h2 {
+  font-size: clamp(1.875rem, 2.96875cqw, 57px);
+  font-weight: 700;
+  line-height: 1.1228;
+  letter-spacing: -.25px;
+}
+
+.apple-content-detail__header p:last-child {
+  font-size: clamp(1rem, 1.04167cqw, 20px);
+  line-height: 1.4;
+}
+
+.apple-content-detail__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1040fr) minmax(0, 336fr);
+  gap: clamp(1.5rem, 3.33333cqw, 64px);
+  align-items: start;
+}
+
+.apple-content-detail__layout h3 {
+  margin-bottom: clamp(.75rem, 1.25cqw, 24px);
+  font-size: clamp(1.125rem, 1.25cqw, 24px);
+  font-weight: 600;
+  line-height: 1.3333;
+}
+
+.apple-content-detail__layout img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(10px, .83333cqw, 16px);
+}
+
+@media (max-width: 1000px) {
+  .apple-content-detail__inner { width: calc(100vw - 36px); }
+}
+
+@media (max-width: 700px) {
+  .apple-content-detail__layout { grid-template-columns: minmax(0, 1fr); }
+  .apple-content-detail__cast { max-width: 336px; }
+}

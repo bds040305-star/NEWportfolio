@@ -1,0 +1,114 @@
+#view-lh .lh-design-decisions {
+  background:
+    radial-gradient(ellipse 43% 27% at 0 67%, #d5e3f3, transparent),
+    radial-gradient(ellipse 43% 27% at 100% 67%, #d5e3f3, transparent),
+    url("../../../assets/images/lh-figma/source/strategy-background.svg") center clamp(230px, 16vw, 307px) / 100% auto no-repeat,
+    #fff;
+  color: #11243b;
+  text-align: center;
+  font: 500 1rem/1.5 Roboto, Pretendard, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#view-lh .lh-design-decisions > .lh-design-decisions__inner {
+  width: min(1440px, 75%);
+  height: auto;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.21vw, 100px) clamp(3rem, 4vw, 77px);
+}
+
+.lh-design-decisions :is(p, h3, ol) { margin: 0; }
+.lh-design-decisions .lh-intro-heading { margin-inline: auto; color: #0e261a; }
+
+.lh-design-decisions__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.04vw, 20px);
+  margin-top: clamp(3rem, 9.64vw, 185px);
+}
+
+.lh-design-decisions__pair {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+
+.lh-design-decisions__wide { grid-column: 1 / -1; }
+
+.lh-design-decisions__card {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(.35rem, .52vw, 10px);
+  padding: clamp(1.25rem, 2.2vw, 42px);
+  border-radius: clamp(16px, 1.25vw, 24px);
+  box-shadow: 0 5px 12px rgb(13 41 68 / 15%);
+}
+
+.lh-design-decisions__evidence { background: #fff; }
+.lh-design-decisions__evidence p { color: #405775; }
+.lh-design-decisions__pair .lh-design-decisions__evidence { min-height: clamp(170px, 11.46vw, 220px); }
+
+.lh-design-decisions__card h3 { font-size: clamp(1.3rem, 2.29vw, 44px); line-height: 1.27; }
+.lh-design-decisions__pair .lh-design-decisions__evidence h3 { font-size: clamp(1.15rem, 1.875vw, 36px); }
+
+.lh-design-decisions__answer { background: #1478b6; color: #fff; }
+.lh-design-decisions__answer p[lang] { font-weight: 700; }
+.lh-design-decisions__pair .lh-design-decisions__answer { min-height: clamp(230px, 20.5vw, 394px); }
+.lh-design-decisions__answer img { display: block; width: clamp(80px, 7.14vw, 137px); height: auto; }
+.lh-design-decisions__arrow { justify-self: center; margin-block: .5rem; }
+
+.lh-design-decisions__flow {
+  margin-top: clamp(1rem, 1.77vw, 34px);
+  padding: clamp(1rem, 1.98vw, 38px);
+  border-radius: clamp(16px, 1.35vw, 26px);
+  background: #0056b3;
+  color: #fff;
+}
+
+.lh-design-decisions__flow h3 { font-size: clamp(1rem, 1.15vw, 22px); }
+.lh-design-decisions__flow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 1.875vw, 36px);
+  margin-block: clamp(1rem, 1.67vw, 32px);
+  padding: 0;
+  list-style: none;
+}
+.lh-design-decisions__flow li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: .2rem;
+  min-height: clamp(80px, 5.83vw, 112px);
+  padding: .75rem;
+  border-radius: clamp(10px, .83vw, 16px);
+  background: #fff;
+  color: #11243b;
+}
+.lh-design-decisions__flow li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + clamp(.625rem, .9375vw, 18px));
+  width: 14px;
+  height: 26px;
+  background: url("../../../assets/images/lh-figma/decisions-next.svg") center / contain no-repeat;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+.lh-design-decisions__flow li span { color: #0056b3; font-size: clamp(1rem, 1.25vw, 24px); font-weight: 700; }
+.lh-design-decisions__flow li strong { font-size: clamp(1.1rem, 1.875vw, 36px); line-height: 1.25; }
+.lh-design-decisions__flow a { color: #fff; text-underline-offset: .16em; }
+.lh-design-decisions__flow a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+@media (max-width: 1100px) {
+  #view-lh .lh-design-decisions > .lh-design-decisions__inner { width: calc(100% - 72px); }
+}
+@media (max-width: 760px) {
+  #view-lh .lh-design-decisions > .lh-design-decisions__inner { width: calc(100% - 40px); }
+  .lh-design-decisions__grid, .lh-design-decisions__flow ol { grid-template-columns: minmax(0, 1fr); }
+  .lh-design-decisions__pair { grid-row: auto; grid-template-rows: auto; gap: .75rem; }
+  .lh-design-decisions__flow li:not(:last-child)::after { top: calc(100% + .625rem); left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
+}

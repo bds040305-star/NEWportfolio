@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=lh-contribution',document.baseURI).href;
+      frame.src=new URL('lh.html?v=lh-project-origin',document.baseURI).href;
       return;
     }
     if(key==='wells'){

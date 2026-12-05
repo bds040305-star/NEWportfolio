@@ -1,4 +1,4 @@
-#view-lh .lh-contribution {
+#view-lh :is(.lh-contribution, .lh-project-origin) {
   background: #f1f8ff;
   color: #0e261a;
   font: 500 1rem/1.5 Roboto, Pretendard, sans-serif;
@@ -13,22 +13,23 @@
   padding-block: clamp(3rem, 5.21vw, 100px) clamp(3rem, 5.52vw, 106px);
 }
 
-.lh-contribution :is(h2, p, ul) { margin: 0; }
+.lh-intro-heading :is(h2, p),
+.lh-contribution :is(p, ul) { margin: 0; }
 
-.lh-contribution__header {
+.lh-intro-heading {
   display: grid;
   gap: clamp(.75rem, 1.25vw, 24px);
   max-width: 1200px;
 }
 
-.lh-contribution__header p:first-child {
+.lh-intro-heading p:first-child {
   color: #0056b3;
   font-size: clamp(.875rem, 1.146vw, 22px);
   font-weight: 700;
   line-height: 1.273;
 }
 
-.lh-contribution__header h2 {
+.lh-intro-heading h2 {
   font-size: clamp(1.875rem, 2.969vw, 57px);
   font-weight: 700;
   line-height: 1.123;
@@ -79,3 +80,11 @@
   #view-lh .lh-contribution > .lh-contribution__inner { width: calc(100% - 40px); }
   .lh-contribution__body { grid-template-columns: 1fr; }
 }
+
+#view-lh .lh-project-origin {
+  background: #f0f7ff;
+  padding: clamp(3rem, 5.21vw, 100px) 20px clamp(3rem, 6.35vw, 122px);
+  text-align: center;
+}
+
+.lh-project-origin .lh-intro-heading { margin-inline: auto; }

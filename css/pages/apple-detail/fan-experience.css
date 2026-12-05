@@ -3,7 +3,7 @@
 }
 
 .fig-page::before {
-  height: calc(1955.67708cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset) + var(--apple-ott-offset) + var(--apple-ai-offset) + var(--apple-discovery-offset) + var(--apple-detail-offset) + var(--apple-upcoming-offset) + var(--apple-sports-offset) + var(--apple-sports-home-offset) + var(--apple-live-offset) + var(--apple-match-offset) + var(--apple-fan-offset) + var(--apple-subscription-offset, 0px) + var(--apple-device-offset, 0px));
+  height: calc(1955.67708cqw - var(--apple-removed-problem-height) + var(--apple-cover-offset) + var(--apple-contribution-offset) + var(--apple-overview-offset) + var(--apple-research-offset) + var(--apple-persona-offset) + var(--apple-direction-offset) + var(--apple-ia-offset) + var(--apple-flow-offset) + var(--apple-guide-offset) + var(--apple-switch-offset) + var(--apple-auth-offset) + var(--apple-ott-offset) + var(--apple-ai-offset) + var(--apple-discovery-offset) + var(--apple-detail-offset) + var(--apple-upcoming-offset) + var(--apple-sports-offset) + var(--apple-sports-home-offset) + var(--apple-live-offset) + var(--apple-match-offset) + var(--apple-fan-offset) + var(--apple-subscription-offset, 0px) + var(--apple-device-offset, 0px) + var(--apple-outcome-offset, 0px));
 }
 
 #apple-fan-experience.fig-section {

@@ -1,0 +1,89 @@
+.fig-page {
+  --apple-outcome-offset: calc(var(--apple-outcome-height, 40.36459cqw) - 40.36459cqw);
+}
+
+#apple-outcome.fig-section {
+  inset: 1853.80208cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  background: #17191d;
+  color: #fff;
+  font: 400 1rem/1.4 "SF Pro", Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#apple-outcome ~ .fig-section {
+  margin-top: calc(var(--apple-fan-sibling-offset) + var(--apple-subscription-offset) + var(--apple-device-offset) + var(--apple-outcome-offset));
+}
+
+.apple-outcome__inner {
+  width: min(1440px, 75cqw, calc(100vw - 36px));
+  margin-inline: auto;
+}
+
+.apple-outcome :is(h2, h3, p, ol) { margin: 0; }
+
+.apple-outcome__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+  padding-bottom: clamp(1.25rem, 1.66667cqw, 32px);
+  background: url("../../../assets/images/apple-figma/outcome-rule.svg") left bottom / 100% 1px no-repeat;
+}
+
+.apple-outcome__header p:first-child {
+  color: #c8c8c8;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-outcome__header h2 {
+  font: 700 clamp(1.875rem, 2.96875cqw, 57px)/1.1228 Roboto, Pretendard, sans-serif;
+  letter-spacing: -.25px;
+}
+
+ol.apple-outcome__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5cqw, 48px);
+  margin-top: clamp(1rem, 1.66667cqw, 32px);
+  padding: 0;
+  list-style: none;
+}
+
+.apple-outcome__cards li {
+  position: relative;
+  display: grid;
+  gap: clamp(.75rem, 1.35417cqw, 26px);
+  min-height: clamp(170px, 12.60417cqw, 242px);
+  padding: clamp(1.125rem, 1.66667cqw, 32px) clamp(1.125rem, 1.97917cqw, 38px);
+  border: 1px solid #30343d;
+  border-radius: clamp(16px, 1.51042cqw, 29px);
+  background: #121621;
+}
+
+.apple-outcome__number { font: 400 clamp(1rem, 1.19792cqw, 23px)/1.48 "42dot Sans", sans-serif; }
+.apple-outcome__cards h3 { font-size: clamp(1.25rem, 1.77083cqw, 34px); font-weight: 600; line-height: 1.25; }
+.apple-outcome__cards p { color: #c8c8c8; }
+
+.apple-outcome__icon {
+  position: absolute;
+  top: clamp(.75rem, 1.04167cqw, 20px);
+  right: clamp(.75rem, 1.04167cqw, 20px);
+  display: grid;
+  place-items: center;
+  width: clamp(50px, 4.0625cqw, 78px);
+  aspect-ratio: 1;
+  border: 1px solid #6877b5;
+  border-radius: 24%;
+  background: linear-gradient(#8053f1, #5169f0);
+}
+
+.apple-outcome__validation { margin-top: clamp(2rem, 3.75cqw, 72px); }
+.apple-outcome__validation h3 { color: #a9b0ff; font-size: clamp(1rem, 1.04167cqw, 20px); }
+
+@media (max-width: 1000px) {
+  .apple-outcome__inner { width: calc(100vw - 36px); }
+}
+
+@media (max-width: 700px) {
+  ol.apple-outcome__cards { grid-template-columns: 1fr; }
+}

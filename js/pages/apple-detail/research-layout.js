@@ -1,6 +1,6 @@
 (() => {
   const page = document.getElementById('apple-main');
-  const sections = page.querySelectorAll('#apple-research, #apple-persona, #apple-design-direction, #apple-information-architecture, #apple-user-flow, #apple-style-guide, #apple-service-switch, #apple-login-authentication, #apple-ott-experience, #apple-ai-recommendations, #apple-content-discovery, #apple-content-detail, #apple-upcoming-content, #apple-sports-experience, #apple-sports-home, #apple-sports-live, #apple-match-detail, #apple-fan-experience, #apple-subscription, #apple-device-screens');
+  const sections = page.querySelectorAll('#apple-research, #apple-persona, #apple-design-direction, #apple-information-architecture, #apple-user-flow, #apple-style-guide, #apple-service-switch, #apple-login-authentication, #apple-ott-experience, #apple-ai-recommendations, #apple-content-discovery, #apple-content-detail, #apple-upcoming-content, #apple-sports-experience, #apple-sports-home, #apple-sports-live, #apple-match-detail, #apple-fan-experience, #apple-subscription, #apple-device-screens, #apple-outcome');
 
   // Later sections still use exported canvas positions.
   function syncHeight(section) {

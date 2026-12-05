@@ -11,7 +11,7 @@
   const keys=['haevichi','lh','apple', 'wells'];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
-  const APPLE_CASE_STANDALONE = "apple-detail.html?v=user-flow";
+  const APPLE_CASE_STANDALONE = "apple-detail.html?v=style-guide";
   const WELLS_CASE_STANDALONE = "wells-detail.html?v=20261204-hero-scroll-lock";
   let opener;
   function setBackgroundInert(inert) {

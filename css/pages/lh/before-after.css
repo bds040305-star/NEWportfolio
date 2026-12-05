@@ -1,0 +1,91 @@
+#view-lh .lh-before-after {
+  background: #fff;
+  color: #171717;
+  text-align: center;
+  font: 700 1rem/1.5 Pretendard, sans-serif;
+  word-break: keep-all;
+}
+
+#view-lh .lh-before-after > .lh-before-after__inner {
+  width: min(1440px, calc(100% - 40px));
+  height: auto;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.21vw, 100px) clamp(3rem, 8vw, 154px);
+}
+
+.lh-before-after .lh-intro-heading { margin-inline: auto; color: #0e261a; }
+
+.lh-before-after__comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 292fr) minmax(0, 238fr) minmax(0, 292fr);
+  gap: clamp(.625rem, 1.04vw, 20px);
+  width: min(100%, 862px);
+  margin: clamp(1.5rem, 2.75vw, 53px) auto 0;
+}
+
+.lh-before-after figure { min-width: 0; margin: 0; }
+.lh-before-after__before { grid-area: 1 / 1; }
+.lh-before-after__after { grid-area: 1 / 3; }
+
+.lh-before-after figcaption {
+  width: fit-content;
+  margin: 0 auto .55rem;
+  padding: .28em 1.5em;
+  border-radius: 999px;
+  background: #4c4c4c;
+  color: #fff;
+  font-size: clamp(.75rem, .73vw, 14px);
+}
+.lh-before-after__after figcaption { background: #0056b3; }
+
+.lh-before-after__phone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 292 / 595;
+}
+.lh-before-after__phone > img {
+  position: absolute;
+  top: 0;
+  left: -19.52%;
+  width: 139.73%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+.lh-before-after__after .lh-before-after__phone > img { top: -1.68%; }
+
+.lh-before-after__screen {
+  position: absolute;
+  inset: 4% 5% 2.3%;
+  border-radius: 7% / 3.5%;
+  overflow: hidden;
+}
+
+.lh-before-after__changes {
+  display: flex;
+  grid-area: 1 / 2;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin: 0;
+  padding: clamp(1rem, 1.875vw, 36px) 0 0;
+  list-style: none;
+  font-size: clamp(1rem, 1.25vw, 24px);
+  line-height: 1.45;
+}
+.lh-before-after__changes li { display: grid; }
+.lh-before-after__changes strong { color: #0056b3; }
+.lh-before-after__changes img { display: block; width: 100%; height: auto; margin-top: -.18em; }
+
+@media (max-width: 700px) {
+  .lh-before-after__comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lh-before-after__after { grid-area: 1 / 2; }
+  .lh-before-after__changes {
+    display: grid;
+    grid-area: 2 / 1 / 3 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .625rem;
+    padding: 1rem 0 0;
+  }
+  .lh-before-after__changes li { padding: .65rem .5rem; border-radius: .75rem; background: #eef5fc; }
+  .lh-before-after__changes img { display: none; }
+}

@@ -18,7 +18,7 @@
     '16': ['document-signed.html', '서명이 도착한 서류 준비'],
     '19': ['schedule.html', '내 일정']
   };
-  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions)')];
+  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions, .lh-before-after)')];
   for (const section of sections) {
     const originalHeight = parseFloat(section.style.height);
     const frame = document.createElement('div');
@@ -124,8 +124,8 @@
     if (!routes[number]) continue;
     mountScreen(glass, routes[number], status.offsetTop + status.offsetHeight);
   }
-  for (const screen of root.querySelectorAll('[data-lh-hero-preview]')) {
-    mountScreen(screen, routes[screen.dataset.lhHeroPreview], 0);
+  for (const screen of root.querySelectorAll('[data-lh-preview]')) {
+    mountScreen(screen, routes[screen.dataset.lhPreview], 0);
   }
   // Existing off-screen gallery cards 8 and 9 remain at their original positions.
   for (const card of root.querySelectorAll('#lhStrip a[data-page]')) {
@@ -144,19 +144,6 @@
     link.style.height = '153px';
     link.classList.add('lh-caption-link');
   }
-  // The historical Before screen has no separate glass layer in the source;
-  // preserve its reference bitmap and link to the real service without redrawing it.
-  const before = root.querySelector('[data-frame-id="124:16603"] img[src$="e0d9735da77c900611ef274e60452c168ad9f33b.png"]');
-  if (before) {
-    const link = document.createElement('a');
-    link.className = 'lh-historical-link';
-    link.href = 'https://apply.lh.or.kr/lhapply/main.do';
-    link.target = '_blank'; link.rel = 'noopener';
-    link.setAttribute('aria-label', '리디자인 전 비교 화면 · 실제 LH 청약플러스 새 탭에서 열기');
-    link.title = '실제 LH 청약플러스 열기';
-    before.parentElement.append(link);
-  }
-
   // No scale/rotation/parallax is applied to the original elements. Reveals and
   // focus/hover feedback use paint-only opacity, filter and outline changes.
   const targets = new Set();

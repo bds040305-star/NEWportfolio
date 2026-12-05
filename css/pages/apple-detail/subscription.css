@@ -1,0 +1,160 @@
+.fig-page {
+  --apple-subscription-offset: calc(var(--apple-subscription-height, 64.375cqw) - 64.375cqw);
+}
+
+#apple-subscription.fig-section {
+  inset: 1577.29167cqw 0 auto;
+  padding-block: clamp(3rem, 5.20833cqw, 100px);
+  background: #f5f5f5;
+  color: #171717;
+  color-scheme: light;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#apple-subscription.fig-section::before {
+  background: radial-gradient(ellipse 52% 85% at 50% 22%, #bdc1eb 0%, #d6d8ef 53%, transparent 100%), #f5f5f5;
+}
+
+#apple-subscription ~ .fig-section {
+  margin-top: calc(var(--apple-fan-sibling-offset) + var(--apple-subscription-offset));
+}
+
+.apple-subscription__inner {
+  width: min(1440px, 75cqw, calc(100vw - 36px));
+  margin-inline: auto;
+}
+
+.apple-subscription :is(h2, h3, h4, p) { margin: 0; }
+
+.apple-subscription__header {
+  display: grid;
+  gap: clamp(.75rem, 1.25cqw, 24px);
+  max-width: 1200px;
+  margin: 0 auto clamp(2rem, 3.33333cqw, 64px);
+  text-align: center;
+}
+
+.apple-subscription__header p:first-child {
+  color: #303aa8;
+  font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
+}
+
+.apple-subscription__header h2 {
+  font-size: clamp(1.875rem, 2.96875cqw, 57px);
+  line-height: 1.1228;
+  letter-spacing: -.25px;
+}
+
+.apple-subscription__header p:last-child { color: #525252; font-size: 1rem; line-height: 1.3125; }
+
+.apple-subscription__comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.5cqw, 48px);
+}
+
+.apple-subscription__service {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: clamp(1rem, 1.25cqw, 24px);
+  font-family: "42dot Sans", Pretendard, sans-serif;
+}
+
+.apple-subscription__service h3 { font-size: clamp(1.375rem, 1.66667cqw, 32px); line-height: 1.3125; }
+.apple-subscription__state h4 {
+  margin-bottom: clamp(.75rem, 1.25cqw, 24px);
+  font-size: clamp(1.125rem, 1.45833cqw, 28px);
+  line-height: 1.4286;
+}
+.apple-subscription__state h4 span {
+  display: block;
+  margin-bottom: .4em;
+  color: #525252;
+  font-size: clamp(.875rem, 1.04167cqw, 20px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.apple-subscription__state--after { margin-top: clamp(1rem, 2.08333cqw, 40px); }
+.apple-subscription__state--after h4 span { color: #303aa8; font-weight: 700; }
+.apple-subscription__service--sports .apple-subscription__state--after h4 span { color: #a91d22; }
+
+.apple-subscription__visuals {
+  display: grid;
+  gap: clamp(.625rem, 1.22469cqw, 23.514px);
+}
+
+.apple-subscription__preview,
+.apple-subscription__banner {
+  display: block;
+  width: 100%;
+  border-radius: clamp(8px, .98cqw, 18.811px);
+  background-color: #171717;
+}
+
+.apple-subscription__preview { height: auto; }
+.apple-subscription__service:first-child .apple-subscription__preview { box-shadow: 0 12px 28px rgb(0 0 0 / 15%); }
+.apple-subscription__banner { position: relative; overflow: hidden; container-type: inline-size; }
+
+.apple-subscription__offer {
+  position: relative;
+  padding: 5.75cqw 0 0 5cqw;
+  color: #fff;
+  font-family: "SF Pro", Pretendard, sans-serif;
+}
+
+.apple-subscription__offer img { display: block; width: 5.83cqw; height: 4.88cqw; object-fit: contain; }
+.apple-subscription__offer p { font-size: 2.34cqw; font-weight: 700; line-height: 1.35; }
+.apple-subscription__offer span {
+  display: table;
+  margin-top: 1.7cqw;
+  padding: .55cqw 1.35cqw;
+  border-radius: 100px;
+  background: #4551d7;
+  font-size: 1.18cqw;
+  font-weight: 700;
+}
+.apple-subscription__offer small { display: block; margin-top: .55cqw; color: #eee; font-size: .9cqw; }
+
+@media (max-width: 1000px) {
+  .apple-subscription__inner { width: calc(100vw - 36px); }
+}
+
+@media (max-width: 700px) {
+  .apple-subscription__comparison { grid-template-columns: 1fr; row-gap: 3rem; }
+  .apple-subscription__service { grid-row: auto; grid-template-rows: auto; }
+}
+
+.apple-subscription__banner--ott {
+  aspect-ratio: 696 / 216.822;
+  background:
+    url("../../../assets/images/apple-figma/poster-50543.png") 105.32% 41.3% / 15% 72% no-repeat,
+    url("../../../assets/images/apple-figma/poster-50544.png") 90.5% 41.3% / 15% 72% no-repeat,
+    url("../../../assets/images/apple-figma/poster-50545.png") 75.3% 41.3% / 15% 72% no-repeat,
+    url("../../../assets/images/apple-figma/poster-50546.png") 60.26% 41.3% / 15% 72% no-repeat,
+    url("../../../assets/images/apple-figma/subscription-ott-benefits.webp") center / cover;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 15%);
+}
+
+.apple-subscription__banner--sports {
+  aspect-ratio: 696 / 203.219;
+  background:
+    url("../../../assets/images/apple-figma/9df86d4feffe243384050e33cd3b2e839732160e.png") 73.27% 2.96% / 11.65% 30.05% no-repeat,
+    url("../../../assets/images/apple-figma/53b48667374da7756cf6bd06ea923c10450139d8.png") 65.78% 73.1% / 14.22% 73.06% no-repeat,
+    url("../../../assets/images/apple-figma/383678aea6a6f626efccc2cd3f7539082de5c4ee.png") 83.24% 88.78% / 12.7% 49.2% no-repeat,
+    url("../../../assets/images/apple-figma/subscription-sports-benefits.webp") center / cover;
+}
+
+.apple-subscription__banner--sports::before {
+  position: absolute;
+  inset: 7.25% auto auto 75.65%;
+  width: 36.35%;
+  height: 83%;
+  background: url("../../../assets/images/apple-figma/d7b84ba38c991ecb9ffb59364805785e7bf8a855.png") center / 100% 100% no-repeat;
+  transform: rotate(14.47206deg);
+  transform-origin: top left;
+  content: "";
+}

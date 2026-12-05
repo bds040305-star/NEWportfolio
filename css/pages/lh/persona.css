@@ -1,0 +1,63 @@
+#view-lh .lh-persona {
+  background:
+    url("../../../assets/images/lh-figma/persona-landscape.webp") center bottom / min(100%, 1920px) auto no-repeat,
+    radial-gradient(ellipse at 50% 63%, #e6efff, #f5f8fc 80%);
+  color: #17324b;
+  font: 400 1rem/1.5 Pretendard, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#view-lh .lh-persona > .lh-persona__inner {
+  width: min(1440px, 75%);
+  height: auto;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.21vw, 100px) clamp(4rem, 6.56vw, 126px);
+}
+
+.lh-persona .lh-intro-heading { margin-inline: auto; text-align: center; color: #0e261a; }
+.lh-persona :is(h3, p, dd, dl, ul) { margin: 0; }
+
+ul.lh-persona__cards {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(1rem, 1.875vw, 36px);
+  margin-top: clamp(1.5rem, 2.6vw, 50px);
+  padding: 0;
+  list-style: none;
+}
+
+.lh-persona__card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 1.46vw, 28px);
+  padding: clamp(1rem, 2.08vw, 40px);
+  padding-top: clamp(1.5rem, 2.86vw, 55px);
+  border: 1px solid #c8d9f2;
+  border-radius: clamp(16px, 1.67vw, 32px);
+  background: #fff;
+}
+
+.lh-persona__card header { text-align: center; }
+.lh-persona__card img {
+  display: block;
+  width: clamp(84px, 7.19vw, 138px);
+  height: auto;
+  margin: 0 auto clamp(.75rem, 1.15vw, 22px);
+  border-radius: 50%;
+}
+.lh-persona__card h3 { color: #0056b3; font-size: clamp(1.25rem, 1.46vw, 28px); }
+.lh-persona__card header p { font-weight: 600; }
+.lh-persona__scenario { font-size: clamp(1rem, 1.25vw, 24px); font-weight: 700; }
+
+.lh-persona__card dl { display: grid; gap: clamp(1.25rem, 3vw, 58px); }
+.lh-persona__card dt { margin-bottom: .7em; color: #0056b3; font-weight: 700; }
+.lh-persona__card dd { font-size: clamp(1rem, .99vw, 19px); }
+
+@media (max-width: 1100px) {
+  #view-lh .lh-persona > .lh-persona__inner { width: calc(100% - 72px); }
+}
+@media (max-width: 760px) {
+  #view-lh .lh-persona > .lh-persona__inner { width: calc(100% - 40px); }
+  ul.lh-persona__cards { grid-template-columns: minmax(0,1fr); }
+}

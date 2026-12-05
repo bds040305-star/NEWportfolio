@@ -1,11 +1,10 @@
 #view-lh .lh-problem-evidence {
+  --lh-evidence-fade-start: clamp(450px, 46.15vw, 886px);
   background:
-    linear-gradient(#c5d8fb, #fff) center clamp(440px, 46.15vw, 886px) / 100% auto no-repeat,
-    url("../../../assets/images/lh-figma/evidence-arc-blue.webp") center clamp(330px, 20.26vw, 389px) / 100% auto no-repeat,
-    url("../../../assets/images/lh-figma/evidence-arc-light.webp") center clamp(270px, 16.1vw, 309px) / 100% auto no-repeat,
+    linear-gradient(#c5d8fb, #fff) center bottom / 100% calc(100% - var(--lh-evidence-fade-start)) no-repeat,
+    url("../../../assets/images/lh-figma/evidence-arc-blue.webp") center clamp(290px, 20.26vw, 389px) / 100% auto no-repeat,
+    url("../../../assets/images/lh-figma/evidence-arc-light.webp") center clamp(255px, 16.1vw, 309px) / 100% auto no-repeat,
     #fff;
-  background-size: 100% 100%, 100% auto, 100% auto;
-  background-position: center clamp(450px, 46.15vw, 886px), center clamp(290px, 20.26vw, 389px), center clamp(255px, 16.1vw, 309px);
   color: #0e261a;
   font: 500 1rem/1.5 Roboto, Pretendard, sans-serif;
   text-align: center;

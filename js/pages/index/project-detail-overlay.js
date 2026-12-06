@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=20261206-strategy',document.baseURI).href;
+      frame.src=new URL('haevichi-detail.html?v=20261206-guide',document.baseURI).href;
       return;
     }
     if(key==='lh'){

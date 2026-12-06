@@ -18,7 +18,7 @@
   letter-spacing: .015em !important; background: #f4f4f4 !important; color: #171717 !important;
   opacity: 1 !important; text-shadow: none !important;
 }
-.v-keywords .keyword-chip.hot { background: #ff6328 !important; color: #231207 !important; border-color: #ff6328 !important; }
+.v-keywords .keyword-chip.hot { background: #ff6328 !important; color: #ffffff !important; border-color: #ff6328 !important; }
 .v-keywords .keyword-chip.new::after { color: #e85b24 !important; font-size: 10px !important; }
 @media (max-width: 640px) {
   .v-keywords .keyword-row, .v-keywords .keyword-row.reverse { padding: 16px 0 !important; gap: 10px !important; }

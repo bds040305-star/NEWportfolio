@@ -1,0 +1,10 @@
+/* MID HERO — Figma 3:41898. The five assets retain their design slots. */
+#hae-page #haevichi-section-11.hae-mid-hero{width:100%;height:auto;min-height:0;max-height:none;padding:0;margin:0;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#14161a 0%,#1d3443 100%)}
+#hae-page .hae-mid-hero>.hae-mid-hero__inner{position:relative;width:min(100%,1920px);height:auto;aspect-ratio:1920/1080;margin:0 auto;padding:0;overflow:hidden}
+#hae-page .hae-mid-hero .hae-mid-hero__ring,#hae-page .hae-mid-hero .hae-mid-hero__logo,#hae-page .hae-mid-hero .hae-mid-hero__mockup{position:absolute;display:block;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;pointer-events:none}
+#hae-page .hae-mid-hero .hae-mid-hero__ring--outer{left:16.40625%;top:-9.722222%;width:67.135417%;height:auto}
+#hae-page .hae-mid-hero .hae-mid-hero__ring--middle{left:27.291667%;top:9.62963%;width:45.364583%;height:auto}
+#hae-page .hae-mid-hero .hae-mid-hero__ring--inner{left:33.020833%;top:19.814815%;width:33.958333%;height:auto}
+#hae-page .hae-mid-hero .hae-mid-hero__logo{left:38.697917%;top:9.62963%;width:22.604167%;height:8.332685%;object-fit:cover}
+#hae-page .hae-mid-hero .hae-mid-hero__mockup{left:15.625%;top:21.481481%;width:68.75%;height:68.796296%}
+#hae-page .hae-mid-hero .hae-mid-hero__image{display:block;width:100%;height:100%;max-width:none;object-fit:cover;border:0;border-radius:0;margin:0;padding:0;box-shadow:none}

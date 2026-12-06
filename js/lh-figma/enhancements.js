@@ -16,9 +16,11 @@
     '11': ['signature-request.html', '서류 내용 확인'],
     '15': ['signature-opened.html', '서명 진행 현황'],
     '16': ['document-signed.html', '서명이 도착한 서류 준비'],
-    '19': ['schedule.html', '내 일정']
+    '19': ['schedule.html', '내 일정'],
+    map: ['estate-map.html', '부동산맵'],
+    status: ['application-status.html', '신청 현황']
   };
-  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions, .lh-before-after, .lh-information-architecture, .lh-style-guide)')];
+  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions, .lh-before-after, .lh-information-architecture, .lh-style-guide, .lh-implementation)')];
   for (const section of sections) {
     const originalHeight = parseFloat(section.style.height);
     const frame = document.createElement('div');
@@ -127,23 +129,27 @@
   for (const screen of root.querySelectorAll('[data-lh-preview]')) {
     mountScreen(screen, routes[screen.dataset.lhPreview], 0);
   }
-  // Existing off-screen gallery cards 8 and 9 remain at their original positions.
-  for (const card of root.querySelectorAll('#lhStrip a[data-page]')) {
-    const image = card.querySelector('.lh-strip-view img');
-    if (!image) continue;
-    const glass = image.parentElement;
-    glass.style.width = '208px';
-    glass.style.height = '457px';
-    mountScreen(glass, [card.dataset.page, card.getAttribute('aria-label') || card.dataset.page], 0);
+  const results = root.querySelector('.lh-implementation');
+  if (results) {
+    const gallery = results.querySelector('#lh-results-gallery');
+    const previous = results.querySelector('[data-lh-results-prev]');
+    const next = results.querySelector('[data-lh-results-next]');
+    const [first, second] = gallery.children;
+    const syncButtons = () => {
+      previous.disabled = gallery.scrollLeft <= 1;
+      next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+    };
+    const move = direction => gallery.scrollBy({
+      left: direction * (second.offsetLeft - first.offsetLeft),
+      behavior: reduced ? 'auto' : 'smooth'
+    });
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    gallery.addEventListener('scroll', syncButtons, { passive: true });
+    new ResizeObserver(syncButtons).observe(gallery);
+    syncButtons();
   }
-  // Existing transparent card links covered the complete thumbnail. Keep their
-  // caption hit areas, leaving the embedded screen free for touch and scrolling.
-  for (const link of root.querySelectorAll('#lhStrip a.lh-strip-item')) {
-    if (link.children.length || !link.style.height) continue;
-    link.style.top = '488px';
-    link.style.height = '153px';
-    link.classList.add('lh-caption-link');
-  }
+
   // No scale/rotation/parallax is applied to the original elements. Reveals and
   // focus/hover feedback use paint-only opacity, filter and outline changes.
   const targets = new Set();

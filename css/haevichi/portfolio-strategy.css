@@ -1,0 +1,33 @@
+/* DESIGN STRATEGY — Figma 3:41318 */
+#hae-page #haevichi-section-6.hae-strategy{width:100%;height:auto;background:#121820;color:#fff;overflow:hidden;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif}
+#hae-page .hae-strategy__inner{width:min(100%,1920px);aspect-ratio:1920/1370;position:relative;margin:auto;container-type:inline-size;isolation:isolate;overflow:hidden}
+.hae-strategy :is(h2,h3,p,ol){margin:0;padding:0}
+.hae-strategy__glow{position:absolute;left:-10%;top:-53%;width:123%;height:106%;z-index:-1;object-fit:fill;pointer-events:none}
+.hae-strategy__curve{position:absolute;left:-31.51%;top:27.737%;width:166.198%;height:84.38%;z-index:-1;object-fit:fill;pointer-events:none}
+.hae-strategy .hae-section-header{position:absolute;top:7.299%;left:18.75%;width:62.5%;text-align:center}
+.hae-strategy .hae-section-label{font-size:1.146cqw;line-height:1.458cqw;font-weight:700;color:#fff}
+.hae-strategy .hae-section-title{font-size:2.969cqw;line-height:3.333cqw;font-weight:700;margin-top:1.25cqw;color:#fff;word-break:keep-all}
+.hae-strategy .hae-section-description{font-size:.8333cqw;line-height:1.25cqw;margin-top:1.25cqw;color:#fff}
+.hae-strategy__grid{position:absolute;top:40.949%;left:12.5%;width:75.208%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5.104cqw;list-style:none}
+.hae-strategy__pair{min-width:0;text-align:center}
+.hae-strategy__card{position:relative;box-sizing:border-box;border-radius:1.069cqw;display:flex;flex-direction:column;align-items:center}
+.hae-strategy__card--as{height:9.1cqw;background:#121a25;justify-content:center;color:#fff}
+.hae-strategy__card--as::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border-left:2.13cqw solid transparent;border-right:2.13cqw solid transparent;border-top:2.06cqw solid #121a25}
+.hae-strategy__label{font:700 1.042cqw/1.25cqw Inter,Roboto,sans-serif;color:#59b0ff}
+.hae-strategy .hae-card-title{font:700 1.667cqw/2.031cqw Inter,Roboto,Pretendard,sans-serif;color:inherit;word-break:keep-all}
+.hae-strategy__card--as .hae-card-title{margin-top:.35cqw}
+.hae-strategy .hae-card-description{font-size:.8333cqw;line-height:1.25cqw;font-weight:500;color:inherit;margin-top:.4cqw}
+.hae-strategy__card--to{height:20.208cqw;margin-top:4.475cqw;background:#e7f3f7;color:#21202a;padding:1.43cqw .6cqw}
+.hae-strategy__card--to .hae-strategy__label{color:#215e96}
+.hae-strategy__icon{position:relative;display:grid;place-items:center;width:6.55cqw;height:6.55cqw;border-radius:50%;background:#fafffb;box-shadow:0 .3cqw 1cqw #55726680;margin-top:1.03cqw;flex:none}
+.hae-strategy__pair:nth-child(2) .hae-strategy__icon{width:6.75cqw;height:6.75cqw}
+.hae-strategy__pair:nth-child(3) .hae-strategy__icon{width:7.13cqw;height:7.13cqw}
+.hae-strategy__icon-crop{position:relative;overflow:hidden;width:4.479cqw;height:4.479cqw}
+.hae-strategy__icon-crop img{position:absolute;height:100%;width:314.63%;max-width:none;left:0;top:0}
+.hae-strategy__pair:nth-child(2) .hae-strategy__icon-crop{width:5.341cqw;height:5.824cqw}
+.hae-strategy__pair:nth-child(2) .hae-strategy__icon-crop img{width:274.47%;left:-87.23%}
+.hae-strategy__pair:nth-child(3) .hae-strategy__icon-crop{width:5.464cqw;height:5.052cqw}
+.hae-strategy__pair:nth-child(3) .hae-strategy__icon-crop img{width:307.14%;left:-207.14%}
+.hae-strategy__card--to .hae-card-title{margin-top:1.03cqw}
+.hae-strategy__card--to .hae-card-description{margin-top:1.03cqw;color:#173126}
+@media(max-width:800px){#hae-page .hae-strategy__inner{aspect-ratio:auto;padding:56px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:32px}.hae-strategy .hae-section-header,.hae-strategy__grid{position:relative;inset:auto;width:100%}.hae-strategy .hae-section-label{font-size:16px;line-height:1.4}.hae-strategy .hae-section-title{font-size:clamp(25px,5vw,36px);line-height:1.3;margin-top:16px}.hae-strategy .hae-section-description{font-size:15px;line-height:1.5;margin-top:16px}.hae-strategy__grid{grid-template-columns:1fr;gap:28px}.hae-strategy__card{height:auto;border-radius:16px;padding:24px 12px}.hae-strategy__card--as::after{border-left-width:16px;border-right-width:16px;border-top-width:16px}.hae-strategy__card--to{margin-top:28px}.hae-strategy__label{font-size:16px;line-height:1.5}.hae-strategy .hae-card-title{font-size:24px;line-height:1.3;margin-top:12px}.hae-strategy .hae-card-description{font-size:15px;line-height:1.5;margin-top:10px}.hae-strategy__pair .hae-strategy__icon{width:100px!important;height:100px!important;margin-top:16px}.hae-strategy__icon-crop{width:64px!important;height:64px!important}.hae-strategy__pair:nth-child(2) .hae-strategy__icon-crop{height:72px!important}.hae-strategy__glow{height:360px;top:-120px}.hae-strategy__curve{height:100%;top:300px}}

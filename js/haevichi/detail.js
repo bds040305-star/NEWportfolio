@@ -182,7 +182,7 @@
     }
   });
   page.querySelectorAll('.hae-section img').forEach(img => {
-    if (img.closest('[data-gallery],.hae-portfolio-hero')) return;
+    if (img.closest('[data-gallery],.hae-portfolio-hero,.hae-portfolio-journey')) return;
     const r = img.getBoundingClientRect();
     if (r.width >= 180 && r.height >= 90 && !/\.svg$/.test(img.getAttribute('src') || '')) { img.dataset.haeZoom = 'true'; img.style.pointerEvents = 'auto'; }
   });
@@ -251,7 +251,7 @@
         });
       });
       const journey = document.getElementById('haevichi-section-7');
-      const line = [...journey.querySelectorAll('img')].find(e => { const r = e.getBoundingClientRect(); return r.width > 800 && r.height < 300; });
+      const line = journey?.querySelector('.hae-portfolio-journey__curve img');
       if (line) gsap.fromTo(line, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: journey, start: 'top 70%', end: 'top 20%', scrub: .65 } });
       const facility = node('113:10253');
       if (facility) gsap.fromTo(facility, { y: 44 }, { y: 0, ease: 'none', scrollTrigger: { trigger: facility, start: 'top bottom', end: 'top 40%', scrub: .8 } });

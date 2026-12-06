@@ -1,0 +1,83 @@
+#hae-page .hae-portfolio-journey {
+  width: 100%;
+  background: #1a5fa1;
+  color: #fff;
+  font: 500 1rem/1.5 Roboto, Pretendard, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#hae-page .hae-portfolio-journey > .hae-portfolio-journey__inner {
+  width: min(100%, 1920px);
+  height: auto;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.21vw, 100px) clamp(4rem, 13.7vw, 263px);
+}
+
+.hae-portfolio-journey :is(p, h2, h3, figure, ol) { margin: 0; }
+.hae-portfolio-journey header { text-align: center; padding-inline: 24px; }
+.hae-portfolio-journey__label { font-size: clamp(1rem, 1.15vw, 22px); font-weight: 700; line-height: 1.27; }
+
+.hae-portfolio-journey h2 {
+  margin-top: clamp(1rem, 1.25vw, 24px);
+  font-size: clamp(1.75rem, 2.97vw, 57px);
+  font-weight: 700;
+  line-height: 1.123;
+  letter-spacing: -.25px;
+}
+
+.hae-portfolio-journey :is(.hae-portfolio-journey__phases, .hae-portfolio-journey__steps) {
+  display: grid;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.hae-portfolio-journey .hae-portfolio-journey__phases {
+  width: 75%;
+  grid-template-columns: 36.5fr 38.5fr 25fr;
+  margin-top: clamp(2.75rem, 5.42vw, 104px);
+}
+
+.hae-portfolio-journey__phases li { padding-inline-end: 12px; }
+.hae-portfolio-journey__phases h3 { font-size: clamp(1.25rem, 1.67vw, 32px); }
+.hae-portfolio-journey__phases h3 span { margin-inline-end: .25em; font-size: .5em; vertical-align: middle; }
+.hae-portfolio-journey__phases p { font-size: clamp(1rem, 1.25vw, 24px); }
+
+.hae-portfolio-journey .hae-portfolio-journey__curve {
+  width: 74.8%;
+  margin: clamp(2rem, 3.65vw, 70px) auto 0;
+}
+
+.hae-portfolio-journey__curve img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1) drop-shadow(0 0 1px #d4e9fb);
+}
+
+.hae-portfolio-journey .hae-portfolio-journey__steps {
+  width: 93.5%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: clamp(2rem, 3.6vw, 69px);
+  text-align: center;
+}
+
+.hae-portfolio-journey__steps li { margin-inline: 12.5%; font-size: clamp(.9rem, 1.04vw, 20px); }
+.hae-portfolio-journey__steps h3 { margin-block: .25em; color: #c5dff4; font-size: clamp(1.125rem, 1.35vw, 26px); }
+.hae-portfolio-journey__steps p:last-child { margin-top: .4em; padding-top: .55em; border-top: 1px solid #87afd1; color: #d6e9f8; }
+
+@media (max-width: 850px) {
+  .hae-portfolio-journey .hae-portfolio-journey__phases,
+  .hae-portfolio-journey .hae-portfolio-journey__steps,
+  .hae-portfolio-journey .hae-portfolio-journey__curve { width: min(100% - 48px, 640px); }
+
+  .hae-portfolio-journey .hae-portfolio-journey__steps { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; text-align: left; }
+  .hae-portfolio-journey__steps li { margin: 0; }
+  .hae-portfolio-journey__steps br { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hae-portfolio-journey .hae-portfolio-journey__phases { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .hae-portfolio-journey__phases li { padding-inline-end: 0; }
+}

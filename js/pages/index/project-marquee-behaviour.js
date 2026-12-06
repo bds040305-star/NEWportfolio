@@ -25,6 +25,7 @@
     if (!demo) return;
 
     function playDemo() {
+      if (!demo.dataset.src || demo.dataset.demoPending === 'true') return;
       if (reducedMotion.matches || document.documentElement.hasAttribute('data-motion-paused') || activeDemo === demo) return;
       stopDemo();
       activeDemo = demo;

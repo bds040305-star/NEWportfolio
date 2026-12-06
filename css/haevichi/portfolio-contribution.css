@@ -1,0 +1,84 @@
+#hae-page .hae-portfolio-contribution {
+  width: 100%;
+  background: #0b3150;
+  color: #fff;
+  font: 500 1rem/1.5 Roboto, Pretendard, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#hae-page .hae-portfolio-contribution > .hae-portfolio-contribution__inner {
+  width: min(75%, 1440px);
+  height: auto;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.21vw, 100px);
+}
+
+.hae-portfolio-contribution :is(h2, p, ul) { margin: 0; }
+
+.hae-portfolio-contribution header {
+  display: grid;
+  gap: clamp(1rem, 1.25vw, 24px);
+  max-width: 1200px;
+}
+
+.hae-portfolio-contribution__label {
+  color: #c5dff4;
+  font-size: clamp(1rem, 1.15vw, 22px);
+  font-weight: 700;
+  line-height: 1.27;
+}
+
+.hae-portfolio-contribution h2 {
+  font-size: clamp(1.75rem, 2.97vw, 57px);
+  font-weight: 700;
+  line-height: 1.123;
+  letter-spacing: -.25px;
+}
+
+.hae-portfolio-contribution__body {
+  display: grid;
+  grid-template-columns: minmax(0, 498fr) minmax(0, 730fr);
+  align-items: start;
+  column-gap: clamp(1.5rem, 11.04vw, 212px);
+  margin-top: clamp(2rem, 4.48vw, 86px);
+}
+
+.hae-portfolio-contribution__scope {
+  display: grid;
+  gap: clamp(.5rem, .63vw, 12px);
+  color: #cbd7e4;
+  font: 400 clamp(1rem, 1.56vw, 30px)/1.5 "42dot Sans", Pretendard, sans-serif;
+}
+
+.hae-portfolio-contribution__scope strong {
+  color: #99d0ff;
+  font-size: clamp(4.5rem, 10vw, 192px);
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.hae-portfolio-contribution__tasks {
+  list-style: none;
+  padding: 0;
+  font: 700 clamp(1rem, 1.46vw, 28px)/1.215 "SF Pro", Pretendard, sans-serif;
+  letter-spacing: .38px;
+}
+
+.hae-portfolio-contribution__tasks li {
+  border-top: 1px solid #525d73;
+  padding-block: clamp(.9rem, 1.615vw, 31px);
+}
+
+.hae-portfolio-contribution__tasks li:last-child { padding-bottom: 0; }
+.hae-portfolio-contribution__tasks a { color: inherit; }
+.hae-portfolio-contribution__tasks a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 1100px) {
+  #hae-page .hae-portfolio-contribution > .hae-portfolio-contribution__inner { width: calc(100% - 48px); }
+  .hae-portfolio-contribution__body { column-gap: clamp(1.5rem, 6vw, 66px); }
+}
+
+@media (max-width: 760px) {
+  .hae-portfolio-contribution__body { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+}

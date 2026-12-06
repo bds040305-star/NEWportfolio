@@ -7,10 +7,10 @@
 #hae-page .hae-takeaway__description{font-family:Roboto,Pretendard,sans-serif;font-size:16px;line-height:24px;font-weight:700;letter-spacing:.15px;color:#405773}
 #hae-page .hae-takeaway__qr{position:absolute;left:240px;top:436px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 #hae-page .hae-takeaway__qr figcaption a{font:500 16px/24px Roboto,Pretendard,sans-serif;color:#26364a;text-decoration:none}
-#hae-page .hae-takeaway__qr-link{display:block;width:150px;height:150px;padding:14.63px;box-sizing:border-box;background:#fff}
+#hae-page .hae-takeaway__qr-link{display:block;width:150px;height:150px;padding:0;box-sizing:border-box;background:#fff}
 #hae-page .hae-takeaway__qr-link img{display:block;width:100%;height:100%;image-rendering:pixelated}
 #hae-page .hae-takeaway__actions{position:absolute;left:240px;top:682px;display:flex;align-items:center;gap:24px}
-#hae-page .hae-takeaway__button{display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:15px 26px;min-height:64px;border:1px solid #0056b3;border-radius:34px;box-sizing:border-box;background:white;color:#0056b3;font:400 24px/32px Roboto,Pretendard,sans-serif;text-decoration:none;white-space:nowrap}
+#hae-page .hae-takeaway__button{display:inline-flex;align-items:center;justify-content:center;gap:2px;padding:16px 26px;min-height:64px;border:1px solid #0056b3;border-radius:34px;box-sizing:border-box;background:white;color:#0056b3;font:400 24px/32px Roboto,Pretendard,sans-serif;text-decoration:none;white-space:nowrap}
 #hae-page .hae-takeaway__button--primary{color:white;background:#0056b3}
 #hae-page .hae-takeaway__button:hover{background:#e9f3ff;color:#0056b3}
 #hae-page .hae-takeaway__button--primary:hover{background:#104876;color:white}
@@ -19,10 +19,28 @@
 #hae-page .hae-takeaway__line--first{top:273px}
 #hae-page .hae-takeaway__line--second{top:534px}
 #hae-page .hae-takeaway__navigation{position:absolute;left:240px;top:840px;width:1439px;display:flex;justify-content:space-between;border-top:2px solid #0056b3;padding-top:45px}
-#hae-page .hae-takeaway__project{display:flex;flex-direction:column;gap:3px;min-height:64px;color:#595959;text-decoration:none;font-size:16px;line-height:24px}
+#hae-page .hae-takeaway__project{display:flex;flex-direction:column;gap:3px;min-height:64px;color:#767676;text-decoration:none;font-size:16px;line-height:24px}
 #hae-page .hae-takeaway__project strong{font-size:26px;line-height:36px;color:#171717}
-#hae-page .hae-takeaway__project--previous strong{font-weight:400;color:#595959}
-#hae-page .hae-takeaway__project--next{text-align:right}
+#hae-page .hae-takeaway__project--previous strong{font-weight:400;color:#767676}
+#hae-page .hae-takeaway__project--next{text-align:left;position:absolute;left:1265px;top:45px}
 #hae-page .hae-takeaway a:focus-visible{outline:4px solid #104876;outline-offset:5px}
 #hae-page .hae-takeaway__project:hover strong,#hae-page .hae-takeaway__qr figcaption a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){#hae-page .hae-takeaway *{transition:none!important;animation:none!important}}
+
+/* Figma coordinate fidelity: independent of legacy node styles. */
+#hae-page #haevichi-section-19 .hae-takeaway__icon{position:absolute;overflow:hidden;pointer-events:none}
+#hae-page #haevichi-section-19 .hae-takeaway__icon img{position:absolute;display:block;max-width:none!important;max-height:none!important;object-fit:fill!important}
+#hae-page .hae-takeaway__icon--window{left:1590px;top:160px;width:89.027px;height:90.409px}
+#hae-page .hae-takeaway__icon--window img{left:-75.06%;top:-11.14%;width:250.37%!important;height:335.37%!important}
+#hae-page .hae-takeaway__icon--rooms{left:1592px;top:410px;width:87.251px;height:93.567px}
+#hae-page .hae-takeaway__icon--rooms img{left:-55.93%;top:-174.73%;width:212.89%!important;height:412.9%!important}
+#hae-page .hae-takeaway__icon--booking{left:1592px;top:663px;width:83.105px;height:87.645px}
+#hae-page .hae-takeaway__icon--booking img{left:-67.9%;top:-296.9%;width:236.49%!important;height:396.9%!important}
+#hae-page #haevichi-section-19 .hae-takeaway__arrow{display:block;width:18px;height:18px;flex:none;object-fit:contain}
+#hae-page #haevichi-section-19 .hae-takeaway__button{height:64px;box-sizing:border-box;flex:none}
+#hae-page #haevichi-section-19 .hae-takeaway__button:nth-child(1){width:145px}
+#hae-page #haevichi-section-19 .hae-takeaway__button:nth-child(2){width:148px}
+#hae-page #haevichi-section-19 .hae-takeaway__button:nth-child(3){width:141px}
+#hae-page #haevichi-section-19 .hae-takeaway__button:nth-child(4){width:177px}
+#hae-page #haevichi-section-19 .hae-takeaway__navigation{box-sizing:border-box}
+#hae-page #haevichi-section-19 .hae-takeaway__project strong{white-space:nowrap}

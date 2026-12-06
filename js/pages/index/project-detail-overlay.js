@@ -8,7 +8,7 @@
   const confirmCancel=confirmDialog.querySelector('.project-detail-confirm__cancel');
   const pageRegions=document.querySelectorAll('body > header, #portfolio-main, #contact');
   const cards=[...document.querySelectorAll('.v-project-card')];
-  const keys=['haevichi','lh','apple', 'wells'];
+  const keys=['apple','razer','haevichi','lh','wells'];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
   const APPLE_CASE_STANDALONE = "apple-detail.html?v=project-takeaway";
@@ -24,6 +24,18 @@
   }
   async function openCase(key){
     overlay.inert=false;
+    if(key==='razer'){
+      overlay.classList.remove('is-loaded');
+      overlay.style.display='block';
+      requestAnimationFrame(()=>overlay.classList.add('is-open'));
+      overlay.setAttribute('aria-hidden','false');
+      document.body.classList.add('case-overlay-open');
+      closeBtn.style.display='';
+      frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
+      frame.removeAttribute('srcdoc');
+      frame.src=new URL('razer-detail.html',document.baseURI).href;
+      return;
+    }
     if(key==='haevichi'){
       overlay.classList.remove('is-loaded');
       overlay.style.display='block';
@@ -107,7 +119,7 @@
     closeBtn.focus({preventScroll:true});
   });
   let pendingCaseKey=null;
-  const caseTitles={haevichi:'해비치 호텔앤리조트 제주',lh:'LH 청약플러스',apple:'Apple TV',wells:'Wells Mini Farm'};
+  const caseTitles={haevichi:'해비치 호텔앤리조트 제주',lh:'LH 청약플러스',apple:'Apple TV',wells:'Wells Mini Farm',razer:'RAZER'};
   function showConfirm(key, card){
     opener=cards.find(item=>item.dataset.case===key && item.tabIndex>=0) || card;
     pendingCaseKey=key;
@@ -193,7 +205,7 @@
     }
 
     const key = card.dataset.case;
-    if (!['haevichi', 'lh', 'apple', 'wells'].includes(key)) return;
+    if (!['haevichi', 'lh', 'apple', 'wells', 'razer'].includes(key)) return;
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();

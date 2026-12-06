@@ -1,0 +1,26 @@
+/* CONCIERGE / WEDDING / MEMBERSHIP — Figma 3:44384. Preserve existing interactive mockup node IDs. */
+#hae-page #haevichi-section-14.hae-services{height:1481px!important;width:1920px;background:#cfdeed;position:relative;overflow:hidden;isolation:isolate}
+#hae-page .hae-services>.hae-services__inner{position:relative;width:1920px;height:1481px;background:#cfdeed;overflow:hidden}
+.hae-services .hae-services__landscape{left:-117.03px!important;top:653.67px!important;width:1321.03px!important;height:880.69px!important;pointer-events:none}
+.hae-services .hae-services__landscape img{object-fit:fill!important}
+.hae-services .hae-services__glow{pointer-events:none}
+.hae-services .hae-services__glow--left{left:-198px!important;top:388px!important}
+.hae-services .hae-services__glow--right{left:1030px!important;top:-166px!important}
+#hae-page .hae-services .hae-section-header{position:absolute;left:240px;top:100px;width:1200px;display:flex;flex-direction:column;gap:24px;color:#171717;text-align:left;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif;z-index:2}
+#hae-page .hae-services .hae-section-header>*{margin:0;padding:0;color:inherit;font-family:inherit}
+#hae-page .hae-services .hae-section-label{font-size:22px;line-height:28px;font-weight:700}
+#hae-page .hae-services .hae-section-title{font-size:57px;line-height:64px;font-weight:700;letter-spacing:-.25px}
+#hae-page .hae-services .hae-section-description{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px}
+.hae-services .hae-service-card{position:absolute;inset:0;pointer-events:none}
+.hae-services .hae-service-card__header{position:absolute;z-index:3;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif;color:#000}
+.hae-services .hae-service-card__label{display:table;margin:0;padding:11px 29px 11px 30px;border-radius:24px;background:#1a5fa1;color:#fff;font-size:16px;font-weight:600;line-height:24px;letter-spacing:.15px}
+.hae-services .hae-service-card__header .hae-card-description{margin:21px 0 0 5px;font:500 16px/24px Roboto,Pretendard,"Noto Sans KR",sans-serif;letter-spacing:.15px;color:#000}
+.hae-services .hae-service-card--wedding .hae-service-card__header{left:252px;top:460px}
+.hae-services .hae-service-card--concierge .hae-service-card__header{left:1050px;top:281px}
+.hae-services .hae-service-card--membership .hae-service-card__header{left:1061px;top:841px}
+.hae-services .hae-service-card--concierge .hae-card-description,.hae-services .hae-service-card--membership .hae-card-description{margin-top:10px}
+.hae-services .hae-service-card__mockup{pointer-events:auto;z-index:2}
+.hae-services .hae-service-card--wedding .hae-service-card__mockup{left:239px!important;top:568px!important;width:763px!important;height:582.672px!important}
+.hae-services .hae-service-card--wedding [data-node-id="113:9728"]{width:787px!important;height:601px!important;transform:scale(.96950445);transform-origin:top left}
+.hae-services .hae-service-card--concierge .hae-service-card__mockup{left:1050px!important;top:378px!important;width:628px!important;height:367.77px!important}
+.hae-services .hae-service-card--membership .hae-service-card__mockup{left:1052px!important;top:933px!important;width:561px!important;height:426.167px!important}

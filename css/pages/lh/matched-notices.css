@@ -74,6 +74,7 @@ figure.lh-matched-notices__phone {
   width: 100%;
   aspect-ratio: 560 / 1130;
   margin-top: clamp(2rem, 5.9vw, 113px);
+  container-type: inline-size;
   overflow: clip;
   overflow-clip-margin: 4px;
 }
@@ -88,9 +89,21 @@ figure.lh-matched-notices__phone {
   height: auto;
   pointer-events: none;
 }
+.lh-matched-notices__status {
+  position: absolute;
+  inset: 4% 13% auto 15%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #111;
+  font: 700 3.05cqw/1 Pretendard, sans-serif;
+}
+.lh-matched-notices__status i { width: 28%; height: 5.7cqw; border-radius: 999px; background: #08090b; }
+.lh-matched-notices__status img { width: 20%; height: auto; }
+
 .lh-matched-notices__screen {
   position: absolute;
-  inset: 6.4% 5.3% 2.3% 5.3%;
+  inset: 7.5% 5.3% 2.3% 5.3%;
   border-radius: 9% / 4%;
   overflow: hidden;
 }

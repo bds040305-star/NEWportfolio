@@ -336,9 +336,9 @@
   /* ============================================================
      흐름 상태
      ============================================================ */
-  var st = { step:0, sheet:false, sent:false, opened:false, agreed:false, signed:false, channel:'카카오톡' };
+  var st = { step:0, sheet:true, sent:false, opened:false, agreed:false, signed:false, channel:'카카오톡' };
   var hints = [
-    '휴대폰 화면 안의 버튼을 직접 눌러 보세요. 왼쪽은 신청자, 오른쪽은 가족의 화면입니다.',
+    '신청자 화면에서 서명을 요청하면 가족 화면으로 이어져요.',
     '오른쪽 가족 화면에서 링크를 열고, 서류 내용을 확인해 보세요.',
     '손가락(또는 마우스)으로 서명을 그려 보세요. 그리는 대로 왼쪽 신청자 화면에도 실시간으로 보입니다.',
     '서명이 신청자의 체크리스트에 바로 반영됐어요. 이미지로 저장해 볼 수도 있어요.'
@@ -350,16 +350,22 @@
   function apply(extraHint){
     stage.setAttribute('data-step', st.step);
     A.classList.toggle('sheet-open', st.sheet);
+    $('#ppSheet').inert = !st.sheet;
+    A.querySelector('.pp-scroll').inert = st.sheet;
     A.classList.toggle('s-sent', st.sent);
     A.classList.toggle('s-opened', st.opened);
     A.classList.toggle('s-signing', st.step === 2 && !st.signed);
     A.classList.toggle('s-signed', st.signed);
-    var scr = st.step === 0 ? 'idle' : st.step === 1 ? (st.opened ? 'doc' : 'idle') : st.step === 2 ? 'sign' : 'done';
+    var scr = st.step === 0 ? 'progress' : st.step === 1 ? (st.opened ? 'doc' : 'idle') : st.step === 2 ? 'sign' : 'done';
     B.setAttribute('data-screen', scr);
+    $$('[data-s], #ppProgressExample', B).forEach(function(panel){
+      panel.inert = (panel.dataset.s || 'progress') !== scr;
+    });
+    $('#lh-family-recipient-caption').textContent = st.sent ? '가족 · 서명' : '도윤 · 진행 확인';
     B.classList.toggle('msg-in', st.sent);
     var chan = $('#ppChanLabel'); chan.textContent = st.channel; chan.classList.toggle('is-sms', st.channel === '문자');
     $('#ppSendLabel').textContent = (st.channel === '문자' ? '문자로' : '카카오톡으로') + ' 보내기';
-    $$('#ppSeg button').forEach(function(b){ b.classList.toggle('is-on', b.getAttribute('data-ch') === st.channel); });
+    $$('#ppSeg button').forEach(function(b){ var selected = b.getAttribute('data-ch') === st.channel; b.classList.toggle('is-on', selected); b.setAttribute('aria-pressed', String(selected)); });
     var badge = $('#ppSignBadge');
     badge.textContent = st.signed ? '서명 완료' : (st.sent ? '요청함' : '가족 서명 필요');
     badge.className = 'pp-badge' + (st.signed ? ' b-green' : (st.sent ? ' b-blue' : ''));
@@ -372,26 +378,41 @@
     stepBtns.forEach(function(b){
       var n = +b.getAttribute('data-step');
       b.classList.toggle('is-active', n === st.step);
+      if(n === st.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       b.classList.toggle('is-done', n < st.step);
     });
     $('#signHint').textContent = extraHint || hints[st.step];
     padUI();
-    window.dispatchEvent(new CustomEvent('lh:signature-state', {detail:Object.assign({},st)}));
     /* 화면이 바뀐 뒤에야 캔버스 크기가 잡히므로 한 프레임 뒤에 다시 그린다 */
     requestAnimationFrame(function(){ renderMain(); renderMirrors(); });
   }
 
   function resetAll(){
-    strokes = []; st = { step:0, sheet:false, sent:false, opened:false, agreed:false, signed:false, channel:st.channel };
+    strokes = []; st = { step:0, sheet:true, sent:false, opened:false, agreed:false, signed:false, channel:st.channel };
     $('#pad').classList.remove('has-ink');
     apply();
   }
 
   /* ---- 신청자 폰 ---- */
-  $('#ppRequest').addEventListener('click', function(){ st.sheet = true; apply(); });
-  $('#ppDim').addEventListener('click', function(){ st.sheet = false; apply(); });
+  $('#ppRequest').addEventListener('click', function(){ st.sheet = true; apply(); $('#ppCloseSheet').focus(); });
+  function closeRequest(){ st.sheet = false; apply(); $('#ppRequest').focus(); }
+  $('#ppDim').addEventListener('click', closeRequest);
+  $('#ppCloseSheet').addEventListener('click', closeRequest);
+  $('#ppSheet').addEventListener('keydown', function(event){ if(event.key === 'Escape') closeRequest(); });
+  $('#ppExampleBack').addEventListener('click', function(){ closeRequest(); });
+  $('#ppCopy').addEventListener('click', async function(){
+    var url = new URL(location.href);
+    url.hash = 'family-signature-demo';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      $('#ppSend').click();
+      $('#signHint').textContent = '체험 링크를 복사했어요. 오른쪽 화면에서 요청을 확인해 보세요.';
+    } catch(error) {
+      $('#signHint').textContent = '링크를 복사할 수 없어요. 보내기 버튼으로 시연을 계속할 수 있어요.';
+    }
+  });
   $$('#ppSeg button').forEach(function(b){ b.addEventListener('click', function(){ st.channel = b.getAttribute('data-ch'); apply(); }); });
-  $('#ppSend').addEventListener('click', function(){ st.sheet = false; st.sent = true; st.step = 1; st.opened = false; apply(); });
+  $('#ppSend').addEventListener('click', function(){ st.sheet = false; st.sent = true; st.step = 1; st.opened = false; apply(); $('#ppOpenLink').focus({preventScroll:true}); });
 
   /* ---- 가족 폰 ---- */
   $('#ppOpenLink').addEventListener('click', function(){ if(!st.sent || st.signed) return; st.opened = true; st.step = 1; apply(); });
@@ -410,7 +431,7 @@
   stepBtns.forEach(function(b){
     b.addEventListener('click', function(){
       var n = +b.getAttribute('data-step');
-      if(n === 0){ st.sheet = !st.sent; apply(hints[0]); return; }
+      if(n === 0){ st.sheet = !st.sent; apply(hints[0]); if(st.sheet) $('#ppCloseSheet').focus(); return; }
       if(!st.sent){ apply('먼저 왼쪽 신청자 화면에서 서명 요청을 보내 주세요.'); return; }
       if(st.signed){ apply(hints[3]); return; }
       if(n === 1){ st.step = 1; apply(hints[1]); return; }
@@ -434,14 +455,19 @@
   });
 
   /* ---- 크기가 바뀌면 다시 맞춘다 ---- */
-  if('ResizeObserver' in window){ new ResizeObserver(function(){ renderMain(); renderMirrors(); }).observe(stage); }
-  window.addEventListener('resize', function(){ renderMain(); renderMirrors(); });
-  window.lhSignature = {
-    state:function(){ return Object.assign({},st); },
-    request:function(channel){ if(st.sent) return; st.channel=channel || st.channel; $('#ppSend').click(); },
-    open:function(){ $('#ppOpenLink').click(); },
-    reset:resetAll,
-    refresh:function(){ apply(); }
-  };
+  var screens = $$('.dev-screen',stage);
+  function resizePhones(){
+    screens.forEach(function(screen){
+      screen.closest('.lh-proto').style.setProperty('--s', screen.clientWidth / 390);
+    });
+    renderMain();
+    renderMirrors();
+  }
+  if('ResizeObserver' in window){
+    var phoneObserver = new ResizeObserver(resizePhones);
+    screens.forEach(function(screen){ phoneObserver.observe(screen); });
+  }
+  window.addEventListener('resize', resizePhones);
+  resizePhones();
   apply();
 })();

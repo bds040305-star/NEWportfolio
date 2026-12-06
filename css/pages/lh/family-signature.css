@@ -1,0 +1,114 @@
+#view-lh .lh-family-signature {
+  padding-block: clamp(3rem, 5.21vw, 100px) clamp(4rem, 8.33vw, 160px);
+  background:
+    url("../../../assets/images/lh-figma/69f1a2256e62521ef6e35af56a0f949146181d37.svg") top -21vw left -28vw / 92vw auto no-repeat,
+    radial-gradient(ellipse 41% 36% at 85% 78%, #103a65, transparent),
+    #0b233a;
+  font-family: Pretendard, sans-serif;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+#view-lh .lh-family-signature::before { content: none; }
+#view-lh .lh-family-signature > .lh-wrap { width: min(75%, 1440px); height: auto; margin-inline: auto; }
+#view-lh .lh-family-signature :is(h2, h3, p) { margin: 0; }
+#view-lh .lh-family-signature .lh-sign-head { margin-bottom: clamp(2.5rem, 4vw, 77px); }
+.lh-family-signature__label { font-weight: 700; font-size: clamp(1rem, 1.15vw, 22px); }
+#view-lh .lh-family-signature h2 {
+  margin-block: clamp(1rem, 1.15vw, 22px) clamp(1.25rem, 1.46vw, 28px);
+  font: 700 clamp(2rem, 2.97vw, 57px)/1.13 Roboto, Pretendard, sans-serif;
+}
+.lh-family-signature__lead { font-size: clamp(.95rem, .89vw, 17px); line-height: 1.55; }
+#view-lh .lh-family-signature .lh-family-signature__notice { margin-top: clamp(1.5rem, 2.6vw, 50px); color: #a5df4a; font-size: .9375rem; }
+
+#view-lh .lh-family-signature .lh-sign-grid { grid-template-columns: minmax(0, 527fr) minmax(0, 853fr); gap: clamp(1.5rem, 3.1vw, 60px); }
+#view-lh .lh-family-signature .lh-sign-side { position: static; }
+#view-lh .lh-family-signature .lh-sign-steps { gap: clamp(.75rem, 1.25vw, 24px); }
+#view-lh .lh-family-signature .lh-sign-steps button {
+  align-items: center;
+  gap: clamp(.75rem, 1.67vw, 32px);
+  min-height: clamp(66px, 6.15vw, 118px);
+  padding: clamp(1rem, 1.46vw, 28px);
+  border-color: #1864a3;
+  border-radius: clamp(14px, 1.25vw, 24px);
+  color: #e8f4ff;
+  background: transparent;
+}
+#view-lh .lh-family-signature .lh-sign-steps button:is(:hover, :focus-visible) { border-color: #82c4ff; }
+#view-lh .lh-family-signature .lh-sign-steps .is-active { min-height: clamp(82px, 8.54vw, 164px); background: #e8f4ff; color: #111; border-color: #e8f4ff; box-shadow: none; }
+#view-lh .lh-family-signature .lh-sign-steps i { width: clamp(32px, 2.8vw, 54px); height: auto; aspect-ratio: 1; border-color: #3c729f; }
+#view-lh .lh-family-signature .lh-sign-steps .is-active i { background: #0056b3; border-color: #0056b3; }
+#view-lh .lh-family-signature .lh-sign-steps b { padding-top: 0; font-size: clamp(1rem, 1.46vw, 28px); }
+#view-lh .lh-family-signature .lh-sign-steps em { visibility: hidden; }
+#view-lh .lh-family-signature .lh-sign-steps .is-active em { visibility: visible; color: #454e5a; }
+#view-lh .lh-family-signature .lh-tool { padding-inline: clamp(.8rem, 1.35vw, 26px); }
+#view-lh .lh-family-signature .lh-sign-hint { margin-top: .7rem; }
+#view-lh .lh-family-signature .lh-sign-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(24px, 13%) minmax(0, 1fr); align-items: start; }
+#view-lh .lh-family-signature .lh-proto { --s: .85; min-width: 0; }
+#view-lh .lh-family-signature .lh-sign-stage[data-step] .lh-proto { filter: none; }
+#view-lh .lh-family-signature .lh-proto-b { margin-top: clamp(1rem, 7vw, 134px); }
+#view-lh .lh-family-signature .lh-proto figcaption { margin-bottom: clamp(.75rem, 1.9vw, 36px); }
+#view-lh .lh-family-signature .dev {
+  --dw: 100%;
+  width: 100%;
+  padding: 3%;
+  border-radius: 0;
+  background: url("../../../assets/images/lh-figma/5150c5ab377911e069b72c5213944cba62abecc1.png") center / 144% 105.4% no-repeat;
+  box-shadow: none;
+}
+#view-lh .lh-family-signature .dev::before,
+#view-lh .lh-family-signature .dev::after { display: none; }
+#view-lh .lh-family-signature .dev-screen { width: 100%; height: auto; aspect-ratio: 390 / 844; border-radius: 13% / 6%; }
+#view-lh .lh-family-signature .lh-beam { width: auto; margin: 0; align-self: end; padding: 0 12% 152%; }
+#view-lh .lh-family-signature .lh-beam img { display: block; width: 100%; height: auto; }
+
+#view-lh .lh-family-signature .pp-sheet-h { display: flex; justify-content: space-between; align-items: center; }
+#view-lh .lh-family-signature #ppCloseSheet { width: 44px; height: 44px; background: transparent; font-size: 24px; }
+#view-lh .lh-family-signature #ppCopy { margin-top: 10px; }
+#view-lh .lh-family-signature .pp-sheet { padding: 14px 16px 18px; border-radius: 22px 22px 0 0; }
+#view-lh .lh-family-signature .pp-seg button { background: #e3e6eb; border-color: transparent; color: #171717; }
+#view-lh .lh-family-signature .pp-seg .is-on { background: #0056b3; color: #fff; }
+#view-lh .lh-family-signature .pp-seg i { display: none; }
+
+#view-lh .lh-family-signature #phoneB[data-screen="progress"] .lh-family-signature__progress { opacity: 1; pointer-events: auto; transform: none; }
+#view-lh .lh-family-signature .lh-family-signature__progress .pp-scroll { padding: 35px 16px 0; }
+#view-lh .lh-family-signature .lh-family-signature__progress .pp-eyebrow { margin-bottom: 23px; }
+#view-lh .lh-family-signature .lh-family-signature__progress .pp-h { font-size: 29px; }
+.lh-family-signature__progress ul { display: grid; gap: 16px; margin: 24px 0; padding: 20px; border-radius: 22px; background: #edf3fa; list-style: none; }
+.lh-family-signature__progress li { display: flex; align-items: center; gap: 14px; }
+.lh-family-signature__progress li small { display: block; margin-top: 3px; }
+#view-lh .lh-family-signature .lh-family-signature__progress img { width: 22px; height: 22px; object-fit: contain; }
+.lh-family-signature__app-footer { margin: 28px -16px 0; padding: 20px 16px; background: #eef5fc; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 14px; font-size: 12px; }
+.lh-family-signature__app-footer b { color: #0056b3; font-size: 15px; }
+.lh-family-signature__app-footer span { color: #525252; }
+.lh-family-signature__app-footer a { color: #0056b3; }
+
+#view-lh .lh-family-signature .lh-sign-notes { width: 71%; margin-top: clamp(1.5rem, 3.7vw, 70px); grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem, 2vw, 38px); }
+#view-lh .lh-family-signature .lh-sign-notes article { text-align: center; border-radius: clamp(14px, 1.2vw, 23px); padding: clamp(1rem, 2vw, 38px) .65rem; }
+#view-lh .lh-family-signature .lh-sign-notes h3 { font-size: clamp(1.1rem, 1.46vw, 28px); margin-bottom: .6rem; }
+#view-lh .lh-family-signature .lh-sign-notes p { color: #c3ccdb; }
+
+@media (min-width: 1101px) {
+  #view-lh .lh-family-signature .lh-sign-notes { margin-top: max(-83px, -4.3vw); padding-right: 14.8%; }
+  #view-lh .lh-family-signature .lh-sign-notes article:nth-child(n+3) { transform: translateX(55%); }
+}
+
+@media (max-width: 1100px) {
+  #view-lh .lh-family-signature > .lh-wrap { width: min(100% - 48px, 800px); }
+  #view-lh .lh-family-signature .lh-sign-grid { grid-template-columns: minmax(0, 1fr); }
+  #view-lh .lh-family-signature .lh-sign-notes { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  #view-lh .lh-family-signature .lh-sign-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.5rem; }
+  #view-lh .lh-family-signature .lh-proto { width: min(100%, 320px); margin-top: 0; }
+  #view-lh .lh-family-signature .lh-beam { width: 40px; padding: 0; transform: rotate(65deg); }
+  #view-lh .lh-family-signature .lh-sign-notes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view-lh .lh-family-signature *, #view-lh .lh-family-signature *::before, #view-lh .lh-family-signature *::after {
+    animation: none;
+    transition: none;
+  }
+}

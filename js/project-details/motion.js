@@ -8,7 +8,7 @@ const project=document.getElementById('view-lh')?'lh':document.getElementById('h
 if(!project)return;
 const root=document.getElementById({lh:'view-lh',haevichi:'hae-page',wells:'wf-page'}[project]);
 const preference=matchMedia('(prefers-reduced-motion: reduce)'),abort=new AbortController();
-const excluded=el=>!el||!!el.closest(project==='lh'?'[data-frame-id="124:17447"],[data-frame-id="124:16712"],#signatureDemo,#phoneB,.lh-inline-signature':'.wf-live,.hae-live,.hae-live-viewport,dialog');
+const excluded=el=>!el||!!el.closest(project==='lh'?'[data-frame-id="124:17447"],#family-signature-demo':'.wf-live,.hae-live,.hae-live-viewport,dialog');
 const node=id=>root.querySelector('[data-node-id="'+id+'"]');
 const config={
  lh:{amp:2.3,duration:7.6,reveal:14,hover:.009,marquee:[['124:17692',-1,4.2]],float:[],cards:['124:17691','124:17697','124:17705'],sequence:['124:16603','124:16388','124:16498']},

@@ -20,7 +20,7 @@
     map: ['estate-map.html', '부동산맵'],
     status: ['application-status.html', '신청 현황']
   };
-  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions, .lh-before-after, .lh-information-architecture, .lh-style-guide, .lh-implementation, .lh-matched-notices, .lh-document-preparation)')];
+  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions, .lh-before-after, .lh-information-architecture, .lh-style-guide, .lh-implementation, .lh-matched-notices, .lh-document-preparation, .lh-family-signature)')];
   for (const section of sections) {
     const originalHeight = parseFloat(section.style.height);
     const frame = document.createElement('div');
@@ -119,8 +119,6 @@
     glass.addEventListener('pointerdown',load,{once:true});
   }
   for (const status of root.querySelectorAll('.lh-design-frame [data-name="Status bar"]')) {
-    // Family Signature uses the original shared Canvas state, never independent app pages.
-    if (status.closest('[data-frame-id="124:16712"]')) continue;
     const glass = status.parentElement;
     const number = glass.dataset.name?.match(/^\d+/)?.[0];
     if (!routes[number]) continue;
@@ -209,131 +207,4 @@
     }
     root.dataset.motionEngine = motion ? 'gsap' : 'css';
   } else root.dataset.motionEngine = 'reduced';
-  root.addEventListener('click', event => {
-    if (!motion || reduced || !event.target.closest('.signature-hotspot')) return;
-    const dialog = document.getElementById('signatureDemo');
-    if (dialog?.open) motion.fromTo(dialog,{opacity:0},{opacity:1,duration:.25,ease:'power1.out',overwrite:true});
-  });
-  // Observe the existing prototype state; its drawing, consent and submit logic
-  // stays unchanged. Only the newly visible phone panel fades between steps.
-  const familyPhone = document.getElementById('phoneB');
-  if (familyPhone && motion && !reduced) {
-    let screen = familyPhone.getAttribute('data-screen');
-    const originalTransitions = new WeakMap();
-    const steps = new MutationObserver(() => {
-      const next = familyPhone.getAttribute('data-screen');
-      if (next === screen) return;
-      screen = next;
-      const panel = familyPhone.querySelector(`[data-s="${next}"]`);
-      if (panel) {
-        if (!originalTransitions.has(panel)) originalTransitions.set(panel,panel.style.transition);
-        motion.killTweensOf(panel,'opacity');
-        panel.style.transition = 'none';
-        motion.fromTo(panel,{opacity:0},{opacity:1,duration:.24,ease:'power1.out',clearProps:'opacity',overwrite:true,
-          onComplete:() => { panel.style.transition=originalTransitions.get(panel); }});
-      }
-    });
-    steps.observe(familyPhone,{attributes:true,attributeFilter:['data-screen']});
-    window.addEventListener('pagehide',event => { if (!event.persisted) steps.disconnect(); });
-  }
-  const signatureSection = root.querySelector('[data-frame-id="124:16712"]');
-  const signature = window.lhSignature;
-  if (signatureSection && signature) {
-    signatureSection.id='family-signature-demo';
-    const node = id => signatureSection.querySelector(`[data-node-id="${id}"]`);
-    const setText = (id,text) => { const el=node(id); if(el && el.textContent!==text) el.textContent=text; };
-    const dialog=document.getElementById('signatureDemo');
-    // Move the original, single editable Canvas into the existing Figma phone.
-    // No duplicate screen, dialog, new window or new phone shell is created.
-    const inlinePhone=document.getElementById('phoneB');
-    const familyGlass=node('124:16845');
-    familyGlass.classList.add('lh-inline-signature');
-    familyGlass.append(inlinePhone);
-    const fitInlinePhone=()=>inlinePhone.style.setProperty('--s',String(familyGlass.clientWidth/390));
-    new ResizeObserver(fitInlinePhone).observe(familyGlass);
-    fitInlinePhone();
-    const showDemo=() => { signature.refresh(); };
-    const control=(id,label,action) => {
-      const el=node(id); if(!el) return;
-      el.setAttribute('role','button');
-      if (label) el.setAttribute('aria-label',label);
-      el.tabIndex=0;
-      el.classList.add('lh-sign-control');
-      el.addEventListener('click',action);
-      el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action();}});
-    };
-    let channel='카카오톡';
-    control('124:16826','카카오톡 선택',()=>{channel='카카오톡';setText('I124:16833;538:7106','카카오톡으로 보내기');});
-    control('124:16828','문자 선택',()=>{channel='문자';setText('I124:16833;538:7106','문자로 보내기');});
-    control('124:16833',null,()=>signature.request(channel));
-    control('124:16834','신청자 서명 요청 링크 복사하기',async()=>{
-      const url=new URL(location.href);url.hash='family-signature-demo';
-      signature.request(channel);
-      try { await navigator.clipboard.writeText(url.href); }
-      catch { const input=document.createElement('textarea');input.value=url.href;document.body.appendChild(input);input.select();document.execCommand('copy');input.remove(); }
-    });
-    control('124:16807',null,()=>{if(signature.state().sent) showDemo();else {node('124:16816').style.visibility='visible';node('124:16817').style.visibility='visible';}});
-    control('124:16893',null,()=>{
-      if(!signature.state().sent) return;
-      signature.open(); showDemo();
-    });
-    control('124:16741','내 서명 이미지 저장',()=>{if(signature.state().signed)document.getElementById('signSave').click();});
-    setText('124:16836','신청자');
-    setText('124:16838','가족');
-    const hint=node('124:16914');hint?.setAttribute('aria-live','polite');
-    let previous=signature.state();
-    function sync(st) {
-      signatureSection.dataset.signatureState=st.signed?'complete':st.sent?'waiting':'request';
-      inlinePhone.hidden=!st.sent;
-      node('124:16816').style.visibility=st.sent?'hidden':'visible';
-      node('124:16817').style.visibility=st.sent?'hidden':'visible';
-      setText('I124:16804;538:7116',st.signed?'✓ 서명 완료':st.sent?'◷ 서명 대기':'! 가족 서명 필요');
-      setText('124:16806',st.signed?'가족의 서명이 도착했어요.':st.sent?'가족의 서명을 기다리고 있어요.':'가족에게 링크를 보내 서명을 받아 주세요.');
-      setText('I124:16807;538:7106',st.signed?'가족 서명 완료 확인':st.sent?'서명 진행 현황 확인':'가족에게 서명 요청');
-      setText('124:16780',st.signed?'4 / 5 준비 완료':'3 / 5 준비 완료');
-      setText('I124:16871;538:7112',st.signed?'✓ 서명 완료':st.sent?'◷ 서명 요청 도착':'◷ 요청 대기');
-      const heading=node('124:16872');
-      const lines=st.signed?['서명이 신청자에게','전달됐어요']:st.sent?['서명 요청이','도착했어요']:['신청자의 요청을','기다려 주세요'];
-      heading.querySelectorAll('p').forEach((p,i)=>{p.textContent=lines[i];});
-      setText('124:16879',st.sent?'임시 링크 전송 완료':'아직 요청이 없어요.');
-      setText('124:16885',st.opened?'서류 내용을 확인했어요.':'요청 링크에서 서류를 확인해 주세요.');
-      setText('124:16891',st.signed?'서명 완료':'서명 대기');
-      setText('124:16892',st.signed?'신청자에게 서명이 전달됐어요.':'가족만 직접 서명할 수 있어요.');
-      setText('I124:16893;538:7106',st.signed?'완료한 서명 확인':st.sent?'요청 확인하고 서명하기':'신청자 요청 후 서명 가능');
-      node('124:16893').setAttribute('aria-disabled',String(!st.sent));
-      if(hint) hint.textContent=document.getElementById('signHint').textContent;
-      ['124:16716','124:16721','124:16722','124:16723'].forEach((id,index)=>{
-        node(id).style.backgroundColor=index===st.step?'#fff':'#0f2339';
-      });
-      ['124:16717','124:16733','124:16734','124:16735'].forEach((id,index)=>{
-        node(id).style.color=index===st.step?'#171717':'#fff';
-      });
-      node('124:16736').style.color=st.step===0?'#171717':'#fff';
-      ['124:16720','124:16726','124:16729','124:16732'].forEach((id,index)=>{
-        node(id).style.color=index===st.step&&index!==0?'#0056b3':'#fff';
-      });
-      const save=node('124:16741');if(save){save.setAttribute('aria-disabled',String(!st.signed));save.style.opacity=st.signed?'1':'.24';}
-      for(const b of signatureSection.querySelectorAll('.signature-hotspot')) {
-        b.removeAttribute('onclick');
-        if(!b.dataset.signatureBound){
-          b.dataset.signatureBound='true';
-          const index=Array.from(signatureSection.querySelectorAll('.signature-hotspot')).indexOf(b);
-          b.addEventListener('click',()=>{
-            if(index>=4){signature.reset();return;}
-            document.querySelector(`#signSteps [data-step="${index}"]`).click();
-            if(index>0 && !signature.state().sent) return;
-            if(index>0 && !signature.state().opened) signature.open();
-            showDemo();
-          });
-        }
-      }
-      if(motion && !reduced && (st.sent!==previous.sent || st.signed!==previous.signed)) {
-        motion.fromTo(node('124:16845'),{opacity:.55},{opacity:1,duration:.45,overwrite:true});
-        motion.fromTo(node('124:16749'),{opacity:.7},{opacity:1,duration:.45,overwrite:true});
-      }
-      previous=st;
-    }
-    window.addEventListener('lh:signature-state',event=>sync(event.detail));
-    sync(signature.state());
-  }
 })();

@@ -1,0 +1,8 @@
+/* INSIGHT — Figma 3:41269 */
+#hae-page #haevichi-section-8.hae-insight{width:100%;height:auto;background:#094c76;color:#fff;overflow:hidden;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif}
+#hae-page .hae-insight>.hae-insight__inner{width:min(100%,1920px);aspect-ratio:1920/610;margin:auto;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.hae-insight .hae-project-image{display:block;width:6.823cqw;height:4.635cqw;object-fit:contain;margin:0 auto 2.083cqw}
+.hae-insight .hae-section-header{width:62.5%;margin:0}
+.hae-insight .hae-section-label{font-size:1.146cqw;line-height:1.458cqw;font-weight:700;color:#fff;margin:0 0 1.25cqw}
+.hae-insight .hae-section-title{font-size:2.969cqw;line-height:3.333cqw;font-weight:700;color:#fff;margin:0;word-break:keep-all;letter-spacing:normal}
+@media(max-width:800px){#hae-page .hae-insight>.hae-insight__inner{aspect-ratio:auto;padding:64px 24px}.hae-insight .hae-project-image{width:82px;height:56px;margin-bottom:24px}.hae-insight .hae-section-header{width:100%}.hae-insight .hae-section-label{font-size:16px;line-height:1.4;margin-bottom:16px}.hae-insight .hae-section-title{font-size:clamp(23px,4.5vw,36px);line-height:1.3}.hae-insight .hae-section-title br{display:none}}

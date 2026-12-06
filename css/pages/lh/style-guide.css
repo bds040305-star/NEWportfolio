@@ -1,0 +1,89 @@
+#view-lh .lh-style-guide {
+  background: #fff;
+  color: #171717;
+  font: 400 1rem/1.5 Pretendard, sans-serif;
+  word-break: keep-all;
+}
+
+#view-lh .lh-style-guide > .lh-style-guide__inner {
+  width: min(1440px, 75%);
+  height: auto;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.21vw, 100px);
+}
+
+.lh-style-guide :is(h2, h3, p, ul) { margin: 0; }
+.lh-style-guide ul { padding: 0; list-style: none; }
+.lh-style-guide :is(h2, h3) { color: #0056b3; }
+.lh-style-guide h2 { text-align: center; font-size: clamp(1.125rem, 1.25vw, 24px); }
+.lh-style-guide h3 { margin-bottom: clamp(.65rem, .83vw, 16px); font-size: clamp(.95rem, .94vw, 18px); }
+.lh-style-guide__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 528fr) repeat(2, minmax(0, 408fr));
+  gap: clamp(1rem, 1.67vw, 32px) clamp(1rem, 2.5vw, 48px);
+  margin-top: clamp(1.75rem, 2.5vw, 48px);
+}
+.lh-style-guide__panel { padding: clamp(1rem, 1.25vw, 24px); border-radius: clamp(16px, 1.25vw, 24px); background: #ebf3fb; }
+.lh-style-guide__type { grid-row: span 2; padding-inline: clamp(1rem, 2.5vw, 48px); }
+.lh-style-guide__color, .lh-style-guide__components { grid-column: span 2; }
+.lh-style-guide__type table { width: 100%; border-collapse: collapse; text-align: left; }
+.lh-style-guide__type :is(th, td) { padding: clamp(.35rem, .54vw, 10px) .2rem; }
+.lh-style-guide__type tbody th { font-size: clamp(.8rem, var(--sample-size), 1.75rem); font-weight: var(--sample-weight); }
+.lh-style-guide__type td { color: #525252; font-size: .8125rem; }
+
+.lh-style-guide__swatches { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .75rem; }
+.lh-style-guide__swatches li {
+  display: grid;
+  align-content: center;
+  min-height: clamp(75px, 4.58vw, 88px);
+  padding: .6rem .7rem;
+  border: 1px solid #d9dee5;
+  border-radius: 14px;
+  background: var(--swatch);
+  overflow-wrap: anywhere;
+  font-size: clamp(.78rem, .73vw, .875rem);
+}
+.lh-style-guide__dark { color: #fff; }
+.lh-style-guide__light { color: #171717; }
+
+.lh-style-guide__examples { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+.lh-style-guide__examples > div { position: relative; overflow: hidden; aspect-ratio: 412 / 232; }
+.lh-style-guide__examples img { display: block; width: 200%; max-width: none; height: auto; }
+.lh-style-guide__controls img { margin-left: -100%; clip-path: inset(42% 0 0); }
+.lh-style-guide__select {
+  position: absolute;
+  inset: 0 4% auto 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 23%;
+  padding: .35rem .75rem;
+  border: 1px solid #d9dee5;
+  border-radius: 8px;
+  background: #fff;
+  color: #525252;
+  font-size: clamp(.75rem, .78vw, .94rem);
+}
+
+.lh-style-guide__panel > p { margin: 1rem 0 .25rem; color: #525252; font-size: .875rem; }
+.lh-style-guide__columns { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; width: min(100%, 390px); margin-top: 1.4rem; padding-inline: 16px; }
+.lh-style-guide__columns i { min-height: clamp(42px, 2.92vw, 56px); background: #378add; }
+.lh-style-guide__spacing, .lh-style-guide__radius { display: grid; gap: .6rem; }
+.lh-style-guide__spacing { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.lh-style-guide__radius { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.lh-style-guide__spacing li, .lh-style-guide__radius li { display: grid; gap: .35rem; justify-items: start; padding: .5rem; border-radius: 12px; background: #fff; font-size: .8125rem; }
+.lh-style-guide__spacing i { width: var(--space); height: .65rem; border-inline: 2px solid #0056b3; }
+.lh-style-guide__radius i { width: min(100%, 48px); height: 32px; border-radius: var(--radius); background: #0056b3; }
+
+@media (max-width: 1100px) {
+  #view-lh .lh-style-guide > .lh-style-guide__inner { width: calc(100% - 40px); }
+}
+@media (max-width: 900px) {
+  .lh-style-guide__layout { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .lh-style-guide__type, .lh-style-guide__color, .lh-style-guide__components, .lh-style-guide__grid { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 520px) {
+  .lh-style-guide__layout, .lh-style-guide__examples { grid-template-columns: minmax(0,1fr); }
+  .lh-style-guide__swatches { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

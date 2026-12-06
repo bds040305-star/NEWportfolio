@@ -1,0 +1,60 @@
+/* BACKGROUND — Figma 3:41086. Scoped layout, common text and image classes. */
+#hae-page .hae-background{width:100%;height:auto;background:linear-gradient(180deg,#252b38,#0b0d11);color:#fff;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif;isolation:isolate;overflow:hidden}
+#hae-page .hae-background > .hae-background__inner{position:relative;width:min(100%,1920px);height:auto;margin:auto;container-type:inline-size;aspect-ratio:1920/1792}
+.hae-background :is(h2,h3,p,figure,ol){margin:0;padding:0}
+.hae-background .hae-section-header{position:absolute;top:5.58%;left:18.75%;width:62.5%;text-align:center}
+.hae-background .hae-section-label{color:#c5dff4;font-size:1.146cqw;font-weight:700;line-height:1.27}
+.hae-background .hae-section-title{font-size:2.969cqw;font-weight:700;line-height:1.123;letter-spacing:-.01em;margin-top:1.25cqw;color:#fff}
+.hae-background .hae-section-title span{color:#c5dff4}
+.hae-background .hae-background__hero{position:absolute;left:30.73%;top:19.42%;width:33.16%;aspect-ratio:636.626/333.95}
+.hae-background .hae-project-image{display:block;width:100%;height:100%;object-fit:cover}
+.hae-background .hae-background__hero .hae-project-image{border-radius:1.023cqw}
+.hae-background .hae-background__issues{list-style:none}
+.hae-background .hae-background__issue{position:absolute;z-index:2}
+.hae-background .hae-background__issue--1{left:13.59%;top:22.72%;width:13.3%}
+.hae-background .hae-background__issue--2{left:65.17%;top:26.03%;width:21.2%;display:flex;align-items:center;gap:1.9cqw}
+.hae-background .hae-background__issue--3{left:36.31%;top:40.01%;width:24%;display:flex;align-items:center;gap:2.12cqw}
+.hae-background .hae-background__number{display:grid;place-items:center;flex:none;width:4.26cqw;height:4.26cqw;border-radius:50%;background:#3290e5;font-size:2.083cqw;line-height:1;font-weight:700;color:white}
+.hae-background .hae-background__issue--1 .hae-background__number{margin-bottom:1.365cqw}
+.hae-background .hae-background__issue--2 .hae-background__number{width:4.1cqw;height:4.1cqw}
+.hae-background .hae-card-title{font-size:1.667cqw;line-height:1.23;font-weight:700;color:#fff;word-break:keep-all}
+.hae-background .hae-card-description{font-size:.8333cqw;font-weight:500;line-height:1.5;color:#fff;word-break:keep-all;margin-top:.625cqw}
+.hae-background .hae-background__comparison{position:absolute;top:53.65%;left:21.7%;width:56.31%;display:grid;grid-template-columns:1fr 1fr;column-gap:4cqw}
+.hae-background .hae-background__comparison-card{position:relative;text-align:center;min-width:0;height:30.1cqw}
+.hae-background .hae-background__comparison-label{font-size:.8333cqw;line-height:1.5;font-weight:700;margin-bottom:1.25cqw}
+.hae-background .hae-background__comparison-card .hae-card-title span{color:#3290e5}
+.hae-background .hae-background__comparison-card .hae-card-description{margin-top:.2cqw}
+.hae-background .hae-background__image-set{position:absolute;inset:0;pointer-events:none}
+.hae-background .hae-background__image{position:absolute;overflow:hidden;border-radius:.524cqw}
+.hae-background .hae-background__image--room-a{left:0;top:10.91cqw;width:16.4025cqw;height:11.0357cqw}
+.hae-background .hae-background__image--room-b{left:8.961cqw;top:17.513cqw;width:15.9527cqw;height:10.733cqw}
+.hae-background .hae-background__image--room-b img{position:absolute;inset:0}
+.hae-background .hae-background__image--room-b .hae-background__crop{width:156.96%;max-width:none;left:-28.41%}
+.hae-background .hae-background__comparison-card--choice .hae-background__image--room-small{left:0;top:15.21cqw;width:13.011cqw;height:7.388cqw;border-radius:.943cqw}
+.hae-background .hae-background__comparison-card--choice .hae-background__image--menu{left:16.508cqw;top:10.494cqw;width:8.718cqw;height:19.59cqw;border-radius:.943cqw}
+.hae-background .hae-background__image--menu img{width:122.14%;max-width:none;position:relative;left:-.12%}
+.hae-background .hae-background__lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hae-background .hae-background__transition{position:absolute;bottom:0;left:0;width:100%;height:3.594cqw;background:#1e2226}
+.hae-background .hae-background__transition img{position:absolute;width:6.51cqw;height:6.51cqw;left:50%;top:50%;transform:translate(-50%,-50%);display:block}
+@media(max-width:800px){
+ #hae-page .hae-background > .hae-background__inner{aspect-ratio:auto;display:flex;flex-direction:column;gap:28px;padding:56px 24px 80px;box-sizing:border-box}
+ .hae-background .hae-section-header,.hae-background .hae-background__hero,.hae-background .hae-background__issue,.hae-background .hae-background__comparison{position:static;width:100%}
+ .hae-background .hae-section-label{font-size:16px}
+ .hae-background .hae-section-title{font-size:clamp(26px,5vw,40px);margin-top:16px;line-height:1.3}
+ .hae-background .hae-section-title br{display:none}
+ .hae-background .hae-background__hero .hae-project-image{border-radius:12px}
+ .hae-background .hae-background__issues{display:grid;gap:24px}
+ .hae-background .hae-background__issue{display:flex;align-items:flex-start;gap:16px}
+ .hae-background .hae-background__issue .hae-background__number{width:44px;height:44px;font-size:22px;margin:0}
+ .hae-background .hae-card-title{font-size:22px;line-height:1.35}
+ .hae-background .hae-card-description,.hae-background .hae-background__comparison-label{font-size:15px;margin-top:8px;line-height:1.55}
+ .hae-background .hae-background__comparison{display:grid;grid-template-columns:1fr;gap:32px}
+ .hae-background .hae-background__comparison-card{height:auto;text-align:left}
+ .hae-background .hae-background__image-set{position:relative;display:flex;gap:12px;align-items:center;margin-top:20px;min-height:0}
+ .hae-background .hae-background__image-set .hae-background__image{position:relative;inset:auto;width:calc(50% - 6px);height:auto;aspect-ratio:1.48;border-radius:8px}
+ .hae-background .hae-background__image-set .hae-background__image--menu{aspect-ratio:167/376;width:28%}
+ .hae-background .hae-background__image-set .hae-background__image--room-small{width:66%;aspect-ratio:250/142}
+ .hae-background .hae-background__lines{display:none}
+ .hae-background .hae-background__transition{height:30px}
+ .hae-background .hae-background__transition img{width:60px;height:60px}
+}

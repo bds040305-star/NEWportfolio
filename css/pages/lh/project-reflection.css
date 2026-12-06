@@ -1,0 +1,65 @@
+#view-lh .lh-project-reflection {
+  color: #111;
+  background: #fff;
+  font: 400 1rem/1.55 Pretendard, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#view-lh .lh-project-reflection > .lh-project-reflection__inner {
+  width: min(1440px, 75%);
+  height: auto;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.21vw, 100px) clamp(3rem, 5.6vw, 108px);
+}
+
+.lh-project-reflection :is(h2, h3, p) { margin: 0; }
+
+.lh-project-reflection__label {
+  color: #0056b3;
+  font: 700 clamp(1rem, 1.15vw, 22px)/1.27 Roboto, Pretendard, sans-serif;
+}
+
+.lh-project-reflection h2 {
+  margin-block: clamp(1rem, 1.25vw, 24px);
+  font: 700 clamp(2rem, 2.97vw, 57px)/1.13 Roboto, Pretendard, sans-serif;
+  letter-spacing: -.25px;
+  word-break: keep-all;
+}
+
+.lh-project-reflection__lead { font-weight: 500; }
+
+.lh-project-reflection__notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4.85vw, 93px);
+  margin-top: clamp(2.5rem, 6.67vw, 128px);
+}
+
+.lh-project-reflection__notes article {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  padding: clamp(1rem, 1.04vw, 20px);
+  background: #a8daff;
+  box-shadow: 0 5px 10px rgb(0 0 0 / 13%);
+  font-size: clamp(1rem, 1.04vw, 20px);
+}
+
+.lh-project-reflection__notes article:nth-child(2) { background: #b3efbd; }
+.lh-project-reflection__notes article:nth-child(3) { background: #b3f4ef; }
+.lh-project-reflection__notes h3 { font: inherit; }
+.lh-project-reflection__notes small { margin-top: auto; padding-top: 1.25rem; color: #435360; font-size: 12px; }
+
+.lh-project-reflection .lh-back-to-top {
+  display: block;
+  width: clamp(56px, 4.84vw, 93px);
+  margin: clamp(2.5rem, 5.47vw, 105px) 0 0 auto;
+}
+
+.lh-project-reflection .lh-back-to-top img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 900px) {
+  #view-lh .lh-project-reflection > .lh-project-reflection__inner { width: min(100% - 48px, 680px); }
+  .lh-project-reflection__notes { grid-template-columns: minmax(0, 1fr); }
+  .lh-project-reflection__notes article { min-height: 160px; }
+}

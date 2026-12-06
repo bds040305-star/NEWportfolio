@@ -20,7 +20,7 @@
     map: ['estate-map.html', '부동산맵'],
     status: ['application-status.html', '신청 현황']
   };
-  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions, .lh-before-after, .lh-information-architecture, .lh-style-guide, .lh-implementation, .lh-matched-notices, .lh-document-preparation, .lh-family-signature)')];
+  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions, .lh-before-after, .lh-information-architecture, .lh-style-guide, .lh-implementation, .lh-matched-notices, .lh-document-preparation, .lh-family-signature, .lh-project-reflection)')];
   for (const section of sections) {
     const originalHeight = parseFloat(section.style.height);
     const frame = document.createElement('div');

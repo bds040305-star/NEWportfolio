@@ -1,0 +1,18 @@
+/* OFFER / DINING — Figma 3:44625; legacy 1920px canvas */
+#hae-page #haevichi-section-16.hae-offer-dining{height:1354px!important;width:1920px;background:#131517;overflow:hidden;isolation:isolate}
+#hae-page .hae-offer-dining>.hae-offer-dining__inner{position:relative;width:1920px;height:1354px;overflow:hidden}
+.hae-offer-dining__arc,.hae-offer-dining__glow{position:absolute;pointer-events:none}
+.hae-offer-dining__arc{left:-396px;width:2737px;height:1156px}
+.hae-offer-dining__arc--1{top:858px}.hae-offer-dining__arc--2{top:1024px}
+.hae-offer-dining__arc img,.hae-offer-dining__glow img{display:block;width:100%;height:100%;max-width:none}
+.hae-offer-dining__glow--1{left:714.1242px;top:-768.7932px;width:2365.7516px;height:1455.5864px}
+.hae-offer-dining__glow--2{left:232.17px;top:332.2068px;width:1552.66px;height:1455.5864px}
+#hae-page .hae-offer-dining .hae-section-header{position:absolute;left:240px;top:100px;width:1200px;display:flex;flex-direction:column;gap:24px;text-align:left;color:#fff;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif}
+#hae-page .hae-offer-dining .hae-section-header>*{margin:0;padding:0;color:inherit;font-family:inherit}
+#hae-page .hae-offer-dining .hae-section-label{font-size:22px;line-height:28px;font-weight:700}
+#hae-page .hae-offer-dining .hae-section-title{font-size:57px;line-height:64px;font-weight:700;letter-spacing:-.25px}
+#hae-page .hae-offer-dining .hae-section-description{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px}
+#hae-page .hae-offer-dining .hae-offer-dining__mockup{position:absolute;margin:0;padding:0;overflow:hidden;box-sizing:border-box}
+#hae-page .hae-offer-dining .hae-offer-dining__mockup--dining{left:874.0845px;top:276.4675px;width:786.228px;height:408.524px;transform:rotate(9.4deg);border-radius:28.823px;box-shadow:0 3.034px 35.725px #0004}
+#hae-page .hae-offer-dining .hae-offer-dining__mockup--offer{left:242px;top:589.29px;width:1225px;height:618.42px;border-radius:34.61px;box-shadow:0 3.643px 42.898px #0004}
+#hae-page .hae-offer-dining .hae-project-image{display:block;width:100%;height:100%;object-fit:cover;max-width:none;border-radius:inherit}

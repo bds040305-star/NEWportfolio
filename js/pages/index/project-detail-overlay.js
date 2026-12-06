@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=lh-project-reflection',document.baseURI).href;
+      frame.src=new URL('lh.html?v=lh-project-takeaway',document.baseURI).href;
       return;
     }
     if(key==='wells'){
@@ -97,6 +97,14 @@
   window.addEventListener('message',(e)=>{if(e.source===frame.contentWindow && e.data && e.data.type==='wells-case-close'){ const btn=document.getElementById('caseStudyClose'); if(btn)btn.click(); }});
   window.addEventListener('message',event=>{
     if(event.origin===location.origin && event.source===frame.contentWindow && event.data?.type==='lh-case-close') closeBtn.click();
+  });
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== frame.contentWindow ||
+        overlay.inert || event.data?.type !== 'lh-case-navigate' ||
+        !['haevichi', 'wells'].includes(event.data.key)) return;
+    opener = cards.find(card => card.dataset.case === event.data.key && card.tabIndex >= 0) || opener;
+    openCase(event.data.key);
+    closeBtn.focus({preventScroll:true});
   });
   let pendingCaseKey=null;
   const caseTitles={haevichi:'해비치 호텔앤리조트 제주',lh:'LH 청약플러스',apple:'Apple TV',wells:'Wells Mini Farm'};

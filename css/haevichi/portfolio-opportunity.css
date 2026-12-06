@@ -1,0 +1,28 @@
+/* DESIGN OPPORTUNITY — Figma 3:41273 */
+#hae-page #haevichi-section-5.hae-opportunity{width:100%;height:auto;background:#e8f4ff;color:#171717;overflow:hidden;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif}
+#hae-page .hae-opportunity__inner{width:min(100%,1920px);aspect-ratio:1920/1885;position:relative;margin:auto;container-type:inline-size}
+.hae-opportunity :is(h2,h3,p,ol,figure){margin:0;padding:0}
+.hae-opportunity .hae-section-header{position:absolute;left:12.5%;top:5.305%;width:75%}
+.hae-opportunity .hae-section-label{font-size:1.146cqw;line-height:1.458cqw;font-weight:700}
+.hae-opportunity .hae-section-title{font-size:2.969cqw;line-height:3.333cqw;font-weight:700;margin-top:1.25cqw;word-break:keep-all}
+.hae-opportunity .hae-section-description{font-size:.8333cqw;line-height:1.25cqw;font-weight:500;margin-top:1.25cqw}
+.hae-opportunity__comparison{position:absolute;left:12.5%;top:22.016%;width:74.6875%}
+.hae-opportunity__labels,.hae-opportunity__pair{display:grid;grid-template-columns:44.491% 11.018% 44.491%;align-items:center}
+.hae-opportunity__labels{font:500 1.667cqw/2.031cqw Inter,Roboto,sans-serif;text-align:center;color:#46515b;margin-bottom:1.146cqw}
+.hae-opportunity__labels span:last-child{color:#17658f}
+.hae-opportunity__line{height:0;border-top:2px dashed #a4c8db;position:absolute;left:28.59%;width:42.26%;top:1.094cqw}
+.hae-opportunity__line::after{content:"";position:absolute;right:0;top:-4px;width:6px;height:6px;border-top:2px solid #a4c8db;border-right:2px solid #a4c8db;transform:rotate(45deg)}
+.hae-opportunity__pairs{display:grid;gap:1.25cqw;list-style:none}
+.hae-opportunity__card{height:11.771cqw;border-radius:2.292cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;padding:1cqw;background:#fff;border:1px solid #bfdcf2;color:#46515b}
+.hae-opportunity__card--to{background:#1a5fa1;border-color:#1a5fa1;color:#fff}
+.hae-opportunity .hae-card-title{font:700 1.667cqw/2.031cqw Inter,Roboto,Pretendard,sans-serif;color:inherit;word-break:keep-all}
+.hae-opportunity .hae-card-description{font-size:.8333cqw;line-height:1.25cqw;margin-top:.625cqw;color:inherit}
+.hae-opportunity__arrow{justify-self:center;width:.469cqw;height:.8cqw;border-top:2px solid #17658f;border-right:2px solid #17658f;transform:rotate(45deg) skew(-8deg,-8deg)}
+.hae-opportunity__goal{position:absolute;left:12.5%;top:67.162%;width:74.948%;height:13.156%;border-radius:1.979cqw;overflow:hidden;background:#156ba1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;isolation:isolate}
+.hae-opportunity__goal::before{content:"";position:absolute;width:50.885cqw;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#247ab0;z-index:-1}
+.hae-opportunity__goal::after{content:"";position:absolute;width:39.219cqw;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#4c90bc 0 51.08%,#3989bd 51.1%);z-index:-1}
+.hae-opportunity__goal .hae-section-label{color:white}
+.hae-opportunity__goal .hae-card-title{font:700 1.771cqw/2.135cqw "SF Pro",Roboto,Pretendard,sans-serif;margin-top:1.25cqw}
+.hae-opportunity__sea{position:absolute;bottom:0;left:0;width:100%;height:12.732%;overflow:hidden}
+.hae-opportunity__sea img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){#hae-page .hae-opportunity__inner{aspect-ratio:auto;padding:56px 24px 100px;display:flex;flex-direction:column;gap:32px;box-sizing:border-box}.hae-opportunity .hae-section-header,.hae-opportunity__comparison,.hae-opportunity__goal{position:relative;inset:auto;width:100%}.hae-opportunity .hae-section-label{font-size:16px;line-height:1.4}.hae-opportunity .hae-section-title{font-size:clamp(25px,5vw,36px);line-height:1.3;margin-top:16px}.hae-opportunity .hae-section-title br{display:none}.hae-opportunity .hae-section-description{font-size:15px;line-height:1.5;margin-top:16px}.hae-opportunity__labels{font-size:16px;line-height:1.5;margin-bottom:12px}.hae-opportunity__line{display:none}.hae-opportunity__pairs{gap:12px}.hae-opportunity__card{height:auto;min-height:155px;border-radius:16px;padding:12px 8px}.hae-opportunity .hae-card-title{font-size:16px;line-height:1.4}.hae-opportunity .hae-card-description{font-size:13px;line-height:1.5;margin-top:8px}.hae-opportunity .hae-card-description br{display:none}.hae-opportunity__arrow{width:6px;height:6px}.hae-opportunity__goal{height:auto;padding:32px 12px;border-radius:16px;box-sizing:border-box}.hae-opportunity__goal .hae-card-title{font-size:22px;line-height:1.4;margin-top:16px}.hae-opportunity__sea{height:65px}}

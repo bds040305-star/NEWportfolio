@@ -1,0 +1,42 @@
+#hae-page .hae-portfolio-overview {
+  width: 100%;
+  padding-block: clamp(3rem, 5.21vw, 100px) clamp(3.75rem, 6.46vw, 124px);
+  background: #094c76;
+  color: #fff;
+  text-align: center;
+  font-family: Roboto, Pretendard, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.hae-portfolio-overview__inner {
+  display: grid;
+  gap: clamp(1rem, 1.25vw, 24px);
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.hae-portfolio-overview__inner :is(h2, p) { margin: 0; }
+
+.hae-portfolio-overview__label {
+  color: #c5dff4;
+  font-size: clamp(1rem, 1.15vw, 22px);
+  font-weight: 700;
+  line-height: 1.27;
+}
+
+.hae-portfolio-overview h2 {
+  font-size: clamp(1.5rem, 2.97vw, 57px);
+  font-weight: 700;
+  line-height: 1.123;
+  letter-spacing: -.25px;
+}
+
+.hae-portfolio-overview__lead {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .15px;
+}
+
+.hae-portfolio-overview__lead span { display: block; }

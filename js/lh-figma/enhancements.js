@@ -18,7 +18,7 @@
     '16': ['document-signed.html', '서명이 도착한 서류 준비'],
     '19': ['schedule.html', '내 일정']
   };
-  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions, .lh-before-after)')];
+  const sections = [...root.querySelectorAll('.figma-section:not(.lh-hero, .lh-contribution, .lh-project-origin, .lh-problem-evidence, .lh-persona, .lh-design-strategy, .lh-core-problem, .lh-design-decisions, .lh-before-after, .lh-information-architecture)')];
   for (const section of sections) {
     const originalHeight = parseFloat(section.style.height);
     const frame = document.createElement('div');

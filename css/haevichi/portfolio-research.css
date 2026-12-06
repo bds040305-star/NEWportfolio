@@ -1,0 +1,60 @@
+#hae-page .hae-portfolio-research {
+  width: 100%;
+  background: #fff;
+  color: #171717;
+  font: 500 1rem/1.5 Roboto, Pretendard, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#hae-page .hae-portfolio-research > .hae-portfolio-research__inner {
+  width: min(75%, 1440px);
+  height: auto;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 5.21vw, 100px);
+}
+
+.hae-portfolio-research :is(h2, h3, p, ol) { margin: 0; }
+.hae-portfolio-research__header { display: grid; gap: clamp(1rem, 1.25vw, 24px); max-width: 1200px; }
+.hae-portfolio-research__label { font-size: clamp(1rem, 1.15vw, 22px); font-weight: 700; line-height: 1.27; }
+
+.hae-portfolio-research h2 {
+  font-size: clamp(1.75rem, 2.97vw, 57px);
+  font-weight: 700;
+  line-height: 1.123;
+  letter-spacing: -.25px;
+}
+
+.hae-portfolio-research .hae-portfolio-research__sources {
+  display: grid;
+  gap: clamp(1.5rem, 1.67vw, 32px);
+  margin-top: clamp(2rem, 3.34vw, 64px);
+  padding: clamp(1.25rem, 1.77vw, 34px) clamp(1.25rem, 1.98vw, 38px);
+  border-radius: clamp(16px, 1.25vw, 24px);
+  background: #c5dff4;
+  list-style: none;
+}
+
+.hae-portfolio-research__sources li { display: grid; gap: 8px; }
+.hae-portfolio-research__sources h3 {
+  color: #102841;
+  font: 700 clamp(1.125rem, 1.67vw, 32px)/1.2 Inter, Pretendard, sans-serif;
+}
+.hae-portfolio-research__sources p { color: #13578f; letter-spacing: .15px; }
+.hae-portfolio-research__sources a {
+  justify-self: start;
+  color: #174f85;
+  font-size: clamp(.8125rem, .7vw, .875rem);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.hae-portfolio-research__sources a:hover { color: #102841; }
+.hae-portfolio-research .hae-portfolio-research__observation {
+  margin-top: clamp(1.75rem, 3.25vw, 62px);
+  color: #456078;
+  font-weight: 400;
+}
+
+@media (max-width: 1100px) {
+  #hae-page .hae-portfolio-research > .hae-portfolio-research__inner { width: calc(100% - 48px); }
+}

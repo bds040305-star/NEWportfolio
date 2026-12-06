@@ -33,7 +33,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=portfolio-contribution',document.baseURI).href;
+      frame.src=new URL('haevichi-detail.html?v=portfolio-research',document.baseURI).href;
       return;
     }
     if(key==='lh'){

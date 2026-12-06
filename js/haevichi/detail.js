@@ -11,7 +11,8 @@
   const on = (el, type, fn, options) => el.addEventListener(type, fn, { ...options, signal });
   const live = [], selectedRooms = new Set(), disposers = [];
   let active = null, motion = null, inspector = null, lastFocus = null, resizeFrame = 0;
-  function resize() { page.style.zoom = String(Math.min(innerWidth / 1920, 1)); page.style.marginInline = 'auto'; }
+  const legacyCanvas = page.querySelector('.hae-legacy-canvas');
+  function resize() { legacyCanvas.style.zoom = String(Math.min(document.documentElement.clientWidth / 1920, 1)); }
   resize();
   // Coordinate-only groups span the design canvas. Their transparent extent
   // must not intercept clicks intended for a neighbouring mockup.
@@ -181,7 +182,7 @@
     }
   });
   page.querySelectorAll('.hae-section img').forEach(img => {
-    if (img.closest('[data-gallery],.hae-hero-preview')) return;
+    if (img.closest('[data-gallery],.hae-portfolio-hero')) return;
     const r = img.getBoundingClientRect();
     if (r.width >= 180 && r.height >= 90 && !/\.svg$/.test(img.getAttribute('src') || '')) { img.dataset.haeZoom = 'true'; img.style.pointerEvents = 'auto'; }
   });
@@ -233,7 +234,7 @@
     if (reduced || designMode || !window.gsap || !window.ScrollTrigger) return;
     gsap.registerPlugin(ScrollTrigger);
     motion = gsap.context(() => {
-      gsap.fromTo(document.querySelector('.hae-hero-preview'), { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.25, ease: 'power3.inOut', clearProps: 'clipPath' });
+      gsap.fromTo(document.querySelector('.hae-portfolio-hero__device'), { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.25, ease: 'power3.inOut', clearProps: 'clipPath' });
       page.querySelectorAll('.hae-section').forEach((section, index) => {
         if (!index) return;
         const titles = [...section.querySelectorAll('[data-node-id]')].filter(el => parseFloat(getComputedStyle(el).fontSize) >= 40 && el.getBoundingClientRect().height > 0 && el.textContent.trim() && !el.querySelector('[data-node-id]'));
@@ -274,14 +275,6 @@
     on(root, 'pointerleave', () => { cancelAnimationFrame(raf); gsap.to(image, { x: 0, y: 0, scale: 1, duration: .6, overwrite: 'auto', clearProps: 'transform' }); });
     disposers.push(() => cancelAnimationFrame(raf));
   });
-  let oceanRequested = false;
-  const load = src => new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = reject; document.head.append(s); });
-  const hero = document.getElementById('haevichi-section-0');
-  if (!reduced && !designMode) on(hero, 'pointerenter', async () => {
-    if (oceanRequested) return; oceanRequested = true;
-    try { if (!window.THREE) await load('js/vendor/three-r128.min.js'); await load('js/haevichi/ocean.js'); window.HaevichiOcean?.mount(node('113:8623')); }
-    catch (_) { hero.dataset.oceanState = 'css-fallback'; }
-  }, { once: true });
   function settle() { motion?.revert(); motion = null; page.dataset.motionReady = 'settled'; window.HaevichiOcean?.stop(); }
   const api = { live, selectedRooms, settle, closeLive, get active() { return active; }, destroy() { closeLive(); inspector?.close(); settle(); abort.abort(); cancelAnimationFrame(resizeFrame); disposers.forEach(fn => fn()); } };
   window.__haevichiDetail = api;

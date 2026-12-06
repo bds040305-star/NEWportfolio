@@ -1,0 +1,86 @@
+#hae-page { width: 100%; }
+.hae-legacy-canvas { width: 1920px; margin-inline: auto; }
+
+#hae-page .hae-portfolio-hero {
+  width: 100%;
+  padding-block: clamp(3.5rem, 11.61vw, 223px) clamp(4rem, 10.94vw, 210px);
+  color: #fff;
+  background: linear-gradient(#1a5fa1, #002549);
+  font-family: Pretendard, sans-serif;
+}
+
+.hae-portfolio-hero::before {
+  position: absolute;
+  top: min(2.84vw, 55px);
+  left: 50%;
+  width: min(65.26vw, 1253px);
+  aspect-ratio: 1253 / 912;
+  transform: translateX(-50%);
+  background: url("../../assets/images/haevichi/case-study/hero-watermark.webp") center / contain no-repeat;
+  content: "";
+  pointer-events: none;
+  z-index: -1;
+}
+
+#hae-page .hae-portfolio-hero > .hae-portfolio-hero__copy {
+  width: min(52.2vw, 1002px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.hae-portfolio-hero :is(h1, p, dl, dd, figure) { margin: 0; }
+.hae-portfolio-hero h1 {
+  font: 700 clamp(2rem, 2.92vw, 56px)/1.25 "42dot Sans", Pretendard, sans-serif;
+  word-break: keep-all;
+}
+
+.hae-portfolio-hero header p {
+  margin-top: clamp(.75rem, 1.04vw, 20px);
+  font: 700 clamp(1rem, 1.35vw, 26px)/1.4 "42dot Sans", Pretendard, sans-serif;
+  word-break: keep-all;
+}
+
+.hae-portfolio-hero .hae-portfolio-hero__meta {
+  display: grid;
+  grid-template-columns: minmax(0, 266fr) minmax(0, 371fr) minmax(0, 365fr);
+  margin-top: clamp(2rem, 5.31vw, 102px);
+}
+
+.hae-portfolio-hero__meta dt { font-size: clamp(1.1rem, 1.56vw, 30px); line-height: 1.5; }
+.hae-portfolio-hero__meta dd {
+  max-width: 29ch;
+  margin-top: clamp(.4rem, .63vw, 12px);
+  font-size: clamp(.9rem, .84vw, 16px);
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.hae-portfolio-hero__meta div:last-child dd { max-width: none; }
+
+.hae-portfolio-hero .hae-portfolio-hero__device {
+  position: relative;
+  width: min(67.2vw, 1290px);
+  margin: clamp(3rem, 9.43vw, 181px) auto 0;
+  filter: drop-shadow(5px 9px 7px rgb(0 0 0 / 35%));
+}
+.hae-portfolio-hero__device > img { display: block; width: 100%; height: auto; }
+.hae-portfolio-hero__device .hae-hero-preview { position: absolute; inset: 5.95% 11.6% 10.5% 11.77%; }
+.hae-portfolio-hero .hae-live-start span { bottom: 8px; padding: 5px 10px; font-size: clamp(.75rem, 1.15vw, 22px); }
+.hae-portfolio-hero .hae-live-tools :is(a, button) { font-size: clamp(.75rem, .9vw, 16px); }
+
+@media (max-width: 900px) {
+  #hae-page .hae-portfolio-hero > .hae-portfolio-hero__copy { width: min(100% - 48px, 680px); }
+  .hae-portfolio-hero::before { width: min(95vw, 680px); }
+  .hae-portfolio-hero .hae-portfolio-hero__meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .hae-portfolio-hero__meta div:last-child { grid-column: 1 / -1; }
+  .hae-portfolio-hero .hae-portfolio-hero__device { width: min(92%, 750px); }
+}
+
+@media (min-width: 901px) {
+  .hae-portfolio-hero__meta div:nth-child(2) { transform: translateY(-8px); }
+  .hae-portfolio-hero__meta div:nth-child(2) dd { max-width: 272px; }
+}
+
+@media (hover: none) {
+  .hae-portfolio-hero .hae-live-start span { opacity: 1; transform: none; }
+}

@@ -136,23 +136,60 @@ ul.apple-takeaway__links {
   .apple-takeaway__projects a { max-width: 50%; }
 }
 
-.apple-takeaway__links a > span[aria-hidden="true"] {
-  display: inline-block;
+/* Footer controls: match LH's centered label/arrow layout. */
+#apple-takeaway ul.apple-takeaway__links {
+  align-items: center;
+}
+#apple-takeaway .apple-takeaway__links > li {
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+#apple-takeaway .apple-takeaway__links > li > a {
+  position: relative;
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center;
+  gap: .2em;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 0;
+  padding: clamp(.55rem, .88cqw, 17px) clamp(1rem, 1.35cqw, 26px);
+  font-family: Pretendard, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+#apple-takeaway .apple-takeaway__button-label {
+  display: block;
+  flex: none;
+  line-height: 1.5;
+}
+#apple-takeaway .apple-takeaway__button-arrow {
+  display: block;
+  flex: none;
   font-family: Pretendard, sans-serif;
   font-size: .72em;
   font-weight: 400;
-  line-height: inherit;
-  color: inherit;
-  flex: none;
+  line-height: 1;
+  color: currentColor;
   transform: translate(0, 0);
   transition: transform 400ms ease-out;
+  pointer-events: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .apple-takeaway__links a:focus-visible > span[aria-hidden="true"] { transform: translate(2px, -1px); transition-duration: 350ms; }
-  @media (hover: hover) {
-    .apple-takeaway__links a:hover > span[aria-hidden="true"] { transform: translate(2px, -1px); transition-duration: 350ms; }
-  }
+#apple-takeaway .apple-takeaway__links > li > a > .portfolio-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+}
+#apple-takeaway .apple-takeaway__links > li > a:is(:hover, :focus-visible) > .apple-takeaway__button-arrow {
+  transform: translate(2px, -1px);
+  transition-duration: 350ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  .apple-takeaway__links a > span[aria-hidden="true"] { transition: none; }
+  #apple-takeaway .apple-takeaway__button-arrow { transition: none; transform: none !important; }
 }

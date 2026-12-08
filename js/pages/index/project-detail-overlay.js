@@ -11,7 +11,7 @@
   const keys=['apple','razer','haevichi','lh','wells'];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
-  const APPLE_CASE_STANDALONE = "apple-detail.html?v=20261208-footer-alignment-motion";
+  const APPLE_CASE_STANDALONE = "apple-detail.html?v=20261208-apple-footer-centered-v2";
   const WELLS_CASE_STANDALONE = "wells-detail.html?v=20261208-wells-pretendard-regular";
   let opener;
   function setBackgroundInert(inert) {

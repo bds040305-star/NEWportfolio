@@ -1,0 +1,64 @@
+name: Verify live Haevichi transition
+on:
+  push:
+    branches: [qa/haevichi-transition-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          pip install playwright pillow
+          playwright install --with-deps chromium
+      - name: Verify full-width band and uncut original arrow
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          import io, urllib.request, time, json
+          base='https://bds040305-star.github.io/NEWportfolio/'
+          version='20261208-haevichi-transition-fullwidth'
+          for _ in range(24):
+              try:
+                  with urllib.request.urlopen(base+'haevichi-detail.html?qa='+str(time.time()),timeout=12) as r:
+                      if version in r.read().decode(): break
+              except Exception as e:
+                  print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('Latest deployment not accessible')
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for width,height in [(1920,1080),(2560,1080),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1,reduced_motion='reduce')
+                  page.goto(base+'haevichi-detail.html?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  arrow=page.locator('.hae-background__transition img')
+                  arrow.evaluate("e=>{e.loading='eager';return e.decode()}")
+                  page.evaluate('document.fonts.ready')
+                  page.locator('#haevichi-section-3').evaluate("e=>window.scrollTo({top:scrollY+e.getBoundingClientRect().top-300,behavior:'instant'})")
+                  page.wait_for_timeout(250)
+                  info=page.evaluate("""() => {const t=document.querySelector('.hae-background__transition'), a=t.querySelector('img'), s=t.parentElement, n=document.querySelector('#haevichi-section-3');const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom}};return {band:rect(t),arrow:rect(a),section:rect(s),next:rect(n),viewport:document.documentElement.clientWidth,overflow:getComputedStyle(s).overflow,inner:rect(s.querySelector('.hae-background__inner'))}}""")
+                  b,a,n=info['band'],info['arrow'],info['next']
+                  assert abs(b['x'])<1 and abs(b['w']-info['viewport'])<1,info
+                  assert abs(b['b']-n['y'])<1,info
+                  assert abs(a['x']+a['w']/2-info['viewport']/2)<1,info
+                  assert a['b']>n['y']+10 and info['overflow']=='visible',info
+                  assert info['inner']['w']<=1920.1,info
+                  image=Image.open(io.BytesIO(page.screenshot())).convert('RGB')
+                  stripe_y=round(b['y']+b['h']*.5)
+                  arrow_x=round(a['x']+a['w']*.65)
+                  arrow_y=round(n['y']+3)
+                  left=image.getpixel((5,stripe_y));right=image.getpixel((info['viewport']-6,stripe_y));lower=image.getpixel((arrow_x,arrow_y))
+                  def close(a,b):return all(abs(x-y)<=5 for x,y in zip(a,b))
+                  assert close(left,(30,34,38)) and close(right,(30,34,38)),(info,left,right)
+                  assert close(lower,(206,224,229)),(info,lower)
+                  print(json.dumps({'viewport':width,'band_width':b['w'],'arrow_size':a['w'],'arrow_overlap':round(a['b']-n['y'],2),'left_pixel':left,'right_pixel':right,'visible_arrow_below_boundary':lower}),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: original down arrow visible and transition band spans viewport at all 3 widths',flush=True)
+          PY

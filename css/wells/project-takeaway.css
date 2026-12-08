@@ -47,7 +47,8 @@
 #wf-page .wf-takeaway-actions > a {
   display: inline-flex;
   align-items: center;
-  gap: .25rem;
+  justify-content: center;
+  gap: .2em;
   box-sizing: border-box;
   min-height: max(44px, 3.25cqw);
   padding: .45rem max(.9rem, 1.55cqw);
@@ -57,7 +58,7 @@
   color: #217536;
   text-decoration: none;
   font-family: Pretendard, sans-serif !important;
-  font-size: max(1rem, 1.35cqw);
+  font-size: clamp(1rem, 1.25vw, 24px);
   font-weight: 400 !important;
   font-variation-settings: 'wght' 400 !important;
   font-synthesis: none;
@@ -144,4 +145,19 @@
   .wf-takeaway-growth { display: none; }
   .wf-takeaway-footer { margin-top: 2rem; padding-top: 1rem; }
   .wf-takeaway-footer nav { align-items: start; flex-wrap: wrap; }
+}
+
+#wf-page .wf-takeaway-actions > a > .wf-takeaway-button-label {
+  display: block;
+  font-family: Pretendard, sans-serif !important;
+  font-weight: 400 !important;
+  font-variation-settings: 'wght' 400 !important;
+  font-synthesis: none;
+  line-height: inherit;
+}
+#wf-page .wf-takeaway-actions > a > span[aria-hidden="true"] {
+  display: block;
+  line-height: 1;
+  transform: none;
+  pointer-events: none;
 }

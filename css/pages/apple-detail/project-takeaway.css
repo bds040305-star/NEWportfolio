@@ -175,8 +175,7 @@ ul.apple-takeaway__links {
   font-weight: 400;
   line-height: 1;
   color: currentColor;
-  transform: translate(0, 0);
-  transition: transform 400ms ease-out;
+  transform: none;
   pointer-events: none;
 }
 #apple-takeaway .apple-takeaway__links > li > a > .portfolio-sr-only {
@@ -186,10 +185,8 @@ ul.apple-takeaway__links {
   padding: 0;
   margin: -1px;
 }
-#apple-takeaway .apple-takeaway__links > li > a:is(:hover, :focus-visible) > .apple-takeaway__button-arrow {
-  transform: translate(2px, -1px);
-  transition-duration: 350ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  #apple-takeaway .apple-takeaway__button-arrow { transition: none; transform: none !important; }
+/* Exact footer-arrow displacement is driven by the shared GSAP module. */
+#apple-takeaway .apple-takeaway__links > li > a {
+  font-variation-settings: 'wght' 400;
+  font-synthesis: none;
 }

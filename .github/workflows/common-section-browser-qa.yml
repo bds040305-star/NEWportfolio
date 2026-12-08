@@ -1,0 +1,90 @@
+name: Verify live common section motion
+on:
+  push:
+    branches: [qa/common-section-motion-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium and Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Verify deployed projects
+        run: |
+          python - <<'PY'
+          import urllib.request, time, json
+          from playwright.sync_api import sync_playwright
+          base='https://bds040305-star.github.io/NEWportfolio/'
+          ver='20261208-common-section-motion-v1'
+          pages={'apple-detail.html':9,'haevichi-detail.html':8,'lh.html':8,'wells-detail.html':8}
+          for _ in range(30):
+              try:
+                  urls=[base+p+'?qa='+str(time.time()) for p in pages]
+                  if all(ver in urllib.request.urlopen(u,timeout=15).read().decode() for u in urls):
+                      break
+              except Exception as e:
+                  print('Awaiting published files:',e,flush=True)
+              time.sleep(4)
+          else:
+              raise AssertionError('New pages not deployed')
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              page=browser.new_page(viewport={'width':1920,'height':1080},reduced_motion='no-preference')
+              page.set_default_timeout(15000)
+              page.add_init_script("""(() => {
+                const original = Element.prototype.animate;
+                window.__qaCommonEffects = [];
+                Element.prototype.animate = function(frames, options) {
+                  if(this.dataset.caseMotionTarget && Array.isArray(frames) && frames[0]?.composite === 'add') {
+                    window.__qaCommonEffects.push({section:this.closest('[data-case-motion-family]')?.id, role:this.dataset.caseMotionTarget, frames, options});
+                  }
+                  return original.call(this,frames,options);
+                };
+              })()""")
+              total=0
+              for path,expected in pages.items():
+                  page.goto(base+path+'?qa='+str(time.time())+('#apple-hero' if path.startswith('apple') else ''),wait_until='domcontentloaded',timeout=90000)
+                  page.wait_for_function('window.__caseCommonMotion?.registered > 0')
+                  page.evaluate('document.fonts.ready')
+                  stats=page.evaluate('window.__caseCommonMotion')
+                  assert len(stats['sections'])==expected,stats
+                  assert all(v>0 for v in stats['sections'].values()),stats
+                  assert page.locator('[data-case-motion-family] [data-case-motion-target]').count()==stats['registered']
+                  assert page.locator('#apple-takeaway [data-case-motion-target], #project-takeaway [data-case-motion-target], #haevichi-section-19 [data-case-motion-target], #wells-section-16 [data-case-motion-target], #apple-hero [data-case-motion-target], #lh-hero [data-case-motion-target], #haevichi-section-0 [data-case-motion-target], #wells-section-0 [data-case-motion-target]').count()==0
+                  for sid in stats['sections']:
+                      targets=page.locator('#'+sid+' [data-case-motion-target]')
+                      for role in ['heading','item']:
+                          candidates=page.locator('#'+sid+' [data-case-motion-target="'+role+'"]')
+                          if candidates.count()==0: continue
+                          target=candidates.first
+                          target.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                          target.evaluate("e=>new Promise((resolve,reject)=>{let n=0;const t=setInterval(()=>{if(e.dataset.caseMotionState==='finished'){clearInterval(t);resolve(true)}else if(++n>100){clearInterval(t);reject(Error('No completed reveal: '+e.closest('[data-case-motion-family]').id))}},30)})")
+                      assert page.evaluate("(id)=>window.__qaCommonEffects.some(e=>e.section===id)",sid),sid
+                  effects=page.evaluate('window.__qaCommonEffects')
+                  for e in effects:
+                      role=e['role']; first=e['frames'][0]; last=e['frames'][1]
+                      assert first['transform']==('translateY(9px)' if role=='heading' else 'translateY(14px)'),e
+                      assert last['transform']=='translateY(0px)' and first['composite']==last['composite']=='add',e
+                      assert e['options']['duration']==(420 if role=='heading' else 520),e
+                      assert e['options']['fill']=='backwards',e
+                  assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'),path
+                  stats=page.evaluate('window.__caseCommonMotion')
+                  total+=expected
+                  print(json.dumps({'page':path,'sections':stats['sections'],'registered':stats['registered'],'played':stats['played'],'footerTargets':0,'horizontalOverflow':False},ensure_ascii=False),flush=True)
+                  page.emulate_media(reduced_motion='reduce')
+                  page.reload(wait_until='domcontentloaded')
+                  page.wait_for_function('window.__caseCommonMotion?.registered > 0')
+                  page.locator('[data-case-motion-target]').last.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                  page.wait_for_timeout(300)
+                  assert page.evaluate('window.__caseCommonMotion.played')==0,path
+                  page.emulate_media(reduced_motion='no-preference')
+              print('PASS: '+str(total)+' common sections across 4 live projects; reduced motion and excluded footer/hero verified',flush=True)
+              browser.close()
+          PY

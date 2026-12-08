@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="css/haevichi/portfolio-background.css?v=20261208-haevichi-transition-fullwidth">
 <link rel="stylesheet" href="css/haevichi/portfolio-target.css?v=20261206">
 <link rel="stylesheet" href="css/haevichi/portfolio-initial.css?v=20261206-initial">
-<link rel="stylesheet" href="css/haevichi/portfolio-user-test.css?v=20261206-user-test">
+<link rel="stylesheet" href="css/haevichi/portfolio-user-test.css?v=20261208-room-gallery-scroll-v2">
 <link rel="stylesheet" href="css/haevichi/portfolio-insight.css?v=20261206-insight">
 <link rel="stylesheet" href="css/haevichi/portfolio-opportunity.css?v=20261206-opportunity">
 <link rel="stylesheet" href="css/haevichi/portfolio-strategy.css?v=20261206-strategy">
@@ -218,12 +218,19 @@
    <article class="hae-user-test__card hae-user-test__strength">
     <header><p class="hae-card-label">유지할 강점</p><h3 class="hae-card-title">객실 사진은 편하게 둘러봐요</h3></header>
     <figure>
-     <div class="hae-user-test__gallery">
-      <div class="hae-user-test__photo"><img class="hae-project-image" src="assets/images/haevichi/83ea5797a0dc53570a21c0e68ef9991143ebd8b8.webp" alt="바다가 보이는 객실 사진" loading="lazy" decoding="async"><span class="hae-user-test__arrow hae-user-test__arrow--prev" aria-hidden="true">‹</span><span class="hae-user-test__arrow hae-user-test__arrow--next" aria-hidden="true">›</span></div>
-      <div class="hae-user-test__photo"><img class="hae-project-image" src="assets/images/haevichi/0198d940b761fb508a8fea35e9cad15b21d21277.png" alt="다른 유형의 객실 사진" loading="lazy" decoding="async"></div>
+     <div class="hae-user-test__gallery" role="region" aria-label="객실 사진 갤러리" aria-roledescription="캐러셀">
+      <div class="hae-user-test__viewport" tabindex="0" role="region" aria-label="객실 사진 좌우 스크롤 영역">
+       <div class="hae-user-test__track">
+        <div class="hae-user-test__photo"><img class="hae-project-image" src="assets/images/haevichi/83ea5797a0dc53570a21c0e68ef9991143ebd8b8.webp" alt="바다가 보이는 객실 사진" loading="lazy" decoding="async"></div>
+        <div class="hae-user-test__photo"><img class="hae-project-image" src="assets/images/haevichi/0198d940b761fb508a8fea35e9cad15b21d21277.png" alt="다른 유형의 객실 사진" loading="lazy" decoding="async"></div>
+        <div class="hae-user-test__photo"><img class="hae-project-image" src="assets/images/haevichi/c80f093ec08a5f553a3ce95d11477e47928c2909.webp" alt="세 번째 객실 사진" loading="lazy" decoding="async"></div>
+       </div>
+      </div>
+      <button type="button" class="hae-user-test__arrow hae-user-test__arrow--prev" aria-label="이전 객실 사진">‹</button>
+      <button type="button" class="hae-user-test__arrow hae-user-test__arrow--next" aria-label="다음 객실 사진">›</button>
      </div>
      <img class="hae-user-test__cursor" src="assets/images/haevichi/e4751ed818b4c94f3196f46566de1c281da6f914.webp" alt="" aria-hidden="true" loading="lazy">
-     <div class="hae-user-test__dots" aria-hidden="true"><span class="hae-user-test__dot hae-user-test__dot--active"></span><span class="hae-user-test__dot"></span><span class="hae-user-test__dot"></span></div>
+     <div class="hae-user-test__dots" role="group" aria-label="객실 사진 순서"><button type="button" class="hae-user-test__dot hae-user-test__dot--active" aria-label="객실 사진 1 보기" aria-current="true"></button><button type="button" class="hae-user-test__dot" aria-label="객실 사진 2 보기" aria-current="false"></button><button type="button" class="hae-user-test__dot" aria-label="객실 사진 3 보기" aria-current="false"></button></div>
      <figcaption class="hae-user-test__caption">서로 다른 객실 사진을 자연스럽게 탐색했어요.</figcaption>
     </figure>
    </article>
@@ -349,4 +356,4 @@
 <script src="js/vendor/gsap-3.12.5.min.js" defer=""></script><script src="js/vendor/ScrollTrigger-3.12.5.min.js" defer=""></script><script src="js/haevichi/detail.js?v=portfolio-journey defer=""></script>
 
 <script src="js/project-details/motion.js?v=20261108-3" defer></script><script src="js/shared/apply-element-styles.js"></script>
-<script id="haevichi-room-carousel-interaction" src="js/pages/haevichi-detail/haevichi-room-carousel-interaction.js"></script></body></html>
+<script id="haevichi-room-carousel-interaction" src="js/pages/haevichi-detail/haevichi-room-carousel-interaction.js?v=20261208-room-gallery-scroll-v2"></script></body></html>

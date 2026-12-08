@@ -118,7 +118,7 @@
   width: 64px;
   height: 96px;
   border-radius: 8px;
-  background: #252525 url("../../../assets/images/apple-figma/b6204ba303b9ac753295d5b30a2ff115c26af5da.png") -73.6px -208px / 1427.2px 412.8px no-repeat;
+  background: #252525 url("../../../assets/images/apple-figma/upcoming-notification-poster.svg") center / cover no-repeat;
 }
 
 .apple-upcoming__list p { color: #525252; }

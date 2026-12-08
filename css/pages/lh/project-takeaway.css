@@ -59,11 +59,22 @@
   color: #0056b3;
   font-size: clamp(1rem, 1.25vw, 24px);
   font-weight: 400;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .lh-project-takeaway__links a span { font-size: .72em; }
 .lh-project-takeaway__links a.lh-project-takeaway__primary { background: #0056b3; color: #fff; }
-.lh-project-takeaway__links a:hover { text-decoration: underline; }
+#view-lh .lh-project-takeaway__links a:focus-visible {
+  background: #0056b3; color: #fff; text-decoration: none;
+}
+@media (hover: hover) {
+  #view-lh .lh-project-takeaway__links a:hover { background: #0056b3; color: #fff; text-decoration: none; }
+  #view-lh .lh-project-takeaway__links a.lh-project-takeaway__primary:hover { background: #00458f; border-color: #00458f; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh-project-takeaway__links a { transition: none; }
+}
 
 .lh-project-takeaway__path {
   display: grid;

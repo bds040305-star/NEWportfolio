@@ -58,6 +58,7 @@ ul.apple-takeaway__links {
   font-size: clamp(1rem, 1.25cqw, 24px);
   line-height: 1.3333;
   text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .apple-takeaway__links li:first-child a {
@@ -69,7 +70,17 @@ ul.apple-takeaway__links {
 }
 
 .apple-takeaway a:focus-visible { outline: 2px solid #4552dc; outline-offset: 4px; }
-.apple-takeaway__links a:hover, .apple-takeaway__projects a:hover strong { text-decoration: underline; }
+#apple-takeaway .apple-takeaway__links a:focus-visible {
+  background-color: #493ac8; border-color: #493ac8; color: #fff; text-decoration: none;
+}
+@media (hover: hover) {
+  #apple-takeaway .apple-takeaway__links a:hover { background-color: #493ac8; border-color: #493ac8; color: #fff; text-decoration: none; }
+  #apple-takeaway .apple-takeaway__links li:first-child a:hover { background: #3830a5; border-color: #3830a5; }
+  .apple-takeaway__projects a:hover strong { text-decoration: underline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apple-takeaway__links a { transition: none; }
+}
 
 .apple-takeaway__illustration {
   display: flex;

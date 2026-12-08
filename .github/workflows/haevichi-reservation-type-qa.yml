@@ -1,0 +1,58 @@
+name: Verify Haevichi reservation typography
+on:
+  push:
+    branches: [qa/haevichi-reservation-type-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Check deployed text lines, spacing and content boundaries
+        run: |
+          python - <<'PY'
+          import time,json,urllib.request
+          from playwright.sync_api import sync_playwright
+          url='https://bds040305-star.github.io/NEWportfolio/haevichi-detail.html'
+          ver='20261208-reservation-type-fix'
+          for _ in range(35):
+              try:
+                  if ver in urllib.request.urlopen(url+'?qa='+str(time.time()),timeout=15).read().decode(): break
+              except Exception as e: print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('Latest deployment missing')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for w,h in [(1920,1080),(2560,1440),(1440,900),(390,844)]:
+                  page=browser.new_page(viewport={'width':w,'height':h},reduced_motion='reduce')
+                  page.goto(url+'?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  page.evaluate('document.fonts.ready')
+                  page.locator('#haevichi-section-13').evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+                  info=page.evaluate("""() => {
+                    const get=id=>document.querySelector('[data-node-id="'+id+'"]');
+                    const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
+                    const lines=e=>{const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);const rows=new Map();while(walker.nextNode()){const n=walker.currentNode;for(let i=0;i<n.length;i++){const c=n.textContent[i];if(!c.trim())continue;const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const b=r.getBoundingClientRect();if(!b.width)continue;const y=Math.round(b.top*10)/10;const row=rows.get(y)||{text:'',left:b.left,right:b.right,top:b.top,bottom:b.bottom};row.text+=c;row.left=Math.min(row.left,b.left);row.right=Math.max(row.right,b.right);row.bottom=Math.max(row.bottom,b.bottom);rows.set(y,row);}}return [...rows.values()].sort((a,b)=>a.top-b.top);};
+                    const label=get('113:10885'),heading=get('113:10891'),lead=get('113:10780');
+                    return {label:lines(label),heading:lines(heading),lead:lines(lead),labelBox:rect(label),headingBox:rect(heading),leadBox:rect(lead),section:rect(label.closest('section')),labelFont:getComputedStyle(label).fontSize,otherLabels:['113:12096','113:13796'].map(id=>({id,lines:lines(get(id))})),viewport:document.documentElement.clientWidth};
+                  }""")
+                  assert len(info['label'])==1 and info['label'][0]['text']=='Reservation',info
+                  assert len(info['heading'])==2 and len(info['lead'])==2,info
+                  assert info['label'][0]['bottom']<info['heading'][0]['top'],info
+                  assert info['heading'][-1]['bottom']<info['lead'][0]['top'],info
+                  assert all(len(x['lines'])==1 for x in info['otherLabels']),info
+                  for key in ['label','heading','lead']:
+                      for line in info[key]:
+                          assert line['left']>=-1 and line['right']<=info['viewport']+1,(key,line,info)
+                  assert abs(info['section']['width']-info['viewport'])<2,info
+                  print(json.dumps({'viewport':w,'label':info['label'],'heading':info['heading'],'lead':info['lead'],'otherLabels':info['otherLabels'],'section_width':info['section']['width']},ensure_ascii=False),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: reservation title one line, heading two lines, lead two lines; no overlaps at four widths',flush=True)
+          PY

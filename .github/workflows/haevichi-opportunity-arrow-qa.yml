@@ -1,0 +1,51 @@
+name: Verify original Haevichi opportunity arrows
+on:
+  push:
+    branches: [qa/haevichi-opportunity-arrow-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Verify original SVG and centered arrows
+        run: |
+          python - <<'PY'
+          import time,json,urllib.request
+          from playwright.sync_api import sync_playwright
+          base='https://bds040305-star.github.io/NEWportfolio/'
+          ver='20261208-opportunity-arrow-original'
+          for _ in range(30):
+              try:
+                  if ver in urllib.request.urlopen(base+'haevichi-detail.html?qa='+str(time.time()),timeout=15).read().decode(): break
+              except Exception as e: print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('Latest deployment missing')
+          svg=urllib.request.urlopen(base+'assets/images/haevichi/case-study/opportunity-chevron.svg').read().decode()
+          assert 'M21.75 43.5L36.25 29L21.75 14.5' in svg and 'stroke="#1A5FA1"' in svg and 'stroke-width="4.22917"' in svg
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1920,1080),(2560,1080),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce')
+                  page.goto(base+'haevichi-detail.html?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  arrows=page.locator('#haevichi-section-5 img.hae-opportunity__arrow')
+                  assert arrows.count()==3
+                  arrows.evaluate_all("async es=>{await Promise.all(es.map(e=>e.decode()))}")
+                  for a in arrows.all():
+                      a.scroll_into_view_if_needed()
+                      r=a.evaluate("""e=>{const rect=x=>x.getBoundingClientRect(),b=rect(e),l=rect(e.previousElementSibling),r=rect(e.nextElementSibling),s=getComputedStyle(e);return {w:b.width,h:b.height,x:(b.left+b.right)/2,y:(b.top+b.bottom)/2,gapCenter:(l.right+r.left)/2,rowCenter:(l.top+l.bottom)/2,natural:e.naturalWidth,border:s.borderTopWidth,transform:s.transform}}""")
+                      assert abs(r['x']-r['gapCenter'])<2 and abs(r['y']-r['rowCenter'])<2,r
+                      assert r['natural']==58 and r['border']=='0px' and r['transform']=='none',r
+                      assert abs(r['w']-(58 if width>=1920 else 28))<1,r
+                  print(json.dumps({'viewport':width,'arrows':3,'svg_loaded':True,'centered':True,'size':r['w']}),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: original chevron SVG and all 3 arrow positions verified',flush=True)
+          PY

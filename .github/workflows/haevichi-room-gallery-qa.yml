@@ -1,0 +1,84 @@
+name: Verify live Haevichi room gallery
+on:
+  push:
+    branches: [qa/haevichi-room-gallery-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Test gallery interactions on live site
+        run: |
+          python - <<'PY'
+          import urllib.request,time,json
+          from playwright.sync_api import sync_playwright
+          base='https://bds040305-star.github.io/NEWportfolio/haevichi-detail.html'
+          version='20261208-room-gallery-scroll-v2'
+          for _ in range(30):
+              try:
+                  if version in urllib.request.urlopen(base+'?qa='+str(time.time()),timeout=15).read().decode(): break
+              except Exception as e: print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('New deployment missing')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1920,1080),(2560,1080),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',has_touch=(width==390))
+                  page.goto(base+'?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  card=page.locator('.hae-user-test__strength')
+                  view=card.locator('.hae-user-test__viewport')
+                  dots=card.locator('.hae-user-test__dot')
+                  photos=card.locator('.hae-user-test__photo img')
+                  assert photos.count()==3 and dots.count()==3
+                  photos.evaluate_all("async es=>{await Promise.all(es.map(e=>{e.loading='eager';return e.decode()}))}")
+                  view.scroll_into_view_if_needed()
+                  assert view.evaluate('e=>e.scrollWidth>e.clientWidth')
+                  def check(i):
+                      page.wait_for_function("""i=>{const v=document.querySelector('.hae-user-test__viewport'), s=[...v.querySelectorAll('.hae-user-test__photo')],d=[...document.querySelectorAll('.hae-user-test__dot')];return d[i].getAttribute('aria-current')==='true' && Math.abs(v.scrollLeft-(s[i].getBoundingClientRect().left-s[0].getBoundingClientRect().left))<3}""",arg=i,timeout=6000)
+                  check(0)
+                  card.locator('.hae-user-test__arrow--next').click()
+                  check(1)
+                  card.locator('.hae-user-test__arrow--next').click()
+                  check(2)
+                  card.locator('.hae-user-test__arrow--prev').click()
+                  check(1)
+                  dots.nth(0).click()
+                  check(0)
+                  view.focus()
+                  view.press('ArrowRight')
+                  check(1)
+                  dots.nth(0).click()
+                  check(0)
+                  if width!=390:
+                      box=view.bounding_box()
+                      x=box['x']+box['width']*.8
+                      y=box['y']+box['height']*.5
+                      distance=view.locator('.hae-user-test__photo').first.bounding_box()['width']*.85
+                      page.mouse.move(x,y)
+                      page.mouse.down()
+                      page.mouse.move(x-distance,y,steps=12)
+                      page.mouse.up()
+                      check(1)
+                      dots.nth(0).click()
+                      check(0)
+                      box=view.bounding_box()
+                      page.mouse.move(box['x']+box['width']*.5,box['y']+box['height']*.5)
+                      page.mouse.wheel(0,round(distance))
+                      check(1)
+                  else:
+                      view.evaluate("e=>e.scrollTo({left:e.querySelectorAll('.hae-user-test__photo')[2].offsetLeft-e.querySelector('.hae-user-test__photo').offsetLeft,behavior:'instant'})")
+                      check(2)
+                  print(json.dumps({'width':width,'images':3,'arrow':True,'dots':True,'keyboard':True,'drag_wheel':width!=390,'native_scroll':width==390}),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: live room gallery at three viewport widths',flush=True)
+          PY

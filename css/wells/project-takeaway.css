@@ -62,14 +62,12 @@
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
-.wf-takeaway-actions a img { width: .65em; height: .65em; }
+.wf-takeaway-actions a > span[aria-hidden="true"] { font-family: Pretendard, sans-serif; font-size: .72em; font-weight: 400; color: inherit; flex: none; }
 
  .wf-takeaway-actions a:focus-visible { background: #217536; color: #fff; }
-.wf-takeaway-actions a:focus-visible img { filter: brightness(0) invert(1); }
 
 @media (hover: hover) {
   .wf-takeaway-actions a:hover { background: #217536; color: #fff; }
-  .wf-takeaway-actions a:hover img { filter: brightness(0) invert(1); }
   .wf-takeaway-footer a:hover { color: #217536; }
   .wf-takeaway-footer a:hover strong span { text-decoration: underline; text-underline-offset: .18em; }
 }

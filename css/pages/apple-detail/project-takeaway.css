@@ -130,3 +130,5 @@ ul.apple-takeaway__links {
   .apple-takeaway__illustration { display: none; }
   .apple-takeaway__projects a { max-width: 50%; }
 }
+
+.apple-takeaway__links a > span[aria-hidden="true"] { font-family: Pretendard, sans-serif; font-size: .72em; font-weight: 400; color: inherit; flex: none; }

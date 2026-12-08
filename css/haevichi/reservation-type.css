@@ -1,0 +1,34 @@
+/* The editorial font was updated without expanding the old Figma text boxes.
+   Keep the 1920 artboard, inherited zoom, colors and font hierarchy. */
+#hae-page #haevichi-section-13 .hae-layer[data-element-style="387"] {
+  width: 300px !important;
+  height: 42px !important;
+}
+#hae-page #haevichi-section-13 [data-node-id="113:10885"] {
+  width: 100% !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+#hae-page #haevichi-section-13 .hae-layer[data-element-style="371"] {
+  width: 900px !important;
+  height: 90px !important;
+  top: 310px !important;
+}
+#hae-page #haevichi-section-13 [data-node-id="113:10780"] {
+  width: 100% !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+}
+#hae-page #haevichi-section-13 [data-node-id="113:10891"] p {
+  margin: 0;
+  white-space: nowrap;
+}
+/* Other short editorial labels use their natural width rather than a
+   legacy fixed-size text box. No change to the live website mockups. */
+#hae-page #haevichi-section-12 [data-node-id="113:12096"],
+#hae-page #haevichi-section-17 [data-node-id="113:13796"] {
+  width: max-content !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+}

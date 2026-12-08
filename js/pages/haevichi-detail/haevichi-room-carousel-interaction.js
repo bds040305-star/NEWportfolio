@@ -45,6 +45,7 @@
   });
   view.addEventListener('pointerdown', e => {
     if (e.pointerType === 'touch' || e.button !== 0) return;
+    e.preventDefault(); // Dragging must not draw a keyboard-focus ring.
     intended = null; clearTimeout(timer);
     drag = { id:e.pointerId, x:e.clientX, left:view.scrollLeft, moved:false };
     view.classList.add('is-dragging');

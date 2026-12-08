@@ -4,13 +4,11 @@
 .hae-strategy :is(h2,h3,p,ol){margin:0;padding:0}
 /* Decorative SVGs retain their original aspect ratios and Figma center coordinates.
    The global img max-width:100% otherwise clips the oversized ellipse to the frame width. */
-#hae-page .hae-strategy__inner > .hae-strategy__glow{position:absolute;display:block;left:51.5625%;top:-53.05%;width:123.208854%;height:auto;aspect-ratio:2365.61/1455.61;max-width:none;max-height:none;transform:translateX(-50%);z-index:-1;object-fit:fill;pointer-events:none}
-#hae-page .hae-strategy__inner > .hae-strategy__curve{position:absolute;display:block;left:51.5885417%;top:27.7372263%;width:166.1979167%;height:auto;aspect-ratio:3191/1156;max-width:none;max-height:none;transform:translateX(-50%);z-index:-1;object-fit:fill;pointer-events:none}
 .hae-strategy .hae-section-header{position:absolute;top:7.299%;left:18.75%;width:62.5%;text-align:center}
 .hae-strategy .hae-section-label{font-size:1.146cqw;line-height:1.458cqw;font-weight:700;color:#fff}
 .hae-strategy .hae-section-title{font-size:2.969cqw;line-height:3.333cqw;font-weight:700;margin-top:1.25cqw;color:#fff;word-break:keep-all}
 .hae-strategy .hae-section-description{font-size:.8333cqw;line-height:1.25cqw;margin-top:1.25cqw;color:#fff}
-.hae-strategy__grid{position:absolute;top:40.949%;left:12.5%;width:75.208%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5.104cqw;list-style:none}
+.hae-strategy__grid{position:absolute;top:40.949%;left:12.5%;width:75%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5.104cqw;list-style:none}
 .hae-strategy__pair{min-width:0;text-align:center}
 .hae-strategy__card{position:relative;box-sizing:border-box;border-radius:1.069cqw;display:flex;flex-direction:column;align-items:center}
 .hae-strategy__card--as{height:9.1cqw;background:#121a25;justify-content:center;color:#fff}
@@ -32,15 +30,59 @@
 .hae-strategy__pair:nth-child(3) .hae-strategy__icon-crop img{width:307.14%;left:-207.14%}
 .hae-strategy__card--to .hae-card-title{margin-top:1.03cqw}
 .hae-strategy__card--to .hae-card-description{margin-top:1.03cqw;color:#173126}
-/* Figma 3:41318 — lock decorative SVG geometry to the 1920 × 1370 canvas.
-   Use explicit left edges instead of translateX: shared image styles must not
-   shift or shrink these oversized SVGs. The detail page scales the entire canvas. */
-#hae-page #haevichi-section-6.hae-strategy{position:relative;width:1920px;height:1370px!important;padding:0!important}
-#hae-page #haevichi-section-6 .hae-strategy__inner{position:relative;width:1920px!important;height:1370px!important;max-width:none!important;aspect-ratio:auto;margin:0;padding:0;display:block;overflow:hidden;isolation:isolate}
-#hae-page #haevichi-section-6 .hae-strategy__inner > :is(.hae-strategy__glow,.hae-strategy__curve){position:absolute!important;display:block!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;transform:none!important;translate:none!important;rotate:none!important;scale:none!important;object-fit:fill!important;object-position:left top!important;clip-path:none!important;opacity:1!important;z-index:0;pointer-events:none!important;right:auto!important;bottom:auto!important}
-#hae-page #haevichi-section-6 .hae-strategy__inner > .hae-strategy__glow{left:-192.805px!important;top:-726.805px!important;width:2365.61px!important;height:1455.61px!important}
-#hae-page #haevichi-section-6 .hae-strategy__inner > .hae-strategy__curve{left:-605px!important;top:380px!important;width:3191px!important;height:1156px!important}
-#hae-page #haevichi-section-6 .hae-section-header{position:absolute;left:360px;top:100px;width:1200px;z-index:1}
-#hae-page #haevichi-section-6 .hae-strategy__grid{position:absolute;left:240px;top:561px;width:1444px;grid-template-columns:repeat(3,416px);gap:98px;z-index:1}
-#hae-page #haevichi-section-6 .hae-strategy__card--as{height:174.716px}
-#hae-page #haevichi-section-6 .hae-strategy__card--to{height:388px;margin-top:85.944px}
+/* Full-bleed section; preserve Figma coordinates at 1920 × 1370.
+   Background art uses the full section width; the original content canvas
+   scales down on narrower screens and stays centered above 1920px. */
+#hae-page #haevichi-section-6.hae-strategy {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+#hae-page #haevichi-section-6 > .hae-strategy__inner {
+  position: relative;
+  width: min(100%, 1920px);
+  max-width: 1920px;
+  height: auto;
+  aspect-ratio: 1920 / 1370;
+  margin-inline: auto;
+  padding: 0;
+  container-type: inline-size;
+  overflow: visible;
+  z-index: 1;
+}
+#hae-page #haevichi-section-6 > :is(.hae-strategy__glow,.hae-strategy__curve) {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  object-fit: fill;
+  object-position: left top;
+  z-index: 0;
+  pointer-events: none;
+}
+#hae-page #haevichi-section-6 > .hae-strategy__glow {
+  left: -10.0419270833%;
+  top: -53.051459854%;
+  width: 123.2088541667%;
+  height: 106.2489051095%;
+}
+#hae-page #haevichi-section-6 > .hae-strategy__curve {
+  left: -31.5104166667%;
+  top: 27.7372262774%;
+  width: 166.1979166667%;
+  height: 84.3795620438%;
+}
+#hae-page #haevichi-section-6 .hae-strategy__grid {
+  left: 12.5%;
+  width: 75%;
+  max-width: 1440px;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}

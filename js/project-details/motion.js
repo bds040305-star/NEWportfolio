@@ -95,6 +95,7 @@ function enable(){
   }
   const buttons=[...root.querySelectorAll('a,button,[role=button]')].filter(el=>!excluded(el)&&!el.closest('.wf-live,.hae-live,.hae-live-viewport,.lh-live-screen,.lh-live-mockup')).slice(0,45);
   for(const el of buttons){const paint=getComputedStyle(el),r=el.getBoundingClientRect();if(r.width>0&&r.width<420&&r.height>0&&r.height<100&&paint.transitionDuration.split(',').every(t=>parseFloat(t)===0)){save(el);el.classList.add('pm-cta');}
+   if(project==='wells'&&el.closest('.wf-takeaway-actions'))continue; // Dedicated footer arrow motion.
    const arrow=[...el.querySelectorAll('img,[data-node-id],span')].find(n=>/arrow|화살표/i.test(n.getAttribute('data-name')||n.getAttribute('alt')||'')||/^[↗→]$/.test(n.textContent.trim()));if(!arrow||!prepare(arrow))continue;
    listen(el,'pointerenter',()=>to(arrow,{'--pm-hover-y':'-1px','--pm-scroll-x':'2px',duration:.35,overwrite:'auto'}));listen(el,'pointerleave',()=>to(arrow,{'--pm-hover-y':'0px','--pm-scroll-x':'0px',duration:.4,overwrite:'auto'}));api.counts.hover++;
   }

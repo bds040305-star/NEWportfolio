@@ -1,0 +1,86 @@
+name: Verify deployed project footer buttons
+on:
+  push:
+    branches: [qa/footer-buttons-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium and Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Verify actual GitHub Pages in Chromium
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import urllib.request, time, json
+          base='https://bds040305-star.github.io/NEWportfolio/'
+          version='20261208-footer-qa-v3'
+          for attempt in range(24):
+              try:
+                  url=base+'wells-detail.html?qa='+str(time.time())
+                  with urllib.request.urlopen(url, timeout=15) as r:
+                      html=r.read().decode()
+                  if version in html and 'motion.js?v='+version in html:
+                      break
+              except Exception as e:
+                  print('Deployment not ready:', e, flush=True)
+              time.sleep(5)
+          else:
+              raise AssertionError('Latest deployment not reachable')
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              page=browser.new_page(viewport={'width':1920,'height':1080},reduced_motion='no-preference')
+              page.set_default_timeout(20000)
+              def visit(path, selector):
+                  page.goto(base+path+'?qa='+str(time.time()), wait_until='domcontentloaded', timeout=90000)
+                  page.locator(selector).first.wait_for(state='visible')
+                  page.evaluate('document.fonts.ready')
+              lh='#view-lh .lh-project-takeaway__links > a'
+              visit('lh.html',lh)
+              reference=page.locator(lh).first.evaluate("""e=>{const s=getComputedStyle(e);return {weight:s.fontWeight,family:s.fontFamily,size:s.fontSize}}""")
+              assert reference['weight']=='400', reference
+              print('LH reference:',reference,flush=True)
+              all_results=[]
+              for path,selector,label in [
+                  ('wells-detail.html','#wf-page .wf-takeaway-actions > a','.wf-takeaway-button-label'),
+                  ('apple-detail.html','#apple-takeaway .apple-takeaway__links > li > a','.apple-takeaway__button-label')]:
+                  visit(path,selector)
+                  page.wait_for_function('typeof window.gsap !== "undefined"')
+                  assert page.locator(selector).count()==4
+                  for button in page.locator(selector).all():
+                      button.scroll_into_view_if_needed()
+                      page.mouse.move(5,5)
+                      page.wait_for_timeout(450)
+                      arrow=button.locator(':scope > span[aria-hidden="true"]')
+                      label_el=button.locator(label)
+                      styles=label_el.evaluate("""e=>{const s=getComputedStyle(e);return {weight:s.fontWeight,family:s.fontFamily,size:s.fontSize}}""")
+                      assert styles['weight']=='400' and 'Pretendard' in styles['family'],styles
+                      if path=='wells-detail.html':
+                          assert styles['size']==reference['size'],(styles,reference)
+                      alignment=button.evaluate("""e=>{const b=e.getBoundingClientRect();const c=e.querySelector('span:not([aria-hidden])').getBoundingClientRect();const a=e.querySelector('span[aria-hidden=true]').getBoundingClientRect();return {x:(Math.min(c.left,a.left)+Math.max(c.right,a.right))/2-(b.left+b.right)/2,y:(c.top+c.bottom)/2-(b.top+b.bottom)/2}}""")
+                      assert abs(alignment['x'])<1.5 and abs(alignment['y'])<1.5, alignment
+                      position=lambda: arrow.evaluate("""e=>{const s=getComputedStyle(e);const m=new DOMMatrix(s.transform==='none'?'matrix(1,0,0,1,0,0)':s.transform);return {x:m.m41,y:m.m42}}""")
+                      before=position()
+                      button.hover()
+                      page.wait_for_timeout(450)
+                      active=position()
+                      assert abs(active['x']-2)<.25 and abs(active['y']+1)<.25,(before,active)
+                      assert button.evaluate('e=>getComputedStyle(e).color')=='rgb(255, 255, 255)'
+                      page.mouse.move(5,5)
+                      page.wait_for_timeout(500)
+                      after=position()
+                      assert abs(after['x'])<.25 and abs(after['y'])<.25,after
+                      result={'page':path,'label':label_el.inner_text(),'font':styles,'alignment':alignment,'hover':active,'reset':after}
+                      all_results.append(result)
+                      print(json.dumps(result,ensure_ascii=False),flush=True)
+              browser.close()
+              print('PASS: 8 live footer buttons verified',flush=True)
+          PY

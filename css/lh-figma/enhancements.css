@@ -1,6 +1,6 @@
 /* Scale each complete 1920px Figma artboard on narrower screens. */
 #view-lh .figma-page {
-  width: min(100%, 1920px);
+  width: 100%;
   margin-inline: auto;
   zoom: 1 !important;
 }

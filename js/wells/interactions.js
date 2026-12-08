@@ -54,7 +54,7 @@
   }, { rootMargin: '0px 0px 12px 0px' });
 
   function observe(element, delay = 0) {
-    if (!element || !element.getClientRects().length || reveals.has(element)) return;
+    if (!element || element.hasAttribute('data-case-motion-target') || !element.getClientRects().length || reveals.has(element)) return;
     reveals.set(element, delay);
     if (!motion.matches) observer.observe(element);
   }

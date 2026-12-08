@@ -1,0 +1,10 @@
+.case-reading-progress {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--case-progress-color, #267240);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}

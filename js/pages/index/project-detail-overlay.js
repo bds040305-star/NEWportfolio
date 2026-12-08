@@ -11,7 +11,7 @@
   const keys=['apple','razer','haevichi','lh','wells'];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
-  const APPLE_CASE_STANDALONE = "apple-detail.html?v=project-takeaway";
+  const APPLE_CASE_STANDALONE = "apple-detail.html?v=20261208-reading-progress";
   const WELLS_CASE_STANDALONE = "wells-detail.html?v=20261204-hero-scroll-lock";
   let opener;
   function setBackgroundInert(inert) {
@@ -33,7 +33,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('razer-detail.html',document.baseURI).href;
+      frame.src=new URL('razer-detail.html?v=20261208-reading-progress',document.baseURI).href;
       return;
     }
     if(key==='haevichi'){
@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=20261206-offer-dining',document.baseURI).href;
+      frame.src=new URL('haevichi-detail.html?v=20261208-reading-progress',document.baseURI).href;
       return;
     }
     if(key==='lh'){
@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=lh-project-takeaway',document.baseURI).href;
+      frame.src=new URL('lh.html?v=20261208-reading-progress',document.baseURI).href;
       return;
     }
     if(key==='wells'){

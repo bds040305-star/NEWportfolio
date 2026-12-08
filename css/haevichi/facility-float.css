@@ -1,0 +1,18 @@
+/* Only the four translucent Facility / Facility Detail annotation cards.
+   Move each complete card without changing the authored coordinates or layout. */
+@keyframes hae-facility-card-float {
+  0%,100% { translate: 0 0; }
+  25% { translate: 0 -11px; }
+  75% { translate: 0 6px; }
+}
+#haevichi-section-15 [data-facility-float].hae-float-visible {
+  animation: hae-facility-card-float var(--facility-float-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--facility-float-delay, 0s);
+}
+#haevichi-section-15 [data-facility-float="113:10235"] { --facility-float-duration: 6.2s; --facility-float-delay: -.6s; }
+#haevichi-section-15 [data-facility-float="113:10254"] { --facility-float-duration: 7s; --facility-float-delay: -2.4s; }
+#haevichi-section-15 [data-facility-float="113:10269"] { --facility-float-duration: 6.6s; --facility-float-delay: -1.2s; }
+#haevichi-section-15 [data-facility-float="113:10327"] { --facility-float-duration: 7.4s; --facility-float-delay: -3.2s; }
+@media (prefers-reduced-motion: reduce) {
+  #haevichi-section-15 [data-facility-float].hae-float-visible { animation: none; }
+}

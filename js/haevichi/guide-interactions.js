@@ -32,5 +32,6 @@
     const apply=document.createElement('button');apply.type='button';apply.textContent='선택';apply.addEventListener('click',()=>{if(!inputs[0].value||!inputs[1].value||inputs[1].value<=inputs[0].value){inputs[1].setCustomValidity('체크아웃은 체크인 이후 날짜를 선택해 주세요.');inputs[1].reportValidity();return;}checkIn=inputs[0].value;checkOut=inputs[1].value;date.textContent=checkIn.slice(5)+' ~ '+checkOut.slice(5);say('숙박 날짜 선택 완료');close();date.focus();});inputs[1].addEventListener('input',()=>inputs[1].setCustomValidity(''));root.append(apply);
   }));
   panel.querySelectorAll('.hae-guide__states button:not(:disabled),.hae-guide__outline').forEach(b=>b.addEventListener('click',()=>say('컴포넌트 '+b.textContent.trim()+' 눌림')));
-  panel.querySelector('.hae-guide__booking-submit').addEventListener('click',e=>open(e.currentTarget,root=>{const p=document.createElement('p');p.textContent='예약바 인터랙션 예시입니다. 실제 예약은 진행되지 않습니다.';root.append(p);}));
+  // Reservation button demonstrates hover and press only; no popup or booking.
+  panel.querySelector('.hae-guide__booking-submit').addEventListener('click',close);
 })();

@@ -1,0 +1,65 @@
+name: Verify Haevichi strategy full-bleed background
+on:
+  push:
+    branches: [qa/haevichi-strategy-fullbleed-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright pillow
+          playwright install --with-deps chromium
+      - name: Verify live background and exact content width
+        run: |
+          python - <<'PY'
+          import time,json,urllib.request,io
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          url='https://bds040305-star.github.io/NEWportfolio/haevichi-detail.html'
+          ver='20261208-strategy-fullbleed-1440'
+          for _ in range(30):
+              try:
+                  if ver in urllib.request.urlopen(url+'?qa='+str(time.time()),timeout=15).read().decode(): break
+              except Exception as e: print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('Latest deployment missing')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1920,1080),(2560,1440),(1440,900),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=1)
+                  page.goto(url+'?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  section=page.locator('#haevichi-section-6')
+                  section.locator(':scope > img').evaluate_all("async es=>{await Promise.all(es.map(e=>e.decode()))}")
+                  page.evaluate('document.fonts.ready')
+                  section.evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+                  info=section.evaluate("""s=>{const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right}};return {section:rect(s),inner:rect(s.querySelector('.hae-strategy__inner')),grid:rect(s.querySelector('.hae-strategy__grid')),heading:rect(s.querySelector('.hae-section-header')),glow:rect(s.querySelector('.hae-strategy__glow')),curve:rect(s.querySelector('.hae-strategy__curve')),viewport:document.documentElement.clientWidth,overflow:getComputedStyle(s).overflow}}""")
+                  v=info['viewport'];s=info['section'];g=info['grid'];i=info['inner'];c=info['curve']
+                  assert abs(s['x'])<1 and abs(s['w']-v)<1,info
+                  assert abs(i['w']-min(v,1920))<1,info
+                  assert abs(g['w']-min(v,1920)*.75)<1,info
+                  assert abs(g['x']+g['w']/2-v/2)<1,info
+                  assert abs(info['heading']['x']+info['heading']['w']/2-v/2)<1,info
+                  assert c['x']<0 and c['right']>v,info
+                  assert info['overflow']=='hidden',info
+                  if width==1920:
+                      assert abs(g['w']-1440)<1 and abs(g['x']-240)<1,info
+                      assert abs(c['x']+605)<1 and abs(c['y']-s['y']-380)<1,info
+                  shot=Image.open(io.BytesIO(page.screenshot())).convert('RGB')
+                  samples=[]
+                  for f in [.12,.55,.85]:
+                      y=round(s['y']+min(s['h'],height-8)*f)
+                      if 0<=y<height:
+                          left=shot.getpixel((5,y));right=shot.getpixel((v-6,y))
+                          assert max(left)<160 and max(right)<160,(info,left,right)
+                          samples.append([left,right])
+                  print(json.dumps({'viewport':v,'background_width':s['w'],'content_width':g['w'],'content_left':g['x'],'edge_pixels':samples},ensure_ascii=False),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: full-bleed strategy with centered 1440px content at 1920 and larger',flush=True)
+          PY

@@ -1,0 +1,68 @@
+name: Verify room gallery previous slide remains visible
+on:
+  push:
+    branches: [qa/haevichi-gallery-side-peek-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright pillow
+          playwright install --with-deps chromium
+      - name: Test live slide positions and visible previous image
+        run: |
+          python - <<'PY'
+          import time,json,urllib.request,io
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          url='https://bds040305-star.github.io/NEWportfolio/haevichi-detail.html'
+          ver='20261208-room-gallery-centered-v3'
+          for _ in range(30):
+              try:
+                  if ver in urllib.request.urlopen(url+'?qa='+str(time.time()),timeout=15).read().decode(): break
+              except Exception as e: print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('Latest deployment missing')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1920,1080),(2560,1080),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='no-preference')
+                  page.goto(url+'?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  card=page.locator('.hae-user-test__strength')
+                  view=card.locator('.hae-user-test__viewport')
+                  view.scroll_into_view_if_needed()
+                  card.locator('.hae-user-test__photo img').evaluate_all("async es=>{await Promise.all(es.map(e=>{e.loading='eager';return e.decode()}))}")
+                  def rects():
+                      return view.evaluate("""v=>{const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width}};return {view:rect(v),card:rect(v.closest('.hae-user-test__strength')),slides:[...v.querySelectorAll('.hae-user-test__photo')].map(rect),scroll:v.scrollLeft}}""")
+                  def check(i):
+                      page.wait_for_function("""i=>{const v=document.querySelector('.hae-user-test__viewport'),s=[...v.querySelectorAll('.hae-user-test__photo')],d=[...document.querySelectorAll('.hae-user-test__dot')];return d[i].getAttribute('aria-current')==='true' && Math.abs(v.scrollLeft-(s[i].getBoundingClientRect().left-s[0].getBoundingClientRect().left))<3}""",arg=i,timeout=8000)
+                  check(0)
+                  initial=rects()
+                  assert initial['slides'][0]['left']>initial['view']['left']+15,initial
+                  card.locator('.hae-user-test__arrow--next').click()
+                  check(1)
+                  second=rects()
+                  assert abs(second['slides'][1]['left']-initial['slides'][0]['left'])<3,second
+                  assert second['slides'][0]['right']-second['view']['left']>15,second
+                  assert second['slides'][2]['left']<second['view']['right']-15,second
+                  point=second['slides'][0]['right']-8
+                  y=(second['slides'][0]['top']+second['slides'][0]['bottom'])/2
+                  assert page.evaluate("([x,y])=>!!document.elementFromPoint(x,y)?.closest('.hae-user-test__photo')",[point,y]),second
+                  card.locator('.hae-user-test__arrow--next').click()
+                  check(2)
+                  third=rects()
+                  assert abs(third['slides'][2]['left']-initial['slides'][0]['left'])<3,third
+                  assert third['slides'][1]['right']-third['view']['left']>15,third
+                  card.locator('.hae-user-test__dot').nth(0).click()
+                  check(0)
+                  print(json.dumps({'width':width,'previous_visible_px':round(second['slides'][0]['right']-second['view']['left'],2),'next_visible_px':round(second['view']['right']-second['slides'][2]['left'],2),'third_previous_visible_px':round(third['slides'][1]['right']-third['view']['left'],2),'center_position_unchanged':True}),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: previous image remains visible on the left at all three widths',flush=True)
+          PY

@@ -1,0 +1,92 @@
+name: Verify live Haevichi guide component interactions
+on:
+  push:
+    branches: [qa/haevichi-guide-controls-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Verify live button states and demo controls
+        run: |
+          python - <<'PY'
+          import time,json,urllib.request
+          from playwright.sync_api import sync_playwright
+          url='https://bds040305-star.github.io/NEWportfolio/haevichi-detail.html'
+          ver='20261208-guide-interactive-v1'
+          for _ in range(30):
+              try:
+                  if ver in urllib.request.urlopen(url+'?qa='+str(time.time()),timeout=15).read().decode(): break
+              except Exception as e: print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('New version not deployed')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1920,1080),(1440,900),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce')
+                  errors=[]
+                  page.on('pageerror',lambda e:errors.append(str(e)))
+                  page.goto(url+'?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  panel=page.locator('#haevichi-section-10 .hae-guide__components')
+                  buttons=panel.locator('.hae-guide__states button')
+                  assert buttons.count()==4
+                  color=lambda e:e.evaluate('e=>getComputedStyle(e).backgroundColor')
+                  expected=['rgb(26, 95, 161)','rgb(19, 87, 143)','rgb(16, 72, 118)','rgb(234, 241, 247)']
+                  assert [color(b) for b in buttons.all()]==expected
+                  b=buttons.first
+                  b.scroll_into_view_if_needed()
+                  b.hover()
+                  assert color(b)==expected[1]
+                  page.mouse.down()
+                  assert color(b)==expected[2]
+                  page.mouse.up()
+                  page.mouse.move(0,0)
+                  assert color(b)==expected[0]
+                  assert buttons.last.is_disabled()
+                  outline=panel.locator('.hae-guide__outline')
+                  outline.hover()
+                  assert color(outline)==expected[0]
+                  outline.click()
+                  nav=panel.locator('.hae-guide__desktop-nav button')
+                  nav.nth(1).click()
+                  assert nav.nth(1).get_attribute('aria-pressed')=='true'
+                  menu=panel.locator('.hae-guide__menu-trigger')
+                  pop=panel.locator('#hae-guide-demo-popover')
+                  menu.click()
+                  assert pop.evaluate("e=>e.matches(':popover-open')")
+                  pop.get_by_role('button',name='리조트',exact=True).click()
+                  assert nav.nth(2).get_attribute('aria-pressed')=='true'
+                  panel.get_by_label('호텔 또는 리조트 선택').select_option(label='리조트')
+                  panel.get_by_label('객실 수').select_option('3')
+                  panel.get_by_label('성인 수').select_option('4')
+                  panel.get_by_label('어린이 수').select_option('0')
+                  panel.get_by_label('프로모션 코드',exact=True).fill('DEMO')
+                  date=panel.locator('.hae-guide__date-trigger')
+                  date.click()
+                  pop.locator('input[type=date]').nth(0).fill('2027-01-10')
+                  pop.locator('input[type=date]').nth(1).fill('2027-01-12')
+                  pop.get_by_role('button',name='선택',exact=True).click()
+                  assert date.inner_text()=='01-10 ~ 01-12'
+                  booking=panel.locator('.hae-guide__booking-submit')
+                  booking.hover()
+                  assert color(booking)==expected[1]
+                  booking.click()
+                  assert pop.evaluate("e=>e.matches(':popover-open')")
+                  assert '실제 예약은 진행되지 않습니다' in pop.inner_text()
+                  assert panel.get_by_label('객실 수').input_value()=='3'
+                  assert panel.get_by_label('프로모션 코드',exact=True).input_value()=='DEMO'
+                  assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth+2')
+                  assert not errors,errors
+                  print(json.dumps({'viewport':width,'button_states':True,'disabled':True,'outline':True,'menu':True,'navigation':True,'booking_fields':True,'demo_only':True,'errors':errors}),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: live guide components at 3 viewport widths',flush=True)
+          PY

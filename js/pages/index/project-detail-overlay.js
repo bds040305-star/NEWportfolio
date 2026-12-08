@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=20261208-fullbleed',document.baseURI).href;
+      frame.src=new URL('lh.html?v=20261208-lh-grid-1920-1440',document.baseURI).href;
       return;
     }
     if(key==='wells'){

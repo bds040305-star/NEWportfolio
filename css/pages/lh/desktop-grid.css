@@ -1,0 +1,42 @@
+/* LH portfolio: 1920px reference canvas, 1440px content, 240px gutters.
+   The page and section backgrounds remain full-bleed at every viewport.
+   Keep the existing mobile/tablet rules and the legacy 1920px artboard. */
+#view-lh {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  --lh-reference-width: 1920px;
+  --lh-content-width: 1440px;
+}
+#view-lh > .figma-page,
+#view-lh > .figma-page > .figma-section {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+@media (min-width: 1101px) {
+  #view-lh > .figma-page > .figma-section > :is(
+    .lh-hero__inner,
+    .lh-contribution__inner,
+    .lh-problem-evidence__inner,
+    .lh-persona__inner,
+    .lh-design-strategy__inner,
+    .lh-core-problem__inner,
+    .lh-design-decisions__inner,
+    .lh-before-after__inner,
+    .lh-information-architecture__inner,
+    .lh-style-guide__inner,
+    .lh-implementation__inner,
+    .lh-matched-notices__inner,
+    .lh-document-preparation__inner,
+    .lh-wrap,
+    .lh-project-reflection__inner,
+    .lh-project-takeaway__inner
+  ) {
+    width: min(75%, var(--lh-content-width));
+    max-width: var(--lh-content-width);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+}

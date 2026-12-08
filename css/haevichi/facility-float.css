@@ -1,18 +1,53 @@
-/* Only the four translucent Facility / Facility Detail annotation cards.
-   Move each complete card without changing the authored coordinates or layout. */
-@keyframes hae-facility-card-float {
-  0%,100% { translate: 0 0; }
-  25% { translate: 0 -11px; }
-  75% { translate: 0 6px; }
+/* Glass is painted only inside the original rounded surface. The exported
+   outer two blur layers used to create a rectangular halo behind each card. */
+#haevichi-section-15 [data-facility-float],
+#haevichi-section-15 [data-facility-float] > :first-child {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
-#haevichi-section-15 [data-facility-float].hae-float-visible {
+#haevichi-section-15 [data-facility-float] .hae-float-surface {
+  border-radius: 24px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+#haevichi-section-15 [data-facility-float].hae-float-ready {
+  --facility-drag-x: 0px;
+  --facility-drag-y: 0px;
+  translate: var(--facility-drag-x) var(--facility-drag-y);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Touch scrolling remains native. Desktop pointer dragging is opt-in. */
+  touch-action: pan-y;
   animation: hae-facility-card-float var(--facility-float-duration, 6s) ease-in-out infinite;
   animation-delay: var(--facility-float-delay, 0s);
+  animation-play-state: paused;
+}
+@keyframes hae-facility-card-float {
+  0%,100% { translate: var(--facility-drag-x) var(--facility-drag-y); }
+  25% { translate: var(--facility-drag-x) calc(var(--facility-drag-y) - 26px); }
+  75% { translate: var(--facility-drag-x) calc(var(--facility-drag-y) + 18px); }
+}
+#haevichi-section-15 [data-facility-float].hae-float-visible {
+  animation-play-state: running;
+}
+#haevichi-section-15 [data-facility-float].hae-float-dragging {
+  animation-play-state: paused;
+  cursor: grabbing;
+  z-index: 12;
+}
+#haevichi-section-15 [data-facility-float].hae-float-ready:focus-visible {
+  outline: none;
+}
+#haevichi-section-15 [data-facility-float].hae-float-ready:focus-visible .hae-float-surface {
+  outline: 2px solid #59b0ff;
+  outline-offset: 3px;
 }
 #haevichi-section-15 [data-facility-float="113:10235"] { --facility-float-duration: 6.2s; --facility-float-delay: -.6s; }
 #haevichi-section-15 [data-facility-float="113:10254"] { --facility-float-duration: 7s; --facility-float-delay: -2.4s; }
 #haevichi-section-15 [data-facility-float="113:10269"] { --facility-float-duration: 6.6s; --facility-float-delay: -1.2s; }
 #haevichi-section-15 [data-facility-float="113:10327"] { --facility-float-duration: 7.4s; --facility-float-delay: -3.2s; }
 @media (prefers-reduced-motion: reduce) {
-  #haevichi-section-15 [data-facility-float].hae-float-visible { animation: none; }
+  #haevichi-section-15 [data-facility-float].hae-float-ready { animation: none; }
 }

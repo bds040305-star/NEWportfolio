@@ -1,0 +1,70 @@
+name: Verify live Haevichi Facility floating cards
+on:
+  push:
+    branches: [qa/haevichi-facility-float-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Verify live annotation movement and removed popup
+        run: |
+          python - <<'PY'
+          import urllib.request,time,json
+          from playwright.sync_api import sync_playwright
+          url='https://bds040305-star.github.io/NEWportfolio/haevichi-detail.html'
+          ver='20261208-facility-floating-cards'
+          for _ in range(35):
+              try:
+                  if ver in urllib.request.urlopen(url+'?qa='+str(time.time()),timeout=15).read().decode(): break
+              except Exception as e: print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('Latest deployment missing')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for w,h in [(1920,1080),(1440,900),(390,844)]:
+                  page=browser.new_page(viewport={'width':w,'height':h},reduced_motion='no-preference')
+                  page.goto(url+'?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  panel=page.locator('#haevichi-section-10 .hae-guide__components')
+                  booking=panel.locator('.hae-guide__booking-submit')
+                  booking.scroll_into_view_if_needed()
+                  booking.hover()
+                  page.wait_for_timeout(200)
+                  assert booking.evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(19, 87, 143)'
+                  booking.click()
+                  assert not panel.locator('#hae-guide-demo-popover').evaluate("e=>e.matches(':popover-open')")
+                  menu=panel.locator('.hae-guide__menu-trigger')
+                  menu.click()
+                  assert panel.locator('#hae-guide-demo-popover').evaluate("e=>e.matches(':popover-open')")
+                  page.keyboard.press('Escape')
+                  cards=page.locator('#haevichi-section-15 [data-facility-float]')
+                  assert cards.count()==4
+                  checks=[]
+                  for card in cards.all():
+                      card.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                      card.evaluate("e=>new Promise((resolve,reject)=>{let n=0;let t=setInterval(()=>{if(e.getAnimations().some(a=>a.animationName==='hae-facility-card-float')){clearInterval(t);resolve(true)}else if(++n>100){clearInterval(t);reject(Error('no float'))}},30)})")
+                      get=lambda:card.evaluate("""e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,t:getComputedStyle(e).translate})""")
+                      first=get()
+                      page.wait_for_timeout(700)
+                      second=get()
+                      if first['t']==second['t']:
+                          page.wait_for_timeout(700)
+                          second=get()
+                      assert first['t']!=second['t'],(first,second)
+                      assert abs(first['x']-second['x'])<1 and abs(first['w']-second['w'])<1 and abs(first['h']-second['h'])<1,(first,second)
+                      checks.append({'id':card.get_attribute('data-facility-float'),'before':first['t'],'after':second['t']})
+                  page.emulate_media(reduced_motion='reduce')
+                  assert cards.evaluate_all("es=>es.every(e=>getComputedStyle(e).animationName==='none')")
+                  print(json.dumps({'viewport':w,'popup_removed':True,'booking_hover':True,'menu_still_works':True,'four_floating_cards':checks,'reduced_motion':True}),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: all four annotation cards move; booking popup removed; other controls preserved',flush=True)
+          PY

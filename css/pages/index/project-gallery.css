@@ -1,0 +1,91 @@
+/* Project gallery: reuse the site's artwork and font assets. */
+#works .project-gallery__viewport {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  cursor: auto !important;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: clamp(22px, 4.5vw, 78px);
+  scrollbar-color: #aaa #242424;
+}
+#works .project-gallery__list {
+  margin: 0;
+  padding: 4px clamp(22px, 4.5vw, 78px) 14px !important;
+  list-style: none;
+  transform: none !important;
+}
+#works .project-gallery__item {
+  flex: 0 0 auto;
+  width: clamp(320px, 25vw, 430px);
+  scroll-snap-align: start;
+}
+#works .project-gallery__item .project-tile {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: 1;
+}
+#works .project-gallery__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 12px 4px 0;
+  color: #f8f8f8;
+}
+#works .project-gallery__name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+#works .project-gallery__type {
+  font-size: .75rem;
+  color: #d4d4d4;
+}
+#works .project-gallery__summary {
+  flex: 0 0 100%;
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: #e2e2e2;
+}
+#works .project-gallery__controls:not([hidden]) {
+  display: flex;
+  justify-content: end;
+  gap: 8px;
+  margin-inline: clamp(22px, 4.5vw, 78px);
+}
+#works .project-gallery__control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid #aaa;
+  border-radius: 999px;
+  background: #191919;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+#works .project-gallery__control[aria-disabled="true"] {
+  color: #aaa;
+  cursor: default;
+}
+#works .project-gallery__viewport:focus-visible,
+#works .project-gallery__control:focus-visible,
+#works .project-gallery__item .project-tile:focus-visible {
+  outline: 3px solid #fff !important;
+  outline-offset: 2px;
+}
+#works .project-gallery__viewport:focus-visible { outline-offset: -4px; }
+@media (max-width: 760px) {
+  #works .project-gallery__item { width: min(82vw, 380px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #works .project-gallery__viewport { scroll-behavior: auto !important; }
+  #works .project-card-demo { transition: none !important; }
+}

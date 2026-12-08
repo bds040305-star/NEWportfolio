@@ -388,33 +388,69 @@
         <h2 class="project-title" id="works-title"><span>PROJECTS</span></h2>
       </div>
       <div class="project-marquee-wrap v-reveal">
-        <div class="project-marquee-viewport" id="projectMarqueeViewport" role="region" aria-label="프로젝트 가로 스크롤 영역">
-          <div class="project-marquee-track" id="projectMarqueeTrack">
-            <button type="button" class="v-project-card project-tile apple" data-project="Apple TV" data-case="apple" data-url="#apple" aria-label="Apple TV 프로젝트 열기">
-              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-media/d29a160b3d56c948110a3f6b.webp" alt="Apple TV 프로젝트 대표 이미지">
-              <video class="project-card-demo" data-src="assets/video/project-demos/apple.mp4?v=20261208-final" preload="none" muted loop playsinline aria-hidden="true"></video>
-</button>
-            <button type="button" class="v-project-card project-tile razer" data-project="RAZER" data-case="razer" data-url="#razer" aria-label="RAZER 프로젝트 열기">
-              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-layout/project-razer.svg?v=square-corners" alt="RAZER 프로젝트 대표 이미지">
-              <video class="project-card-demo" data-src="assets/video/project-demos/razer.mp4?v=20261208-final" preload="none" muted loop playsinline aria-hidden="true"></video>
-            </button>
-
-
-            <button type="button" class="v-project-card project-tile haevichi" data-project="HAEVICHI Hotel &amp; Resort JEJU" data-case="haevichi" data-url="#haevichi" aria-label="해비치 호텔 앤 리조트 제주 프로젝트 열기">
-              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-media/250179164bbbd7830801171b.webp" alt="해비치 호텔 앤 리조트 제주 프로젝트 대표 이미지">
-              <video class="project-card-demo" data-src="assets/video/project-demos/haevichi.mp4?v=20261208-final" preload="none" muted loop playsinline aria-hidden="true"></video>
-</button>
-
-            <button type="button" class="v-project-card project-tile lh" data-project="LH청약 플러스" data-case="lh" data-url="#lh" aria-label="LH 청약 플러스 프로젝트 열기">
-              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-layout/project-lh.png" alt="LH 청약 플러스 프로젝트 대표 이미지">
+        <div class="project-gallery__controls" role="group" aria-label="프로젝트 카드 탐색" hidden>
+          <button class="project-gallery__control" type="button" aria-label="이전 프로젝트 카드" aria-controls="projectMarqueeViewport" data-project-step="-1">←</button>
+          <button class="project-gallery__control" type="button" aria-label="다음 프로젝트 카드" aria-controls="projectMarqueeViewport" data-project-step="1">→</button>
+        </div>
+        <div class="project-marquee-viewport project-gallery__viewport" id="projectMarqueeViewport" role="region" aria-label="프로젝트 가로 목록" tabindex="0">
+          <ul class="project-marquee-track project-gallery__list" id="projectMarqueeTrack" role="list">
+            <li class="project-gallery__item">
+              <article class="project-gallery__entry">
+                <button type="button" class="v-project-card project-tile lh" data-project="LH청약 플러스" data-case="lh" data-url="#lh" aria-label="LH 청약플러스 프로젝트 열기" aria-describedby="project-lh-description">
+              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-layout/project-lh.png" alt="">
               <video class="project-card-demo" data-src="assets/video/project-demos/lh.mp4?v=portfolio-clips" preload="none" muted loop playsinline aria-hidden="true"></video>
 </button>
-
-            <button type="button" class="v-project-card project-tile wells" data-project="교원 웰스 미니팜" data-case="wells" data-url="#" aria-label="교원 웰스 미니팜 프로젝트 열기">
-              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-layout/project-wells.png" alt="교원 웰스 미니팜 프로젝트 대표 이미지">
+                <div class="project-gallery__caption" id="project-lh-description">
+                  <h3 class="project-gallery__name">LH 청약플러스</h3>
+                  <span class="project-gallery__type">개인 프로젝트</span>
+                  <p class="project-gallery__summary">첫 청약자의 공고 탐색·서류 준비 흐름 재설계</p>
+                </div>
+              </article>
+            </li>
+            <li class="project-gallery__item"><button type="button" class="v-project-card project-tile razer" data-project="RAZER" data-case="razer" data-url="#razer" aria-label="RAZER 프로젝트 열기">
+              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-layout/project-razer.svg?v=square-corners" alt="RAZER 프로젝트 대표 이미지">
+              <video class="project-card-demo" data-src="assets/video/project-demos/razer.mp4?v=20261208-final" preload="none" muted loop playsinline aria-hidden="true"></video>
+            </button></li>
+            <li class="project-gallery__item">
+              <article class="project-gallery__entry">
+                <button type="button" class="v-project-card project-tile apple" data-project="Apple TV" data-case="apple" data-url="#apple" aria-label="Apple TV 프로젝트 열기" aria-describedby="project-apple-description">
+              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-media/d29a160b3d56c948110a3f6b.webp" alt="">
+              <video class="project-card-demo" data-src="assets/video/project-demos/apple.mp4?v=20261208-final" preload="none" muted loop playsinline aria-hidden="true"></video>
+</button>
+                <div class="project-gallery__caption" id="project-apple-description">
+                  <h3 class="project-gallery__name">Apple TV</h3>
+                  <span class="project-gallery__type">팀 프로젝트</span>
+                  <p class="project-gallery__summary">MLS 스포츠 정보 구조·UI·프로토타입 담당</p>
+                </div>
+              </article>
+            </li>
+            <li class="project-gallery__item">
+              <article class="project-gallery__entry">
+                <button type="button" class="v-project-card project-tile haevichi" data-project="HAEVICHI Hotel &amp; Resort JEJU" data-case="haevichi" data-url="#haevichi" aria-label="해비치 호텔앤리조트 제주 프로젝트 열기" aria-describedby="project-haevichi-description">
+              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-media/250179164bbbd7830801171b.webp" alt="">
+              <video class="project-card-demo" data-src="assets/video/project-demos/haevichi.mp4?v=20261208-final" preload="none" muted loop playsinline aria-hidden="true"></video>
+</button>
+                <div class="project-gallery__caption" id="project-haevichi-description">
+                  <h3 class="project-gallery__name">해비치 호텔앤리조트 제주</h3>
+                  <span class="project-gallery__type">팀 프로젝트</span>
+                  <p class="project-gallery__summary">부대시설·컨시어지 화면 설계</p>
+                </div>
+              </article>
+            </li>
+            <li class="project-gallery__item">
+              <article class="project-gallery__entry">
+                <button type="button" class="v-project-card project-tile wells" data-project="교원 웰스 미니팜" data-case="wells" data-url="#" aria-label="웰스팜 미니 프로젝트 열기" aria-describedby="project-wells-description">
+              <img loading="lazy" decoding="async" class="project-card-art" src="assets/images/portfolio-layout/project-wells.png" alt="">
               <video class="project-card-demo" data-src="assets/video/project-demos/wells.mp4?v=portfolio-clips" preload="none" muted loop playsinline aria-hidden="true"></video>
 </button>
-          </div>
+                <div class="project-gallery__caption" id="project-wells-description">
+                  <h3 class="project-gallery__name">웰스팜 미니</h3>
+                  <span class="project-gallery__type">개인 프로젝트</span>
+                  <p class="project-gallery__summary">구매 전 제품 이해를 돕는 스크롤 인터랙션</p>
+                </div>
+              </article>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
@@ -489,7 +525,7 @@
 <script src="js/pages/index/project-detail-overlay.js?v=20261208-facility-sticker-cards"></script>
 
 
-<script id="project-marquee-behaviour" src="js/pages/index/project-marquee-behaviour.js?v=20261206-razer"></script>
+<script src="js/pages/index/project-gallery.js?v=1" defer></script>
 
 
 
@@ -623,5 +659,6 @@
 
 <link rel="stylesheet" id="bridge-true-viewport-edges-20261124" href="css/pages/index/bridge-true-viewport-edges-20261124.css">
 <link rel="stylesheet" href="css/pages/index/style-53.css">
+<link rel="stylesheet" href="css/pages/index/project-gallery.css?v=1">
 </body>
 </html>

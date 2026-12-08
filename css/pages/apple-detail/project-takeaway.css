@@ -50,13 +50,18 @@ ul.apple-takeaway__links {
 .apple-takeaway__links a {
   display: inline-flex;
   align-items: center;
-  gap: .125em;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  gap: .2em;
   padding: clamp(.55rem, .83333cqw, 16px) clamp(.9rem, 1.30208cqw, 25px);
   border: 1px solid #5865f2;
   border-radius: 999px;
   background: #fff;
   color: #493ac8;
   font-size: clamp(1rem, 1.25cqw, 24px);
+  font-weight: 400;
   line-height: 1.3333;
   text-decoration: none;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
@@ -131,4 +136,23 @@ ul.apple-takeaway__links {
   .apple-takeaway__projects a { max-width: 50%; }
 }
 
-.apple-takeaway__links a > span[aria-hidden="true"] { font-family: Pretendard, sans-serif; font-size: .72em; font-weight: 400; color: inherit; flex: none; }
+.apple-takeaway__links a > span[aria-hidden="true"] {
+  display: inline-block;
+  font-family: Pretendard, sans-serif;
+  font-size: .72em;
+  font-weight: 400;
+  line-height: inherit;
+  color: inherit;
+  flex: none;
+  transform: translate(0, 0);
+  transition: transform 400ms ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .apple-takeaway__links a:focus-visible > span[aria-hidden="true"] { transform: translate(2px, -1px); transition-duration: 350ms; }
+  @media (hover: hover) {
+    .apple-takeaway__links a:hover > span[aria-hidden="true"] { transform: translate(2px, -1px); transition-duration: 350ms; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apple-takeaway__links a > span[aria-hidden="true"] { transition: none; }
+}

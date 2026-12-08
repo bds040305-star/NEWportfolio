@@ -12,7 +12,11 @@
   const live = [], selectedRooms = new Set(), disposers = [];
   let active = null, motion = null, inspector = null, lastFocus = null, resizeFrame = 0;
   const legacyCanvas = page.querySelector('.hae-legacy-canvas');
-  function resize() { legacyCanvas.style.zoom = String(Math.min(document.documentElement.clientWidth / 1920, 1)); }
+  function resize() {
+    const viewportWidth = document.documentElement.clientWidth;
+    legacyCanvas.style.width = Math.max(1920, viewportWidth) + 'px';
+    legacyCanvas.style.zoom = String(Math.min(viewportWidth / 1920, 1));
+  }
   resize();
   // Coordinate-only groups span the design canvas. Their transparent extent
   // must not intercept clicks intended for a neighbouring mockup.

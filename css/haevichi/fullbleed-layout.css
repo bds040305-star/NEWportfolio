@@ -1,0 +1,65 @@
+/* Haevichi shared layout — full-bleed backgrounds, 1920 reference artboard,
+   maximum 1440 content grid. Preserve original artwork and interactions. */
+#hae-page { width: 100%; max-width: none; }
+#hae-page > .hae-section,
+#hae-page > .hae-legacy-canvas > .hae-section {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+#hae-page > .hae-legacy-canvas { margin-inline: auto; }
+#hae-page .hae-legacy-canvas > .hae-section > .hae-legacy-artboard {
+  position: relative !important;
+  width: 1920px !important;
+  max-width: none !important;
+  height: 100%;
+  margin-inline: auto !important;
+  box-sizing: border-box;
+  overflow: visible !important;
+}
+/* Extend each legacy section surface to the real viewport, not just its artboard. */
+#hae-page #haevichi-section-12 { background: #111; }
+#hae-page #haevichi-section-13 { background: #121820; height: 1102.84px !important; }
+#hae-page #haevichi-section-14 { background: #cfdeed; }
+#hae-page #haevichi-section-15 { background: linear-gradient(180deg,#303942,#0f1722); height: 2886.66px !important; }
+#hae-page #haevichi-section-16 { background: #131517; }
+#hae-page #haevichi-section-17 { background: #f1f6f9; }
+#hae-page #haevichi-section-18,
+#hae-page #haevichi-final-design,
+#hae-page #haevichi-section-19 { background: #fff; }
+#hae-page .hae-legacy-canvas > .hae-section > .hae-legacy-artboard {
+  background: transparent !important;
+}
+/* Keep oversized legacy content compositions within the reference 1440 grid.
+   Uniform scaling preserves the relative positions, type hierarchy and mockups. */
+#hae-page #haevichi-section-13 > .hae-legacy-artboard { zoom: .79; height: 1396px !important; }
+#hae-page #haevichi-section-15 > .hae-legacy-artboard { zoom: .79; height: 3654px !important; }
+#hae-page #haevichi-section-12 > .hae-fullbleed-room-background {
+  position: absolute !important;
+  left: -8.90625% !important;
+  top: 2411px !important;
+  width: 113.125% !important;
+  height: 724px !important;
+  pointer-events: none;
+}
+#hae-page #haevichi-section-12 .hae-legacy-artboard > .hae-layer:has(> [data-node-id="113:12096"]) { left: 240px !important; }
+#hae-page #haevichi-section-17 [data-node-id="113:13796"],
+#hae-page #haevichi-section-18 :is([data-node-id="113:9817"],[data-node-id="113:9824"],[data-node-id="113:9825"]) { left: 240px !important; }
+/* The photograph is a section background rather than a centered content image. */
+#hae-page #haevichi-section-5 > .hae-opportunity__sea { height: 12.732%; }
+@media (min-width: 851px) {
+  #hae-page .hae-portfolio-journey .hae-portfolio-journey__steps { width: 75%; max-width: 1440px; }
+  #hae-page .hae-target .hae-target__card,
+  #hae-page .hae-user-test__grid,
+  #hae-page .hae-opportunity__comparison,
+  #hae-page .hae-opportunity__goal,
+  #hae-page .hae-architecture__map,
+  #hae-page .hae-architecture__flow { left: 12.5%; width: 75%; max-width: 1440px; }
+  #hae-page .hae-guide .hae-section-header { left: 12.5%; width: 75%; }
+  /* The style-guide artwork was 1600px wide. Scale the whole grid, not
+     individual components, so its internal design remains unchanged. */
+  #hae-page .hae-guide__grid { left: 50%; width: 83.333333%; transform: translateX(-50%) scale(.9); transform-origin: center top; }
+}
+@media (max-width: 800px) {
+  #hae-page #haevichi-section-5 > .hae-opportunity__sea { height: 65px; }
+}

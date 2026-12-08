@@ -63,6 +63,7 @@
   let offset=0;
   let setWidth=0;
   let paused=false;
+  let visibleSince=0;
   let dragging=false;
   let moved=false;
   let startX=0;
@@ -85,9 +86,9 @@
     const style=getComputedStyle(track);
     const gap=parseFloat(style.columnGap || style.gap || 0);
     setWidth=0;
-    baseCards.forEach((card,idx)=>{
+    baseCards.forEach(card=>{
       setWidth += card.getBoundingClientRect().width;
-      if(idx<baseCards.length-1) setWidth += gap;
+      setWidth += gap;
     });
     normalize();
     render();
@@ -119,7 +120,7 @@
 
   function tick(){
     if(!reducedMotion.matches && !document.documentElement.hasAttribute('data-motion-paused') &&
-      !dragging && !paused && track.dataset.userHoverPause !== 'true' && !track.matches(':focus-within')){
+      performance.now() - visibleSince > 6000 && !dragging && !paused && track.dataset.userHoverPause !== 'true' && !track.matches(':focus-within')){
       offset -= AUTO_SPEED;
       normalize();
       render();
@@ -237,7 +238,10 @@
   measure();
   render();
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !rafId) tick();
+    if (entry.isIntersecting && !rafId) {
+      visibleSince = performance.now();
+      tick();
+    }
     else if (!entry.isIntersecting && rafId) {
       cancelAnimationFrame(rafId);
       rafId = 0;

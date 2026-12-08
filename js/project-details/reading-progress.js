@@ -7,7 +7,6 @@
   progress.setAttribute('aria-hidden', 'true');
   progress.style.setProperty('--case-progress-color', document.currentScript?.dataset.progressColor || '#267240');
   document.body.prepend(progress);
-
   let frame = 0;
   function updateProgress() {
     frame = 0;
@@ -15,7 +14,7 @@
     if (!scroller) return;
     const range = scroller.scrollHeight - scroller.clientHeight;
     const fraction = range > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / range)) : 0;
-    progress.style.transform = 'scaleX(' + fraction + ')';
+    progress.style.setProperty('--case-progress-width', (fraction * 100) + '%');
   }
   function scheduleProgress() {
     if (!frame) frame = requestAnimationFrame(updateProgress);

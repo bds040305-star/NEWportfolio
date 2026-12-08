@@ -18,7 +18,7 @@
 
     function playDemo() {
       if (!demo.dataset.src || demo.dataset.demoPending === 'true') return;
-      if (reducedMotion.matches || document.documentElement.hasAttribute('data-motion-paused') || activeDemo === demo) return;
+      if (reducedMotion.matches || document.documentElement.hasAttribute('data-motion-paused') || viewport.classList.contains('is-mouse-dragging') || activeDemo === demo) return;
       stopDemo();
       activeDemo = demo;
       if (!demo.hasAttribute('src')) demo.src = demo.dataset.src;
@@ -53,6 +53,59 @@
 
   const buttons = [...controls.querySelectorAll('[data-project-step]')];
   const maximum = () => Math.max(viewport.scrollWidth - viewport.clientWidth, 0);
+  // Mouse-only dragging; leave touch scrolling and keyboard activation native.
+  let drag = null;
+  let blockPointerClick = false;
+
+  function finishDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    const id = drag.id;
+    drag = null;
+    viewport.classList.remove('is-mouse-dragging');
+    if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+  }
+
+  window.addEventListener('pointerdown', () => { blockPointerClick = false; }, true);
+  viewport.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 ||
+        !event.target.closest?.('.project-gallery__list') || maximum() <= 2) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: viewport.scrollLeft, active: false };
+  });
+
+  window.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    if ((event.buttons & 1) === 0) { finishDrag(event); return; }
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+        finishDrag(event);
+        return;
+      }
+      if (Math.abs(dx) < 7) return;
+      drag.active = true;
+      blockPointerClick = true;
+      viewport.classList.add('is-mouse-dragging');
+      viewport.setPointerCapture(event.pointerId);
+      stopDemo();
+    }
+    event.preventDefault();
+    viewport.scrollLeft = drag.left - dx;
+  }, { passive: false });
+  window.addEventListener('pointerup', finishDrag);
+  window.addEventListener('pointercancel', finishDrag);
+  viewport.addEventListener('lostpointercapture', finishDrag);
+  viewport.addEventListener('dragstart', event => {
+    if (drag) event.preventDefault();
+  });
+  window.addEventListener('click', event => {
+    // Capture before the existing detail overlay's document listener.
+    if (!blockPointerClick || event.detail === 0 || !viewport.contains(event.target)) return;
+    blockPointerClick = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+
   function refreshControls() {
     const max = maximum();
     controls.hidden = max <= 2 && !controls.contains(document.activeElement);

@@ -89,3 +89,19 @@
   #works .project-gallery__viewport { scroll-behavior: auto !important; }
   #works .project-card-demo { transition: none !important; }
 }
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  #works .project-gallery__viewport .project-gallery__item {
+    cursor: grab;
+    user-select: none;
+  }
+}
+#works .project-gallery__viewport.is-mouse-dragging {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+#works .project-gallery__viewport.is-mouse-dragging,
+#works .project-gallery__viewport.is-mouse-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}

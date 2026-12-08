@@ -53,6 +53,7 @@
   padding: .45rem max(.9rem, 1.55cqw);
   border: 1px solid #217536;
   border-radius: 999px;
+  background: #fff;
   color: #217536;
   text-decoration: none;
   font-size: max(1rem, 1.35cqw);
@@ -63,15 +64,12 @@
 
 .wf-takeaway-actions a img { width: .65em; height: .65em; }
 
-.wf-takeaway-actions a:first-child {
-  background: #217536;
-  color: #fff;
-}
+ .wf-takeaway-actions a:focus-visible { background: #217536; color: #fff; }
+.wf-takeaway-actions a:focus-visible img { filter: brightness(0) invert(1); }
 
 @media (hover: hover) {
   .wf-takeaway-actions a:hover { background: #217536; color: #fff; }
   .wf-takeaway-actions a:hover img { filter: brightness(0) invert(1); }
-  .wf-takeaway-actions a:first-child:hover { background: #174f25; border-color: #174f25; }
   .wf-takeaway-footer a:hover { color: #217536; }
   .wf-takeaway-footer a:hover strong span { text-decoration: underline; text-underline-offset: .18em; }
 }

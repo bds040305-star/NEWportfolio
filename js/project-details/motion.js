@@ -94,10 +94,14 @@ function enable(){
    listen(el,'pointerenter',enter);listen(el,'pointerleave',leave);listen(el,'focusin',enter);listen(el,'focusout',leave);api.counts.hover++;
   }
   const buttons=[...root.querySelectorAll('a,button,[role=button]')].filter(el=>!excluded(el)&&!el.closest('.wf-live,.hae-live,.hae-live-viewport,.lh-live-screen,.lh-live-mockup')).slice(0,45);
+  if(project==='haevichi')for(const el of root.querySelectorAll('.hae-takeaway__button'))if(!buttons.includes(el))buttons.push(el);
   for(const el of buttons){const paint=getComputedStyle(el),r=el.getBoundingClientRect();if(r.width>0&&r.width<420&&r.height>0&&r.height<100&&paint.transitionDuration.split(',').every(t=>parseFloat(t)===0)){save(el);el.classList.add('pm-cta');}
    if(project==='wells'&&el.closest('.wf-takeaway-actions'))continue; // Dedicated footer arrow motion.
    const arrow=[...el.querySelectorAll('img,[data-node-id],span')].find(n=>/arrow|화살표/i.test(n.getAttribute('data-name')||n.getAttribute('alt')||'')||/^[↗→]$/.test(n.textContent.trim()));if(!arrow||!prepare(arrow))continue;
-   listen(el,'pointerenter',()=>to(arrow,{'--pm-hover-y':'-1px','--pm-scroll-x':'2px',duration:.35,overwrite:'auto'}));listen(el,'pointerleave',()=>to(arrow,{'--pm-hover-y':'0px','--pm-scroll-x':'0px',duration:.4,overwrite:'auto'}));api.counts.hover++;
+   const isHaeFooter=project==='haevichi'&&el.matches('.hae-takeaway__button');
+   const enterArrow=()=>to(arrow,{'--pm-hover-y':isHaeFooter?'-9px':'-1px','--pm-scroll-x':isHaeFooter?'12px':'2px',duration:isHaeFooter?.32:.35,ease:isHaeFooter?'back.out(1.5)':'power1.out',overwrite:'auto'});
+   const leaveArrow=()=>to(arrow,{'--pm-hover-y':'0px','--pm-scroll-x':'0px',duration:.4,overwrite:'auto'});
+   listen(el,'pointerenter',enterArrow);listen(el,'pointerleave',()=>{if(!isHaeFooter||!el.matches(':focus-visible'))leaveArrow();});if(isHaeFooter){listen(el,'focus',enterArrow);listen(el,'blur',()=>{if(!el.matches(':hover'))leaveArrow();});}api.counts.hover++;
   }
  },root);
  dispose=()=>{if(!active)return;active=false;observer.disconnect();events.abort();for(const item of api.items)item.tween.kill();for(const t of transient)t.kill();for(const t of api.triggers)t?.kill();ctx.revert();for(const fn of cleanup.reverse())fn();api.enabled=false;};

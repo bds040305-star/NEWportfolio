@@ -119,9 +119,9 @@ figure.lh-document-preparation__phone { position: relative; width: min(100%, 631
 .lh-document-preparation__phone > img { display: block; width: 100%; height: auto; }
 .lh-document-preparation__screen {
   position: absolute;
-  inset: 6.6% 6.5% 3.3% 6.5%;
-  border-radius: 0 0 12% 12% / 0 0 5% 5%;
-  overflow: hidden;
+  --lh-live-status-inset: 6.1%;
+  --lh-glass-radius: 14% / 6.4%;
+  inset: 1.98% 6.2% 2.4%;
 }
 
 .lh-document-preparation__schedule-copy { grid-column: 2; grid-row: 1; align-self: start; padding-top: min(9.3vw, 179px); }

@@ -48,9 +48,14 @@
   function fitScreen(viewport) {
     const frame = viewport.querySelector('iframe');
     const surface = viewport.querySelector('.lh-live-surface');
-    if (!frame || !viewport.clientWidth || !viewport.clientHeight) return;
-    const scale = viewport.clientWidth / 390;
-    const height = `${viewport.clientHeight / scale}px`;
+    if (!frame || !surface) return;
+    // Layout values retain fractional pixels without including the device's rotation.
+    const style = getComputedStyle(viewport);
+    const width = parseFloat(style.width);
+    const fittedHeight = parseFloat(style.height);
+    if (!(width > 0 && fittedHeight > 0)) return;
+    const scale = width / 390;
+    const height = `${fittedHeight / scale}px`;
     frame.style.height = height;
     surface.style.height = height;
     surface.style.transform = `scale(${scale})`;
@@ -71,6 +76,7 @@
     frame.className = 'lh-live-iframe';
     frame.title = `LH 청약플러스 · ${route[1]} · 목업 안에서 직접 탐색`;
     frame.loading = 'lazy';
+    frame.tabIndex = -1;
     frame.setAttribute('allow', 'clipboard-write; web-share');
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     const url = new URL(route[0], APP_BASE).href;
@@ -93,6 +99,7 @@
       try { if (frame.contentDocument?.URL === 'about:blank') return; } catch (_) { /* Loaded cross-origin app. */ }
       clearTimeout(timeout);
       fitScreen(viewport);
+      frame.removeAttribute('tabindex');
       viewport.dataset.state = 'ready';
       glass.dataset.liveState = 'ready';
       if (motion && !reduced) motion.fromTo(viewport, {opacity:0}, {opacity:1,duration:.35,ease:'power1.out'});
@@ -128,13 +135,32 @@
     mountScreen(screen, routes[screen.dataset.lhPreview], 0);
   }
   const evidenceTags = root.querySelector('.lh-problem-evidence__tags');
-  if (!reduced && evidenceTags && 'IntersectionObserver' in window) {
-    const evidenceObserver = new IntersectionObserver(([entry], observer) => {
-      if (!entry.isIntersecting || entry.intersectionRatio < .65) return;
-      evidenceTags.classList.add('lh-problem-evidence__tags--float');
-      observer.disconnect();
-    }, { threshold: .65 });
-    evidenceObserver.observe(evidenceTags);
+  const evidenceToggle = root.querySelector('.lh-problem-evidence__motion-toggle');
+  if (evidenceTags && evidenceToggle) {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !preference.matches;
+    let inView = !('IntersectionObserver' in window);
+    function syncEvidenceMotion() {
+      evidenceTags.classList.toggle('is-floating', playing && inView);
+      evidenceToggle.textContent = playing ? '카드 움직임 멈추기' : '카드 움직이기';
+    }
+    evidenceTags.classList.add('lh-problem-evidence__tags--float');
+    evidenceToggle.hidden = false;
+    evidenceToggle.addEventListener('click', () => {
+      playing = !playing;
+      syncEvidenceMotion();
+    });
+    preference.addEventListener('change', () => {
+      playing = !preference.matches;
+      syncEvidenceMotion();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncEvidenceMotion();
+      }).observe(evidenceTags);
+    }
+    syncEvidenceMotion();
   }
 
   const results = root.querySelector('.lh-implementation');

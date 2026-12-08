@@ -1,22 +1,22 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LH 청약플러스 — Figma</title><link rel="stylesheet" href="css/lh-figma/fonts.css"><link rel="stylesheet" href="css/pages/lh/style-01.css"><link rel="stylesheet" href="css/pages/lh/style-02.css"><link rel="stylesheet" href="css/pages/lh/style-03.css"><link rel="stylesheet" href="css/pages/lh/style-04.css"><link rel="stylesheet" href="css/pages/lh/style-05.css"><link rel="stylesheet" href="css/lh-figma/enhancements.css?v=20261208-fullbleed"><link rel="stylesheet" href="css/project-details/motion.css?v=20261108-1"><link rel="stylesheet" href="css/lh-figma/source-layout.css?v=1">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LH 청약플러스 — Figma</title><link rel="stylesheet" href="css/lh-figma/fonts.css"><link rel="stylesheet" href="css/pages/lh/style-01.css"><link rel="stylesheet" href="css/pages/lh/style-02.css"><link rel="stylesheet" href="css/pages/lh/style-03.css"><link rel="stylesheet" href="css/pages/lh/style-04.css"><link rel="stylesheet" href="css/pages/lh/style-05.css"><link rel="stylesheet" href="css/lh-figma/enhancements.css?v=lh-mockups-and-motion"><link rel="stylesheet" href="css/project-details/motion.css?v=20261108-1"><link rel="stylesheet" href="css/lh-figma/source-layout.css?v=1">
 <link rel="stylesheet" href="css/lh-figma/source-type.css?v=20261204-contrast">
 <link rel="stylesheet" href="css/project-details/case-typography.css?v=20261124">
 <link rel="stylesheet" href="css/pages/lh/element-styles.css?v=20261204-contrast" media="not all" data-element-styles>
 <script defer src="js/pages/lh/element-events.js?v=lh-project-takeaway"></script>
 <link rel="stylesheet" href="css/project-details/accessibility.css">
-<link rel="stylesheet" href="css/pages/lh/hero.css?v=signed-screen-fit">
+<link rel="stylesheet" href="css/pages/lh/hero.css?v=lh-mockups-and-motion">
 <link rel="stylesheet" href="css/pages/lh/contribution.css?v=lh-project-origin">
-<link rel="stylesheet" href="css/pages/lh/problem-evidence.css?v=keyword-float">
+<link rel="stylesheet" href="css/pages/lh/problem-evidence.css?v=lh-mockups-and-motion">
 <link rel="stylesheet" href="css/pages/lh/persona.css">
 <link rel="stylesheet" href="css/pages/lh/design-strategy.css">
 <link rel="stylesheet" href="css/pages/lh/core-problem.css">
 <link rel="stylesheet" href="css/pages/lh/design-decisions.css">
-<link rel="stylesheet" href="css/pages/lh/before-after.css">
+<link rel="stylesheet" href="css/pages/lh/before-after.css?v=lh-mockups-and-motion">
 <link rel="stylesheet" href="css/pages/lh/information-architecture.css">
 <link rel="stylesheet" href="css/pages/lh/style-guide.css">
 <link rel="stylesheet" href="css/pages/lh/implementation-results.css">
-<link rel="stylesheet" href="css/pages/lh/matched-notices.css?v=status">
-<link rel="stylesheet" href="css/pages/lh/document-preparation.css">
+<link rel="stylesheet" href="css/pages/lh/matched-notices.css?v=lh-mockups-and-motion">
+<link rel="stylesheet" href="css/pages/lh/document-preparation.css?v=lh-mockups-and-motion">
 <link rel="stylesheet" href="css/pages/lh/family-signature.css">
 <link rel="stylesheet" href="css/pages/lh/project-reflection.css">
 <link rel="stylesheet" href="css/pages/lh/project-takeaway.css?v=20261208-footer-uniform-hover">
@@ -41,9 +41,9 @@
     </div>
     <figure class="lh-hero__art" aria-label="LH 청약플러스 모바일 웹 화면">
       <img class="lh-hero__phone lh-hero__phone--home" src="assets/images/lh-figma/hero-home.webp" width="509" height="764" alt="맞춤 공고와 오늘 할 일을 요약한 홈 화면" fetchpriority="high">
-      <div class="lh-hero__screen lh-hero__screen--home" data-lh-preview="01"></div>
+      <div class="lh-hero__screen lh-hero__screen--home lh-mockup-glass" data-lh-preview="01"></div>
       <img class="lh-hero__phone lh-hero__phone--signed" src="assets/images/lh-figma/hero-signed.webp" width="592" height="781" alt="가족 서명 완료와 제출 서류를 보여주는 서류 준비 화면">
-      <div class="lh-hero__screen lh-hero__screen--signed" data-lh-preview="16"></div>
+      <div class="lh-hero__screen lh-hero__screen--signed lh-mockup-glass" data-lh-preview="16"></div>
       <img class="lh-hero__mascot" src="assets/images/lh-figma/hero-mascot.webp" width="393" height="366" alt="">
     </figure>
   </div>
@@ -83,9 +83,12 @@
       <h2 id="lh-heading-2">공고를 읽고 준비를 시작하기까지</h2>
       <p>공고에서 자격·제출 서류·접수 일정을 검토했습니다. 아래 네 가지 질문은 청약 흐름에서 정리한 설계 과제입니다.</p>
     </header>
-    <ul class="lh-problem-evidence__tags" role="list">
+    <div class="lh-problem-evidence__tag-row">
+      <ul id="lh-evidence-tags" class="lh-problem-evidence__tags" role="list">
       <li class="lh-problem-evidence__tag">청년매입임대</li><li class="lh-problem-evidence__tag">신청 순위</li><li class="lh-problem-evidence__tag">소득·자산 기준</li>
     </ul>
+      <button class="lh-problem-evidence__motion-toggle" type="button" aria-controls="lh-evidence-tags" hidden>카드 움직임 멈추기</button>
+    </div>
     <div class="lh-problem-evidence__card">
       <h3>공고 분석 · 신청 순위에 따라 달라지는 자격 판단</h3>
       <p>청년 대상 공공임대주택의 자격 기준을 검토했습니다.<br><strong>부모가 따로 살아도 금융정보 제공 동의 대상에 포함되는 경우</strong>가 있습니다.</p>
@@ -323,7 +326,7 @@
         <figcaption>개선 화면</figcaption>
         <div class="lh-before-after__phone">
           <img src="assets/images/lh-figma/comparison-after.webp" width="408" height="612" alt="내 조건에 맞는 공고와 오늘 해야 할 일을 구분한 개선 홈 화면" loading="lazy">
-          <div class="lh-before-after__screen" data-lh-preview="01"></div>
+          <div class="lh-before-after__screen lh-mockup-glass" data-lh-preview="01"></div>
         </div>
       </figure>
       <ul class="lh-before-after__changes" role="list" aria-label="홈 화면 개선 내용">
@@ -635,7 +638,7 @@
         <span>9:41</span><i></i>
         <img src="assets/images/lh-figma/e7413881986b335824be28f9c9ee05bd5b44f9f3.svg" alt="">
       </div>
-      <div class="lh-matched-notices__screen" data-lh-preview="05"></div>
+      <div class="lh-matched-notices__screen lh-mockup-glass" data-lh-preview="05"></div>
     </figure>
   </div>
 </section>
@@ -671,7 +674,7 @@
       </div>
       <figure class="lh-document-preparation__phone">
         <img src="assets/images/lh-figma/document-checklist-phone.webp" width="631" height="1262" alt="서류 준비 화면. 다섯 항목 중 세 항목이 준비 완료이며, 개인정보 수집·이용 동의서에서 가족에게 서명을 요청할 수 있어요." loading="lazy">
-        <div class="lh-document-preparation__screen" data-lh-preview="07"></div>
+        <div class="lh-document-preparation__screen lh-mockup-glass" data-lh-preview="07"></div>
       </figure>
     </div>
 
@@ -687,7 +690,7 @@
       </div>
       <figure class="lh-document-preparation__phone">
         <img src="assets/images/lh-figma/document-schedule-phone.webp" width="631" height="1262" alt="내 일정 화면. 9월 22일을 선택하면 가족 서명 확인, 주민등록등본 준비, 오늘 접수 마감 공고가 표시돼요." loading="lazy">
-        <div class="lh-document-preparation__screen" data-lh-preview="19"></div>
+        <div class="lh-document-preparation__screen lh-mockup-glass" data-lh-preview="19"></div>
       </figure>
     </section>
   </div>
@@ -965,5 +968,5 @@
 </section>
 
 </div></main><script src="js/shared/apply-element-styles.js"></script>
-<script src="js/pages/lh/script-01.js?v=lh-family-signature"></script><script src="js/lh-figma/gsap.min.js"></script><script src="js/lh-figma/enhancements.js?v=keyword-float"></script>
+<script src="js/pages/lh/script-01.js?v=lh-family-signature"></script><script src="js/lh-figma/gsap.min.js"></script><script src="js/lh-figma/enhancements.js?v=lh-mockups-and-motion"></script>
 <script src="js/vendor/ScrollTrigger-3.12.5.min.js" defer></script><script src="js/project-details/motion.js?v=lh-family-signature" defer></script></body></html>

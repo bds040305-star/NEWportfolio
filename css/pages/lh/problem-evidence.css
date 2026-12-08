@@ -102,17 +102,32 @@ ul.lh-problem-evidence__questions {
   ul.lh-problem-evidence__sources { display: grid; }
 }
 
-/* Translate independently of the existing card tilts. */
-@media (prefers-reduced-motion: no-preference) {
-  .lh-problem-evidence__tags--float .lh-problem-evidence__tag {
-    --lh-evidence-lift: clamp(4px, .47vw, 9px);
-    animation: lh-evidence-tag-float 4.4s ease-in-out var(--lh-evidence-float-delay, 0s) 1;
-  }
-  .lh-problem-evidence__tag:nth-child(2) { --lh-evidence-float-delay: .18s; }
-  .lh-problem-evidence__tag:nth-child(3) { --lh-evidence-float-delay: .36s; }
-  @keyframes lh-evidence-tag-float {
-    0%, 48%, 100% { translate: 0 0; }
-    23% { translate: 0 calc(-1 * var(--lh-evidence-lift)); }
-    73% { translate: 0 calc(-.64 * var(--lh-evidence-lift)); }
-  }
+.lh-problem-evidence__tag-row { position: relative; }
+.lh-problem-evidence__motion-toggle {
+  position: absolute;
+  inset: auto 0 calc(100% + .65rem) auto;
+  min-height: 44px;
+  padding-inline: .75rem;
+  border: 1px solid #a4bfdf;
+  border-radius: 999px;
+  background: #fff;
+  color: #174f88;
+  font: 650 .8rem/1.3 Pretendard, sans-serif;
+  cursor: pointer;
+}
+.lh-problem-evidence__motion-toggle[hidden] { display: none; }
+.lh-problem-evidence__motion-toggle:focus-visible { outline: 2px solid #0056b3; outline-offset: 3px; }
+
+/* Translate independently of the existing side-card tilts. */
+.lh-problem-evidence__tags--float .lh-problem-evidence__tag {
+  --lh-evidence-lift: clamp(8px, .82vw, 16px);
+  animation: lh-evidence-tag-float 3.6s ease-in-out var(--lh-evidence-float-delay, 0s) infinite;
+  animation-play-state: paused;
+}
+.lh-problem-evidence__tags--float.is-floating .lh-problem-evidence__tag { animation-play-state: running; }
+.lh-problem-evidence__tag:nth-child(2) { --lh-evidence-float-delay: .25s; }
+.lh-problem-evidence__tag:nth-child(3) { --lh-evidence-float-delay: .5s; }
+@keyframes lh-evidence-tag-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 calc(-1 * var(--lh-evidence-lift)); }
 }

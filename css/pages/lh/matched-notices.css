@@ -103,9 +103,9 @@ figure.lh-matched-notices__phone {
 
 .lh-matched-notices__screen {
   position: absolute;
-  inset: 7.5% 5.3% 2.3% 5.3%;
-  border-radius: 9% / 4%;
-  overflow: hidden;
+  --lh-live-status-inset: 6%;
+  --lh-glass-radius: 14% / 6.6%;
+  inset: 2.04% 5.75% 1.85% 5.15%;
 }
 
 @media (max-width: 1100px) {

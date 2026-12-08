@@ -51,8 +51,16 @@
 .lh-hero__phone--home { left: -6%; top: 0; width: 56.56%; }
 .lh-hero__phone--signed { left: 19.6%; top: 5%; width: 65.78%; }
 .lh-hero__mascot { left: 55.56%; top: 50.2%; width: 43.67%; }
-.lh-hero__screen { position: absolute; border-radius: 9% / 4%; overflow: hidden; }
-.lh-hero__screen--home { left: 4.6%; top: 5%; width: 36.44%; height: 84%; }
+.lh-hero__screen { position: absolute; }
+/* Match the glass of hero-home.webp and leave the original status bar visible. */
+.lh-hero__screen--home {
+  --lh-live-status-inset: 4.75%;
+  --lh-glass-radius: 16% / 7.4%;
+  left: 4.06%;
+  top: 3.44%;
+  width: 36.22%;
+  height: 87.36%;
+}
 /* Registered to the inner glass of hero-signed.webp, including its corner radius. */
 .lh-hero__screen--signed {
   --lh-live-status-inset: 6.2%;
@@ -60,7 +68,7 @@
   top: 12.5%;
   width: 33.11%;
   height: 80.37%;
-  border-radius: 15% / 6.65%;
+  --lh-glass-radius: 15% / 6.65%;
   transform: rotate(10.46deg);
 }
 

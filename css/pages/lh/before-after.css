@@ -58,9 +58,8 @@
 
 .lh-before-after__screen {
   position: absolute;
-  inset: 4% 5% 2.3%;
-  border-radius: 7% / 3.5%;
-  overflow: hidden;
+  --lh-glass-radius: 12.5% / 5.7%;
+  inset: 2.02% 5.31% 2.18%;
 }
 
 .lh-before-after__changes {

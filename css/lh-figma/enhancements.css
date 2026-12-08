@@ -19,6 +19,13 @@
 }
 
 /* Live content occupies the existing glass rectangle, below its Figma status bar. */
+#view-lh .lh-mockup-glass {
+  overflow: hidden;
+  border-radius: var(--lh-glass-radius, 12% / 6%);
+}
+#view-lh .lh-implementation__screen[data-live-state="ready"] > img {
+  visibility: hidden;
+}
 #view-lh .lh-live-viewport {
   position:absolute; left:0; right:0; bottom:0; z-index:12;
   overflow:hidden; opacity:0; pointer-events:none;

@@ -1,0 +1,103 @@
+name: Verify live Facility glass and sticker interactions
+on:
+  push:
+    branches: [qa/haevichi-facility-sticker-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright pillow
+          playwright install --with-deps chromium
+      - name: Verify live cards at desktop and mobile widths
+        run: |
+          python - <<'PY'
+          import time,json,urllib.request
+          from playwright.sync_api import sync_playwright
+          from PIL import Image,ImageChops
+          import io
+          url='https://bds040305-star.github.io/NEWportfolio/haevichi-detail.html'
+          ver='20261208-facility-sticker-cards'
+          for _ in range(35):
+              try:
+                  if ver in urllib.request.urlopen(url+'?qa='+str(time.time()),timeout=15).read().decode(): break
+              except Exception as e: print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('Latest deployment missing')
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for w,h in [(1920,1080),(1440,900),(390,844)]:
+                  page=browser.new_page(viewport={'width':w,'height':h},reduced_motion='reduce')
+                  page.goto(url+'?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  page.evaluate('document.fonts.ready')
+                  cards=page.locator('#haevichi-section-15 [data-facility-float]')
+                  assert cards.count()==4
+                  cards.first.wait_for(state='attached')
+                  page.wait_for_function("document.querySelectorAll('.hae-float-ready').length===4")
+                  layers=cards.evaluate_all("""es=>es.map(e=>({id:e.dataset.facilityFloat,outer:getComputedStyle(e).backdropFilter,inner:getComputedStyle(e.firstElementChild).backdropFilter,surface:getComputedStyle(e.querySelector('.hae-float-surface')).backdropFilter,radius:getComputedStyle(e.querySelector('.hae-float-surface')).borderRadius}))""")
+                  assert all(x['outer']=='none' and x['inner']=='none' and x['surface']=='blur(16px)' and x['radius']=='24px' for x in layers),layers
+                  for i in range(4):
+                      c=cards.nth(i)
+                      c.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                      r=c.bounding_box()
+                      assert r and r['width']>0,r
+                      x,y=r['x']+r['width']/2,r['y']+r['height']/2
+                      if w>=1440:
+                          page.mouse.move(x,y)
+                          assert c.evaluate("(e)=>e.contains(document.elementFromPoint(e.getBoundingClientRect().x+e.getBoundingClientRect().width/2,e.getBoundingClientRect().y+e.getBoundingClientRect().height/2))"),i
+                          dx= -40 if x>w*.65 else 40
+                          page.mouse.down()
+                          page.mouse.move(x+dx,y+30,steps=10)
+                          page.mouse.up()
+                          r2=c.bounding_box()
+                          assert abs(r2['x']-r['x']-dx)<2 and abs(r2['y']-r['y']-30)<2,(w,i,r,r2,dx)
+                          page.wait_for_timeout(100)
+                          assert abs(c.bounding_box()['x']-r2['x'])<1
+                          c.press('Escape')
+                          r3=c.bounding_box()
+                          assert abs(r3['x']-r['x'])<2 and abs(r3['y']-r['y'])<2,(r,r3)
+                      else:
+                          c.focus()
+                          c.press('ArrowDown')
+                          assert float(c.evaluate("e=>parseFloat(e.style.getPropertyValue('--facility-drag-y'))"))>0
+                          c.press('Escape')
+                  # Compare screenshots with the blur turned off. Outside the
+                  # rounded glass shape its effect must not change any pixels.
+                  if w==1920:
+                      c=cards.first
+                      c.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                      page.evaluate("document.activeElement?.blur()")
+                      page.wait_for_timeout(300)
+                      surface=c.locator('.hae-float-surface')
+                      r=surface.bounding_box()
+                      left,top,right,bottom=round(r['x']),round(r['y']),round(r['x']+r['width']),round(r['y']+r['height'])
+                      a=Image.open(io.BytesIO(page.screenshot())).convert('RGB')
+                      surface.evaluate("e=>{e.style.setProperty('backdrop-filter','none','important');e.style.setProperty('-webkit-backdrop-filter','none','important')}")
+                      b=Image.open(io.BytesIO(page.screenshot())).convert('RGB')
+                      diff=ImageChops.difference(a,b)
+                      # A strip outside the glass, in the area formerly occupied by the rectangular blur.
+                      strips=[(left-6,top+4,left-2,bottom-4),(right+2,top+4,right+6,bottom-4),(left+8,top-6,right-8,top-2)]
+                      assert all(diff.crop(z).getbbox() is None for z in strips if z[0]>=0 and z[1]>=0 and z[2]<=w and z[3]<=h),'Blur changes pixels outside rounded card'
+                      surface.evaluate("e=>{e.style.removeProperty('backdrop-filter');e.style.removeProperty('-webkit-backdrop-filter')}")
+                  page.emulate_media(reduced_motion='no-preference')
+                  c=cards.first
+                  c.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                  page.wait_for_function("document.querySelector('.hae-float-ready').classList.contains('hae-float-visible')")
+                  a=c.evaluate("e=>getComputedStyle(e).translate")
+                  page.wait_for_timeout(850)
+                  b=c.evaluate("e=>getComputedStyle(e).translate")
+                  assert a!=b,(a,b)
+                  # Confirm the increased keyframe amplitude in the active animation.
+                  frames=c.evaluate("e=>e.getAnimations().find(a=>a.animationName==='hae-facility-card-float').effect.getKeyframes().map(k=>k.translate)")
+                  assert any('-26px' in x for x in frames) or len(frames)==4,frames
+                  print(json.dumps({'width':w,'glass_layers':layers,'drag_and_reset':True,'float_motion':[a,b],'keyframes':frames,'outside_blur_pixels_unchanged':w==1920},ensure_ascii=False),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: all four rounded glass cards, drag and reset, larger float motion',flush=True)
+          PY

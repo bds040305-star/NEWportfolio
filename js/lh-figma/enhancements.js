@@ -127,6 +127,16 @@
   for (const screen of root.querySelectorAll('[data-lh-preview]')) {
     mountScreen(screen, routes[screen.dataset.lhPreview], 0);
   }
+  const evidenceTags = root.querySelector('.lh-problem-evidence__tags');
+  if (!reduced && evidenceTags && 'IntersectionObserver' in window) {
+    const evidenceObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < .65) return;
+      evidenceTags.classList.add('lh-problem-evidence__tags--float');
+      observer.disconnect();
+    }, { threshold: .65 });
+    evidenceObserver.observe(evidenceTags);
+  }
+
   const results = root.querySelector('.lh-implementation');
   if (results) {
     const gallery = results.querySelector('#lh-results-gallery');

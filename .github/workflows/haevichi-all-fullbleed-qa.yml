@@ -1,0 +1,80 @@
+name: Verify all Haevichi section widths and grids
+on:
+  push:
+    branches: [qa/haevichi-all-fullbleed-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright pillow
+          playwright install --with-deps chromium
+      - name: Inspect every deployed section at four viewport widths
+        run: |
+          python - <<'PY'
+          import time,json,urllib.request,io
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bds040305-star.github.io/NEWportfolio/'
+          ver='20261208-haevichi-all-fullbleed-v1'
+          for _ in range(35):
+              try:
+                  if ver in urllib.request.urlopen(base+'haevichi-detail.html?qa='+str(time.time()),timeout=15).read().decode(): break
+              except Exception as e: print(e,flush=True)
+              time.sleep(4)
+          else: raise AssertionError('Latest deployment missing')
+          grid_selectors=['.hae-portfolio-contribution__inner','.hae-portfolio-research__inner','.hae-portfolio-journey__steps','.hae-target__card','.hae-initial__grid','.hae-user-test__grid','.hae-opportunity__comparison','.hae-opportunity__goal','.hae-strategy__grid','.hae-architecture__map','.hae-architecture__flow','.hae-guide__grid','.hae-takeaway__navigation','.hae-research-header']
+          dark_ids=['haevichi-section-6','haevichi-section-12','haevichi-section-13','haevichi-section-15','haevichi-section-16']
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1920,1080),(2560,1440),(1440,900),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1,reduced_motion='reduce')
+                  errors=[]
+                  page.on('pageerror',lambda e:errors.append(str(e)))
+                  page.goto(base+'haevichi-detail.html?qa='+str(time.time()),wait_until='domcontentloaded',timeout=90000)
+                  page.wait_for_function("document.querySelector('.hae-legacy-canvas').style.width !== ''",timeout=15000)
+                  page.evaluate('document.fonts.ready')
+                  info=page.evaluate("""() => {const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right}};const v=document.documentElement.clientWidth;return {viewport:v,scrollWidth:document.documentElement.scrollWidth,sections:[...document.querySelectorAll('#hae-page > .hae-section, #hae-page > .hae-legacy-canvas > .hae-section')].map(e=>({id:e.id,...rect(e),background:getComputedStyle(e).backgroundColor,backgroundImage:getComputedStyle(e).backgroundImage})),legacy:rect(document.querySelector('.hae-legacy-canvas'))}}""")
+                  v=info['viewport']
+                  assert len(info['sections'])==24,info
+                  assert abs(info['legacy']['w']-v)<2,info
+                  for s in info['sections']:
+                      assert abs(s['x'])<2 and abs(s['w']-v)<2,s
+                      assert s['h']>20,s
+                  assert info['scrollWidth']<=v+2,info
+                  if width>=1440:
+                      target=min(v,1920)*.75
+                      for sel in grid_selectors:
+                          e=page.locator(sel).first
+                          r=e.bounding_box()
+                          assert r is not None,sel
+                          assert r['width']<=target+2.5,(sel,r,target)
+                          assert r['x']>=((v-target)/2)-2.5 and r['x']+r['width']<=(v+target)/2+2.5,(sel,r,target)
+                      for sid in dark_ids:
+                          section=page.locator('#'+sid)
+                          section.evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+                          page.wait_for_timeout(100)
+                          shot=Image.open(io.BytesIO(page.screenshot())).convert('RGB')
+                          y=round(min(section.bounding_box()['height'],height-10)*.45)
+                          left,right=shot.getpixel((5,y)),shot.getpixel((v-6,y))
+                          assert max(left)<180 and max(right)<180,(sid,left,right)
+                  if width==1920:
+                      footer=page.locator('.hae-takeaway__actions a').first
+                      footer.scroll_into_view_if_needed()
+                      footer.hover()
+                      assert footer.evaluate("e=>getComputedStyle(e).backgroundColor")!='rgb(255, 255, 255)'
+                      gallery=page.locator('.hae-user-test__viewport')
+                      gallery.scroll_into_view_if_needed()
+                      page.locator('.hae-user-test__arrow--next').click()
+                      page.wait_for_function("document.querySelectorAll('.hae-user-test__dot')[1].getAttribute('aria-current')==='true' && document.querySelector('.hae-user-test__viewport').scrollLeft>100")
+                  print(json.dumps({'viewport':v,'sections':[{'id':s['id'],'width':round(s['w'],2)} for s in info['sections']],'content_grid_checked':width>=1440,'horizontal_overflow':False,'page_errors':errors[:6]},ensure_ascii=False),flush=True)
+                  page.close()
+              browser.close()
+          print('PASS: all 24 sections full-bleed; content grids, dark edge pixels and interactions verified',flush=True)
+          PY

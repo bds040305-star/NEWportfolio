@@ -1,0 +1,40 @@
+/* Interactive previews only: keep the authored guide geometry and state swatches. */
+#haevichi-section-10 .hae-guide__components button,
+#haevichi-section-10 .hae-guide__components select,
+#haevichi-section-10 .hae-guide__components input { font-family:inherit; font-weight:inherit; box-sizing:border-box; }
+#haevichi-section-10 .hae-guide__states button { width:100%; border:0; padding:0; border-radius:0; cursor:pointer; transition:background-color .16s ease,color .16s ease; }
+#haevichi-section-10 .hae-guide__button:disabled { cursor:not-allowed; opacity:1; background:#eaf1f7; color:#737373; }
+#haevichi-section-10 .hae-guide__button:not(:disabled):hover,
+#haevichi-section-10 .hae-guide__button:not(:disabled):focus-visible { background:#13578f; }
+#haevichi-section-10 .hae-guide__button:not(:disabled):active { background:#104876; }
+#haevichi-section-10 .hae-guide__outline { width:100%; display:flex; align-items:center; justify-content:center; gap:.25em; background:transparent; border-radius:0; padding:0; cursor:pointer; transition:background-color .16s,color .16s; }
+#haevichi-section-10 .hae-guide__outline:hover,
+#haevichi-section-10 .hae-guide__outline:focus-visible { background:#1a5fa1; color:#fff; }
+#haevichi-section-10 .hae-guide__outline:active { background:#104876; color:#fff; }
+#haevichi-section-10 .hae-guide__outline-arrow { display:inline-block; transition:transform .2s ease; }
+#haevichi-section-10 .hae-guide__outline:hover .hae-guide__outline-arrow { transform:translateX(3px); }
+#haevichi-section-10 :is(.hae-guide__menu-trigger,.hae-guide__desktop-nav button,.hae-guide__date-trigger) { background:transparent; border:0; color:inherit; font:inherit; padding:0; cursor:pointer; border-radius:0; }
+#haevichi-section-10 .hae-guide__menu-trigger:hover,
+#haevichi-section-10 .hae-guide__desktop-nav button:is(:hover,[aria-pressed="true"]) { color:#1a5fa1; }
+#haevichi-section-10 .hae-guide__desktop-nav button { white-space:nowrap; }
+#haevichi-section-10 .hae-guide__desktop-nav button:is(:hover,[aria-pressed="true"]) { text-decoration:underline; text-underline-offset:3px; }
+#haevichi-section-10 .hae-guide__booking :is(select,input,.hae-guide__date-trigger) { display:block; appearance:none; width:100%; min-width:0; font:inherit; color:inherit; padding:0; border:0; border-radius:0; background:transparent; text-align:left; }
+#haevichi-section-10 .hae-guide__booking select { cursor:pointer; }
+#haevichi-section-10 .hae-guide__booking select option { color:#171717; background:#fff; }
+#haevichi-section-10 .hae-guide__booking input::placeholder { color:inherit; opacity:1; }
+#haevichi-section-10 .hae-guide__booking dl:hover,
+#haevichi-section-10 .hae-guide__booking dl:focus-within { border-bottom-color:#c5dff4; }
+#haevichi-section-10 .hae-guide__date-trigger { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#haevichi-section-10 .hae-guide__booking-submit { background:#1a5fa1; padding:.35cqw; text-align:center; color:inherit; border:0; border-radius:0; font-size:.57cqw; cursor:pointer; transition:background-color .16s ease; }
+#haevichi-section-10 .hae-guide__booking-submit:hover { background:#13578f; color:#fff; }
+#haevichi-section-10 .hae-guide__booking-submit:active { background:#104876; }
+#haevichi-section-10 .hae-guide__components :is(button,select,input):focus-visible { outline:2px solid #59b0ff; outline-offset:2px; }
+#haevichi-section-10 .hae-guide__demo-popover { position:fixed; inset:auto; margin:0; width:min(300px,calc(100vw - 24px)); padding:16px; border:1px solid #d6e4f1; border-radius:10px; background:#fff; color:#171717; box-shadow:0 8px 32px #0002; font:400 14px/1.5 Pretendard,sans-serif; }
+#haevichi-section-10 .hae-guide__demo-popover button { border:0; background:#1a5fa1; color:#fff; padding:8px 12px; cursor:pointer; font:inherit; }
+#haevichi-section-10 .hae-guide__demo-popover label { display:grid; gap:4px; margin-block:8px; }
+#haevichi-section-10 .hae-guide__demo-popover input { font:inherit; border:1px solid #bfdcf2; padding:6px; }
+#haevichi-section-10 .hae-guide__demo-popover .hae-guide__demo-menu { display:grid; gap:6px; }
+#haevichi-section-10 .hae-guide__demo-popover .hae-guide__demo-menu button { text-align:left; background:#f6fafd; color:#104876; }
+#haevichi-section-10 .hae-guide__demo-popover .hae-guide__demo-menu button:hover { background:#1a5fa1; color:#fff; }
+@media(max-width:800px) { #haevichi-section-10 .hae-guide__booking-submit { font-size:11px; padding:6px; } }
+@media(prefers-reduced-motion:reduce) { #haevichi-section-10 .hae-guide__components * { transition:none!important; } }

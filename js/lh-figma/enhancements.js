@@ -65,7 +65,7 @@
     glass.dataset.liveState = 'idle';
     const viewport = document.createElement('div');
     viewport.className = 'lh-live-viewport';
-    viewport.style.top = `${statusHeight}px`;
+    viewport.style.top = statusHeight ? `${statusHeight}px` : 'var(--lh-live-status-inset, 0px)';
     viewport.dataset.state = 'idle';
     const frame = document.createElement('iframe');
     frame.className = 'lh-live-iframe';

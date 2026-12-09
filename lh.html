@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="css/project-details/accessibility.css">
 <link rel="stylesheet" href="css/pages/lh/hero.css?v=lh-mockups-and-motion">
 <link rel="stylesheet" href="css/pages/lh/contribution.css?v=lh-project-origin">
-<link rel="stylesheet" href="css/pages/lh/problem-evidence.css?v=lh-static-evidence">
+<link rel="stylesheet" href="css/pages/lh/problem-evidence.css?v=lh-floating-evidence-2">
 <link rel="stylesheet" href="css/pages/lh/persona.css">
 <link rel="stylesheet" href="css/pages/lh/design-strategy.css">
 <link rel="stylesheet" href="css/pages/lh/core-problem.css">
@@ -83,9 +83,12 @@
       <h2 id="lh-heading-2">공고를 읽고 준비를 시작하기까지</h2>
       <p>공고에서 자격·제출 서류·접수 일정을 검토했습니다. 아래 네 가지 질문은 청약 흐름에서 정리한 설계 과제입니다.</p>
     </header>
-    <ul class="lh-problem-evidence__tags" role="list">
-      <li class="lh-problem-evidence__tag">청년매입임대</li><li class="lh-problem-evidence__tag">신청 순위</li><li class="lh-problem-evidence__tag">소득·자산 기준</li>
-    </ul>
+    <div class="lh-problem-evidence__tag-row">
+      <ul id="lh-evidence-tags" class="lh-problem-evidence__tags" role="list">
+        <li class="lh-problem-evidence__tag">청년매입임대</li><li class="lh-problem-evidence__tag">신청 순위</li><li class="lh-problem-evidence__tag">소득·자산 기준</li>
+      </ul>
+      <button class="lh-problem-evidence__motion-toggle" type="button" aria-controls="lh-evidence-tags" hidden>카드 움직임 멈추기</button>
+    </div>
     <div class="lh-problem-evidence__card">
       <h3>공고 분석 · 신청 순위에 따라 달라지는 자격 판단</h3>
       <p>청년 대상 공공임대주택의 자격 기준을 검토했습니다.<br><strong>부모가 따로 살아도 금융정보 제공 동의 대상에 포함되는 경우</strong>가 있습니다.</p>
@@ -965,5 +968,5 @@
 </section>
 
 </div></main><script src="js/shared/apply-element-styles.js"></script>
-<script src="js/pages/lh/script-01.js?v=lh-family-signature"></script><script src="js/lh-figma/gsap.min.js"></script><script src="js/lh-figma/enhancements.js?v=lh-static-evidence"></script>
+<script src="js/pages/lh/script-01.js?v=lh-family-signature"></script><script src="js/lh-figma/gsap.min.js"></script><script src="js/lh-figma/enhancements.js?v=lh-floating-evidence-2"></script>
 <script src="js/vendor/ScrollTrigger-3.12.5.min.js" defer></script><script src="js/project-details/motion.js?v=lh-family-signature" defer></script></body></html>

@@ -135,26 +135,13 @@
     mountScreen(screen, routes[screen.dataset.lhPreview], 0);
   }
   const evidenceTags = root.querySelector('#lh-evidence-tags');
-  const evidenceToggle = root.querySelector('.lh-problem-evidence__motion-toggle');
-  if (evidenceTags && evidenceToggle) {
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    let playing = !preference.matches;
-    let inView = !('IntersectionObserver' in window);
-    const syncEvidence = () => {
-      evidenceTags.classList.toggle('is-floating', playing && inView);
-      evidenceToggle.textContent = playing ? '카드 움직임 멈추기' : '카드 움직이기';
-    };
-    evidenceTags.classList.add('lh-problem-evidence__tags--float');
-    evidenceToggle.hidden = false;
-    evidenceToggle.addEventListener('click', () => { playing = !playing; syncEvidence(); });
-    preference.addEventListener('change', () => { playing = !preference.matches; syncEvidence(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting;
-        syncEvidence();
-      }).observe(evidenceTags);
-    }
-    syncEvidence();
+  if (evidenceTags && !reduced && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .3)) return;
+      evidenceTags.classList.add('is-floating');
+      observer.disconnect();
+    }, { threshold: .3 });
+    observer.observe(evidenceTags);
   }
 
   const results = root.querySelector('.lh-implementation');

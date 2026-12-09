@@ -69,7 +69,15 @@
   text-decoration: none;
 }
 
-.lh-core-problem__video img { display: block; width: 100%; height: auto; }
+.lh-core-problem__video img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 251 / 177;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #e8f2ff;
+}
 .lh-core-problem__video strong { display: block; margin-top: 5px; color: #0054aa; font-size: 1rem; }
 .lh-core-problem__video:hover strong { text-decoration: underline; }
 .lh-core-problem__source { display: inline-block; margin-top: clamp(.75rem, 1.15vw, 22px); color: #0054aa; font-weight: 700; text-decoration: underline; }

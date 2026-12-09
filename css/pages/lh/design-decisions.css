@@ -92,8 +92,8 @@
   position: absolute;
   top: 50%;
   left: calc(100% + clamp(.625rem, .9375vw, 18px));
-  width: 14px;
-  height: 26px;
+  width: 9px;
+  height: 17px;
   background: url("../../../assets/images/lh-figma/decisions-next.svg") center / contain no-repeat;
   transform: translate(-50%, -50%);
   content: "";

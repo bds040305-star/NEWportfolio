@@ -22,6 +22,32 @@
     }
   }
 
+  const decisions = root.querySelector('#lh-design-decisions');
+  if (decisions && !reduced && 'IntersectionObserver' in window &&
+      !motionParams.has('design') && motionParams.get('detail-motion') !== 'off') {
+    const items = decisions.querySelectorAll(
+      '.lh-design-decisions__card, .lh-design-decisions__arrow, .lh-design-decisions__flow'
+    );
+    const show = item => {
+      item.dataset.lhDecisionReveal = 'shown';
+      readingRows.unobserve(item);
+    };
+    const readingRows = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.intersectionRatio >= .14) show(entry.target);
+      }
+    }, {threshold: .14});
+
+    for (const item of items) {
+      readingRows.observe(item);
+      item.dataset.lhDecisionReveal = 'waiting';
+    }
+    decisions.addEventListener('focusin', event => {
+      const item = event.target.closest('[data-lh-decision-reveal="waiting"]');
+      if (item) show(item);
+    });
+  }
+
   const APP_BASE = 'https://bds040305-star.github.io/LH/';
   const routes = {
     '01': ['index.html', '홈'],

@@ -112,3 +112,24 @@
   .lh-design-decisions__pair { grid-row: auto; grid-template-rows: auto; gap: .75rem; }
   .lh-design-decisions__flow li:not(:last-child)::after { top: calc(100% + .625rem); left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
 }
+
+/* Keep the original layout and reading order while the next row enters. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .lh-design-decisions [data-lh-decision-reveal="waiting"]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .lh-design-decisions [data-lh-decision-reveal="shown"]:not(:focus-within) {
+    animation: lh-decision-enter .4s cubic-bezier(.22,.65,.3,1) var(--lh-decision-delay, 0ms) backwards;
+  }
+
+  .lh-design-decisions__pair:nth-child(2) { --lh-decision-delay: 75ms; }
+  .lh-design-decisions__arrow { --lh-decision-delay: 80ms; }
+  .lh-design-decisions__answer { --lh-decision-delay: 165ms; }
+  .lh-design-decisions__pair:nth-child(2) .lh-design-decisions__answer { --lh-decision-delay: 240ms; }
+}
+
+@keyframes lh-decision-enter {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}

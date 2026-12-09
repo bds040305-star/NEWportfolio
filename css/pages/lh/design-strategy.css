@@ -90,3 +90,27 @@
   .lh-design-strategy__problem, .lh-design-strategy__solution { min-height: 0; }
   .lh-design-strategy__arrow { transform: rotate(135deg); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lh-design-strategy--reveal :is(.lh-design-strategy__solution, .lh-design-strategy__arrow, .lh-design-strategy__labels span:last-child) {
+    transition: opacity .4s ease, translate .52s cubic-bezier(.2,.7,.25,1);
+    transition-delay: var(--lh-strategy-reveal-delay, 0ms);
+  }
+
+  .lh-design-strategy--reveal .lh-design-strategy__pair:nth-child(2) { --lh-strategy-reveal-delay: 100ms; }
+  .lh-design-strategy--reveal .lh-design-strategy__pair:nth-child(3) { --lh-strategy-reveal-delay: 200ms; }
+
+  .lh-design-strategy--reveal:not(.lh-design-strategy--revealed) :is(.lh-design-strategy__solution, .lh-design-strategy__arrow, .lh-design-strategy__labels span:last-child) {
+    opacity: 0;
+  }
+
+  .lh-design-strategy--reveal:not(.lh-design-strategy--revealed) .lh-design-strategy__solution {
+    translate: -36px 0;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .lh-design-strategy--reveal:not(.lh-design-strategy--revealed) .lh-design-strategy__solution {
+    translate: 0 -12px;
+  }
+}

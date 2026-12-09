@@ -5,6 +5,23 @@
   root.dataset.lhEnhanced = 'true';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const motion = window.gsap;
+
+  const strategy = root.querySelector('#lh-design-strategy');
+  const motionParams = new URLSearchParams(location.search);
+  if (strategy && !reduced && 'IntersectionObserver' in window &&
+      !motionParams.has('design') && motionParams.get('detail-motion') !== 'off') {
+    const pairs = strategy.querySelectorAll('.lh-design-strategy__pair');
+    if (pairs.length) {
+      const reveal = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .2)) return;
+        strategy.classList.add('lh-design-strategy--revealed');
+        reveal.disconnect();
+      }, {threshold: .2});
+      for (const pair of pairs) reveal.observe(pair);
+      strategy.classList.add('lh-design-strategy--reveal');
+    }
+  }
+
   const APP_BASE = 'https://bds040305-star.github.io/LH/';
   const routes = {
     '01': ['index.html', '홈'],

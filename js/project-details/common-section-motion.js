@@ -32,7 +32,7 @@
       ['lh-project-origin','overview',''],
       ['lh-problem-evidence','research','.lh-problem-evidence__card'],
       ['lh-persona','persona','.lh-persona__card'],
-      ['lh-design-strategy','strategy','.lh-design-strategy__pair'],
+      ['lh-design-strategy','strategy',''],
       ['lh-information-architecture','architecture','.lh-information-architecture__tree > img'],
       ['style-guide','style-guide','.lh-style-guide__panel'],
       ['project-reflection','reflection','.lh-project-reflection__notes > article']

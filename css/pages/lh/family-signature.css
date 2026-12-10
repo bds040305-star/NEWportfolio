@@ -112,3 +112,54 @@
     transition: none;
   }
 }
+
+/* Compact desktop demo. Keep the content, type sizes and phone interactions intact. */
+@media (min-width: 1101px) {
+  #view-lh .lh-family-signature {
+    padding-block: clamp(2rem, 4svh, 3.5rem) clamp(3rem, 6svh, 4.5rem);
+  }
+  #view-lh .lh-family-signature .lh-sign-head { margin-bottom: clamp(1.25rem, 3.2svh, 2.25rem); }
+  #view-lh .lh-family-signature .lh-family-signature__notice { margin-top: clamp(.75rem, 2svh, 1.5rem); }
+  #view-lh .lh-family-signature .lh-sign-grid { column-gap: clamp(1.5rem, 3vw, 48px); }
+  #view-lh .lh-family-signature .lh-sign-side { width: min(100%, 390px); }
+  #view-lh .lh-family-signature .lh-sign-steps { gap: clamp(.5rem, 1.35svh, .9rem); }
+
+  #view-lh .lh-family-signature .lh-sign-steps button {
+    min-height: clamp(50px, 6.8svh, 70px);
+    gap: .7rem;
+    padding: .5rem .875rem;
+  }
+  #view-lh .lh-family-signature .lh-sign-steps button.is-active {
+    min-height: clamp(68px, 8.7svh, 90px);
+  }
+  #view-lh .lh-family-signature .lh-sign-steps i { width: 32px; }
+  #view-lh .lh-family-signature .lh-tool { min-height: 44px; padding-inline: .7rem; }
+
+  #view-lh .lh-family-signature .lh-sign-stage {
+    width: min(100%, 625px);
+    justify-self: center;
+    grid-template-columns: minmax(0, 1fr) minmax(32px, 9%) minmax(0, 1fr);
+  }
+  #view-lh .lh-family-signature .lh-proto {
+    width: min(100%, max(132px, min(220px, calc((100svh - 390px) * .43))));
+    justify-self: center;
+  }
+  #view-lh .lh-family-signature .lh-proto-b { margin-top: .75rem; }
+  #view-lh .lh-family-signature .lh-proto figcaption { margin-bottom: .6rem; }
+  #view-lh .lh-family-signature .lh-beam {
+    width: min(100%, 48px);
+    justify-self: center;
+    align-self: center;
+    padding: 0;
+  }
+
+  #view-lh .lh-family-signature .lh-sign-notes {
+    width: 100%;
+    margin-top: clamp(1.5rem, 3vw, 3rem);
+    padding-right: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.75rem, 1.2vw, 22px);
+  }
+  #view-lh .lh-family-signature .lh-sign-notes article { padding: 1rem .65rem; }
+  #view-lh .lh-family-signature .lh-sign-notes article:nth-child(n+3) { transform: none; }
+}

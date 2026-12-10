@@ -1,0 +1,55 @@
+/* Shared spacing for section eyebrows, titles and introductory copy. */
+.case-heading__eyebrow {
+  margin-block: 0 12px !important;
+}
+.case-heading__eyebrow + .case-heading__title {
+  margin-block-start: 0 !important;
+}
+.case-heading__title:has(+ .case-heading__lead) {
+  margin-block-end: 0 !important;
+}
+.case-heading__title + .case-heading__lead {
+  margin-block-start: 24px !important;
+}
+:has(> .case-heading__eyebrow + .case-heading__title),
+:has(> .case-heading__title + .case-heading__lead) {
+  row-gap: 0 !important;
+}
+
+/* Use source frame sizes on desktop and keep headings readable on narrow screens. */
+:is(body, #portfolio-main, #apple-main) [data-case-type-size] {
+  font-size: var(--case-type-size) !important;
+}
+[data-case-type-size="16"] { --case-type-size: 16px; }
+[data-case-type-size="20"] { --case-type-size: 20px; }
+[data-case-type-size="22"] { --case-type-size: 22px; }
+[data-case-type-size="24"] { --case-type-size: 24px; }
+[data-case-type-size="26"] { --case-type-size: 26px; }
+[data-case-type-size="32"] { --case-type-size: 32px; }
+[data-case-type-size="56"] { --case-type-size: 56px; }
+[data-case-type-size="57"] { --case-type-size: 57px; }
+[data-case-type-size="72"] { --case-type-size: 72px; }
+@media (max-width: 1199px) {
+  :is(body, #portfolio-main, #apple-main) [data-case-type-size="56"],
+  :is(body, #portfolio-main, #apple-main) [data-case-type-size="57"] { font-size: clamp(29px, 5.6vw, var(--case-type-size)) !important; }
+  :is(body, #portfolio-main, #apple-main) [data-case-type-size="72"] { font-size: clamp(36px, 6.4vw, var(--case-type-size)) !important; }
+}
+@media (max-width: 600px) {
+  :is(body, #portfolio-main, #apple-main) [data-case-type-size="22"] { font-size: 18px !important; }
+  :is(body, #portfolio-main, #apple-main) [data-case-type-size="24"],
+  :is(body, #portfolio-main, #apple-main) [data-case-type-size="26"],
+  :is(body, #portfolio-main, #apple-main) [data-case-type-size="30"] { font-size: 20px !important; }
+  :is(body, #portfolio-main, #apple-main) [data-case-type-size="32"] { font-size: 22px !important; }
+}
+
+/* The checklist preview is inside a scaled artboard. Keep its original anchor. */
+#view-lh .lh-legacy-heading-group {
+  position: absolute;
+  inset: 80px 240px auto;
+  display: flex;
+  flex-direction: column;
+}
+#view-lh .lh-legacy-heading-group > * {
+  position: static;
+  margin: 0;
+}

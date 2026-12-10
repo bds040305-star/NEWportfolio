@@ -12,11 +12,15 @@
       !motionParams.has('design') && motionParams.get('detail-motion') !== 'off') {
     const pairs = strategy.querySelectorAll('.lh-design-strategy__pair');
     if (pairs.length) {
+      // Wait until each pair is comfortably in view, rather than starting every row at once.
       const reveal = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .2)) return;
-        strategy.classList.add('lh-design-strategy--revealed');
-        reveal.disconnect();
-      }, {threshold: .2});
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < .4) continue;
+          entry.target.classList.add('is-revealed');
+          strategy.classList.add('lh-design-strategy--revealed');
+          reveal.unobserve(entry.target);
+        }
+      }, {threshold: .4});
       for (const pair of pairs) reveal.observe(pair);
       strategy.classList.add('lh-design-strategy--reveal');
     }

@@ -17,7 +17,7 @@ function fit(){
  track.querySelectorAll('[data-ha-copy]').forEach(copy=>copy.remove());
  const copy=group.cloneNode(true);copy.dataset.haCopy='';copy.setAttribute('aria-hidden','true');copy.inert=true;track.append(copy);
  const span=group.getBoundingClientRect().width;
- bar.style.setProperty('--ha-loop-width',span+'px');bar.style.setProperty('--ha-loop-duration',span/34+'s');
+ bar.style.setProperty('--ha-loop-width',span+'px');bar.style.setProperty('--ha-loop-duration',span/40+'s');
 }
 let boundaryFrame=0;
 function updateBoundary(){

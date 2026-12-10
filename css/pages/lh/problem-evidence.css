@@ -102,10 +102,10 @@ ul.lh-problem-evidence__questions {
   ul.lh-problem-evidence__sources { display: grid; }
 }
 
-/* Two brief passes, then rest at the original position. */
+/* Keep the three evidence tags floating after they enter view. */
 @media (prefers-reduced-motion: no-preference) {
   .lh-problem-evidence__tags.is-floating .lh-problem-evidence__tag {
-    animation: lh-evidence-tag-float 2.2s ease-in-out var(--lh-evidence-delay, 0s) 2;
+    animation: lh-evidence-tag-float 2.2s ease-in-out var(--lh-evidence-delay, 0s) infinite;
     --lh-evidence-lift: clamp(9px, 1.05vw, 19px);
   }
   .lh-problem-evidence__tag:nth-child(2) { --lh-evidence-delay: .18s; }

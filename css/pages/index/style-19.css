@@ -20,3 +20,21 @@
 .portfolio-book[data-monkey-behind]{z-index:46}
 #dasom-monkey-3d[data-first-book-peek]{clip-path:var(--first-book-peek-clip)}
 #dasom-monkey-3d[data-first-book-peek] canvas{transform:rotate(var(--first-book-peek-lean,0deg))}
+
+/* Keep the book and its controls together on desktop without moving the experience stage. */
+@media (min-width: 1000px) {
+  #contents:has(> .portfolio-book:not([data-state="experience"])) {
+    padding-block-start: clamp(112px, calc(50svh - 404px), 196px);
+    row-gap: clamp(18px, 2.1svh, 28px);
+  }
+
+  #contents > .portfolio-book:not([data-state="experience"]) {
+    max-width: min(66vw, max(720px, calc(150svh - 500px)));
+  }
+}
+
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  #contents:has(> .portfolio-book:not([data-state="experience"])) > #contents-title {
+    margin-block-end: clamp(48px, 7svh, 90px);
+  }
+}

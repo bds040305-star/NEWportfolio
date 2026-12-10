@@ -241,7 +241,12 @@ export function followPortfolioScroll(host) {
     const grip = updateCoverGrip(now, coverActive, coverWidth);
     if (grip) {
       scale = coverScale;
-      const centerX = bounds.left + bounds.width * .25;
+      const bookCenterX = bounds.left + bounds.width * .25;
+      // Reserve clear space for the heading while the mascot holds the cover.
+      const headingLeft = contentsTitle.getBoundingClientRect().left;
+      const mascotHalf = coverWidth * .35;
+      const centerX = mobile ? bookCenterX
+        : Math.max(mascotHalf + 12, Math.min(bookCenterX, headingLeft - mascotHalf - 20));
       x = centerX / vw;
       const rise = replayBookOnScroll ? Math.min(grip.rise, 1 - (1 - peekScroll) ** 3) : grip.rise;
       const riseOffset = coverHeight * .54 * (1 - rise);

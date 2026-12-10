@@ -14,7 +14,7 @@
   width: min(1440px, 75%);
   height: auto;
   margin-inline: auto;
-  padding-block: clamp(3rem, 5.21vw, 100px) clamp(4rem, 8.33vw, 160px);
+  padding-block: 0;
 }
 
 .lh-document-preparation :is(h2, h3, h4, :is(p,:where(.case-heading__eyebrow)), figure, ol, ul) { margin: 0; }
@@ -41,14 +41,17 @@
   align-items: center;
 }
 
-.lh-document-preparation__checklist { margin-top: clamp(2rem, 4.2vw, 80px); }
-.lh-document-preparation__schedule { margin-top: clamp(3.5rem, 5.21vw, 100px); }
+.lh-document-preparation__checklist,
+.lh-document-preparation__schedule {
+  box-sizing: border-box;
+  padding-block: clamp(2.5rem, 5.4svh, 3.75rem) clamp(2rem, 4.6svh, 3.5rem);
+}
+.lh-document-preparation__schedule-copy { max-width: 100%; }
 
 .lh-document-preparation__preview {
   display: grid;
   align-content: start;
   max-width: 660px;
-  padding-bottom: clamp(0px, 12vw, 230px);
 }
 
 .lh-document-preparation__bubble {
@@ -124,12 +127,12 @@ figure.lh-document-preparation__phone { position: relative; width: min(100%, 631
   inset: 1.98% 6.2% 2.4%;
 }
 
-.lh-document-preparation__schedule-copy { grid-column: 2; grid-row: 1; align-self: start; padding-top: min(9.3vw, 179px); }
+.lh-document-preparation__schedule-copy { grid-column: 2; grid-row: 1; align-self: center; }
 .lh-document-preparation__schedule .lh-document-preparation__phone { grid-column: 1; grid-row: 1; }
 .lh-document-preparation .lh-document-preparation__steps {
   display: grid;
   gap: clamp(1.5rem, 2.08vw, 40px);
-  margin-top: clamp(2rem, 6.25vw, 120px);
+  margin-top: clamp(1.5rem, 4.5svh, 2.75rem);
   padding: 0;
   list-style: none;
 }
@@ -138,54 +141,55 @@ figure.lh-document-preparation__phone { position: relative; width: min(100%, 631
 .lh-document-preparation__steps h4 { font-weight: 500; }
 .lh-document-preparation__steps p { margin-top: .8em; color: #d4dfeb; }
 
-@media (max-width: 900px) {
-  #view-lh .lh-document-preparation > .lh-document-preparation__inner { width: min(100% - 48px, 660px); }
+/* These are two separate visual pages in the same case study. */
+@media (min-width: 761px) {
   .lh-document-preparation__checklist,
-  .lh-document-preparation__schedule { grid-template-columns: minmax(0, 1fr); }
-  .lh-document-preparation__preview { padding-bottom: 0; }
-  .lh-document-preparation__schedule-copy { padding-top: 0; }
+  .lh-document-preparation__schedule {
+    min-block-size: 100svh;
+    column-gap: var(--lh-feature-gap);
+    row-gap: clamp(1.5rem, 3.4svh, 2.5rem);
+  }
+  .lh-document-preparation__checklist {
+    grid-template-columns: var(--lh-feature-primary-column) var(--lh-feature-phone-column);
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+  .lh-document-preparation__header { grid-area: 1 / 1; align-self: start; }
+  .lh-document-preparation__preview { grid-area: 2 / 1; align-self: start; }
+  .lh-document-preparation__checklist > .lh-document-preparation__phone { grid-area: 1 / 2 / 3 / 3; }
+  .lh-document-preparation__schedule {
+    grid-template-columns: var(--lh-feature-phone-column) var(--lh-feature-primary-column);
+    align-content: start;
+  }
+  #view-lh .lh-document-preparation figure.lh-document-preparation__phone {
+    width: var(--lh-feature-phone-width);
+    margin-top: var(--lh-feature-phone-top);
+    align-self: start;
+  }
+}
+
+#view-lh .lh-document-preparation figure.lh-document-preparation__phone {
+  aspect-ratio: var(--lh-feature-phone-ratio);
+}
+.lh-document-preparation__phone > img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: fill;
+}
+
+@media (max-width: 1100px) {
+  #view-lh .lh-document-preparation > .lh-document-preparation__inner { width: calc(100% - 64px); }
+}
+@media (max-width: 760px) {
+  #view-lh .lh-document-preparation > .lh-document-preparation__inner { width: calc(100% - 40px); }
+  .lh-document-preparation__checklist,
+  .lh-document-preparation__schedule { grid-template-columns: minmax(0,1fr); }
   .lh-document-preparation__bubble { padding: .85em .7em; }
   .lh-document-preparation__schedule-copy,
   .lh-document-preparation__schedule .lh-document-preparation__phone { grid-area: auto; }
-  figure.lh-document-preparation__phone { width: min(100%, 430px); }
-}
-
-/* Keep the checklist and phone on the same desktop screen, without scaling the heading. */
-@media (min-width: 901px) {
-  #view-lh .lh-document-preparation > .lh-document-preparation__inner {
-    padding-top: clamp(2rem, 4.4svh, 3.75rem);
-  }
-  .lh-document-preparation__checklist {
-    margin-top: clamp(1.5rem, 3.4svh, 2.5rem);
-    column-gap: clamp(1.5rem, 3.4vw, 64px);
-  }
-  .lh-document-preparation__preview {
-    width: min(100%, 500px);
-    padding-bottom: 0;
-  }
-  .lh-document-preparation__bubble {
-    width: min(75%, 350px);
-    padding: .65em .85em;
-    font-size: 14px;
-  }
-  .lh-document-preparation .lh-document-preparation__bubble--right { margin-top: .65rem; }
-  .lh-document-preparation__mascot {
-    margin-top: .75rem;
-    margin-bottom: -14px;
-    font-size: 16px;
-  }
-  .lh-document-preparation__mascot img { width: clamp(82px, 9vw, 142px); }
-  .lh-document-preparation__card {
-    width: min(94%, 430px);
-    padding: clamp(.8rem, 1.35svh, 1.15rem);
-    border-radius: 20px;
-    font-size: 14px;
-  }
-  .lh-document-preparation__card h3 { font-size: 18px; }
-  .lh-document-preparation__card ul { gap: .55rem; }
-  .lh-document-preparation__card h3 + ul { margin-top: .6em; }
-  .lh-document-preparation__card span { font-size: 12px; }
-  .lh-document-preparation__checklist > figure.lh-document-preparation__phone {
-    width: min(85%, 370px, max(214px, calc((100svh - 300px) * .5)));
+  #view-lh .lh-document-preparation figure.lh-document-preparation__phone {
+    width: var(--lh-feature-phone-mobile);
+    margin: 0 auto;
   }
 }

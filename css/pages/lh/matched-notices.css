@@ -1,3 +1,14 @@
+/* Shared phone geometry for matched notices, document preparation and calendar. */
+#view-lh {
+  --lh-feature-primary-column: minmax(0, 786fr);
+  --lh-feature-phone-column: minmax(0, 560fr);
+  --lh-feature-gap: clamp(1.5rem, 3.6vw, 68px);
+  --lh-feature-phone-width: min(82%, 400px, max(225px, calc((100svh - 155px) * .495575)));
+  --lh-feature-phone-ratio: 560 / 1130;
+  --lh-feature-phone-top: clamp(1.25rem, 3.2svh, 2.25rem);
+  --lh-feature-phone-mobile: min(74%, 350px);
+}
+
 #view-lh .lh-matched-notices {
   background:
     url("../../../assets/images/lh-figma/matched-notices-skyline.webp") left bottom / min(77%, 1476px) auto no-repeat,
@@ -10,7 +21,7 @@
 
 #view-lh .lh-matched-notices > .lh-matched-notices__inner {
   display: grid;
-  grid-template-columns: minmax(0, 786fr) minmax(0, 560fr);
+  grid-template-columns: var(--lh-feature-primary-column) var(--lh-feature-phone-column);
   grid-template-rows: auto 1fr;
   column-gap: clamp(1.5rem, 4.9vw, 94px);
   width: min(1440px, 75%);
@@ -74,7 +85,7 @@ figure.lh-matched-notices__phone {
   grid-area: 1 / 2 / 3 / 3;
   align-self: start;
   width: 100%;
-  aspect-ratio: 560 / 1130;
+  aspect-ratio: var(--lh-feature-phone-ratio);
   margin-top: clamp(2rem, 5.9vw, 113px);
   container-type: inline-size;
   overflow: clip;
@@ -122,7 +133,7 @@ figure.lh-matched-notices__phone {
     width: calc(100% - 40px);
     padding-bottom: 5rem;
   }
-  figure.lh-matched-notices__phone { grid-area: auto; width: min(74%, 350px); margin: 2rem auto 0; }
+  figure.lh-matched-notices__phone { grid-area: auto; width: var(--lh-feature-phone-mobile); margin: 2rem auto 0; }
 }
 
 /* Keep the heading at its existing scale and fit the desktop composition to the viewport. */
@@ -132,7 +143,7 @@ figure.lh-matched-notices__phone {
   }
 
   #view-lh .lh-matched-notices > .lh-matched-notices__inner {
-    column-gap: clamp(1.5rem, 3.6vw, 68px);
+    column-gap: var(--lh-feature-gap);
     padding-block: clamp(2.5rem, 5.4svh, 3.75rem) clamp(3rem, 7.4svh, 4.75rem);
   }
 
@@ -163,7 +174,7 @@ figure.lh-matched-notices__phone {
 
   figure.lh-matched-notices__phone {
     justify-self: center;
-    width: min(82%, 400px, max(225px, calc((100svh - 155px) * .495575)));
-    margin-top: clamp(1.25rem, 3.2svh, 2.25rem);
+    width: var(--lh-feature-phone-width);
+    margin-top: var(--lh-feature-phone-top);
   }
 }

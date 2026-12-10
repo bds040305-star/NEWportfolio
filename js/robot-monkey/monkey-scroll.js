@@ -1,4 +1,4 @@
-import { createMonkeyDialogue } from './monkey-dialogue.js?v=friendly-dialogue';
+import { createMonkeyDialogue } from './monkey-dialogue.js?v=short-guide-lines';
 
 export function followPortfolioScroll(host) {
   const hero = document.getElementById('intro');

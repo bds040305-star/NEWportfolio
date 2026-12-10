@@ -45,17 +45,17 @@ for(const id of ['113:9052','113:9143','113:9149','113:9157']){const e=node(id);
 const heroScreen = page.querySelector('.wf-hero-phone-screen');
 if (heroScreen) {
   const heroFrame = heroScreen.querySelector('iframe');
-  // Both project pages are served from the same GitHub Pages origin.
-  const lockHeroMockupScroll = () => {
+  // Keep native scrolling available in the live demo; hide only the scrollbar.
+  const polishHeroMockupScrollbar = () => {
     const framedPage = heroFrame.contentDocument;
-    if (!framedPage?.head || framedPage.getElementById('portfolio-lock-hero-scroll')) return;
+    if (!framedPage?.head || framedPage.getElementById('portfolio-hero-scrollbar')) return;
     const style = framedPage.createElement('style');
-    style.id = 'portfolio-lock-hero-scroll';
-    style.textContent = 'html, body { overflow: hidden !important; } html, body, * { scrollbar-width: none !important; } ::-webkit-scrollbar { display: none !important; }';
+    style.id = 'portfolio-hero-scrollbar';
+    style.textContent = 'html, body { scrollbar-width: none; } html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }';
     framedPage.head.append(style);
   };
-  on(heroFrame, 'load', lockHeroMockupScroll);
-  lockHeroMockupScroll();
+  on(heroFrame, 'load', polishHeroMockupScrollbar);
+  polishHeroMockupScrollbar();
   const mobileViewport = 390;
   const fitHeroFrame = () => {
     const scale = heroScreen.clientWidth / mobileViewport;

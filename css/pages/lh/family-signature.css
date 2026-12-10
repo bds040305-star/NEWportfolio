@@ -38,8 +38,8 @@
 #view-lh .lh-family-signature .lh-sign-steps .is-active { min-height: clamp(82px, 8.54vw, 164px); background: #e8f4ff; color: #111; border-color: #e8f4ff; box-shadow: none; }
 #view-lh .lh-family-signature .lh-sign-steps i { width: clamp(32px, 2.8vw, 54px); height: auto; aspect-ratio: 1; border-color: #3c729f; }
 #view-lh .lh-family-signature .lh-sign-steps .is-active i { background: #0056b3; border-color: #0056b3; }
-#view-lh .lh-family-signature .lh-sign-steps b { padding-top: 0; font-size: clamp(1rem, 1.46vw, 28px); }
-#view-lh .lh-family-signature .lh-sign-steps em { visibility: hidden; }
+#view-lh .lh-family-signature .lh-sign-steps b { padding-top: 0; font-size: 16px; }
+#view-lh .lh-family-signature .lh-sign-steps em { visibility: hidden; font-size: 10px; }
 #view-lh .lh-family-signature .lh-sign-steps .is-active em { visibility: visible; color: #454e5a; }
 #view-lh .lh-family-signature .lh-tool { padding-inline: clamp(.8rem, 1.35vw, 26px); }
 #view-lh .lh-family-signature .lh-sign-hint { margin-top: .7rem; }

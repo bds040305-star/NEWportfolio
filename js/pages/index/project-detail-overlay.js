@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=family-lead-tone',document.baseURI).href;
+      frame.src=new URL('lh.html?v=signature-card-type',document.baseURI).href;
       return;
     }
     if(key==='wells'){

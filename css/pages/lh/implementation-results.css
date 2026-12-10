@@ -55,7 +55,34 @@
 }
 .lh-implementation__item { min-width: 0; scroll-snap-align: start; }
 .lh-implementation__screen { position: relative; width: 100%; aspect-ratio: 176 / 330; overflow: hidden; background: #fff; box-shadow: 0 4px 7px #10182826; }
-.lh-implementation__screen > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* The exported preview photos contain a baked-in outer shadow/padding.
+   Fit the actual screen rectangle, not that export margin, to the live preview. */
+.lh-implementation__screen > img {
+  --lh-results-image-width: 188;
+  --lh-results-image-trim-x: 7;
+  --lh-results-image-height: 344;
+  --lh-results-image-trim-top: 3;
+  --lh-results-image-trim-bottom: 11;
+  --lh-results-image-content-height: calc(var(--lh-results-image-height) - var(--lh-results-image-trim-top) - var(--lh-results-image-trim-bottom));
+  --lh-results-image-content-width: calc(var(--lh-results-image-width) - 2 * var(--lh-results-image-trim-x));
+  position: absolute;
+  top: calc(-100% * var(--lh-results-image-trim-top) / var(--lh-results-image-content-height));
+  left: calc(-100% * var(--lh-results-image-trim-x) / var(--lh-results-image-content-width));
+  display: block;
+  width: calc(100% * var(--lh-results-image-width) / var(--lh-results-image-content-width));
+  height: calc(100% * var(--lh-results-image-height) / var(--lh-results-image-content-height));
+  max-width: none;
+  object-fit: fill;
+}
+.lh-implementation__screen > img[width="190"] { --lh-results-image-width: 190; }
+.lh-implementation__screen > img[width="189"] { --lh-results-image-width: 189; }
+.lh-implementation__screen > img[width="624"][height="1216"] {
+  --lh-results-image-width: 624;
+  --lh-results-image-height: 1216;
+  --lh-results-image-trim-x: 0;
+  --lh-results-image-trim-top: 23;
+  --lh-results-image-trim-bottom: 23;
+}
 .lh-implementation__item > a {
   display: grid;
   gap: clamp(.25rem, .42vw, 8px);

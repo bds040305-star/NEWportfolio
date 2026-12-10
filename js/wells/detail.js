@@ -42,7 +42,7 @@ if(!design&&!reduced&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(Scr
  // The rest of the scroll reveals and the interactive product remain intact.
 },page);}
 for(const id of ['113:9052','113:9143','113:9149','113:9157']){const e=node(id);if(e)e.classList.add('wf-card');}
-const heroScreen = page.querySelector('.wf-hero-phone-screen');
+const heroScreen = page.querySelector('.wf-hero-phone-viewport');
 if (heroScreen) {
   const heroFrame = heroScreen.querySelector('iframe');
   // Keep native scrolling available in the live demo; hide only the scrollbar.

@@ -52,6 +52,18 @@
     });
   }
 
+  const componentDemo = root.querySelector('[data-lh-component-demo]');
+  if (componentDemo) {
+    componentDemo.addEventListener('click', event => {
+      const action = event.target.closest('button[aria-pressed]');
+      if (!action || !componentDemo.contains(action)) return;
+      const selected = action.getAttribute('aria-pressed') !== 'true';
+      for (const button of componentDemo.querySelectorAll('button[aria-pressed]')) {
+        button.setAttribute('aria-pressed', String(button === action && selected));
+      }
+    });
+  }
+
   const APP_BASE = 'https://bds040305-star.github.io/LH/';
   const routes = {
     '01': ['index.html', '홈'],

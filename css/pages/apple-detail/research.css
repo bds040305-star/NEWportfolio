@@ -33,7 +33,7 @@
   margin-inline: auto;
 }
 
-.apple-research :is(h2, h3, p, ul) { margin: 0; }
+.apple-research :is(h2, h3, :is(p,:where(.case-heading__eyebrow)), ul) { margin: 0; }
 .apple-research ul { padding: 0; list-style: none; }
 
 .apple-research__header {
@@ -43,7 +43,7 @@
   margin-bottom: clamp(2rem, 3.33333cqw, 64px);
 }
 
-.apple-research__header > p:first-child {
+.apple-research__header > :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #c8c8c8;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

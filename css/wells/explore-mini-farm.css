@@ -15,7 +15,7 @@
   word-break: keep-all;
 }
 
-.wf-explore p {
+.wf-explore :is(p,:where(.case-heading__eyebrow)) {
   margin: 0;
 }
 

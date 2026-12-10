@@ -62,7 +62,7 @@
   for (const section of page.querySelectorAll(':scope > .wf-section:not(.wf-hero)')) {
     const heading = document.getElementById(section.getAttribute('aria-labelledby'));
     if (heading?.closest('.wf-section') !== section) continue;
-    const header = heading.closest('header');
+    const header = heading.closest('.case-heading, header');
     observe(header?.querySelector('.wf-section-kicker'));
     observe(heading, 45);
   }

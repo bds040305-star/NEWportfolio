@@ -14,7 +14,7 @@
 }
 
 .lh-core-problem .lh-intro-heading { color: #0e261a; }
-.lh-core-problem :is(h3, p) { margin: 0; }
+.lh-core-problem :is(h3, :is(p,:where(.case-heading__eyebrow))) { margin: 0; }
 
 .lh-core-problem__questions {
   display: grid;

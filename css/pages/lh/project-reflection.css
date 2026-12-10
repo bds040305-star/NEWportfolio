@@ -12,7 +12,7 @@
   padding-block: clamp(3rem, 5.21vw, 100px) clamp(3rem, 5.6vw, 108px);
 }
 
-.lh-project-reflection :is(h2, h3, p) { margin: 0; }
+.lh-project-reflection :is(h2, h3, :is(p,:where(.case-heading__eyebrow))) { margin: 0; }
 
 .lh-project-reflection__label {
   color: #0056b3;

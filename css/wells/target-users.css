@@ -15,7 +15,7 @@
   color: #8ad7a5;
 }
 
-.wf-target-users p {
+.wf-target-users :is(p,:where(.case-heading__eyebrow)) {
   margin: 0;
 }
 

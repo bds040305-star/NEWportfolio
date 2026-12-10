@@ -26,7 +26,7 @@
   margin-inline: auto;
 }
 
-.apple-subscription :is(h2, h3, h4, p) { margin: 0; }
+.apple-subscription :is(h2, h3, h4, :is(p,:where(.case-heading__eyebrow))) { margin: 0; }
 
 .apple-subscription__header {
   display: grid;
@@ -36,7 +36,7 @@
   text-align: center;
 }
 
-.apple-subscription__header p:first-child {
+.apple-subscription__header :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #303aa8;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

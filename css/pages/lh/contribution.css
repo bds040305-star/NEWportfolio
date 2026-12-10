@@ -13,8 +13,8 @@
   padding-block: clamp(3rem, 5.21vw, 100px) clamp(3rem, 5.52vw, 106px);
 }
 
-.lh-intro-heading :is(h2, p),
-.lh-contribution :is(p, ul) { margin: 0; }
+.lh-intro-heading :is(h2, :is(p,:where(.case-heading__eyebrow))),
+.lh-contribution :is(:is(p,:where(.case-heading__eyebrow)), ul) { margin: 0; }
 
 .lh-intro-heading {
   display: grid;
@@ -22,7 +22,7 @@
   max-width: 1200px;
 }
 
-.lh-intro-heading p:first-child {
+.lh-intro-heading :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #0056b3;
   font-size: clamp(.875rem, 1.146vw, 22px);
   font-weight: 700;

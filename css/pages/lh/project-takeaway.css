@@ -12,7 +12,7 @@
   padding-block: clamp(3rem, 5.21vw, 100px) clamp(4rem, 6.67vw, 128px);
 }
 
-.lh-project-takeaway :is(h2, p) { margin: 0; }
+.lh-project-takeaway :is(h2, :is(p,:where(.case-heading__eyebrow))) { margin: 0; }
 
 .lh-project-takeaway__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; }
 

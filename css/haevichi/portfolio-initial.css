@@ -1,7 +1,7 @@
 /* INITIAL DESIGN — Figma 3:41146 */
 #hae-page #haevichi-first-design.hae-initial{width:100%;height:auto;background:#fff;color:#171717;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif;overflow:hidden}
 #hae-page .hae-initial>.hae-initial__inner{width:min(100%,1920px);height:auto;aspect-ratio:1920/831;position:relative;margin:auto;container-type:inline-size}
-.hae-initial :is(h2,h3,p,figure,ul,dl,dd){margin:0;padding:0}
+.hae-initial :is(h2,h3,:is(p,:where(.case-heading__eyebrow)),figure,ul,dl,dd){margin:0;padding:0}
 .hae-initial .hae-section-header{position:absolute;top:12.03%;left:10%;width:80%;text-align:center}
 .hae-initial .hae-section-label{font-size:1.146cqw;font-weight:700;line-height:1.27;color:#171717}
 .hae-initial .hae-section-title{font-size:2.969cqw;font-weight:700;line-height:1.123;margin-top:1.25cqw;letter-spacing:-.01em;color:#171717;word-break:keep-all}

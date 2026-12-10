@@ -99,7 +99,7 @@ html, body { overflow-x: clip; }
 }
 
 .fig-section > .fig-layer > [data-figma-node$=";894:32039"] > span,
-:is(.apple-contribution__header, .apple-overview__heading) > p:first-child {
+:is(.apple-contribution__header, .apple-overview__heading) > :is(p,:where(.case-heading__eyebrow)):first-child {
   font-size: var(--apple-section-label-size) !important;
   line-height: 1.3125 !important;
   font-weight: 700 !important;

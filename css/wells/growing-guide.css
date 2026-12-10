@@ -23,7 +23,7 @@
   content: "";
 }
 
-.wf-guide p { margin: 0; }
+.wf-guide :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 .wf-guide-header .wf-section-kicker { color: #8ad7a5; }
 .wf-guide-header > p:last-child { font-size: max(.84cqw, .875rem); }
 .wf-guide-content { display: block; }

@@ -1,6 +1,7 @@
 /* Shared spacing for section eyebrows, titles and introductory copy. */
 .case-heading__eyebrow {
-  margin-block: 0 12px !important;
+  display: block;
+  margin-block: 0 8px !important;
 }
 .case-heading__eyebrow + .case-heading__title {
   margin-block-start: 0 !important;

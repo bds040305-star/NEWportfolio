@@ -103,8 +103,8 @@
     const headingId = section.getAttribute('aria-labelledby');
     const heading = headingId ? document.getElementById(headingId) : null;
     if (heading && section.contains(heading)) {
-      const header = heading.closest('header');
-      const label = header?.querySelector(':scope > p[lang="en"], :scope > .wf-section-kicker, :scope > .hae-section-label');
+      const header = heading.closest('.case-heading, header');
+      const label = header?.querySelector(':scope > .case-heading__eyebrow, :scope > p[lang="en"], :scope > .wf-section-kicker, :scope > .hae-section-label');
       if (label && label !== heading) register(label, 'heading', 0, section);
       register(heading, 'heading', label ? 1 : 0, section);
     }

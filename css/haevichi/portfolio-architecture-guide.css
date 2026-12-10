@@ -2,7 +2,7 @@
 #hae-page #haevichi-section-9.hae-architecture,#hae-page #haevichi-section-10.hae-guide{width:100%;height:auto;overflow:hidden;font-family:Pretendard,"Noto Sans KR",sans-serif;background:#fff;color:#102841}
 #hae-page .hae-architecture__inner,#hae-page .hae-guide__inner{width:min(100%,1920px);margin:auto;position:relative;container-type:inline-size}
 #hae-page .hae-architecture__inner{aspect-ratio:1920/1427}
-.hae-architecture :is(h2,h3,h4,p,figure,ol),.hae-guide :is(h2,h3,p,ul,dl,dd){margin:0;padding:0}
+.hae-architecture :is(h2,h3,h4,:is(p,:where(.case-heading__eyebrow)),figure,ol),.hae-guide :is(h2,h3,p,ul,dl,dd){margin:0;padding:0}
 .hae-architecture .hae-section-header{position:absolute;top:7%;left:12.5%;width:75%;text-align:center;color:#171717}
 .hae-architecture .hae-section-label{font:700 1.146cqw/1.458cqw Roboto,Pretendard,sans-serif}
 .hae-architecture .hae-section-title{font-size:2.917cqw;line-height:3.646cqw;font-weight:700;margin-top:.833cqw}

@@ -8,7 +8,7 @@
   font-family: Roboto, "Noto Sans KR", sans-serif;
 }
 
-.wf-reflection p { margin: 0; }
+.wf-reflection :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 .wf-reflection-lead { font: 500 max(.84cqw, .875rem)/1.55 "Noto Sans KR", sans-serif; }
 .wf-reflection-content { display: block; }
 

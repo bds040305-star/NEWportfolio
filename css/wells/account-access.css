@@ -8,7 +8,7 @@
 }
 
 .wf-account-header { word-break: keep-all; }
-.wf-account-header p { margin: 0; }
+.wf-account-header :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 
 .wf-account-header .wf-section-title span { color: #267240; }
 

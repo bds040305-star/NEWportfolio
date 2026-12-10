@@ -29,7 +29,7 @@
   word-break: keep-all;
 }
 
-.wf-photo-header p { margin: 0; }
+.wf-photo-header :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 
 .wf-photo-scene {
   position: relative;

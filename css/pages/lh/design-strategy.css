@@ -15,7 +15,7 @@
   padding-block: clamp(3rem, 5.21vw, 100px);
 }
 
-.lh-design-strategy :is(p, h3) { margin: 0; }
+.lh-design-strategy :is(:is(p,:where(.case-heading__eyebrow)), h3) { margin: 0; }
 .lh-design-strategy .lh-intro-heading { margin-inline: auto; color: #0e261a; }
 
 .lh-design-strategy__direction {

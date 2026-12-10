@@ -18,7 +18,7 @@
   padding-block: clamp(3rem, 5.21vw, 100px) clamp(3rem, 4vw, 77px);
 }
 
-.lh-design-decisions :is(p, h3, ol) { margin: 0; }
+.lh-design-decisions :is(:is(p,:where(.case-heading__eyebrow)), h3, ol) { margin: 0; }
 .lh-design-decisions .lh-intro-heading { margin-inline: auto; color: #0e261a; }
 
 .lh-design-decisions__grid {

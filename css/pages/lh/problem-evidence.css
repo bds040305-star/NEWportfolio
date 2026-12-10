@@ -20,7 +20,7 @@
 }
 
 .lh-problem-evidence .lh-intro-heading { margin-inline: auto; }
-.lh-problem-evidence :is(h3, p, ul) { margin: 0; }
+.lh-problem-evidence :is(h3, :is(p,:where(.case-heading__eyebrow)), ul) { margin: 0; }
 .lh-problem-evidence ul { padding: 0; list-style: none; }
 
 ul.lh-problem-evidence__tags {

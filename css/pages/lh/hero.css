@@ -29,7 +29,7 @@
 .lh-hero__copy { position: relative; padding-bottom: clamp(0px, 3vw, 58px); }
 .lh-hero__copy :is(h1, p, dl, dd) { margin: 0; }
 .lh-hero__copy h1 { color: #96dc23; font: 700 clamp(2rem, 2.92vw, 56px)/1.25 "42dot Sans", sans-serif; }
-.lh-hero__copy header p {
+.lh-hero__copy :is(header,:where(.case-heading)) :is(p,:where(.case-heading__eyebrow)) {
   max-width: 17em;
   margin-top: clamp(.55rem, 1.04vw, 20px);
   color: #c8c8c8;

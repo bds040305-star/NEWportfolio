@@ -21,7 +21,7 @@
 }
 
 .apple-switch__inner { width: min(1440px, 75cqw, calc(100vw - 36px)); margin-inline: auto; }
-.apple-switch :is(h2, h3, p, figure) { margin: 0; }
+.apple-switch :is(h2, h3, :is(p,:where(.case-heading__eyebrow)), figure) { margin: 0; }
 
 .apple-switch__header {
   display: grid;
@@ -30,7 +30,7 @@
   margin-bottom: clamp(2rem, 3.33333cqw, 64px);
 }
 
-.apple-switch__header > p:first-child {
+.apple-switch__header > :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #c8c8c8;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

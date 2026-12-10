@@ -21,14 +21,14 @@
   margin-inline: auto;
 }
 
-.apple-reflection :is(h2, h3, p, ul) { margin: 0; }
+.apple-reflection :is(h2, h3, :is(p,:where(.case-heading__eyebrow)), ul) { margin: 0; }
 
 .apple-reflection__header {
   display: grid;
   gap: clamp(.75rem, 1.25cqw, 24px);
 }
 
-.apple-reflection__header p:first-child {
+.apple-reflection__header :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #4552dc;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

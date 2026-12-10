@@ -29,7 +29,7 @@
   word-break: keep-all;
 }
 
-.apple-contribution p,
+.apple-contribution :is(p,:where(.case-heading__eyebrow)),
 .apple-contribution h2,
 .apple-contribution dl,
 .apple-contribution dd {
@@ -41,7 +41,7 @@
   gap: .55rem;
 }
 
-.apple-contribution__header p:first-child {
+.apple-contribution__header :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #b7baff;
 }
 

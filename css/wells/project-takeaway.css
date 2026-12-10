@@ -8,7 +8,7 @@
   font-family: Roboto, "Noto Sans KR", sans-serif;
 }
 
-.wf-takeaway p { margin: 0; }
+.wf-takeaway :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 .wf-takeaway .wf-case-header { gap: 1.55cqw; }
 .wf-takeaway .wf-section-kicker { font-size: max(1.35cqw, .875rem); }
 .wf-takeaway .wf-section-title {

@@ -11,7 +11,7 @@
   word-break: keep-all;
 }
 
-.wf-mypage p { margin: 0; }
+.wf-mypage :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 
 .wf-mypage-content {
   position: relative;

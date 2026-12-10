@@ -18,7 +18,7 @@
 
 #hae-page .hae-research { background: #fff; }
 
-.hae-research :is(p, h2, h3, ol, ul, figure),
+.hae-research :is(:is(p,:where(.case-heading__eyebrow)), h2, h3, ol, ul, figure),
 .hae-first-test-evidence :is(p, h3, h4) { margin: 0; }
 
 .hae-research-header {

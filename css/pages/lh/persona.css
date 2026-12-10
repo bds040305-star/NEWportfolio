@@ -16,7 +16,7 @@
 }
 
 .lh-persona .lh-intro-heading { margin-inline: auto; text-align: center; color: #0e261a; }
-.lh-persona :is(h3, p, dd, dl, ul) { margin: 0; }
+.lh-persona :is(h3, :is(p,:where(.case-heading__eyebrow)), dd, dl, ul) { margin: 0; }
 
 ul.lh-persona__cards {
   display: grid;

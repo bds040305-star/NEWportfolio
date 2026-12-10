@@ -11,7 +11,7 @@
   word-break: keep-all;
 }
 
-.wf-notifications p { margin: 0; }
+.wf-notifications :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 
 .wf-notifications-intro {
   color: #14452b;

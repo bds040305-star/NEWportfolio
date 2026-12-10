@@ -1,7 +1,7 @@
 /* BACKGROUND — Figma 3:41086. Scoped layout, common text and image classes. */
 #hae-page .hae-background{width:100%;height:auto;background:linear-gradient(180deg,#252b38,#0b0d11);color:#fff;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif;isolation:isolate;overflow:visible;z-index:1;container-type:inline-size}
 #hae-page .hae-background > .hae-background__inner{position:relative;width:min(100%,1920px);height:auto;margin:auto;container-type:inline-size;aspect-ratio:1920/1792}
-.hae-background :is(h2,h3,p,figure,ol){margin:0;padding:0}
+.hae-background :is(h2,h3,:is(p,:where(.case-heading__eyebrow)),figure,ol){margin:0;padding:0}
 .hae-background .hae-section-header{position:absolute;top:5.58%;left:18.75%;width:62.5%;text-align:center}
 .hae-background .hae-section-label{color:#c5dff4;font-size:1.146cqw;font-weight:700;line-height:1.27}
 .hae-background .hae-section-title{font-size:2.969cqw;font-weight:700;line-height:1.123;letter-spacing:-.01em;margin-top:1.25cqw;color:#fff}

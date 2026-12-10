@@ -1,7 +1,7 @@
 /* USER TEST — Figma 3:41173 */
 #hae-page #haevichi-section-4.hae-user-test{width:100%;height:auto;background:#c5dff4;color:#171717;overflow:hidden;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif}
 #hae-page .hae-user-test>.hae-user-test__inner{width:min(100%,1920px);aspect-ratio:1920/1323;position:relative;margin:auto;container-type:inline-size}
-.hae-user-test :is(h2,h3,p,ol,figure){margin:0;padding:0}
+.hae-user-test :is(h2,h3,:is(p,:where(.case-heading__eyebrow)),ol,figure){margin:0;padding:0}
 .hae-user-test .hae-section-header{position:absolute;top:7.56%;left:12.5%;width:75%;text-align:left}
 .hae-user-test .hae-section-label{font-size:1.146cqw;line-height:1.27;font-weight:700;color:#171717}
 .hae-user-test .hae-section-title{font-size:2.969cqw;line-height:1.123;font-weight:700;margin-top:1.25cqw;letter-spacing:-.02em;word-break:keep-all}

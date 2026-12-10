@@ -16,7 +16,7 @@
   margin-inline: auto;
 }
 
-.hae-portfolio-overview__inner :is(h2, p) { margin: 0; }
+.hae-portfolio-overview__inner :is(h2, :is(p,:where(.case-heading__eyebrow))) { margin: 0; }
 
 .hae-portfolio-overview__label {
   color: #c5dff4;

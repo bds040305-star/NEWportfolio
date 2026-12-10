@@ -27,7 +27,7 @@
   margin-inline: auto;
 }
 
-.apple-persona :is(p, h2, h3, ol, ul) { margin: 0; }
+.apple-persona :is(:is(p,:where(.case-heading__eyebrow)), h2, h3, ol, ul) { margin: 0; }
 .apple-persona :is(ol, ul) { padding: 0; list-style: none; }
 
 .apple-persona__header {
@@ -39,7 +39,7 @@
   text-align: center;
 }
 
-.apple-persona__header p:first-child {
+.apple-persona__header :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #c8c8c8;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

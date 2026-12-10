@@ -31,7 +31,7 @@
 .wf-daily .wf-section-kicker,
 .wf-daily-accent { color: #8ad7a5; }
 
-.wf-daily p { margin: 0; }
+.wf-daily :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 .wf-daily .wf-case-header { word-break: keep-all; }
 
 .wf-daily .wf-case-header > p:last-child {

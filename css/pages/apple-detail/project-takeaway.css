@@ -15,7 +15,7 @@
   margin-inline: auto;
 }
 
-.apple-takeaway :is(h2, p, ul) { margin: 0; }
+.apple-takeaway :is(h2, :is(p,:where(.case-heading__eyebrow)), ul) { margin: 0; }
 
 .apple-takeaway__layout {
   display: grid;
@@ -24,7 +24,7 @@
 
 .apple-takeaway__header { display: grid; gap: clamp(.75rem, 1.25cqw, 24px); }
 
-.apple-takeaway__header p:first-child {
+.apple-takeaway__header :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #4552dc;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

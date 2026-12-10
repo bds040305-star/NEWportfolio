@@ -1,6 +1,6 @@
 /* Haevichi — PROJECT TAKEAWAY / Figma 3:45955 */
 #hae-page #haevichi-section-19.hae-takeaway{position:relative;box-sizing:border-box;width:1920px;height:1080px!important;background:#fff;color:#12243b;font-family:"42dot Sans",Pretendard,"Noto Sans KR",sans-serif;overflow:hidden}
-#hae-page .hae-takeaway :is(h2,p,figure){margin:0}
+#hae-page .hae-takeaway :is(h2,:is(p,:where(.case-heading__eyebrow)),figure){margin:0}
 #hae-page .hae-takeaway__header{position:absolute;left:240px;top:100px;width:1212px;display:flex;flex-direction:column;gap:21px;text-align:left}
 #hae-page .hae-takeaway__eyebrow{font-size:32px;line-height:42px;font-weight:700;color:#0056b3}
 #hae-page .hae-takeaway__header h2{font-size:56px;line-height:70px;font-weight:700;color:#12243b;letter-spacing:0}

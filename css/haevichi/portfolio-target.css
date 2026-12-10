@@ -1,7 +1,7 @@
 /* MAIN TARGET — Figma 3:41136 */
 #hae-page .hae-target{width:100%;height:auto;background:#1e2226;color:#fff;overflow:hidden;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif}
 #hae-page .hae-target>.hae-target__inner{width:min(100%,1920px);height:auto;aspect-ratio:1920/951;margin:auto;container-type:inline-size;position:relative}
-.hae-target :is(h2,h3,p,figure){margin:0;padding:0}
+.hae-target :is(h2,h3,:is(p,:where(.case-heading__eyebrow)),figure){margin:0;padding:0}
 .hae-target .hae-section-header{position:absolute;top:10.515%;left:14.79%;width:70.365%;text-align:center}
 .hae-target .hae-section-label{font-size:1.146cqw;font-weight:700;line-height:1.27;color:#c5dff4}
 .hae-target .hae-section-title{font-size:2.969cqw;line-height:1.123;font-weight:700;margin-top:1.25cqw;color:#fff;letter-spacing:-.02em;word-break:keep-all}

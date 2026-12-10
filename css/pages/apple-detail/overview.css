@@ -34,9 +34,9 @@
   gap: .6rem;
 }
 
-.apple-overview :is(p, h2, h3) { margin: 0; }
+.apple-overview :is(:is(p,:where(.case-heading__eyebrow)), h2, h3) { margin: 0; }
 
-.apple-overview__heading p:first-child {
+.apple-overview__heading :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #b7baff;
 }
 

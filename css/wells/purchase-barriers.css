@@ -24,7 +24,7 @@
   content: "";
 }
 
-.wf-purchase p { margin: 0; }
+.wf-purchase :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 
 .wf-purchase-header,
 .wf-purchase-content {

@@ -6,7 +6,7 @@
   font-family: Roboto, "Noto Sans KR", sans-serif;
 }
 
-.wf-background p {
+.wf-background :is(p,:where(.case-heading__eyebrow)) {
   margin: 0;
 }
 

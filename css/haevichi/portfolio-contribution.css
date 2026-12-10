@@ -14,9 +14,9 @@
   padding-block: clamp(3rem, 5.21vw, 100px);
 }
 
-.hae-portfolio-contribution :is(h2, p, ul) { margin: 0; }
+.hae-portfolio-contribution :is(h2, :is(p,:where(.case-heading__eyebrow)), ul) { margin: 0; }
 
-.hae-portfolio-contribution header {
+.hae-portfolio-contribution :is(header,:where(.case-heading)) {
   display: grid;
   gap: clamp(1rem, 1.25vw, 24px);
   max-width: 1200px;

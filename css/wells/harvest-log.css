@@ -14,7 +14,7 @@
 .wf-harvest-header .wf-section-kicker,
 .wf-harvest-accent { color: #8ad7a5; }
 
-.wf-harvest p { margin: 0; }
+.wf-harvest :is(p,:where(.case-heading__eyebrow)) { margin: 0; }
 
 .wf-harvest-header > p:last-child,
 .wf-harvest-step p {

@@ -17,7 +17,7 @@
   padding-block: clamp(3rem, 5.21vw, 100px) clamp(4rem, 8.33vw, 160px);
 }
 
-.lh-document-preparation :is(h2, h3, h4, p, figure, ol, ul) { margin: 0; }
+.lh-document-preparation :is(h2, h3, h4, :is(p,:where(.case-heading__eyebrow)), figure, ol, ul) { margin: 0; }
 
 .lh-document-preparation__label {
   font-size: clamp(.95rem, 1.15vw, 22px);

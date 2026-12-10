@@ -11,7 +11,7 @@
 
 #view-lh .lh-family-signature::before { content: none; }
 #view-lh .lh-family-signature > .lh-wrap { width: min(75%, 1440px); height: auto; margin-inline: auto; }
-#view-lh .lh-family-signature :is(h2, h3, p) { margin: 0; }
+#view-lh .lh-family-signature :is(h2, h3, :is(p,:where(.case-heading__eyebrow))) { margin: 0; }
 #view-lh .lh-family-signature .lh-sign-head { margin-bottom: clamp(2.5rem, 4vw, 77px); }
 .lh-family-signature__label { font-weight: 700; font-size: clamp(1rem, 1.15vw, 22px); }
 #view-lh .lh-family-signature h2 {

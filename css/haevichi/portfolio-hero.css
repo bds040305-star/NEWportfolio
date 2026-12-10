@@ -34,7 +34,7 @@
   word-break: keep-all;
 }
 
-.hae-portfolio-hero header p {
+.hae-portfolio-hero :is(header,:where(.case-heading)) :is(p,:where(.case-heading__eyebrow)) {
   margin-top: clamp(.75rem, 1.04vw, 20px);
   font: 700 clamp(1rem, 1.35vw, 26px)/1.4 "42dot Sans", Pretendard, sans-serif;
   word-break: keep-all;

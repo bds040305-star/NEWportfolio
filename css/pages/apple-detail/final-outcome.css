@@ -21,7 +21,7 @@
   margin-inline: auto;
 }
 
-.apple-outcome :is(h2, h3, p, ol) { margin: 0; }
+.apple-outcome :is(h2, h3, :is(p,:where(.case-heading__eyebrow)), ol) { margin: 0; }
 
 .apple-outcome__header {
   display: grid;
@@ -30,7 +30,7 @@
   background: url("../../../assets/images/apple-figma/outcome-rule.svg") left bottom / 100% 1px no-repeat;
 }
 
-.apple-outcome__header p:first-child {
+.apple-outcome__header :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #c8c8c8;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

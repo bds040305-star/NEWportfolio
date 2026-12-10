@@ -14,7 +14,7 @@
   padding-block: clamp(3rem, 5.21vw, 100px);
 }
 
-.hae-portfolio-research :is(h2, h3, p, ol) { margin: 0; }
+.hae-portfolio-research :is(h2, h3, :is(p,:where(.case-heading__eyebrow)), ol) { margin: 0; }
 .hae-portfolio-research__header { display: grid; gap: clamp(1rem, 1.25vw, 24px); max-width: 1200px; }
 .hae-portfolio-research__label { font-size: clamp(1rem, 1.15vw, 22px); font-weight: 700; line-height: 1.27; }
 

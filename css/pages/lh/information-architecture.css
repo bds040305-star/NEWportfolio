@@ -16,7 +16,7 @@
   padding-block: clamp(3rem, 4.17vw, 80px) clamp(3rem, 3.9vw, 75px);
 }
 
-.lh-information-architecture :is(h3, h4, p, ul, ol) { margin: 0; }
+.lh-information-architecture :is(h3, h4, :is(p,:where(.case-heading__eyebrow)), ul, ol) { margin: 0; }
 .lh-information-architecture .lh-intro-heading { margin-inline: auto; text-align: center; color: #0e261a; }
 
 .lh-information-architecture__tree { margin: clamp(2rem, 2.6vw, 50px) 0 0; }

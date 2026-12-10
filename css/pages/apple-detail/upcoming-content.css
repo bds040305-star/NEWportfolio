@@ -21,7 +21,7 @@
 }
 
 .apple-upcoming__inner { width: min(1440px, 75cqw, calc(100vw - 36px)); margin-inline: auto; }
-.apple-upcoming :is(h2, h3, p, figure, ul) { margin: 0; }
+.apple-upcoming :is(h2, h3, :is(p,:where(.case-heading__eyebrow)), figure, ul) { margin: 0; }
 
 .apple-upcoming__header {
   display: grid;
@@ -30,7 +30,7 @@
   margin-bottom: clamp(2rem, 3.33333cqw, 64px);
 }
 
-.apple-upcoming__header > p:first-child {
+.apple-upcoming__header > :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #c8c8c8;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

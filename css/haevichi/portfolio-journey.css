@@ -14,8 +14,8 @@
   padding-block: clamp(3rem, 5.21vw, 100px) clamp(4rem, 13.7vw, 263px);
 }
 
-.hae-portfolio-journey :is(p, h2, h3, figure, ol) { margin: 0; }
-.hae-portfolio-journey header { text-align: center; padding-inline: 24px; }
+.hae-portfolio-journey :is(:is(p,:where(.case-heading__eyebrow)), h2, h3, figure, ol) { margin: 0; }
+.hae-portfolio-journey :is(header,:where(.case-heading)) { text-align: center; padding-inline: 24px; }
 .hae-portfolio-journey__label { font-size: clamp(1rem, 1.15vw, 22px); font-weight: 700; line-height: 1.27; }
 
 .hae-portfolio-journey h2 {

@@ -1,7 +1,7 @@
 /* DESIGN STRATEGY — Figma 3:41318 */
 #hae-page #haevichi-section-6.hae-strategy{width:100%;height:auto;background:#121820;color:#fff;overflow:hidden;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif}
 #hae-page .hae-strategy__inner{width:min(100%,1920px);aspect-ratio:1920/1370;position:relative;margin:auto;container-type:inline-size;isolation:isolate;overflow:hidden}
-.hae-strategy :is(h2,h3,p,ol){margin:0;padding:0}
+.hae-strategy :is(h2,h3,:is(p,:where(.case-heading__eyebrow)),ol){margin:0;padding:0}
 /* Decorative SVGs retain their original aspect ratios and Figma center coordinates.
    The global img max-width:100% otherwise clips the oversized ellipse to the frame width. */
 .hae-strategy .hae-section-header{position:absolute;top:7.299%;left:18.75%;width:62.5%;text-align:center}

@@ -25,7 +25,7 @@
   margin-inline: auto;
 }
 
-.apple-direction :is(h2, h3, h4, p, ol) { margin: 0; }
+.apple-direction :is(h2, h3, h4, :is(p,:where(.case-heading__eyebrow)), ol) { margin: 0; }
 
 .apple-direction__header {
   display: grid;
@@ -36,7 +36,7 @@
   text-align: center;
 }
 
-.apple-direction__header p {
+.apple-direction__header :is(p,:where(.case-heading__eyebrow)) {
   color: #c8c8c8;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

@@ -22,7 +22,7 @@
 }
 
 .apple-fan__inner { width: min(1440px, 75cqw, calc(100vw - 36px)); margin-inline: auto; }
-.apple-fan :is(h2, h3, p, ul) { margin: 0; }
+.apple-fan :is(h2, h3, :is(p,:where(.case-heading__eyebrow)), ul) { margin: 0; }
 
 .apple-fan__header {
   display: grid;
@@ -31,7 +31,7 @@
   text-align: center;
 }
 
-.apple-fan__header p:first-child {
+.apple-fan__header :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #2f39b4;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

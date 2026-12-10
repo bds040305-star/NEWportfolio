@@ -30,7 +30,7 @@
   margin-inline: auto;
 }
 
-.apple-flow :is(h2, h3, p, ol) { margin: 0; }
+.apple-flow :is(h2, h3, :is(p,:where(.case-heading__eyebrow)), ol) { margin: 0; }
 
 .apple-flow__header {
   display: grid;
@@ -39,7 +39,7 @@
   margin-bottom: clamp(2rem, 3.33333cqw, 64px);
 }
 
-.apple-flow__header > p:first-child {
+.apple-flow__header > :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #c8c8c8;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

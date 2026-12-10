@@ -20,7 +20,7 @@
   margin-inline: auto;
 }
 
-.apple-device-screens :is(h2, p, figure) { margin: 0; }
+.apple-device-screens :is(h2, :is(p,:where(.case-heading__eyebrow)), figure) { margin: 0; }
 
 .apple-device-screens__header {
   display: grid;
@@ -29,7 +29,7 @@
   margin: 0 auto clamp(1.75rem, 3.33333cqw, 64px);
 }
 
-.apple-device-screens__header p:first-child {
+.apple-device-screens__header :is(p,:where(.case-heading__eyebrow)):first-child {
   color: #c8c8c8;
   font: 700 clamp(.875rem, 1.14583cqw, 22px)/1.2727 Roboto, Pretendard, sans-serif;
 }

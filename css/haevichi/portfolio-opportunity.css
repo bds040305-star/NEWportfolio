@@ -1,7 +1,7 @@
 /* DESIGN OPPORTUNITY — Figma 3:41273 */
 #hae-page #haevichi-section-5.hae-opportunity{width:100%;height:auto;background:#e8f4ff;color:#171717;overflow:hidden;font-family:Roboto,Pretendard,"Noto Sans KR",sans-serif}
 #hae-page .hae-opportunity__inner{width:min(100%,1920px);aspect-ratio:1920/1885;position:relative;margin:auto;container-type:inline-size}
-.hae-opportunity :is(h2,h3,p,ol,figure){margin:0;padding:0}
+.hae-opportunity :is(h2,h3,:is(p,:where(.case-heading__eyebrow)),ol,figure){margin:0;padding:0}
 .hae-opportunity .hae-section-header{position:absolute;left:12.5%;top:5.305%;width:75%}
 .hae-opportunity .hae-section-label{font-size:1.146cqw;line-height:1.458cqw;font-weight:700}
 .hae-opportunity .hae-section-title{font-size:2.969cqw;line-height:3.333cqw;font-weight:700;margin-top:1.25cqw;word-break:keep-all}

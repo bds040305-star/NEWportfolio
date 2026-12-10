@@ -1,0 +1,42 @@
+/* One viewport position for every portfolio detail page. */
+.case-top {
+  position: fixed;
+  z-index: 1000;
+  right: max(32px, calc(env(safe-area-inset-right, 0px) + 8px));
+  bottom: max(32px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  text-decoration: none;
+}
+.case-top img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.case-top:focus-visible {
+  outline: 2px solid #0056b3;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.case-top--haevichi {
+  grid-template-rows: repeat(2, 1fr);
+  border: 1px solid #1a5fa1;
+  background: linear-gradient(#1a5fa1 50%, #fff 50%);
+  color: #1a5fa1;
+  font: 700 13px/1 Pretendard, sans-serif;
+}
+.case-top--haevichi span { color: #fff; }
+.case-top--haevichi svg { width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .case-top {
+    right: max(16px, calc(env(safe-area-inset-right, 0px) + 8px));
+    bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+    width: 56px;
+    height: 56px;
+  }
+}

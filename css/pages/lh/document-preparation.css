@@ -156,7 +156,10 @@ figure.lh-document-preparation__phone { position: relative; width: min(100%, 631
   }
   .lh-document-preparation__header { grid-area: 1 / 1; align-self: start; }
   .lh-document-preparation__preview { grid-area: 2 / 1; align-self: start; }
-  .lh-document-preparation__checklist > .lh-document-preparation__phone { grid-area: 1 / 2 / 3 / 3; }
+  .lh-document-preparation__checklist > .lh-document-preparation__phone {
+    grid-area: 1 / 2 / 3 / 3;
+    inset-block-start: 24px;
+  }
   .lh-document-preparation__schedule {
     grid-template-columns: var(--lh-feature-phone-column) var(--lh-feature-primary-column);
     align-content: start;

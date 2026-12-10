@@ -1,4 +1,4 @@
-/* Figma 4:3549. The published demo sits inside a complete phone frame. */
+/* Figma 4:3549. The phone export is the illustration inside the hero. */
 @font-face {
   font-family: Ramabhadra;
   src: url("../../assets/fonts/wells/hero/ramabhadra-latin.woff2") format("woff2");
@@ -12,11 +12,8 @@
 }
 
 .wf-hero .wf-hero-scene {
-  --wf-hero-phone-width: min(23.5cqw, 400px);
-  --wf-hero-phone-top: 18.85cqw;
-  --wf-hero-phone-ratio: 560 / 1130;
   position: relative;
-  min-height: max(60.52cqw, calc(var(--wf-hero-phone-top) + var(--wf-hero-phone-width) * 1130 / 560 + 3cqw));
+  min-height: 60.52cqw;
 }
 
 .wf-hero-wordmark {
@@ -92,21 +89,24 @@
 }
 
 .wf-hero-phone {
-  top: var(--wf-hero-phone-top);
+  top: 18.85cqw;
   left: 50%;
-  width: var(--wf-hero-phone-width);
-  aspect-ratio: var(--wf-hero-phone-ratio);
+  width: 26.1458cqw;
+  height: auto;
   transform: translateX(-50%);
-  /* Asset has transparent side margins. Do not crop the top or bottom. */
-  background: url("../../assets/images/lh-figma/5150c5ab377911e069b72c5213944cba62abecc1.png") center / 138% 100% no-repeat;
+}
+
+.wf-hero-phone > img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .wf-hero-phone-screen {
   position: absolute;
-  inset: 3.65% 5.1% 3.2%;
+  inset: 4% 6.5% 0 7.5%;
   overflow: hidden;
-  border-radius: 13% / 6%;
-  background: #f5f7f5;
+  border-radius: 14% 14% 0 0 / 8% 8% 0 0;
   pointer-events: auto;
 }
 
@@ -177,18 +177,19 @@
 
   .wf-hero-art {
     position: relative;
-    padding: 0 0 clamp(1.5rem, 6cqw, 3rem) 6cqw;
+    height: 78cqw;
+    overflow: clip;
   }
 
   .wf-hero-phone {
-    position: relative;
-    inset: auto;
-    width: min(64cqw, 340px);
-    transform: none;
+    top: 0;
+    left: 40cqw;
+    width: 50cqw;
   }
 
   .wf-hero-mascot {
-    inset: auto max(2cqw, 12px) 20% auto;
-    width: min(26cqw, 190px);
+    top: 31cqw;
+    left: 60cqw;
+    width: 34cqw;
   }
 }

@@ -18,7 +18,7 @@
   margin-block: clamp(1rem, 1.15vw, 22px) clamp(1.25rem, 1.46vw, 28px);
   font: 700 clamp(2rem, 2.97vw, 57px)/1.13 Roboto, Pretendard, sans-serif;
 }
-.lh-family-signature__lead { font-size: clamp(.95rem, .89vw, 17px); line-height: 1.55; }
+#view-lh .lh-family-signature .lh-family-signature__lead { color: #bacada; font-size: clamp(.95rem, .89vw, 17px); line-height: 1.55; }
 #view-lh .lh-family-signature .lh-family-signature__notice { margin-top: clamp(1.5rem, 2.6vw, 50px); color: #a5df4a; font-size: .9375rem; }
 
 #view-lh .lh-family-signature .lh-sign-grid { grid-template-columns: minmax(0, 527fr) minmax(0, 853fr); gap: clamp(1.5rem, 3.1vw, 60px); }

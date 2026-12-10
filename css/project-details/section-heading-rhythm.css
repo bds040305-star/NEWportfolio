@@ -17,9 +17,23 @@
   row-gap: 0 !important;
 }
 
-/* Use source frame sizes on desktop and keep headings readable on narrow screens. */
-:is(body, #portfolio-main, #apple-main) [data-case-type-size] {
+/* Match the measured design sizes. Reflow text instead of scaling its font. */
+@font-face {
+  font-family: Pretendard;
+  src: url("../../assets/fonts/lh-figma/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.case-heading__title,
+#portfolio-main h2[data-case-type-size] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+#portfolio-main h2[data-case-type-size] > span { white-space: normal; }
+:is(body, #portfolio-main, #apple-main) [data-case-type-size],
+#portfolio-main #works-title[data-case-type-size] {
   font-size: var(--case-type-size) !important;
+  font-family: Pretendard, sans-serif !important;
 }
 [data-case-type-size="16"] { --case-type-size: 16px; }
 [data-case-type-size="20"] { --case-type-size: 20px; }
@@ -30,27 +44,3 @@
 [data-case-type-size="56"] { --case-type-size: 56px; }
 [data-case-type-size="57"] { --case-type-size: 57px; }
 [data-case-type-size="72"] { --case-type-size: 72px; }
-@media (max-width: 1199px) {
-  :is(body, #portfolio-main, #apple-main) [data-case-type-size="56"],
-  :is(body, #portfolio-main, #apple-main) [data-case-type-size="57"] { font-size: clamp(29px, 5.6vw, var(--case-type-size)) !important; }
-  :is(body, #portfolio-main, #apple-main) [data-case-type-size="72"] { font-size: clamp(36px, 6.4vw, var(--case-type-size)) !important; }
-}
-@media (max-width: 600px) {
-  :is(body, #portfolio-main, #apple-main) [data-case-type-size="22"] { font-size: 18px !important; }
-  :is(body, #portfolio-main, #apple-main) [data-case-type-size="24"],
-  :is(body, #portfolio-main, #apple-main) [data-case-type-size="26"],
-  :is(body, #portfolio-main, #apple-main) [data-case-type-size="30"] { font-size: 20px !important; }
-  :is(body, #portfolio-main, #apple-main) [data-case-type-size="32"] { font-size: 22px !important; }
-}
-
-/* The checklist preview is inside a scaled artboard. Keep its original anchor. */
-#view-lh .lh-legacy-heading-group {
-  position: absolute;
-  inset: 80px 240px auto;
-  display: flex;
-  flex-direction: column;
-}
-#view-lh .lh-legacy-heading-group > * {
-  position: static;
-  margin: 0;
-}

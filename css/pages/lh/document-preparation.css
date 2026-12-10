@@ -149,3 +149,43 @@ figure.lh-document-preparation__phone { position: relative; width: min(100%, 631
   .lh-document-preparation__schedule .lh-document-preparation__phone { grid-area: auto; }
   figure.lh-document-preparation__phone { width: min(100%, 430px); }
 }
+
+/* Keep the checklist and phone on the same desktop screen, without scaling the heading. */
+@media (min-width: 901px) {
+  #view-lh .lh-document-preparation > .lh-document-preparation__inner {
+    padding-top: clamp(2rem, 4.4svh, 3.75rem);
+  }
+  .lh-document-preparation__checklist {
+    margin-top: clamp(1.5rem, 3.4svh, 2.5rem);
+    column-gap: clamp(1.5rem, 3.4vw, 64px);
+  }
+  .lh-document-preparation__preview {
+    width: min(100%, 500px);
+    padding-bottom: 0;
+  }
+  .lh-document-preparation__bubble {
+    width: min(75%, 350px);
+    padding: .65em .85em;
+    font-size: 14px;
+  }
+  .lh-document-preparation .lh-document-preparation__bubble--right { margin-top: .65rem; }
+  .lh-document-preparation__mascot {
+    margin-top: .75rem;
+    margin-bottom: -14px;
+    font-size: 16px;
+  }
+  .lh-document-preparation__mascot img { width: clamp(82px, 9vw, 142px); }
+  .lh-document-preparation__card {
+    width: min(94%, 430px);
+    padding: clamp(.8rem, 1.35svh, 1.15rem);
+    border-radius: 20px;
+    font-size: 14px;
+  }
+  .lh-document-preparation__card h3 { font-size: 18px; }
+  .lh-document-preparation__card ul { gap: .55rem; }
+  .lh-document-preparation__card h3 + ul { margin-top: .6em; }
+  .lh-document-preparation__card span { font-size: 12px; }
+  .lh-document-preparation__checklist > figure.lh-document-preparation__phone {
+    width: min(85%, 370px, max(214px, calc((100svh - 300px) * .5)));
+  }
+}

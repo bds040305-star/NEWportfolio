@@ -201,16 +201,6 @@ body #works .project-marquee-viewport {
 
 
 
-  #dasomLogoBar::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-    pointer-events: none;
-    background: linear-gradient(to right,
-      #1b1b1b var(--portfolio-content-edge), transparent var(--portfolio-content-edge),
-      transparent calc(100% - var(--portfolio-content-edge)), #1b1b1b calc(100% - var(--portfolio-content-edge)));
-  }
-
   #monkeyBridge #monkeyBridgeSticky {
     max-width: var(--portfolio-content-max);
     margin-inline: auto;

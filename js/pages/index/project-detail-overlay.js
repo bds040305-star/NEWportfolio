@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=preview-fill',document.baseURI).href;
+      frame.src=new URL('lh.html?v=matched-card-type',document.baseURI).href;
       return;
     }
     if(key==='wells'){

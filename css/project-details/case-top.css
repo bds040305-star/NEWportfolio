@@ -12,6 +12,14 @@
   border-radius: 50%;
   text-decoration: none;
 }
+.case-top__face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
 .case-top img {
   display: block;
   width: 100%;
@@ -23,7 +31,7 @@
   outline-offset: 3px;
   box-shadow: 0 0 0 3px #fff;
 }
-.case-top--haevichi {
+.case-top--haevichi .case-top__face {
   grid-template-rows: repeat(2, 1fr);
   border: 1px solid #1a5fa1;
   background: linear-gradient(#1a5fa1 50%, #fff 50%);
@@ -39,4 +47,13 @@
     width: 56px;
     height: 56px;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-top__face { animation: case-top-bob 2.8s ease-in-out infinite; }
+  .case-top:is(:hover, :focus-visible) .case-top__face { animation-play-state: paused; }
+}
+@keyframes case-top-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
 }

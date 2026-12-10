@@ -86,7 +86,7 @@
 #view-lh .lh-family-signature .lh-sign-notes { width: 71%; margin-top: clamp(1.5rem, 3.7vw, 70px); grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem, 2vw, 38px); }
 #view-lh .lh-family-signature .lh-sign-notes article { text-align: center; border-radius: clamp(14px, 1.2vw, 23px); padding: clamp(1rem, 2vw, 38px) .65rem; }
 #view-lh .lh-family-signature .lh-sign-notes h3 { font-size: clamp(1.1rem, 1.46vw, 28px); margin-bottom: .6rem; }
-#view-lh .lh-family-signature .lh-sign-notes p { color: #c3ccdb; }
+#view-lh .lh-family-signature .lh-sign-notes p { color: #a7b8ca; font-size: 10px; }
 
 @media (min-width: 1101px) {
   #view-lh .lh-family-signature .lh-sign-notes { margin-top: max(-83px, -4.3vw); padding-right: 14.8%; }
@@ -136,15 +136,18 @@
   #view-lh .lh-family-signature .lh-tool { min-height: 44px; padding-inline: .7rem; }
 
   #view-lh .lh-family-signature .lh-sign-stage {
-    width: min(100%, 625px);
+    width: min(100%, 780px);
     justify-self: center;
     grid-template-columns: minmax(0, 1fr) minmax(32px, 9%) minmax(0, 1fr);
   }
   #view-lh .lh-family-signature .lh-proto {
-    width: min(100%, max(132px, min(220px, calc((100svh - 390px) * .43))));
+    width: min(100%, clamp(208px, 17.4vw, 310px));
     justify-self: center;
   }
-  #view-lh .lh-family-signature .lh-proto-b { margin-top: .75rem; }
+  #view-lh .lh-family-signature .lh-proto-b {
+    width: min(100%, clamp(215px, 17.9vw, 320px));
+    margin-top: clamp(62px, 6.6vw, 128px);
+  }
   #view-lh .lh-family-signature .lh-proto figcaption { margin-bottom: .6rem; }
   #view-lh .lh-family-signature .lh-beam {
     width: min(100%, 48px);

@@ -31,7 +31,8 @@
 ol.lh-matched-notices__steps {
   display: grid;
   align-self: start;
-  gap: clamp(2.125rem, 4.17vw, 80px);
+  --lh-notice-step-gap: clamp(40px, 4.17vw, 80px);
+  gap: var(--lh-notice-step-gap);
   margin-top: clamp(1.75rem, 4.7vw, 90px);
   padding: 0;
   list-style: none;
@@ -51,7 +52,7 @@ ol.lh-matched-notices__steps {
 }
 .lh-matched-notices__steps li:not(:last-child)::after {
   position: absolute;
-  top: calc(100% + clamp(1.0625rem, 2.085vw, 40px));
+  top: calc(100% + var(--lh-notice-step-gap) / 2);
   left: 50%;
   width: clamp(20px, 1.46vw, 28px);
   aspect-ratio: 28 / 16;
@@ -137,7 +138,7 @@ figure.lh-matched-notices__phone {
 
   ol.lh-matched-notices__steps {
     width: min(100%, 610px, max(400px, 35vw));
-    gap: clamp(1.25rem, 3.2svh, 2rem);
+    --lh-notice-step-gap: clamp(36px, 4.8svh, 44px);
     margin-top: clamp(1.5rem, 4svh, 2.75rem);
   }
 
@@ -149,7 +150,6 @@ figure.lh-matched-notices__phone {
   }
 
   .lh-matched-notices__steps li:not(:last-child)::after {
-    top: calc(100% + clamp(.625rem, 1.6svh, 1rem));
     width: clamp(16px, 1.25vw, 22px);
   }
 

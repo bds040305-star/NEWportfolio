@@ -11,8 +11,8 @@
   const keys=['apple','razer','haevichi','lh','wells'];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
-  const APPLE_CASE_STANDALONE = "apple-detail.html?v=top-position";
-  const WELLS_CASE_STANDALONE = "wells-detail.html?v=top-position";
+  const APPLE_CASE_STANDALONE = "apple-detail.html?v=top-float-gaps";
+  const WELLS_CASE_STANDALONE = "wells-detail.html?v=top-float-gaps";
   let opener;
   function setBackgroundInert(inert) {
     pageRegions.forEach(region => { region.inert = inert; });
@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=top-position',document.baseURI).href;
+      frame.src=new URL('haevichi-detail.html?v=top-float-gaps',document.baseURI).href;
       return;
     }
     if(key==='lh'){
@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=doc-prep-compact',document.baseURI).href;
+      frame.src=new URL('lh.html?v=top-float-gaps',document.baseURI).href;
       return;
     }
     if(key==='wells'){

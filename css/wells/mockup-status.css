@@ -1,0 +1,66 @@
+/* Decorative status details for static phone artwork that didn't already have them. */
+.wf-phone-status {
+  position: relative;
+  display: block;
+}
+
+.wf-phone-status > img,
+.wf-phone-status > picture,
+.wf-phone-status > picture > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wf-phone-overlay {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  color: #101313;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+
+.wf-phone-overlay text { fill: currentColor; }
+.wf-phone-overlay-mobile { display: none; }
+
+.wf-daily-journal .wf-daily-journal-phone,
+.wf-photo-scene .wf-phone-status {
+  position: absolute;
+}
+
+.wf-photo-scene .wf-phone-status > img,
+.wf-harvest-growth .wf-harvest-phone-status > img {
+  position: static;
+  inset: auto;
+  width: 100%;
+}
+
+.wf-harvest-growth .wf-harvest-phone-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 31.46cqw;
+}
+
+.wf-mypage-phone-status { width: 100%; }
+
+@media (max-width: 850px) {
+  .wf-daily-journal .wf-daily-journal-phone,
+  .wf-harvest-growth .wf-harvest-phone-status {
+    position: static;
+    inset: auto;
+  }
+
+  .wf-harvest-growth .wf-harvest-phone-status { width: min(88%, 25rem); }
+}
+
+@media (max-width: 767px) {
+  .wf-mypage-phone-status { max-width: 22rem; }
+  .wf-phone-overlay-desktop { display: none; }
+  .wf-phone-overlay-mobile { display: block; }
+}

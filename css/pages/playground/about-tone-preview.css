@@ -1,3 +1,4 @@
+.portfolio-playground-grid > li:has(> .portfolio-playground-card) { width: 100%; max-width: 190px; }
 .portfolio-playground-card { display: block; border-radius: 11px; }
 .portfolio-playground-card:focus-visible, .at-preview button:focus-visible, .at-project a:focus-visible {
   outline: 2px solid #245082; outline-offset: 4px;

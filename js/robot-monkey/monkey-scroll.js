@@ -247,7 +247,7 @@ export function followPortfolioScroll(host) {
       const coverHeight = canvasHeight * coverScale;
       const edgeLift = Math.min(38, coverWidth * .085);
       scale = coverScale;
-      const bookCenterX = bounds.left + bounds.width * .25;
+      const bookCenterX = bounds.left + bounds.width * (mobile ? .25 : .36);
       const headingLeft = contentsTitle.getBoundingClientRect().left;
       const mascotHalf = coverWidth * .35;
       const centerX = mobile ? bookCenterX

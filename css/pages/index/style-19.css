@@ -29,7 +29,8 @@
   }
 
   #contents > .portfolio-book:not([data-state="experience"]) {
-    max-width: min(66vw, max(720px, calc(150svh - 500px)));
+    width: min(100%, 1320px);
+    max-width: min(72vw, max(760px, calc(160svh - 500px)));
   }
 
   #contents > .portfolio-book[data-state="contents"] {

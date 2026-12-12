@@ -7,6 +7,7 @@ export function followPortfolioScroll(host) {
   const experienceLanding = contents.querySelector('.experience-monkey-landing');
   const bookControls = contents.querySelector('.portfolio-book-controls');
   const contentsTitle = document.getElementById('contents-title');
+  const fixedNav = document.getElementById('ds-fixed-nav');
   const keywords = document.getElementById('keywords');
   const skillsTitle = keywords.querySelector('h2 span');
   const keywordCloud = keywords.querySelector('.keyword-cloud');
@@ -40,7 +41,7 @@ export function followPortfolioScroll(host) {
   let reverseTurn = null;
   let visibleStride = 0;
 
-  function updateCoverGrip(now, active, width) {
+  function updateCoverGrip(now, active) {
     const model = host.robotMonkey;
     if (!active || !model) return null;
     coverPeekStart ??= now;
@@ -54,7 +55,7 @@ export function followPortfolioScroll(host) {
       model.setBlink(1);
       blinkTimer = setTimeout(() => model.setBlink(null), 150);
     }
-    return { rise, handLine, edgeLift: Math.min(38, width * .085) };
+    return { rise, handLine };
   }
 
   book.addEventListener('book-turn-start', ({ detail }) => {
@@ -235,14 +236,18 @@ export function followPortfolioScroll(host) {
     const model = host.robotMonkey;
     model?.setBookGrip(coverActive);
     host.toggleAttribute('data-cover-grip', coverActive);
-    const coverScale = mobile ? .58 : .72;
-    const coverWidth = canvasWidth * coverScale;
-    const coverHeight = canvasHeight * coverScale;
-    const grip = updateCoverGrip(now, coverActive, coverWidth);
+    const grip = updateCoverGrip(now, coverActive);
     if (grip) {
+      // Keep the peek attached to the book while reserving space below the sticky menu.
+      const navBottom = Math.max(0, fixedNav?.getBoundingClientRect().bottom ?? 0);
+      const room = Math.max(0, bounds.top - navBottom - 12);
+      const fitScale = room / Math.max(1, canvasHeight * grip.handLine + canvasWidth * .085);
+      const coverScale = Math.min(mobile ? .48 : .56, fitScale);
+      const coverWidth = canvasWidth * coverScale;
+      const coverHeight = canvasHeight * coverScale;
+      const edgeLift = Math.min(38, coverWidth * .085);
       scale = coverScale;
       const bookCenterX = bounds.left + bounds.width * .25;
-      // Reserve clear space for the heading while the mascot holds the cover.
       const headingLeft = contentsTitle.getBoundingClientRect().left;
       const mascotHalf = coverWidth * .35;
       const centerX = mobile ? bookCenterX
@@ -250,12 +255,13 @@ export function followPortfolioScroll(host) {
       x = centerX / vw;
       const rise = replayBookOnScroll ? Math.min(grip.rise, 1 - (1 - peekScroll) ** 3) : grip.rise;
       const riseOffset = coverHeight * .54 * (1 - rise);
-      screenY = bounds.top + coverHeight * (.5 - grip.handLine) + riseOffset - grip.edgeLift;
+      screenY = bounds.top + coverHeight * (.5 - grip.handLine) + riseOffset - edgeLift;
       const upper = screenY - coverHeight * .5;
-      const cut = Math.max(0, Math.min(100, (upper + coverHeight - bounds.top) / coverHeight * 100));
-      const spineCut = Math.max(0, (centerX + coverWidth * .5 - (bounds.left + bounds.width * .50)) / coverWidth * 100);
+      const cut = Math.max(0, Math.min(100, (upper + coverHeight - bounds.top) / Math.max(1, coverHeight) * 100));
+      const spineCut = Math.max(0, (centerX + coverWidth * .5 - (bounds.left + bounds.width * .50)) / Math.max(1, coverWidth) * 100);
       host.style.setProperty('--cover-grip-clip', `inset(0 ${spineCut}% ${cut}% 0)`);
-      opacity = Math.min(1, rise * 4);
+      const clearanceVisibility = Math.max(0, Math.min(1, (coverScale - .18) / .12));
+      opacity = Math.min(1, rise * 4) * clearanceVisibility;
     }
     host.toggleAttribute('data-first-book-peek', peeking);
     book.toggleAttribute('data-monkey-behind', peeking && !mobile && stride < frontStep);

@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f3f1f0;
+  color: #241419;
+  font: 500 1rem/1.5 Pretendard, system-ui, sans-serif;
+}
+.rouge-project { max-width: 860px; margin: auto; background: #fff; }
+.rouge-project__intro, .rouge-project__info { padding: clamp(24px, 6vw, 64px); }
+.rouge-project__intro { padding-block: clamp(24px, 5vw, 48px); }
+.rouge-project__eyebrow {
+  color: #771f30;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.rouge-project h1 { margin: 8px 0; font-size: clamp(32px, 6vw, 52px); line-height: 1.15; }
+.rouge-project h2 { margin: 0 0 16px; font-size: clamp(22px, 4vw, 32px); line-height: 1.25; }
+.rouge-project p { margin: 0 0 12px; }
+.rouge-project figure { margin: 0; }
+.rouge-project img { display: block; width: 100%; height: auto; }
+.rouge-project dl { margin: 24px 0; border-top: 1px solid #ddd2d5; }
+.rouge-project dl > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd2d5;
+}
+.rouge-project dt { font-weight: 700; }
+.rouge-project dd { margin: 0; }
+.rouge-project__note { color: #654e55; font-size: .875rem; }
+.rouge-project nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
+.rouge-project a { display: inline-flex; align-items: center; min-height: 44px; color: #771f30; text-underline-offset: 4px; }
+.rouge-project a:focus-visible { outline: 2px solid #771f30; outline-offset: 4px; }

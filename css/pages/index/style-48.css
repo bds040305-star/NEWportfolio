@@ -21,10 +21,10 @@ body.project-confirm-open #dasom-monkey-3d.is-scroll-guide,
 #dasom-monkey-3d.is-scroll-guide[data-offstage]{display:none}
 .monkey-guide-dialogue{
   position:fixed;z-index:46;
-  --dialogue-center:clamp(106px, var(--dialogue-x, 50vw), 100vw - 106px);
+  --dialogue-center:clamp(118px, var(--dialogue-x, 50vw), 100vw - 118px);
   left:var(--dialogue-center);
   top:max(88px, var(--dialogue-y, 35vh));transform:translate(-50%, -100%);
-  max-width:min(195px, calc(100vw - 32px));margin:0;padding:8px 13px;
+  max-width:min(219px, calc(100vw - 32px));margin:0;padding:13px 24px;
   border:0;
   border-radius:43% 47% 42% 46% / 58% 52% 48% 42%;
   background:#fff;color:#33251e;

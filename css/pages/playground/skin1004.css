@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f3f2e9;
+  color: #252711;
+  font: 500 1rem/1.5 Pretendard, system-ui, sans-serif;
+}
+.skin-project { max-width: 860px; margin: auto; background: #fff; }
+.skin-project__intro, .skin-project__info { padding: clamp(24px, 6vw, 64px); }
+.skin-project__intro { padding-block: clamp(24px, 5vw, 48px); }
+.skin-project__eyebrow {
+  color: #4d5521;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.skin-project h1 { margin: 8px 0; font-size: clamp(32px, 6vw, 52px); line-height: 1.15; }
+.skin-project h2 { margin: 0 0 16px; font-size: clamp(22px, 4vw, 32px); line-height: 1.25; }
+.skin-project p { margin: 0 0 12px; }
+.skin-project figure { margin: 0; }
+.skin-project img { display: block; width: 100%; height: auto; }
+.skin-project dl { margin: 24px 0; border-top: 1px solid #dedfce; }
+.skin-project dl > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dedfce;
+}
+.skin-project dt { font-weight: 700; }
+.skin-project dd { margin: 0; }
+.skin-project__note { color: #53553a; font-size: .875rem; }
+.skin-project nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
+.skin-project a { display: inline-flex; align-items: center; min-height: 44px; color: #4d5521; text-underline-offset: 4px; }
+.skin-project a:focus-visible { outline: 2px solid #4d5521; outline-offset: 4px; }

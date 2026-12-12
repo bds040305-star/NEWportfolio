@@ -37,6 +37,16 @@
       ['style-guide','style-guide','.lh-style-guide__panel'],
       ['project-reflection','reflection','.lh-project-reflection__notes > article']
     ],
+    'razer-main': [
+      ['razer-contribution','contribution','[data-name*="Contribution Card"]'],
+      ['razer-overview','overview',''],
+      ['razer-research','research','[data-name^="Research / column"]'],
+      ['razer-persona','persona','[data-name^="Persona / card"]'],
+      ['razer-strategy','strategy',''],
+      ['razer-architecture','architecture',''],
+      ['razer-style-guide','style-guide',''],
+      ['razer-reflection','reflection','[data-name="Reflection / editorial rows"] > div']
+    ],
     'wf-page': [
       ['wells-contribution','contribution','.wf-contribution-roles > li'],
       ['wells-overview','overview',''],
@@ -103,8 +113,8 @@
     const headingId = section.getAttribute('aria-labelledby');
     const heading = headingId ? document.getElementById(headingId) : null;
     if (heading && section.contains(heading)) {
-      const header = heading.closest('.case-heading, header');
-      const label = header?.querySelector(':scope > .case-heading__eyebrow, :scope > p[lang="en"], :scope > .wf-section-kicker, :scope > .hae-section-label');
+      const header = heading.closest('.case-heading, header') || (rootId === 'razer-main' ? heading.parentElement : null);
+      const label = header?.querySelector(':scope > .case-heading__eyebrow, :scope > p[lang="en"], :scope > .wf-section-kicker, :scope > .hae-section-label, :scope > [data-razer-copy="eyebrow"]');
       if (label && label !== heading) register(label, 'heading', 0, section);
       register(heading, 'heading', label ? 1 : 0, section);
     }

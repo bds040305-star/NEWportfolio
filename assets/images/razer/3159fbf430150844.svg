@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="400" height="120" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Illustrative sound waveform">
+<g id="Vector">
+<path d="M0 60H400Z" fill="black"/>
+<path d="M0 60H400" stroke-width="0.666667" stroke="#414141"/>
+</g>
+<path id="Vector_2" d="M0 60H23.3333L32 50L40 74.6667L48 28.6667L56 92.6667L64 46.6667L72 68.6667L80 60H103.333L113.333 40L123.333 85.3333L133.333 14.6667L143.333 104.667L153.333 43.3333L163.333 73.3333L173.333 60H200L210 48.6667L220 78.6667L230 25.3333L240 95.3333L250 38.6667L260 72L270 60H293.333L304 46.6667L314.667 80.6667L325.333 32L336 88L346.667 53.3333L357.333 65.3333L368 60H400" stroke-width="2" stroke-linejoin="round" stroke="#AEFF00"/>
+</g>
+</svg>

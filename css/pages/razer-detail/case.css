@@ -1,0 +1,38 @@
+@font-face{font-family:"Razer 42dot";src:url("../../../assets/fonts/lh-figma/source/42dotSans.woff") format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Razer Pretendard";src:url("../../../assets/fonts/lh-figma/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Razer Stalinist";src:url("../../../assets/fonts/razer/stalinist-one.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Razer Poller";src:url("../../../assets/fonts/razer/poller-one.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Razer Roboto";src:url("../../../assets/fonts/razer/roboto.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Razer Roboto Mono";src:url("../../../assets/fonts/razer/roboto-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Razer Inter";src:url("../../../assets/fonts/razer/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;color:#fff;background:#101210}
+body{margin:0;font-family:"Razer Pretendard",sans-serif;--static\/display-large\/font:"Razer Roboto","Razer Pretendard",sans-serif;--static\/title-medium\/font:"Razer Roboto","Razer Pretendard",sans-serif}
+.razer-view{width:100%;overflow:hidden}
+.razer-artboard{width:1920px;margin-inline:auto;zoom:var(--razer-zoom,1);isolation:isolate}
+.razer-artboard [class*="font-['42dot_Sans:"]{font-family:"Razer 42dot","Razer Pretendard",sans-serif}
+.razer-artboard [class*="font-['Pretendard:"]{font-family:"Razer Pretendard",sans-serif}
+.razer-artboard [class*="font-['Noto_Sans_KR:"]{font-family:"Noto Sans KR","Razer Pretendard",sans-serif}
+.razer-artboard [class*="font-['Stalinist_One:"]{font-family:"Razer Stalinist",sans-serif}
+.razer-artboard [class*="font-['Poller_One:"]{font-family:"Razer Poller",sans-serif}
+.razer-artboard [class*="font-['Roboto:"],.razer-artboard [class*="title-medium\/font"]{font-family:"Razer Roboto","Razer Pretendard",sans-serif}
+.razer-artboard [class*="font-['Roboto_Mono:"]{font-family:"Razer Roboto Mono",monospace}
+.razer-artboard [class*="font-['Inter:"]{font-family:"Razer Inter","Razer Pretendard",sans-serif}
+.razer-artboard [class*=":SemiBold"]{font-weight:600}
+.razer-artboard [class*=":Medium"]{font-weight:500}
+.razer-artboard [class*=":Bold"]{font-weight:700}
+.razer-artboard [class*=":Regular"]{font-weight:400}
+#razer-hero{overflow:clip}
+#razer-responsive{background:#161616}
+#razer-purchase{background:#111}
+.razer-artboard a[aria-disabled]{cursor:default}
+.razer-artboard a[href]:focus-visible{outline:2px solid #aeff00;outline-offset:5px}
+.razer-shader-fill{position:absolute;inset:0;width:100%;height:100%}
+@property --scaleX-transform{syntax:"<number>";initial-value:1;inherits:false}
+@property --scaleY-transform{syntax:"<number>";initial-value:1;inherits:false}
+@media(prefers-reduced-motion:reduce){.razer-artboard [data-node-id="1:9562"],.razer-artboard [data-node-id="1:9972"]{animation:none!important}}
+[data-node-id="1:9562"]{transform: var(--motion-layout-transform, translate(0px)) scaleX(var(--scaleX-transform, 1)) scaleY(var(--scaleY-transform, 1)); transform-origin: 50% 50%; animation: kf_1_9562_opacity_0 2s linear, kf_1_9562_scaleX_0 2s linear, kf_1_9562_scaleY_0 2s linear, kf_1_9562_translate_0 2s linear; animation-iteration-count: infinite; }
+@keyframes kf_1_9562_opacity_0 { 0% { animation-timing-function: ease-in-out; opacity: 0.7; } 60% { animation-timing-function: ease-in-out; opacity: 0.5; } 100% { opacity: 0.7; } 100% { opacity: 0.7; } } @keyframes kf_1_9562_scaleX_0 { 0% { animation-timing-function: ease-in-out; --scaleX-transform: 1; } 50% { animation-timing-function: ease-in-out; --scaleX-transform: 1.075; } 100% { animation-timing-function: ease-in-out; --scaleX-transform: 0.925; } 100% { --scaleX-transform: 1; } } @keyframes kf_1_9562_scaleY_0 { 0% { animation-timing-function: ease-in-out; --scaleY-transform: 1; } 50% { animation-timing-function: ease-in-out; --scaleY-transform: 0.925; } 100% { animation-timing-function: ease-in-out; --scaleY-transform: 1.075; } 100% { --scaleY-transform: 1; } } @keyframes kf_1_9562_translate_0 { 0% { animation-timing-function: ease-in-out; translate: 0px 0px; } 37.5% { animation-timing-function: ease-in-out; translate: 20.93px 1.568px; } 75% { animation-timing-function: ease-in-out; translate: 0px -1.254px; } 100% { animation-timing-function: ease-in-out; translate: -20.93px 0.941px; } 100% { translate: 0px 0px; } }
+[data-node-id="1:9972"]{transform: var(--motion-layout-transform, translate(0px)) scaleX(var(--scaleX-transform, 1)) scaleY(var(--scaleY-transform, 1)); transform-origin: 50% 50%; animation: kf_1_9972_opacity_0 2s linear, kf_1_9972_scaleX_0 2s linear, kf_1_9972_scaleY_0 2s linear, kf_1_9972_translate_0 2s linear; animation-iteration-count: infinite; }
+@keyframes kf_1_9972_opacity_0 { 0% { animation-timing-function: ease-in-out; opacity: 0.7; } 60% { animation-timing-function: ease-in-out; opacity: 0.5; } 100% { opacity: 0.7; } 100% { opacity: 0.7; } } @keyframes kf_1_9972_scaleX_0 { 0% { animation-timing-function: ease-in-out; --scaleX-transform: 1; } 50% { animation-timing-function: ease-in-out; --scaleX-transform: 1.075; } 100% { animation-timing-function: ease-in-out; --scaleX-transform: 0.925; } 100% { --scaleX-transform: 1; } } @keyframes kf_1_9972_scaleY_0 { 0% { animation-timing-function: ease-in-out; --scaleY-transform: 1; } 50% { animation-timing-function: ease-in-out; --scaleY-transform: 0.925; } 100% { animation-timing-function: ease-in-out; --scaleY-transform: 1.075; } 100% { --scaleY-transform: 1; } } @keyframes kf_1_9972_translate_0 { 0% { animation-timing-function: ease-in-out; translate: 0px 0px; } 37.5% { animation-timing-function: ease-in-out; translate: 20.746px 1.554px; } 75% { animation-timing-function: ease-in-out; translate: 0px -1.243px; } 100% { animation-timing-function: ease-in-out; translate: -20.746px 0.932px; } 100% { translate: 0px 0px; } }
+.razer-video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.razer-perforation{position:absolute;inset:0;background:center / 100% 100% no-repeat url("../../../assets/images/razer/06b0d7d01d733e61.svg")}

@@ -5,9 +5,10 @@
   if (!gs) return;
   const params = new URLSearchParams(location.search);
   if (params.has('design') || params.get('detail-motion') === 'off') return;
-  const buttons = document.querySelectorAll('#apple-takeaway .apple-takeaway__links > li > a, #wf-page .wf-takeaway-actions > a');
+  const buttons = document.querySelectorAll('#apple-takeaway .apple-takeaway__links > li > a, #wf-page .wf-takeaway-actions > a, #razer-takeaway a[href][target]');
   for (const button of buttons) {
-    const arrow = button.querySelector(':scope > span[aria-hidden="true"]');
+    const arrow = button.querySelector(':scope > span[aria-hidden="true"]') ||
+      button.parentElement?.querySelector(':scope > [data-name="Arrow outward"]');
     if (!arrow) continue;
     // Use a separate transform channel to avoid the old generic arrow handler.
     arrow.classList.remove('pm-motion');

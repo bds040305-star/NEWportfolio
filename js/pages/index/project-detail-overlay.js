@@ -33,7 +33,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('razer-detail.html?v=20261208-progress-visible',document.baseURI).href;
+      frame.src=new URL('razer-detail.html?v=figma-case-1',document.baseURI).href;
       return;
     }
     if(key==='haevichi'){

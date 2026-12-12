@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f0eb;color:#2b1917;font:500 1rem/1.65 Pretendard,system-ui,sans-serif}
+.saem-project{width:min(100%,860px);margin:auto;background:#fff}
+.saem-intro,.saem-footer{padding:clamp(24px,6vw,56px)}
+.saem-label{color:#77160d;font-size:.75rem;font-weight:800;letter-spacing:.11em;margin:0 0 8px}
+.saem-intro h1{margin:0;font-size:clamp(30px,6vw,48px);line-height:1.16;letter-spacing:-.035em}
+.saem-subtitle{color:#77160d;margin:8px 0 24px;font-weight:700}
+.saem-intro dl{margin:0;border-top:1px solid #e7d6ce}
+.saem-intro dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 16px;padding:12px 0;border-bottom:1px solid #e7d6ce}
+.saem-intro dt{font-weight:800}
+.saem-intro dd{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.saem-note{margin:16px 0 0;color:#6c534d;font-size:.875rem}
+.saem-art img{display:block;width:100%;height:auto}
+.saem-footer{padding-block:24px}
+.saem-footer a{color:#77160d;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.saem-footer a:focus-visible{outline:2px solid #77160d;outline-offset:4px}
+@media(max-width:450px){.saem-intro dl>div{grid-template-columns:1fr;gap:4px}}

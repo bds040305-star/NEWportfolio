@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f7efed;
+  color: #2d211e;
+  font: 500 1rem/1.5 Pretendard, system-ui, sans-serif;
+}
+.joseon-project { max-width: 860px; margin: auto; background: #fff; }
+.joseon-project__intro, .joseon-project__info { padding: clamp(24px, 6vw, 64px); }
+.joseon-project__intro { padding-block: clamp(24px, 5vw, 48px); }
+.joseon-project h1 { margin: 8px 0; font-size: clamp(32px, 6vw, 52px); line-height: 1.15; }
+.joseon-project h2 { margin: 0 0 16px; font-size: clamp(22px, 4vw, 32px); line-height: 1.25; }
+.joseon-project p { margin: 0 0 12px; }
+.joseon-project figure { margin: 0; }
+.joseon-project img { display: block; width: 100%; height: auto; }
+.joseon-project dl { margin: 24px 0; border-top: 1px solid #e9dcd8; }
+.joseon-project dl > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e9dcd8;
+}
+.joseon-project dt { font-weight: 700; }
+.joseon-project dd { margin: 0; }
+.joseon-project__note { color: #68534e; font-size: .875rem; }
+.joseon-project nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
+.joseon-project a { display: inline-flex; align-items: center; min-height: 44px; color: #8c382b; text-underline-offset: 4px; }
+.joseon-project a:focus-visible { outline: 2px solid #8c382b; outline-offset: 4px; }

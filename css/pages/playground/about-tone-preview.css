@@ -51,3 +51,22 @@
 .at-project__credits nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .at-project__credits a { color: #244d79; text-underline-offset: 3px; }
 .at-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.at-project__intro {
+  padding: clamp(24px, 6vw, 64px);
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+.at-project__intro h1 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.15;
+}
+.at-project__intro .at-project__subtitle { margin: 0; color: #405c79; }
+.at-project__intro h2 {
+  margin: 24px 0 16px;
+  font-size: clamp(22px, 4vw, 32px);
+  line-height: 1.25;
+}
+.at-project__intro p { margin: 0 0 12px; }
+.at-project__intro p:last-child { margin-bottom: 0; }

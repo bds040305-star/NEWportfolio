@@ -1,10 +1,17 @@
 /** Pointer-origin launch and one impact event, synchronized to the authored GLB clock. */
-export function createBananaHitPlayer(THREE,model,camera,host,clip,schedule){
- const prop=model.getObjectByName('Banana_Motion_Root'),interpolants={};
+export function createBananaHitPlayer(THREE,model,camera,host,clip,schedule,instance=null,lane=0){
+ const prop=instance||model.getObjectByName('Banana_Motion_Root'),interpolants={};
  if(!prop||!clip)throw new Error('Banana hit animation is missing.');
  for(const track of clip.tracks){const b=THREE.PropertyBinding.parseTrackName(track.name);if(b.nodeName===prop.name||b.nodeName===prop.uuid)interpolants[b.propertyName]=track.createInterpolant();}
  for(const key of ['position','quaternion','scale'])if(!interpolants[key])throw new Error('Banana hit '+key+' track is missing.');
- const meshes=[];model.traverse(o=>{if(o.isMesh&&o.name.startsWith('GEO_Banana_'))meshes.push(o);});
+ const meshes=[];prop.traverse(o=>{if(o.isMesh&&o.name.startsWith('GEO_Banana_'))meshes.push(o);});
+ const morphs=[];
+ for(const track of clip.tracks){
+  const b=THREE.PropertyBinding.parseTrackName(track.name);
+  if(b.propertyName!=='morphTargetInfluences')continue;
+  const mesh=meshes.find(m=>m.name===b.nodeName);
+  if(mesh)morphs.push([mesh.morphTargetInfluences,track.createInterpolant()]);
+ }
  const rest={position:prop.position.clone(),quaternion:prop.quaternion.clone(),scale:prop.scale.clone()};
  const localCenter=new THREE.Vector3(...schedule.banana_local_center_gltf),offset=new THREE.Vector3();
  let from=null,initialized=false,fired=false,lastTime=-1,launchClamped=false;
@@ -22,6 +29,10 @@ export function createBananaHitPlayer(THREE,model,camera,host,clip,schedule){
  function reset(){fade(1);from=null;initialized=false;fired=false;lastTime=-1;offset.set(0,0,0);launchClamped=false;prop.position.copy(rest.position);prop.quaternion.copy(rest.quaternion);prop.scale.copy(rest.scale);}
  function launch(value={}){from=Number.isFinite(value?.clientX)&&Number.isFinite(value?.clientY)?{clientX:value.clientX,clientY:value.clientY}:null;initialized=false;offset.set(0,0,0);fired=false;lastTime=-1;launchClamped=false;}
  function update(time,emit=true){
+  for(const [weights,sampler] of morphs){
+   const values=sampler.evaluate(time);
+   for(let i=0;i<values.length;i++)weights[i]=values[i];
+  }
   const previous=lastTime;lastTime=time;
   prop.position.fromArray(interpolants.position.evaluate(time));prop.quaternion.fromArray(interpolants.quaternion.evaluate(time));prop.scale.fromArray(interpolants.scale.evaluate(time));
   if(!initialized){
@@ -37,6 +48,10 @@ export function createBananaHitPlayer(THREE,model,camera,host,clip,schedule){
    }
   }
   if(time<schedule.impact_seconds){const u=THREE.MathUtils.clamp(time/schedule.impact_seconds,0,1),s=u*u*u*(10+u*(-15+6*u));prop.position.addScaledVector(offset,1-s);}
+  if(lane){
+   const proximity=Math.min(1,Math.abs(time-schedule.impact_seconds)/.38);
+   prop.position.x+=lane*(.035+.27*proximity*proximity);
+  }
   const u=THREE.MathUtils.clamp((time-1)/(schedule.hide_seconds-1),0,1);
   fade(1-u*u*(3-2*u));
   for(const mesh of meshes){mesh.visible=time<schedule.hide_seconds;}

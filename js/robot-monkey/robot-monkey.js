@@ -3,7 +3,7 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
 import { createStudioLighting } from './studio-lighting.js';
 import { createPartPicker } from './part-picker.js';
-import { createBananaHitPlayer } from './banana-hit-player.js';
+import { createBananaHitPlayer } from './banana-hit-player.js?v=parts-v159';
 
 export const expressionNames = ['neutral', 'happy', 'sad', 'surprised', 'sleepy', 'love', 'talking', 'angry'];
 export const expressionLabels = ['기본', '기쁨', '시무룩', '놀람', '졸림', '애정·만족', '말하기', '화남'];
@@ -268,6 +268,39 @@ export async function mountRobotMonkey(host, options = {}) {
     if (config.duration > 0) faceTimer = setTimeout(() => setExpression('neutral'), config.duration);
     return api;
   }
+  const flights = new Set();
+  let firstTime=0, serial=0;
+  function removeFlight(f){
+    if(!flights.delete(f))return;
+    f.root.removeFromParent();
+    for(const material of f.materials)material.dispose();
+  }
+  function clearFlights(){
+    for(const f of flights)removeFlight(f);
+    firstTime=serial=0;
+  }
+  function launchExtra(from){
+    const source=model.getObjectByName('Banana_Motion_Root');
+    const root=source.clone(), copies=new Map();
+    function copyMaterial(m){
+      if(!copies.has(m)){
+        const copy=m.clone();
+        copy.onBeforeCompile=m.onBeforeCompile;
+        copy.customProgramCacheKey=m.customProgramCacheKey;
+        copies.set(m,copy);
+      }
+      return copies.get(m);
+    }
+    root.traverse(o=>{
+      if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(copyMaterial):copyMaterial(o.material);
+    });
+    source.parent.add(root);
+    const lane=Math.sin(++serial*2.4);
+    const player=createBananaHitPlayer(THREE,model,camera,host,currentAction.getClip(),bananaHit,root,lane);
+    flights.add({root,player,materials:[...copies.values()],time:0});
+    player.launch(from);
+    player.update(0,false);
+  }
   function play(name = 'idle') {
     const clipName = motionNames[name] || name;
     if (held !== (clipName === motionNames.lift)) return api;
@@ -276,6 +309,7 @@ export async function mountRobotMonkey(host, options = {}) {
     if (!next) throw new RangeError(`Unknown animation: ${name}`);
     if (next === currentAction && next.isRunning()) return api;
     if (actionName === 'hit' || clipName === motionNames.hit) {
+      clearFlights();
       hitPlayer.reset();
       if (actionName === 'hit') currentAction.stop();
     }
@@ -297,7 +331,10 @@ export async function mountRobotMonkey(host, options = {}) {
     host.dataset.motion = actionName;
     return api;
   }
-  mixer.addEventListener('finished', event => { if (event.action === currentAction) play('idle'); });
+  mixer.addEventListener('finished', event => {
+    if (event.action !== currentAction || (actionName === 'hit' && flights.size)) return;
+    play('idle');
+  });
   function greet() { return play('wave'); }
   function eatBanana() { if (actionName !== 'eat') setExpression('neutral'); return play('eat'); }
   const requestedMotions = options.randomMotions ?? ['eat', 'scratch'];
@@ -308,18 +345,27 @@ export async function mountRobotMonkey(host, options = {}) {
   const randomMotions = availableMotions.length ? availableMotions : ['eat'];
   const partActions = { face: 'hit', hand: 'eat', foot: 'dance', body: 'wave' };
   function pickPart(x, y, type = 'mouse') { return disposed ? null : picker.pick(x, y, type); }
+  function throwBanana(from = {}) {
+    if (disposed || held) return api;
+    if (reduced.matches) return setExpression('sad', { duration: 700 });
+    if (actionName === 'hit') {
+      launchExtra(from);
+      return api;
+    }
+    play('hit');
+    hitPlayer.launch(from);
+    mixer.update(0);
+    hitPlayer.update(0, false);
+    return api;
+  }
   function activatePart(part, from = {}) {
     if (disposed || held || !Object.hasOwn(partActions, part)) return api;
     const action = partActions[part];
-    if (!reduced.matches && actionName === action && currentAction?.isRunning()) return api;
+    if (action !== 'hit' && !reduced.matches && actionName === action && currentAction?.isRunning()) return api;
     host.dispatchEvent(new Event('robot-monkey-interact'));
     if (reduced.matches) setExpression(part === 'face' ? 'sad' : 'happy', { duration: 700 });
-    else if (part === 'face') {
-      play('hit');
-      hitPlayer.launch(from);
-      mixer.update(0);
-      hitPlayer.update(currentAction.time, false);
-    } else if (part === 'hand') eatBanana();
+    else if (part === 'face') throwBanana(from);
+    else if (part === 'hand') eatBanana();
     else play(action);
     host.dispatchEvent(new CustomEvent('robotmonkey:part', { bubbles: true, detail: { part, action } }));
     return api;
@@ -456,7 +502,7 @@ export async function mountRobotMonkey(host, options = {}) {
       play(greeting ? 'wave' : walking ? 'walk' : 'idle');
       if (actionName === 'walk') currentAction.setEffectiveTimeScale(careful ? .66 : 1);
     },
-    eatBanana, scratchHead, playRandom, activatePart, pickPart,
+    eatBanana, scratchHead, playRandom, activatePart, pickPart, throwBanana,
     setBlink(value = null) { manualBlink = value === null ? null : THREE.MathUtils.clamp(Number(value), 0, 1); blink = manualBlink ?? 0; updateFace(); return api; },
     setAutoBlink(value) { autoBlink = Boolean(value); if (!autoBlink && manualBlink === null) blink = 0; updateFace(); return api; },
     setTalking(value) { speaking = Boolean(value); return api; },
@@ -467,7 +513,11 @@ export async function mountRobotMonkey(host, options = {}) {
       currentAction.stopFading().setEffectiveWeight(1);
       currentAction.time = THREE.MathUtils.clamp(Number(seconds), 0, currentAction.getClip().duration - 1e-6);
       mixer.update(0);
-      if (actionName === 'hit') hitPlayer.update(currentAction.time, false);
+      if (actionName === 'hit') {
+        clearFlights();
+        firstTime = currentAction.time;
+        hitPlayer.update(firstTime, false);
+      }
       applyFaceSequence();
       updateFace();
       pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
@@ -476,13 +526,14 @@ export async function mountRobotMonkey(host, options = {}) {
     },
     getState() { return { randomMotions: [...randomMotions], expression, name: expressionNames[expression], action: actionName, blink, talk, brightness, paused, yaw, pitch,
       animationTime: currentAction?.time ?? 0, clip: currentAction?.getClip().name, eatFace: actionName === 'eat' ? eatFace : null,
-      bananaHit: actionName === 'hit' ? hitPlayer.getState() : null,
-      bananaVisible: bananaMeshes.some(mesh => mesh.visible),
+      bananaHit: actionName === 'hit' ? { ...hitPlayer.getState(), activeCount: flights.size + Number(firstTime < bananaHit.hide_seconds) } : null,
+      bananaVisible: flights.size > 0 || bananaMeshes.some(mesh => mesh.visible),
       bananaBites: bananaMeshes.find(mesh => mesh.morphTargetInfluences)?.morphTargetInfluences?.slice(),
       clips: gltf.animations.map(c => c.name), triangles: renderer.info.render.triangles, faceUvChannel: ledChannel, threeVersion: THREE.REVISION }; },
     dispose() {
       if (disposed) return;
       if (activePointer !== null) release({ pointerId: activePointer, type: 'pointercancel' });
+      clearFlights();
       disposed = true; clearTimeout(faceTimer); lifetime.abort(); renderer.setAnimationLoop(null);
       picker.dispose();
       resizeObserver.disconnect(); visibilityObserver.disconnect(); mixer.stopAllAction();
@@ -509,8 +560,31 @@ export async function mountRobotMonkey(host, options = {}) {
     const dt = lastTime ? Math.min((time - lastTime) / 1000, optimizeGuide ? .12 : .05) : 0;
     lastTime = time;
     updateRenderScale();
-    if (!paused && !reduced.matches) { elapsed += dt; mixer.update(dt); }
-    if (actionName === 'hit') hitPlayer.update(currentAction.time, !paused && !reduced.matches);
+    const running = !paused && !reduced.matches;
+    const step = running ? dt : 0;
+    const airborne = [...flights];
+    if (actionName === 'hit') {
+      firstTime += step;
+      // Re-trigger the mascot recoil, while each banana keeps its flight clock.
+      for (const f of airborne) {
+        if (f.time < bananaHit.impact_seconds && f.time + step >= bananaHit.impact_seconds) {
+          currentAction.paused = false;
+          currentAction.time = f.time;
+        }
+      }
+    }
+    if (running) { elapsed += step; mixer.update(step); }
+    if (actionName === 'hit') {
+      hitPlayer.update(firstTime, running);
+      for (const f of airborne) {
+        if (!flights.has(f)) continue;
+        f.time += step;
+        f.player.update(f.time, running);
+        if (f.time >= bananaHit.hide_seconds) removeFlight(f);
+      }
+      // If the browser coalesced the final impact and render, resume the idle pose.
+      if (!flights.size && !currentAction.isRunning() && currentAction.time >= currentAction.getClip().duration) play('idle');
+    }
     const sequencedFace = applyFaceSequence();
     if (sequencedFace) { /* Body and face share the clip clock, including pause/seek. */ }
     else if (manualBlink !== null) blink = manualBlink;

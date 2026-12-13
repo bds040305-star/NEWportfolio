@@ -1,0 +1,1712 @@
+{
+  "version": "v154",
+  "intent": "USER throws banana; mascot is the recipient. Never the mascot throwing.",
+  "action": "Character_Banana_Hit",
+  "face_action": "Face_Banana_Hit_v125",
+  "fps": 30,
+  "frames": [
+    1,
+    55
+  ],
+  "duration_seconds": 1.8,
+  "impact_seconds": 0.4,
+  "hide_seconds": 1.3,
+  "default_incoming_side": "front",
+  "approach_axis_source": [
+    0,
+    1,
+    0
+  ],
+  "launch_center_source": [
+    0.03999999910593033,
+    -2.799999952316284,
+    0.27000001072883606
+  ],
+  "head_contact_world": [
+    0.07316291332244873,
+    -0.5583515167236328,
+    1.0248136520385742
+  ],
+  "impact_banana_center_world": [
+    0.03999999910593033,
+    -0.7026554346084595,
+    1.1200000047683716
+  ],
+  "target_gltf": [
+    0.07316291332244873,
+    1.0248136520385742,
+    0.5583515167236328
+  ],
+  "face_samples": [
+    {
+      "expression": 0,
+      "blink": 0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "incoming"
+    },
+    {
+      "expression": 2,
+      "blink": 0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "impact"
+    },
+    {
+      "expression": 2,
+      "blink": 0.6,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "impact"
+    },
+    {
+      "expression": 2,
+      "blink": 0.525,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "impact"
+    },
+    {
+      "expression": 2,
+      "blink": 0.45,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "impact"
+    },
+    {
+      "expression": 2,
+      "blink": 0.35555555555555557,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "impact"
+    },
+    {
+      "expression": 2,
+      "blink": 0.09444444444444444,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "bounce"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "phase": "rebound"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    },
+    {
+      "expression": 0,
+      "blink": 0,
+      "talk": 0,
+      "banana_visible": false,
+      "phase": "recover"
+    }
+  ],
+  "poses": [
+    {
+      "frame": 1,
+      "time": 0.0,
+      "expression": 0,
+      "blink": 0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.33694130182266235,
+        -2.757188081741333,
+        0.40062716603279114
+      ],
+      "banana_center": [
+        -0.18157733976840973,
+        -2.797142744064331,
+        0.40413913130760193
+      ],
+      "yaw": 0,
+      "tilt": 0,
+      "flinch": 0
+    },
+    {
+      "frame": 2,
+      "time": 0.03333333333333333,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.3118271231651306,
+        -2.5793864727020264,
+        0.5159949660301208
+      ],
+      "banana_center": [
+        -0.16684792935848236,
+        -2.626295328140259,
+        0.5299042463302612
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 3,
+      "time": 0.06666666666666667,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.2800624370574951,
+        -2.400482416152954,
+        0.6215521097183228
+      ],
+      "banana_center": [
+        -0.1558784395456314,
+        -2.455519676208496,
+        0.6625183820724487
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 4,
+      "time": 0.1,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.24330171942710876,
+        -2.220710515975952,
+        0.7161259055137634
+      ],
+      "banana_center": [
+        -0.14178362488746643,
+        -2.285128355026245,
+        0.7810467481613159
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 5,
+      "time": 0.13333333333333333,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.203812375664711,
+        -2.0402824878692627,
+        0.7987143993377686
+      ],
+      "banana_center": [
+        -0.12759482860565186,
+        -2.107987880706787,
+        0.888290524482727
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 6,
+      "time": 0.16666666666666666,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.16412535309791565,
+        -1.8593841791152954,
+        0.8689799308776855
+      ],
+      "banana_center": [
+        -0.1038464903831482,
+        -1.9308559894561768,
+        0.98127681016922
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 7,
+      "time": 0.2,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.12631182372570038,
+        -1.6781811714172363,
+        0.9271547794342041
+      ],
+      "banana_center": [
+        -0.07648316025733948,
+        -1.7569892406463623,
+        1.0601297616958618
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 8,
+      "time": 0.23333333333333334,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.09135723114013672,
+        -1.4968327283859253,
+        0.9733654260635376
+      ],
+      "banana_center": [
+        -0.05373101681470871,
+        -1.584510087966919,
+        1.1191022396087646
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 9,
+      "time": 0.26666666666666666,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.05890084058046341,
+        -1.3155218362808228,
+        1.0073065757751465
+      ],
+      "banana_center": [
+        -0.033699214458465576,
+        -1.4088081121444702,
+        1.1536080837249756
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 10,
+      "time": 0.3,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        -0.027460647746920586,
+        -1.1344696283340454,
+        1.0288852453231812
+      ],
+      "banana_center": [
+        -0.013351470232009888,
+        -1.232774019241333,
+        1.1714726686477661
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 11,
+      "time": 0.3333333333333333,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        0.004743142053484917,
+        -0.9539210796356201,
+        1.0390626192092896
+      ],
+      "banana_center": [
+        0.013339594006538391,
+        -1.056544303894043,
+        1.1653642654418945
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 12,
+      "time": 0.36666666666666664,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "incoming",
+      "prop_world": [
+        0.038889266550540924,
+        -0.7741129398345947,
+        1.039854645729065
+      ],
+      "banana_center": [
+        0.041920244693756104,
+        -0.8804091215133667,
+        1.1409770250320435
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 13,
+      "time": 0.4,
+      "expression": 2,
+      "blink": 0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "impact",
+      "prop_world": [
+        0.0753622055053711,
+        -0.5952414870262146,
+        1.0336400270462036
+      ],
+      "banana_center": [
+        0.058378249406814575,
+        -0.704594075679779,
+        1.1092486381530762
+      ],
+      "yaw": 0,
+      "tilt": 0,
+      "flinch": 0
+    },
+    {
+      "frame": 14,
+      "time": 0.43333333333333335,
+      "expression": 2,
+      "blink": 0.6,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "impact",
+      "prop_world": [
+        0.09306991100311279,
+        -0.6075071692466736,
+        1.0186152458190918
+      ],
+      "banana_center": [
+        0.0645354688167572,
+        -0.722643256187439,
+        1.090734601020813
+      ],
+      "yaw": 0.08281250000000001,
+      "tilt": 0.103515625,
+      "flinch": 0.05792000000000001
+    },
+    {
+      "frame": 15,
+      "time": 0.4666666666666667,
+      "expression": 2,
+      "blink": 0.525,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "impact",
+      "prop_world": [
+        0.13004085421562195,
+        -0.6300296187400818,
+        0.9953391551971436
+      ],
+      "banana_center": [
+        0.0888831615447998,
+        -0.750196099281311,
+        1.0667442083358765
+      ],
+      "yaw": 0.4,
+      "tilt": 0.5,
+      "flinch": 0.31744000000000006
+    },
+    {
+      "frame": 16,
+      "time": 0.5,
+      "expression": 2,
+      "blink": 0.45,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "impact",
+      "prop_world": [
+        0.1757419854402542,
+        -0.6532700061798096,
+        0.963661789894104
+      ],
+      "banana_center": [
+        0.12675084173679352,
+        -0.777777373790741,
+        1.0266973972320557
+      ],
+      "yaw": 0.7171875000000001,
+      "tilt": 0.896484375,
+      "flinch": 0.6825600000000001
+    },
+    {
+      "frame": 17,
+      "time": 0.5333333333333333,
+      "expression": 2,
+      "blink": 0.35555555555555557,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "impact",
+      "prop_world": [
+        0.22571806609630585,
+        -0.6754955053329468,
+        0.9234052896499634
+      ],
+      "banana_center": [
+        0.17771854996681213,
+        -0.8035356998443604,
+        0.9722248315811157
+      ],
+      "yaw": 0.8,
+      "tilt": 1.0,
+      "flinch": 0.9420800000000001
+    },
+    {
+      "frame": 18,
+      "time": 0.5666666666666667,
+      "expression": 2,
+      "blink": 0.09444444444444444,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.27769896388053894,
+        -0.6965678334236145,
+        0.8743618130683899
+      ],
+      "banana_center": [
+        0.22995410859584808,
+        -0.8274364471435547,
+        0.9149316549301147
+      ],
+      "yaw": 0.7893518518518519,
+      "tilt": 0.9822530864197531,
+      "flinch": 1
+    },
+    {
+      "frame": 19,
+      "time": 0.6,
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.32994189858436584,
+        -0.7166925668716431,
+        0.8163705468177795
+      ],
+      "banana_center": [
+        0.28167325258255005,
+        -0.849371075630188,
+        0.8485409021377563
+      ],
+      "yaw": 0.737037037037037,
+      "tilt": 0.8950617283950617,
+      "flinch": 0.9815432098765432
+    },
+    {
+      "frame": 20,
+      "time": 0.6333333333333333,
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.3811379373073578,
+        -0.7361384630203247,
+        0.7494181394577026
+      ],
+      "banana_center": [
+        0.32197463512420654,
+        -0.8696386218070984,
+        0.7794731855392456
+      ],
+      "yaw": 0.65,
+      "tilt": 0.75,
+      "flinch": 0.8908641975308642
+    },
+    {
+      "frame": 21,
+      "time": 0.6666666666666666,
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.43100786209106445,
+        -0.7553474307060242,
+        0.6742344498634338
+      ],
+      "banana_center": [
+        0.36056119203567505,
+        -0.8883336782455444,
+        0.701617956161499
+      ],
+      "yaw": 0.5629629629629629,
+      "tilt": 0.6049382716049383,
+      "flinch": 0.74
+    },
+    {
+      "frame": 22,
+      "time": 0.7,
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.4792754650115967,
+        -0.7750997543334961,
+        0.5918182134628296
+      ],
+      "banana_center": [
+        0.3979001045227051,
+        -0.9048507213592529,
+        0.615740180015564
+      ],
+      "yaw": 0.5106481481481482,
+      "tilt": 0.517746913580247,
+      "flinch": 0.5891358024691358
+    },
+    {
+      "frame": 23,
+      "time": 0.7333333333333333,
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.5251614451408386,
+        -0.7965704202651978,
+        0.5000308752059937
+      ],
+      "banana_center": [
+        0.4334413409233093,
+        -0.9200242757797241,
+        0.5180332064628601
+      ],
+      "yaw": 0.5,
+      "tilt": 0.5,
+      "flinch": 0.4984567901234569
+    },
+    {
+      "frame": 24,
+      "time": 0.7666666666666667,
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.5680363178253174,
+        -0.820264458656311,
+        0.40138497948646545
+      ],
+      "banana_center": [
+        0.46881580352783203,
+        -0.9352962970733643,
+        0.4129275381565094
+      ],
+      "yaw": 0.48836794192895816,
+      "tilt": 0.48836794192895816,
+      "flinch": 0.48
+    },
+    {
+      "frame": 25,
+      "time": 0.8,
+      "expression": 2,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.6095781326293945,
+        -0.8476868271827698,
+        0.2978309988975525
+      ],
+      "banana_center": [
+        0.5031037330627441,
+        -0.9531301259994507,
+        0.30328649282455444
+      ],
+      "yaw": 0.4276491937883025,
+      "tilt": 0.4276491937883025,
+      "flinch": 0.462624
+    },
+    {
+      "frame": 26,
+      "time": 0.8333333333333334,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.6509661078453064,
+        -0.8770357370376587,
+        0.15779921412467957
+      ],
+      "banana_center": [
+        0.5401423573493958,
+        -0.9763529300689697,
+        0.1603415608406067
+      ],
+      "yaw": 0.31605878503004703,
+      "tilt": 0.31605878503004703,
+      "flinch": 0.384768
+    },
+    {
+      "frame": 27,
+      "time": 0.8666666666666667,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.6857101917266846,
+        -0.8915414810180664,
+        0.09335510432720184
+      ],
+      "banana_center": [
+        0.5788148641586304,
+        -0.9852633476257324,
+        0.10294419527053833
+      ],
+      "yaw": 0.18394121496995297,
+      "tilt": 0.18394121496995297,
+      "flinch": 0.275232
+    },
+    {
+      "frame": 28,
+      "time": 0.9,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.7023293375968933,
+        -0.8915414810180664,
+        0.08103737980127335
+      ],
+      "banana_center": [
+        0.5994240641593933,
+        -0.981784999370575,
+        0.08920426666736603
+      ],
+      "yaw": 0.0723508062116976,
+      "tilt": 0.0723508062116976,
+      "flinch": 0.19737599999999994
+    },
+    {
+      "frame": 29,
+      "time": 0.9333333333333333,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "bounce",
+      "prop_world": [
+        0.7102527022361755,
+        -0.8915414810180664,
+        0.08000486344099045
+      ],
+      "banana_center": [
+        0.6078051924705505,
+        -0.9815746545791626,
+        0.08957539498806
+      ],
+      "yaw": 0.011632058071041618,
+      "tilt": 0.011632058071041618,
+      "flinch": 0.18
+    },
+    {
+      "frame": 30,
+      "time": 0.9666666666666667,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7140302062034607,
+        -0.8915414810180664,
+        0.07897397875785828
+      ],
+      "banana_center": [
+        0.6120400428771973,
+        -0.9813334941864014,
+        0.08994731307029724
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.1796084470136789
+    },
+    {
+      "frame": 31,
+      "time": 1.0,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7158312201499939,
+        -0.8915414810180664,
+        0.07794495671987534
+      ],
+      "banana_center": [
+        0.6143436431884766,
+        -0.9811190962791443,
+        0.09032018482685089
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.1773056981949817
+    },
+    {
+      "frame": 32,
+      "time": 1.0333333333333334,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7166898250579834,
+        -0.8915414810180664,
+        0.07794495671987534
+      ],
+      "banana_center": [
+        0.6152022480964661,
+        -0.9811190962791443,
+        0.09032018482685089
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.17226468634159364
+    },
+    {
+      "frame": 33,
+      "time": 1.0666666666666667,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7170991897583008,
+        -0.8915414810180664,
+        0.07794495671987534
+      ],
+      "banana_center": [
+        0.6156116127967834,
+        -0.9811190962791443,
+        0.09032018482685089
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.16459717729166537
+    },
+    {
+      "frame": 34,
+      "time": 1.1,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7172943949699402,
+        -0.8915414810180664,
+        0.07794495671987534
+      ],
+      "banana_center": [
+        0.6158068180084229,
+        -0.9811190962791443,
+        0.09032018482685089
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.15508553191225138
+    },
+    {
+      "frame": 35,
+      "time": 1.1333333333333333,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7173874378204346,
+        -0.8915414810180664,
+        0.07794495671987534
+      ],
+      "banana_center": [
+        0.6158998608589172,
+        -0.9811190962791443,
+        0.09032018482685089
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.1449144680877486
+    },
+    {
+      "frame": 36,
+      "time": 1.1666666666666667,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7174317836761475,
+        -0.8915414810180664,
+        0.07794495671987534
+      ],
+      "banana_center": [
+        0.6159442067146301,
+        -0.9811190962791443,
+        0.09032018482685089
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.13540282270833462
+    },
+    {
+      "frame": 37,
+      "time": 1.2,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7174529433250427,
+        -0.8915414810180664,
+        0.07794495671987534
+      ],
+      "banana_center": [
+        0.6159653663635254,
+        -0.9811190962791443,
+        0.09032018482685089
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.12773531365840635
+    },
+    {
+      "frame": 38,
+      "time": 1.2333333333333334,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7174630165100098,
+        -0.8915414810180664,
+        0.07794495671987534
+      ],
+      "banana_center": [
+        0.6159754395484924,
+        -0.9811190962791443,
+        0.09032018482685089
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.12269430180501825
+    },
+    {
+      "frame": 39,
+      "time": 1.2666666666666666,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": true,
+      "banana_scale": 0.7799999713897705,
+      "phase": "rebound",
+      "prop_world": [
+        0.7174678444862366,
+        -0.8915414810180664,
+        0.07794495671987534
+      ],
+      "banana_center": [
+        0.6159802675247192,
+        -0.9811190962791443,
+        0.09032018482685089
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.12039155298632115
+    },
+    {
+      "frame": 40,
+      "time": 1.3,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.717470109462738,
+        -0.8915414810180664,
+        0.0013000000035390258
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.12
+    },
+    {
+      "frame": 41,
+      "time": 1.3333333333333333,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.7246667146682739,
+        -1.3339886665344238,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.11720830606294996
+    },
+    {
+      "frame": 42,
+      "time": 1.3666666666666667,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.7106666564941406,
+        -1.3099886178970337,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.1026358065091926
+    },
+    {
+      "frame": 43,
+      "time": 1.4,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.6966667175292969,
+        -1.2859885692596436,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.07585410840721127
+    },
+    {
+      "frame": 44,
+      "time": 1.4333333333333333,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.6826666593551636,
+        -1.261988639831543,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.044145891592788714
+    },
+    {
+      "frame": 45,
+      "time": 1.4666666666666666,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.668666660785675,
+        -1.2379885911941528,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.017364193490807422
+    },
+    {
+      "frame": 46,
+      "time": 1.5,
+      "expression": 7,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.6546666622161865,
+        -1.2139885425567627,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.002791693937049991
+    },
+    {
+      "frame": 47,
+      "time": 1.5333333333333334,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.640666663646698,
+        -1.189988613128662,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 48,
+      "time": 1.5666666666666667,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.6266666650772095,
+        -1.1659886837005615,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 49,
+      "time": 1.6,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.612666666507721,
+        -1.1419885158538818,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 50,
+      "time": 1.6333333333333333,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.5986666679382324,
+        -1.1179885864257812,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 51,
+      "time": 1.6666666666666667,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.5846666693687439,
+        -1.0939886569976807,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 52,
+      "time": 1.7,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.5706666707992554,
+        -1.0699886083602905,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 53,
+      "time": 1.7333333333333334,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.5566666722297668,
+        -1.0459885597229004,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 54,
+      "time": 1.7666666666666666,
+      "expression": 0,
+      "blink": 0.0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.5426666736602783,
+        -1.0219886302947998,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0.0,
+      "tilt": 0.0,
+      "flinch": 0.0
+    },
+    {
+      "frame": 55,
+      "time": 1.8,
+      "expression": 0,
+      "blink": 0,
+      "talk": 0,
+      "banana_visible": false,
+      "banana_scale": 0.0,
+      "phase": "recover",
+      "prop_world": [
+        0.5286666750907898,
+        -0.9979885816574097,
+        0.0010000000474974513
+      ],
+      "banana_center": [
+        1.1166666746139526,
+        -2.005988597869873,
+        0.0010000000474974513
+      ],
+      "yaw": 0,
+      "tilt": 0,
+      "flinch": 0
+    }
+  ],
+  "original_source_actions_preserved": 87,
+  "geometry_UV_weights_rig_materials_shapes_preserved": true,
+  "source_pose_samples": 865,
+  "banana_local_center_gltf": [
+    0.050950244069099426,
+    0.22126957401633263,
+    0.04803359508514404
+  ],
+  "prop_visibility_exported_as_scale": true,
+  "reaction_design": "Head leads body by2frames, arms trail by1frame. Short backward recoil plus1deg roll, fast lower-right projectile separation, sad2 then angry7 then neutral0.",
+  "expression_sequence": [
+    0,
+    2,
+    7,
+    0
+  ],
+  "source_sha256": "8281109dee459d03ff7856a58c1bcd2fa5099dabc8fb6b8aafe53ced20d8701e",
+  "prop_style_version": "v154"
+}

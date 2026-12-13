@@ -1,4 +1,4 @@
-import { mountRobotMonkey } from './robot-monkey.js?v=model-v125-1983008';
+import { mountRobotMonkey } from './robot-monkey.js?v=parts-v157';
 import { followPortfolioScroll } from './monkey-scroll.js?v=book-peek-right';
 
 const host = document.getElementById('dasom-monkey-3d');

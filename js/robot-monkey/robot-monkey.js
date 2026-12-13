@@ -2,13 +2,15 @@ import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
 import { createStudioLighting } from './studio-lighting.js';
+import { createPartPicker } from './part-picker.js';
+import { createBananaHitPlayer } from './banana-hit-player.js';
 
 export const expressionNames = ['neutral', 'happy', 'sad', 'surprised', 'sleepy', 'love', 'talking', 'angry'];
 export const expressionLabels = ['기본', '기쁨', '시무룩', '놀람', '졸림', '애정·만족', '말하기', '화남'];
 export const motionNames = {
   idle: 'Character_Idle', wave: 'Character_Greet', legacyWave: 'Character_Arm_Wave',
   walk: 'Character_Walk_InPlace', forward: 'Character_Walk_Forward', eat: 'Character_Eat_Banana', scratch: 'Character_Scratch_Head', lift: 'Character_Drag_Struggle',
-  dance: 'Character_Dance_NEON', land: 'Character_Hero_Landing'
+  dance: 'Character_Dance_NEON', land: 'Character_Hero_Landing', hit: 'Character_Banana_Hit'
 };
 
 /** Self-contained WebGL2 viewer. Asset paths are relative to this module, including on GitHub Pages. */
@@ -34,8 +36,8 @@ export async function mountRobotMonkey(host, options = {}) {
   host.setAttribute('role', 'img');
   const mouseLift = options.mouseLift === true;
   host.setAttribute('aria-label', mouseLift
-    ? '반려로봇 원숭이. 마우스로 위로 드래그해 들어 올리기, 클릭 또는 Enter로 랜덤 동작'
-    : '반려로봇 원숭이. 드래그로 회전, 클릭 또는 Enter로 랜덤 동작');
+    ? '반려로봇 원숭이. 마우스로 위로 드래그해 들어 올리기, 얼굴은 바나나 맞기, 손은 먹기, 발은 춤, 몸통은 인사. 키보드 1~4로도 동작'
+    : '반려로봇 원숭이. 드래그로 회전, 얼굴은 바나나 맞기, 손은 먹기, 발은 춤, 몸통은 인사. 키보드 1~4로도 동작');
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, .01, 100);
   camera.zoom = options.zoom ?? 1;
@@ -46,10 +48,10 @@ export async function mountRobotMonkey(host, options = {}) {
   decoder.setWorkerLimit(1);
   const loader = new GLTFLoader().setDRACOLoader(decoder);
   const textures = new THREE.TextureLoader();
-  let gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling;
+  let gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling, bananaHit;
   try {
-    [gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling] = await Promise.all([
-      loader.loadAsync(new URL('../../assets/models/robot-monkey/robot-monkey.glb?v=model-v125-1983008', import.meta.url).href),
+    [gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling, bananaHit] = await Promise.all([
+      loader.loadAsync(new URL('../../assets/models/robot-monkey/robot-monkey.glb?v=model-v157-0633da9', import.meta.url).href),
       textures.loadAsync(new URL('../../assets/images/robot-monkey/face-atlas.png?v=skin-dance-land', import.meta.url).href),
       textures.loadAsync(new URL('../../assets/images/robot-monkey/face-mask.png', import.meta.url).href),
       fetch(new URL('../../assets/data/robot-monkey/eat-banana.json', import.meta.url)).then(response => {
@@ -65,7 +67,7 @@ export async function mountRobotMonkey(host, options = {}) {
         if (!response.ok) throw new Error('Scratch face schedule is missing.');
         return response.json();
       }),
-      fetch(new URL('../../assets/data/robot-monkey/dance-neon.json', import.meta.url)).then(response => {
+      fetch(new URL('../../assets/data/robot-monkey/dance-neon.json?v=v157', import.meta.url)).then(response => {
         if (!response.ok) throw new Error('Dance face schedule is missing.');
         return response.json();
       }),
@@ -76,7 +78,11 @@ export async function mountRobotMonkey(host, options = {}) {
       mouseLift ? fetch(new URL('../../assets/data/robot-monkey/drag-struggle.json?v=delivered-model', import.meta.url)).then(response => {
         if (!response.ok) throw new Error('Lift face schedule is missing.');
         return response.json();
-      }) : null
+      }) : null,
+      fetch(new URL('../../assets/data/robot-monkey/banana-hit.json', import.meta.url)).then(response => {
+        if (!response.ok) throw new Error('Banana hit schedule is missing.');
+        return response.json();
+      })
     ]);
   } catch (error) {
     decoder.dispose(); studio.dispose(); renderer.dispose(); renderer.domElement.remove();
@@ -111,6 +117,31 @@ export async function mountRobotMonkey(host, options = {}) {
   if (!head || !head.material.aoMap || !head.material.map) {
     throw new Error('The model is missing its face UV or baked material.');
   }
+  // Distribute sharp elbow and wrist bends over the whole mitten when eating.
+  // The rest pose is in glTF Y-up space. Keep the authored skin for other clips.
+  const eatingArms = [];
+  model.traverse(mesh => {
+    if (!mesh.isSkinnedMesh || !mesh.name.startsWith('Character_Arm')) return;
+    const {position,skinIndex,skinWeight}=mesh.geometry.attributes;
+    const side=mesh.name.slice(-1);
+    const joints=['upper_arm','forearm','hand'].map(name =>
+      mesh.skeleton.bones.findIndex(b=>b.name.replaceAll('.','')===name+side));
+    if(joints.includes(-1)) return;
+    const originalIndex=skinIndex.array.slice(), originalWeight=skinWeight.array.slice();
+    const bentIndex=originalIndex.slice(), bentWeight=originalWeight.slice();
+    const smooth=THREE.MathUtils.smoothstep;
+    for(let i=0;i<position.count;i++){
+      const y=position.getY(i), upper=smooth(y,.34,.65), hand=1-smooth(y,.24,.46);
+      bentIndex.set([joints[0],joints[1],joints[2],0],4*i);
+      bentWeight.set([upper,1-upper-hand,hand,0],4*i);
+    }
+    eatingArms.push(eating=>{
+      skinIndex.array.set(eating?bentIndex:originalIndex);
+      skinWeight.array.set(eating?bentWeight:originalWeight);
+      skinIndex.needsUpdate=skinWeight.needsUpdate=true;
+    });
+  });
+  let usingEatingSkin=false;
   const gripArms = ['L', 'R'].map(side => {
     const shoulder = model.getObjectByName(THREE.PropertyBinding.sanitizeNodeName('upper_arm.' + side));
     const elbow = model.getObjectByName(THREE.PropertyBinding.sanitizeNodeName('forearm.' + side));
@@ -196,6 +227,8 @@ export async function mountRobotMonkey(host, options = {}) {
   for (const clip of Object.values(motionNames)) {
     if (clip !== motionNames.scratch && !actions.has(clip)) throw new Error(`Missing animation: ${clip}`);
   }
+  const picker = createPartPicker(renderer, camera, model);
+  const hitPlayer = createBananaHitPlayer(THREE, model, camera, host, gltf.animations.find(clip => clip.name === motionNames.hit), bananaHit);
   let currentAction, actionName = 'idle', expression = 0, manualBlink = null;
   let autoBlink = true, speaking = false, brightness = 1, faceTimer;
   let previousColumn = -1, previousExpression = -1, previousAtlas = null, eatFace = null, blink = 0, talk = 0;
@@ -242,21 +275,25 @@ export async function mountRobotMonkey(host, options = {}) {
     if (!next && clipName === motionNames.scratch) return api;
     if (!next) throw new RangeError(`Unknown animation: ${name}`);
     if (next === currentAction && next.isRunning()) return api;
+    if (actionName === 'hit' || clipName === motionNames.hit) {
+      hitPlayer.reset();
+      if (actionName === 'hit') currentAction.stop();
+    }
     if (currentAction) currentAction.fadeOut(.18);
     next.reset().setEffectiveTimeScale(1).setEffectiveWeight(1);
-    const once = clipName === motionNames.wave || clipName === motionNames.legacyWave || clipName === motionNames.eat || clipName === motionNames.scratch || clipName === motionNames.dance || clipName === motionNames.land;
+    const once = clipName === motionNames.wave || clipName === motionNames.legacyWave || clipName === motionNames.eat || clipName === motionNames.scratch || clipName === motionNames.dance || clipName === motionNames.land || clipName === motionNames.hit;
     next.setLoop(once ? THREE.LoopOnce : THREE.LoopRepeat, Infinity);
     next.clampWhenFinished = once;
-    next.fadeIn(name === 'land' ? .10 : .18).play();
+    next.fadeIn(name === 'land' || name === 'hit' ? .10 : .18).play();
     currentAction = next;
     actionName = Object.entries(motionNames).find(([, v]) => v === clipName)?.[0] || clipName;
     const isEating = clipName === motionNames.eat;
     for (const mesh of bananaMeshes) {
-      mesh.visible = isEating;
-      if (isEating && mesh.morphTargetInfluences) mesh.morphTargetInfluences.fill(0);
+      mesh.visible = isEating || clipName === motionNames.hit;
+      if (mesh.visible && mesh.morphTargetInfluences) mesh.morphTargetInfluences.fill(0);
     }
     if (once) { clearTimeout(faceTimer); speaking = false; }
-    else if (['eat', 'wave', 'scratch', 'dance', 'land'].includes(host.dataset.motion)) setExpression('neutral');
+    else if (['eat', 'wave', 'scratch', 'dance', 'land', 'hit'].includes(host.dataset.motion)) setExpression('neutral');
     host.dataset.motion = actionName;
     return api;
   }
@@ -269,16 +306,38 @@ export async function mountRobotMonkey(host, options = {}) {
   }
   const availableMotions = requestedMotions.filter(name => actions.has(motionNames[name]));
   const randomMotions = availableMotions.length ? availableMotions : ['eat'];
+  const partActions = { face: 'hit', hand: 'eat', foot: 'dance', body: 'wave' };
+  function pickPart(x, y, type = 'mouse') { return disposed ? null : picker.pick(x, y, type); }
+  function activatePart(part, from = {}) {
+    if (disposed || held || !Object.hasOwn(partActions, part)) return api;
+    const action = partActions[part];
+    if (!reduced.matches && actionName === action && currentAction?.isRunning()) return api;
+    host.dispatchEvent(new Event('robot-monkey-interact'));
+    if (reduced.matches) setExpression(part === 'face' ? 'sad' : 'happy', { duration: 700 });
+    else if (part === 'face') {
+      play('hit');
+      hitPlayer.launch(from);
+      mixer.update(0);
+      hitPlayer.update(currentAction.time, false);
+    } else if (part === 'hand') eatBanana();
+    else play(action);
+    host.dispatchEvent(new CustomEvent('robotmonkey:part', { bubbles: true, detail: { part, action } }));
+    return api;
+  }
   function scratchHead() { return play('scratch'); }
   function playRandom() {
-    if (['eat', 'scratch', 'wave', 'legacyWave', 'dance', 'land'].includes(actionName) && currentAction.isRunning()) return api;
+    if (['eat', 'scratch', 'wave', 'legacyWave', 'dance', 'land', 'hit'].includes(actionName) && currentAction.isRunning()) return api;
     host.dispatchEvent(new Event('robot-monkey-interact'));
     return play(randomMotions[Math.floor(Math.random() * randomMotions.length)]);
   }
   function applyFaceSequence() {
-    const sequence = actionName === 'eat' ? eating : actionName === 'wave' ? greeting : actionName === 'scratch' ? scratching : actionName === 'lift' ? struggling : actionName === 'dance' ? dancing : actionName === 'land' ? landing : null;
+    if (usingEatingSkin !== (actionName === 'eat')) {
+      usingEatingSkin = actionName === 'eat';
+      for (const setWeights of eatingArms) setWeights(usingEatingSkin);
+    }
+    const sequence = actionName === 'eat' ? eating : actionName === 'wave' ? greeting : actionName === 'scratch' ? scratching : actionName === 'lift' ? struggling : actionName === 'dance' ? dancing : actionName === 'land' ? landing : actionName === 'hit' ? bananaHit : null;
     if (!sequence) return false;
-    const index = Math.min(sequence.face_samples.length - 1, Math.max(0, Math.round(currentAction.time * sequence.fps)));
+    const index = Math.min(sequence.face_samples.length - 1, Math.max(0, (actionName === 'hit' ? Math.floor(currentAction.time * sequence.fps + 1e-7) : Math.round(currentAction.time * sequence.fps))));
     const state = sequence.face_samples[index];
     expression = state.expression; blink = state.blink; talk = state.talk;
     eatFace = actionName === 'eat' ? state.eat_face ?? null : null;
@@ -359,7 +418,8 @@ export async function mountRobotMonkey(host, options = {}) {
         setExpression(liftGesture.expression);
       }
     } else if (event.type === 'pointerup' && dragDistance < 6) {
-      playRandom();
+      const { clientX, clientY, pointerType } = event;
+      activatePart(pickPart(clientX, clientY, pointerType), { clientX, clientY, pointerType });
     }
     liftGesture = null;
   }
@@ -370,7 +430,8 @@ export async function mountRobotMonkey(host, options = {}) {
     if (activePointer !== null) release({ pointerId: activePointer, type: 'pointercancel' });
   }, eventOptions);
   host.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); playRandom(); }
+    const part = ({ '1': 'face', '2': 'hand', '3': 'foot', '4': 'body', Enter: 'body', ' ': 'body' })[event.key];
+    if (Object.hasOwn(partActions, part)) { event.preventDefault(); if (!event.repeat) activatePart(part); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); yaw -= .15; }
     else if (event.key === 'ArrowRight') { event.preventDefault(); yaw += .15; }
   }, eventOptions);
@@ -395,7 +456,7 @@ export async function mountRobotMonkey(host, options = {}) {
       play(greeting ? 'wave' : walking ? 'walk' : 'idle');
       if (actionName === 'walk') currentAction.setEffectiveTimeScale(careful ? .66 : 1);
     },
-    eatBanana, scratchHead, playRandom,
+    eatBanana, scratchHead, playRandom, activatePart, pickPart,
     setBlink(value = null) { manualBlink = value === null ? null : THREE.MathUtils.clamp(Number(value), 0, 1); blink = manualBlink ?? 0; updateFace(); return api; },
     setAutoBlink(value) { autoBlink = Boolean(value); if (!autoBlink && manualBlink === null) blink = 0; updateFace(); return api; },
     setTalking(value) { speaking = Boolean(value); return api; },
@@ -406,6 +467,7 @@ export async function mountRobotMonkey(host, options = {}) {
       currentAction.stopFading().setEffectiveWeight(1);
       currentAction.time = THREE.MathUtils.clamp(Number(seconds), 0, currentAction.getClip().duration - 1e-6);
       mixer.update(0);
+      if (actionName === 'hit') hitPlayer.update(currentAction.time, false);
       applyFaceSequence();
       updateFace();
       pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
@@ -414,6 +476,7 @@ export async function mountRobotMonkey(host, options = {}) {
     },
     getState() { return { randomMotions: [...randomMotions], expression, name: expressionNames[expression], action: actionName, blink, talk, brightness, paused, yaw, pitch,
       animationTime: currentAction?.time ?? 0, clip: currentAction?.getClip().name, eatFace: actionName === 'eat' ? eatFace : null,
+      bananaHit: actionName === 'hit' ? hitPlayer.getState() : null,
       bananaVisible: bananaMeshes.some(mesh => mesh.visible),
       bananaBites: bananaMeshes.find(mesh => mesh.morphTargetInfluences)?.morphTargetInfluences?.slice(),
       clips: gltf.animations.map(c => c.name), triangles: renderer.info.render.triangles, faceUvChannel: ledChannel, threeVersion: THREE.REVISION }; },
@@ -421,6 +484,7 @@ export async function mountRobotMonkey(host, options = {}) {
       if (disposed) return;
       if (activePointer !== null) release({ pointerId: activePointer, type: 'pointercancel' });
       disposed = true; clearTimeout(faceTimer); lifetime.abort(); renderer.setAnimationLoop(null);
+      picker.dispose();
       resizeObserver.disconnect(); visibilityObserver.disconnect(); mixer.stopAllAction();
       model.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const m of [o.material].flat()) {
         for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose();
@@ -446,6 +510,7 @@ export async function mountRobotMonkey(host, options = {}) {
     lastTime = time;
     updateRenderScale();
     if (!paused && !reduced.matches) { elapsed += dt; mixer.update(dt); }
+    if (actionName === 'hit') hitPlayer.update(currentAction.time, !paused && !reduced.matches);
     const sequencedFace = applyFaceSequence();
     if (sequencedFace) { /* Body and face share the clip clock, including pause/seek. */ }
     else if (manualBlink !== null) blink = manualBlink;
@@ -457,7 +522,7 @@ export async function mountRobotMonkey(host, options = {}) {
     if (!sequencedFace) talk = speaking && !paused && !reduced.matches ? Number(Math.sin(elapsed * 16) > .05) : 0;
     updateFace();
     pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
-    if (bookGrip && !held) poseBookGrip();
+    if (bookGrip && !held && actionName !== 'eat') poseBookGrip();
     studio.render(camera, false, poseChanging || (!paused && !reduced.matches));
   });
   host.dataset.loaded = 'true';

@@ -105,3 +105,15 @@
   cursor: grabbing !important;
   user-select: none !important;
 }
+
+/* Keep the single-word section heading intact on narrow phones. */
+@media (max-width: 760px) {
+  #portfolio-main #works-title[data-case-type-size] {
+    --case-type-size: clamp(32px, 12.3vw, 72px);
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  #portfolio-main #works-title[data-case-type-size] > span {
+    white-space: nowrap;
+  }
+}

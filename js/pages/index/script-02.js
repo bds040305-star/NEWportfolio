@@ -434,4 +434,42 @@ $('.soi-project-modal').addEventListener('click',(e)=>{if(e.target.classList.con
 
 // Disabled pointer-following parallax; the character stays in its layout position.
 
-window.addEventListener('load', playIntro);
+window.addEventListener('load', () => {
+  const sectionId = location.hash.slice(1);
+  // A shared section URL is already an explicit choice to enter. Plain visits
+  // and Replay still start at the shutter.
+  if (!['contents', 'works', 'playground', 'contact'].includes(sectionId)) {
+    playIntro();
+    return;
+  }
+  const target = document.getElementById(sectionId);
+  if (!target) { playIntro(); return; }
+  hasEntered = true;
+  gsap.set('.window-stage', { display: 'none' });
+  document.body.classList.add('vertical-ready');
+  const jump = () => {
+    const header = document.getElementById('ds-fixed-nav');
+    const top = Math.max(0, scrollY + target.getBoundingClientRect().top -
+      (header?.getBoundingClientRect().height || 0) - 12);
+    window.dispatchEvent(new CustomEvent('portfolio:nav-target', { detail: { top } }));
+    window.scrollTo({ top, left: 0, behavior: 'instant' });
+  };
+  requestAnimationFrame(() => {
+    jump();
+    const heading = document.getElementById(target.getAttribute('aria-labelledby')) || target;
+    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  });
+  // Font metrics and the gallery initialize after the first paint. Correct
+  // the landing once they settle, but never pull a reader back after input.
+  const input = new AbortController();
+  for (const name of ['wheel', 'pointerdown', 'keydown', 'touchstart']) {
+    window.addEventListener(name, () => input.abort(), {
+      passive: true, once: true, signal: input.signal
+    });
+  }
+  setTimeout(() => {
+    if (!input.signal.aborted) jump();
+    input.abort();
+  }, 220);
+});

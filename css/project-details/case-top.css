@@ -57,3 +57,10 @@
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -6px; }
 }
+
+/* Scroll the final controls fully above the fixed TOP button on phones. */
+@media (max-width: 760px) {
+  #view-lh, #apple-main, #hae-page, #wf-page {
+    padding-block-end: max(80px, calc(env(safe-area-inset-bottom, 0px) + 72px));
+  }
+}

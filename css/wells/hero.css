@@ -229,3 +229,11 @@
     width: 34cqw;
   }
 }
+
+@media (max-width: 767px) {
+  .wf-hero-heading .case-heading__lead {
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+  .wf-hero-heading .case-heading__lead br { display: none; }
+}

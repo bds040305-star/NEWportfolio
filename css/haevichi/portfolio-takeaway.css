@@ -45,3 +45,53 @@
 #hae-page #haevichi-section-19 .hae-takeaway__button:nth-child(4){width:177px}
 #hae-page #haevichi-section-19 .hae-takeaway__navigation{box-sizing:border-box}
 #hae-page #haevichi-section-19 .hae-takeaway__project strong{white-space:nowrap}
+
+@media (max-width: 760px) {
+  #hae-page > #haevichi-section-19.hae-takeaway {
+    width: 100%;
+    height: auto !important;
+    overflow: visible;
+  }
+  #hae-page > #haevichi-section-19 > .hae-legacy-artboard {
+    box-sizing: border-box;
+    width: min(100%, 560px);
+    margin-inline: auto;
+    padding: 48px clamp(20px, 6vw, 36px) 0;
+    display: grid;
+    gap: 28px;
+  }
+  #hae-page > #haevichi-section-19 :is(.hae-takeaway__header, .hae-takeaway__qr,
+    .hae-takeaway__actions, .hae-takeaway__navigation, .hae-takeaway__project--next) {
+    position: static;
+    width: auto;
+  }
+  #hae-page > #haevichi-section-19 .hae-takeaway__header { gap: 0; }
+  #hae-page > #haevichi-section-19 .hae-takeaway__eyebrow { --case-type-size: 16px; line-height: 1.4; }
+  #hae-page > #haevichi-section-19 .hae-takeaway__header h2 {
+    --case-type-size: clamp(28px, 7.6vw, 42px);
+    line-height: 1.23;
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+  #hae-page > #haevichi-section-19 .hae-takeaway__header br { display: none; }
+  #hae-page > #haevichi-section-19 .hae-takeaway__description { line-height: 1.55; word-break: keep-all; }
+  #hae-page > #haevichi-section-19 .hae-takeaway__qr { gap: 12px; }
+  #hae-page > #haevichi-section-19 .hae-takeaway__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #hae-page > #haevichi-section-19 .hae-takeaway__button:nth-child(n) {
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #hae-page > #haevichi-section-19 .hae-takeaway__illustration { display: none; }
+  #hae-page > #haevichi-section-19 .hae-takeaway__navigation { gap: 12px; padding-top: 16px; }
+  #hae-page > #haevichi-section-19 .hae-takeaway__project { font-size: 12px; line-height: 1.5; min-height: 44px; }
+  #hae-page > #haevichi-section-19 .hae-takeaway__project--next { text-align: right; }
+  #hae-page > #haevichi-section-19 .hae-takeaway__project strong { font-size: 16px; line-height: 1.35; white-space: normal; }
+}

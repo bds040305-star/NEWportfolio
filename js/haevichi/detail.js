@@ -12,10 +12,15 @@
   const live = [], selectedRooms = new Set(), disposers = [];
   let active = null, motion = null, inspector = null, lastFocus = null, resizeFrame = 0;
   const legacyCanvas = page.querySelector('.hae-legacy-canvas');
+  const takeaway = document.getElementById('haevichi-section-19');
+  const compactTakeaway = matchMedia('(max-width: 760px)');
   function resize() {
     const viewportWidth = document.documentElement.clientWidth;
     legacyCanvas.style.width = Math.max(1920, viewportWidth) + 'px';
     legacyCanvas.style.zoom = String(Math.min(viewportWidth / 1920, 1));
+    // On phones the text and links must not inherit the 1920px artboard zoom.
+    const takeawayHost = compactTakeaway.matches ? page : legacyCanvas;
+    if (takeaway && takeaway.parentElement !== takeawayHost) takeawayHost.append(takeaway);
   }
   resize();
   // Coordinate-only groups span the design canvas. Their transparent extent

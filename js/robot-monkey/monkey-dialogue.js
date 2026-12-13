@@ -2,7 +2,7 @@ const lines = {
   welcome: ['안녕! 다솜이 작업실에 온 걸 환영해.', '스크롤 내려봐. 나도 따라갈게!', 'happy'],
   contents: ['궁금한 페이지를 펼쳐봐!', '02를 누르면 다솜이 소개가 나와.', 'love'],
   keywords: ['다솜이가 하는 일을 모아봤어.', '설계부터 프로토타입까지 해봤대!', 'surprised'],
-  bookLanding: ['발을 누르면 춤을 춰!', null, 'happy'],
+  bookLanding: ['내 춤볼래? 발 눌러봐!', null, 'happy'],
   skillsRelief: ['휴, 잠깐 쉬어 갈까?', '앗, 나 쉬는 거 봤어?', 'surprised'],
   projects: ['짠! 다솜이가 만든 작업들이야.', '카드를 열면 어떻게 만들었는지 볼 수 있어.', 'happy']
 };
@@ -42,6 +42,16 @@ export function createMonkeyDialogue(host) {
     if (!scene || reaction || !lines[scene][1]) return;
     clearTimeout(pending);
     show(lines[scene][1]);
+  });
+  host.addEventListener('robotmonkey:dance-finished', () => {
+    if (reaction || host.inert) return;
+    const rect = host.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    clearTimeout(pending);
+    bubble.style.setProperty('--dialogue-x', `${rect.left + rect.width / 2}px`);
+    bubble.style.setProperty('--dialogue-y', `${rect.top + rect.height * .19}px`);
+    reaction = true;
+    show('나한테 바나나 주고 싶으면 손 눌러봐!', 4800);
   });
   host.addEventListener('robotmonkey:part', ({ detail }) => {
     if (detail.part !== 'face' || detail.action !== 'hit') {

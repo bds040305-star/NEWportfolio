@@ -301,6 +301,7 @@ export async function mountRobotMonkey(host, options = {}) {
     player.launch(from);
     player.update(0,false);
   }
+  let footDanceAction = null;
   function play(name = 'idle') {
     const clipName = motionNames[name] || name;
     if (held !== (clipName === motionNames.lift)) return api;
@@ -308,6 +309,7 @@ export async function mountRobotMonkey(host, options = {}) {
     if (!next && clipName === motionNames.scratch) return api;
     if (!next) throw new RangeError(`Unknown animation: ${name}`);
     if (next === currentAction && next.isRunning()) return api;
+    footDanceAction = null;
     if (actionName === 'hit' || clipName === motionNames.hit) {
       clearFlights();
       hitPlayer.reset();
@@ -333,7 +335,9 @@ export async function mountRobotMonkey(host, options = {}) {
   }
   mixer.addEventListener('finished', event => {
     if (event.action !== currentAction || (actionName === 'hit' && flights.size)) return;
+    const completedFootDance = actionName === 'dance' && event.action === footDanceAction;
     play('idle');
+    if (completedFootDance) host.dispatchEvent(new Event('robotmonkey:dance-finished'));
   });
   function greet() { return play('wave'); }
   function eatBanana() { if (actionName !== 'eat') setExpression('neutral'); return play('eat'); }
@@ -366,7 +370,10 @@ export async function mountRobotMonkey(host, options = {}) {
     if (reduced.matches) setExpression(part === 'face' ? 'sad' : 'happy', { duration: 700 });
     else if (part === 'face') throwBanana(from);
     else if (part === 'hand') eatBanana();
-    else play(action);
+    else {
+      play(action);
+      if (part === 'foot' && actionName === 'dance') footDanceAction = currentAction;
+    }
     host.dispatchEvent(new CustomEvent('robotmonkey:part', { bubbles: true, detail: { part, action } }));
     return api;
   }

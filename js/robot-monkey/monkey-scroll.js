@@ -1,4 +1,4 @@
-import { createMonkeyDialogue } from './monkey-dialogue.js?v=part-help';
+import { createMonkeyDialogue } from './monkey-dialogue.js?v=book-dance';
 
 export function followPortfolioScroll(host) {
   const hero = document.getElementById('intro');
@@ -384,6 +384,10 @@ export function followPortfolioScroll(host) {
       } else if (y > turnEnd + (poses[8][0] - turnEnd) * .38 && y < leaveTitle) {
         dialogueScene = 'projects';
       }
+    }
+    // The experience-page mascot speaks after stepping clear of the book.
+    if (model && experienceWalking && landingOnscreen && stride >= 1 && !reverseTurn && !waitingForExperience && !host.inert) {
+      dialogueScene = 'bookLanding';
     }
     updateDialogue(dialogueScene, x, screenY, scale);
     const cornerHeading = mobile ? 0 : Math.sin(stride * Math.PI * 2) * .32;

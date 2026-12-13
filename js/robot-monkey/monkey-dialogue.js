@@ -2,11 +2,13 @@ const lines = {
   welcome: ['안녕! 다솜이 작업실에 온 걸 환영해.', '스크롤 내려봐. 나도 따라갈게!', 'happy'],
   contents: ['궁금한 페이지를 펼쳐봐!', '02를 누르면 다솜이 소개가 나와.', 'love'],
   keywords: ['다솜이가 하는 일을 모아봤어.', '설계부터 프로토타입까지 해봤대!', 'surprised'],
+  bookLanding: ['발을 누르면 춤을 춰!', null, 'happy'],
   skillsRelief: ['휴, 잠깐 쉬어 갈까?', '앗, 나 쉬는 거 봤어?', 'surprised'],
   projects: ['짠! 다솜이가 만든 작업들이야.', '카드를 열면 어떻게 만들었는지 볼 수 있어.', 'happy']
 };
 
-const controlsLine = '나를 콕 눌러봐!\n발은 춤, 손은 바나나 냠냠!\n몸통은 인사, 얼굴엔 바나나 슝!';
+const bananaLine = '나한테 바나나 던지지마.';
+const bananaStreakGap = 1400;
 
 export function createMonkeyDialogue(host) {
   const bubble = document.createElement('p');
@@ -18,46 +20,63 @@ export function createMonkeyDialogue(host) {
   let scene;
   let pending;
   let expiry;
-  let controlsPending;
-  let controlsShown = false;
+  let reaction = false;
+  let bananaCount = 0;
+  let lastBanana = -Infinity;
+
   function hide() {
     clearTimeout(pending);
     clearTimeout(expiry);
-    clearTimeout(controlsPending);
+    reaction = false;
     bubble.hidden = true;
   }
 
-  function show(text, controls = false) {
-    bubble.classList.toggle('is-controls', controls);
+  function show(text, duration = (scene === 'keywords' || scene === 'skillsRelief' ? 0 : 4800)) {
     bubble.textContent = text;
     bubble.hidden = false;
     clearTimeout(expiry);
-    if (scene !== 'keywords' && scene !== 'skillsRelief') expiry = setTimeout(hide, controls ? 8500 : 4800);
-  }
-
-  function showControls() {
-    if (scene !== 'welcome' || controlsShown) return;
-    clearTimeout(controlsPending);
-    controlsShown = true;
-    show(controlsLine, true);
+    if (duration) expiry = setTimeout(hide, duration);
   }
 
   host.addEventListener('robot-monkey-interact', () => {
-    if (!scene) return;
+    if (!scene || reaction || !lines[scene][1]) return;
     clearTimeout(pending);
-    if (scene === 'welcome' && !controlsShown) showControls();
-    else if (!(scene === 'welcome' && !bubble.hidden && bubble.classList.contains('is-controls'))) show(lines[scene][1]);
+    show(lines[scene][1]);
+  });
+  host.addEventListener('robotmonkey:part', ({ detail }) => {
+    if (detail.part !== 'face' || detail.action !== 'hit') {
+      bananaCount = 0;
+      lastBanana = -Infinity;
+      return;
+    }
+    const now = performance.now();
+    bananaCount = now - lastBanana > bananaStreakGap ? 1 : bananaCount + 1;
+    lastBanana = now;
+    if (bananaCount !== 4) return;
+    bananaCount = 0;
+    clearTimeout(pending);
+    const rect = host.getBoundingClientRect();
+    bubble.style.setProperty('--dialogue-x', `${rect.left + rect.width / 2}px`);
+    bubble.style.setProperty('--dialogue-y', `${rect.top + rect.height * .19}px`);
+    reaction = true;
+    show(bananaLine, 3600);
   });
 
   return (nextScene, x, y, scale) => {
-    if (nextScene) {
+    const hasPosition = Number.isFinite(x) && Number.isFinite(y);
+    if (hasPosition) {
       bubble.style.setProperty('--dialogue-x', `${x * 100}vw`);
       bubble.style.setProperty('--dialogue-y', `${y - host.clientHeight * scale * .31}px`);
+    }
+    if (!hasPosition && !nextScene) {
+      bananaCount = 0;
+      lastBanana = -Infinity;
+      hide();
     }
     if (scene === nextScene) return;
     if (scene === 'skillsRelief' && host.dataset.expression === 'surprised') host.robotMonkey?.setExpression('neutral');
     scene = nextScene;
-    controlsShown = false;
+    if (reaction) return;
     hide();
     if (!scene) return;
     const [text, , expression] = lines[scene];
@@ -68,7 +87,6 @@ export function createMonkeyDialogue(host) {
         model.setExpression(expression, { duration: scene === 'skillsRelief' ? 0 : 1700 });
       }
       show(text);
-      if (scene === 'welcome') controlsPending = setTimeout(showControls, 2800);
     }, 240);
   };
 }

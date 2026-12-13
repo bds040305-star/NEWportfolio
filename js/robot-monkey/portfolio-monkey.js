@@ -1,5 +1,5 @@
 import { mountRobotMonkey } from './robot-monkey.js?v=parts-v159';
-import { followPortfolioScroll } from './monkey-scroll.js?v=part-help';
+import { followPortfolioScroll } from './monkey-scroll.js?v=book-dance';
 
 const host = document.getElementById('dasom-monkey-3d');
 if (host) {

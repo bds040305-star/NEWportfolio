@@ -34,6 +34,10 @@ body.project-confirm-open #dasom-monkey-3d.is-scroll-guide,
   --dialogue-tail:clamp(12px,calc(50% + var(--dialogue-x, 50vw) - var(--dialogue-center)),calc(100% - 12px));
   transform-origin:var(--dialogue-tail) calc(100% + 4px);
 }
+.monkey-guide-dialogue.is-controls{
+  box-sizing:border-box;width:min(222px,calc(100vw - 24px));max-width:none;
+  white-space:pre-line;padding:12px 16px;border-radius:28px;
+}
 .monkey-guide-dialogue:not([hidden]){
   animation:monkey-dialogue-bloom .52s cubic-bezier(.19,.68,.27,1) both;
 }

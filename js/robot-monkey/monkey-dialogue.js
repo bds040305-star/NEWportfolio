@@ -6,6 +6,8 @@ const lines = {
   projects: ['짠! 다솜이가 만든 작업들이야.', '카드를 열면 어떻게 만들었는지 볼 수 있어.', 'happy']
 };
 
+const controlsLine = '나를 콕 눌러봐!\n발은 춤, 손은 바나나 냠냠!\n몸통은 인사, 얼굴엔 바나나 슝!';
+
 export function createMonkeyDialogue(host) {
   const bubble = document.createElement('p');
   bubble.className = 'monkey-guide-dialogue';
@@ -16,23 +18,35 @@ export function createMonkeyDialogue(host) {
   let scene;
   let pending;
   let expiry;
+  let controlsPending;
+  let controlsShown = false;
   function hide() {
     clearTimeout(pending);
     clearTimeout(expiry);
+    clearTimeout(controlsPending);
     bubble.hidden = true;
   }
 
-  function show(text) {
+  function show(text, controls = false) {
+    bubble.classList.toggle('is-controls', controls);
     bubble.textContent = text;
     bubble.hidden = false;
     clearTimeout(expiry);
-    if (scene !== 'keywords' && scene !== 'skillsRelief') expiry = setTimeout(hide, 4800);
+    if (scene !== 'keywords' && scene !== 'skillsRelief') expiry = setTimeout(hide, controls ? 8500 : 4800);
+  }
+
+  function showControls() {
+    if (scene !== 'welcome' || controlsShown) return;
+    clearTimeout(controlsPending);
+    controlsShown = true;
+    show(controlsLine, true);
   }
 
   host.addEventListener('robot-monkey-interact', () => {
     if (!scene) return;
     clearTimeout(pending);
-    show(lines[scene][1]);
+    if (scene === 'welcome' && !controlsShown) showControls();
+    else if (!(scene === 'welcome' && !bubble.hidden && bubble.classList.contains('is-controls'))) show(lines[scene][1]);
   });
 
   return (nextScene, x, y, scale) => {
@@ -43,6 +57,7 @@ export function createMonkeyDialogue(host) {
     if (scene === nextScene) return;
     if (scene === 'skillsRelief' && host.dataset.expression === 'surprised') host.robotMonkey?.setExpression('neutral');
     scene = nextScene;
+    controlsShown = false;
     hide();
     if (!scene) return;
     const [text, , expression] = lines[scene];
@@ -53,6 +68,7 @@ export function createMonkeyDialogue(host) {
         model.setExpression(expression, { duration: scene === 'skillsRelief' ? 0 : 1700 });
       }
       show(text);
+      if (scene === 'welcome') controlsPending = setTimeout(showControls, 2800);
     }, 240);
   };
 }

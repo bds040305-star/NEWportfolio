@@ -3,7 +3,7 @@ import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
 import { createStudioLighting } from './studio-lighting.js';
 import { createPartPicker } from './part-picker.js';
-import { createBananaHitPlayer } from './banana-hit-player.js?v=parts-v159';
+import { createBananaHitPlayer } from './banana-hit-player.js?v=parts-v165';
 
 export const expressionNames = ['neutral', 'happy', 'sad', 'surprised', 'sleepy', 'love', 'talking', 'angry'];
 export const expressionLabels = ['기본', '기쁨', '시무룩', '놀람', '졸림', '애정·만족', '말하기', '화남'];
@@ -269,6 +269,51 @@ export async function mountRobotMonkey(host, options = {}) {
     return api;
   }
   const flights = new Set();
+  // Keep procedural offsets out of the mixer's cached transforms.
+  const neck=model.getObjectByName('head'), joints=[];
+  model.traverse(b=>{
+    if(b.isBone)joints.push({b,p:b.position.clone(),q:b.quaternion.clone(),
+      previousP:b.position.clone(),previousQ:b.quaternion.clone()});
+  });
+  let blendAge=1;
+  const roll=new THREE.Quaternion(), forward=new THREE.Vector3(0,0,1);
+  function recoil(t){
+    const age=t-bananaHit.impact_seconds;
+    if(age<=0||age>=.62)return 0;
+    return Math.sin(age*13)*Math.exp(-age*6.3)*(1-THREE.MathUtils.smoothstep(age,.38,.62));
+  }
+  function renderPose(force,animate){
+    if(actionName!=='hit'||!neck)return studio.render(camera,force,animate);
+    const mix=1-THREE.MathUtils.smoothstep(blendAge,0,.13);
+    for(const j of joints){
+      j.p.copy(j.b.position); j.q.copy(j.b.quaternion);
+      if(mix){
+        j.b.position.lerp(j.previousP,mix);
+        j.b.quaternion.slerp(j.previousQ,mix);
+      }
+    }
+    let tilt=hitPlayer.side*recoil(firstTime);
+    for(const f of flights)tilt+=f.player.side*recoil(f.time);
+    neck.quaternion.premultiply(roll.setFromAxisAngle(forward,.155*Math.tanh(tilt*1.62)));
+    try{studio.render(camera,force,animate);}
+    finally{
+      for(const j of joints){j.b.position.copy(j.p);j.b.quaternion.copy(j.q);}
+    }
+  }
+  function captureReaction(){
+    const old=1-THREE.MathUtils.smoothstep(blendAge,0,.13);
+    for(const j of joints){
+      j.previousP.lerp(j.b.position,1-old);
+      j.previousQ.slerp(j.b.quaternion,1-old);
+    }
+    blendAge=0;
+  }
+  // Map the first 240 ms to the authored approach. Never accelerate the reaction.
+  function flightStep(time,dt){
+    const rate=bananaHit.impact_seconds/.24;
+    const incoming=Math.max(0,(bananaHit.impact_seconds-time)/rate);
+    return dt+Math.min(incoming,dt)*(rate-1);
+  }
   let firstTime=0, serial=0;
   function removeFlight(f){
     if(!flights.delete(f))return;
@@ -277,7 +322,7 @@ export async function mountRobotMonkey(host, options = {}) {
   }
   function clearFlights(){
     for(const f of flights)removeFlight(f);
-    firstTime=serial=0;
+    firstTime=serial=0;blendAge=1;
   }
   function launchExtra(from){
     const source=model.getObjectByName('Banana_Motion_Root');
@@ -295,9 +340,9 @@ export async function mountRobotMonkey(host, options = {}) {
       if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(copyMaterial):copyMaterial(o.material);
     });
     source.parent.add(root);
-    const lane=Math.sin(++serial*2.4);
+    const lane=1+.115*Math.sin(++serial*2.4);
     const player=createBananaHitPlayer(THREE,model,camera,host,currentAction.getClip(),bananaHit,root,lane);
-    flights.add({root,player,materials:[...copies.values()],time:0});
+    flights.add({root,player,materials:[...copies.values()],time:0,launchedAt:performance.now()});
     player.launch(from);
     player.update(0,false);
   }
@@ -334,7 +379,7 @@ export async function mountRobotMonkey(host, options = {}) {
     return api;
   }
   mixer.addEventListener('finished', event => {
-    if (event.action !== currentAction || (actionName === 'hit' && flights.size)) return;
+    if (event.action !== currentAction || (actionName === 'hit' && [...flights].some(f => f.time < bananaHit.impact_seconds))) return;
     const completedFootDance = actionName === 'dance' && event.action === footDanceAction;
     play('idle');
     if (completedFootDance) host.dispatchEvent(new Event('robotmonkey:dance-finished'));
@@ -357,6 +402,7 @@ export async function mountRobotMonkey(host, options = {}) {
       return api;
     }
     play('hit');
+    lastTime = performance.now();
     hitPlayer.launch(from);
     mixer.update(0);
     hitPlayer.update(0, false);
@@ -528,7 +574,7 @@ export async function mountRobotMonkey(host, options = {}) {
       applyFaceSequence();
       updateFace();
       pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
-      studio.render(camera, true);
+      renderPose(true, false);
       return api;
     },
     getState() { return { randomMotions: [...randomMotions], expression, name: expressionNames[expression], action: actionName, blink, talk, brightness, paused, yaw, pitch,
@@ -564,19 +610,27 @@ export async function mountRobotMonkey(host, options = {}) {
       Math.abs(pivot.rotation.y - yaw - guideYaw) > .001 ||
       Math.abs(pivot.rotation.x - pitch - guidePitch) > .001;
     if (optimizeGuide && lastTime && activePointer === null && time - lastTime < 31) return;
-    const dt = lastTime ? Math.min((time - lastTime) / 1000, optimizeGuide ? .12 : .05) : 0;
-    lastTime = time;
+    const dt = lastTime ? Math.min(Math.max(0, time - lastTime) / 1000, actionName === 'hit' ? .15 : optimizeGuide ? .12 : .05) : 0;
+    lastTime = Math.max(time, lastTime);
     updateRenderScale();
     const running = !paused && !reduced.matches;
     const step = running ? dt : 0;
     const airborne = [...flights];
-    if (actionName === 'hit') {
-      firstTime += step;
-      // Re-trigger the mascot recoil, while each banana keeps its flight clock.
-      for (const f of airborne) {
-        if (f.time < bananaHit.impact_seconds && f.time + step >= bananaHit.impact_seconds) {
-          currentAction.paused = false;
-          currentAction.time = f.time;
+    if(actionName==='hit'){
+      firstTime+=flightStep(firstTime,step);blendAge+=step;
+      if(step)currentAction.setEffectiveTimeScale(flightStep(currentAction.time,step)/step);
+      // Re-trigger only the character's recoil. Each fruit keeps its own clock.
+      for(const f of airborne){
+        // The click may have arrived between frames. Exclude time before the launch.
+        const delta=Math.min(step,Math.max(0,(time-f.launchedAt)/1000));
+        f.next=f.time+flightStep(f.time,delta);
+        if(f.time<bananaHit.impact_seconds && f.next>=bananaHit.impact_seconds){
+          // Let a flinch play through rapid taps. Each banana still hits independently.
+          if(currentAction.time+step<bananaHit.impact_seconds+.30)continue;
+          captureReaction();
+          currentAction.paused=false;
+          currentAction.setEffectiveTimeScale(1);
+          currentAction.time=f.next-step;
         }
       }
     }
@@ -585,7 +639,7 @@ export async function mountRobotMonkey(host, options = {}) {
       hitPlayer.update(firstTime, running);
       for (const f of airborne) {
         if (!flights.has(f)) continue;
-        f.time += step;
+        f.time = f.next;
         f.player.update(f.time, running);
         if (f.time >= bananaHit.hide_seconds) removeFlight(f);
       }
@@ -604,7 +658,7 @@ export async function mountRobotMonkey(host, options = {}) {
     updateFace();
     pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
     if (bookGrip && !held && actionName !== 'eat') poseBookGrip();
-    studio.render(camera, false, poseChanging || (!paused && !reduced.matches));
+    renderPose(false, poseChanging || running);
   });
   host.dataset.loaded = 'true';
   host.classList.add('loaded');

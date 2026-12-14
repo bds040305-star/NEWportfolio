@@ -1,0 +1,19 @@
+* { box-sizing:border-box; }
+body { margin:0;background:#f8f5f1;color:#211b19;font:500 1rem/1.6 Pretendard,system-ui,sans-serif; }
+.beecee-project { max-width:860px;margin:auto;background:#fff; }
+.beecee-project__intro,.beecee-project__info { padding:clamp(24px,6vw,64px); }
+.beecee-project__intro { padding-block:clamp(24px,5vw,48px); }
+.beecee-project h1 { margin:0 0 8px;font-size:clamp(32px,6vw,52px);line-height:1.12;letter-spacing:-.045em; }
+.beecee-project h2 { margin:0 0 12px;font-size:clamp(22px,4vw,32px);line-height:1.25;letter-spacing:-.035em;word-break:keep-all; }
+.beecee-project h3 { margin:28px 0 8px;font-size:18px;line-height:1.4; }
+.beecee-project p { margin:0;word-break:keep-all; }
+.beecee-project figure { margin:0; }
+.beecee-project img { display:block;width:100%;height:auto; }
+.beecee-project dl { margin:24px 0;border-top:1px solid #ede5df; }
+.beecee-project dl>div { display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px;padding:12px 0;border-bottom:1px solid #ede5df; }
+.beecee-project dt { font-weight:700; }
+.beecee-project dd { margin:0; }
+.beecee-project__note { color:#665650;font-size:.875rem; }
+.beecee-project nav { margin-top:12px; }
+.beecee-project a { display:inline-flex;align-items:center;min-height:44px;gap:4px;color:#a31824;text-underline-offset:4px; }
+.beecee-project a:focus-visible { outline:2px solid #a31824;outline-offset:4px; }

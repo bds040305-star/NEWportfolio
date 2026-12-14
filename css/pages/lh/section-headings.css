@@ -1,0 +1,20 @@
+/* One editorial typographic rhythm, separate from hero and embedded UI. */
+#view-lh .case-heading > .case-heading__eyebrow[data-case-type-size="22"] {
+  font-weight: 700;
+  line-height: 28px;
+}
+#view-lh .case-heading > .case-heading__title[data-case-type-size="57"] {
+  font-weight: 700;
+  line-height: 64px;
+  letter-spacing: -.25px;
+}
+#view-lh .case-heading > .case-heading__lead[data-case-type-size="16"] {
+  font-weight: 500;
+  line-height: 24px;
+}
+#view-lh .lh-document-preparation__schedule-heading > #lh-schedule-heading {
+  margin-block: 0;
+}
+#view-lh .lh-document-preparation__schedule-heading .case-heading__title strong {
+  font-weight: inherit;
+}

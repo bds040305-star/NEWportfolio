@@ -105,3 +105,145 @@
   }
   .apple-device-screens__desktop { grid-column: 1 / -1; }
 }
+
+/* MLS responsive demo. Keep the existing TV artwork and render the other screens live. */
+.fig-page {
+  --apple-mls-offset: calc(var(--apple-mls-preview-height, 144.32292cqw) - 144.32292cqw);
+}
+
+#apple-mls-preview.fig-section {
+  inset: 1709.6875cqw 0 auto;
+  min-height: 144.32292cqw;
+  padding-block: 84.5cqw clamp(3rem, 7cqw, 136px);
+  background: linear-gradient(#101114, #20252d 53%, #101114);
+  color: #fff;
+}
+
+#apple-mls-preview ~ #apple-outcome.fig-section {
+  margin-top: calc(var(--apple-fan-sibling-offset) + var(--apple-subscription-offset) + var(--apple-device-offset) + var(--apple-mls-offset));
+}
+#apple-mls-preview ~ #apple-reflection.fig-section {
+  margin-top: calc(var(--apple-fan-sibling-offset) + var(--apple-subscription-offset) + var(--apple-device-offset) + var(--apple-outcome-offset) + var(--apple-mls-offset));
+}
+#apple-mls-preview ~ #apple-takeaway.fig-section {
+  margin-top: calc(-56.25cqw + var(--apple-mls-offset));
+}
+
+.apple-mls-preview__inner {
+  width: min(1440px, 75cqw, calc(100vw - 36px));
+  margin-inline: auto;
+}
+.apple-mls-preview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.78fr) minmax(0, .88fr) minmax(0, .72fr);
+  gap: clamp(.75rem, 2.5cqw, 3rem);
+}
+.apple-mls-preview__figure {
+  min-width: 0;
+  margin: 0;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: clamp(.875rem, 1.6cqw, 2rem);
+  justify-items: center;
+  align-items: end;
+}
+.apple-mls-preview__stage {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+}
+.apple-mls-preview__device {
+  width: 100%;
+  padding: clamp(3px, .52cqw, 10px);
+  border: 1px solid #747882;
+  border-radius: clamp(.5rem, 1.3cqw, 1.5rem);
+  background: #090a0c;
+  position: relative;
+}
+.apple-mls-preview__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(.2rem, .75cqw, 1rem);
+  aspect-ratio: 1440 / 900;
+  background: #141414;
+}
+.apple-mls-preview__screen iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  max-width: none;
+  border: 0;
+  transform: scale(var(--apple-frame-scale, 0));
+  transform-origin: top left;
+}
+.apple-mls-preview__screen:focus-within { outline: 2px solid #9ca7ff; outline-offset: 3px; }
+.apple-mls-preview__figure[data-device="desktop"] .apple-mls-preview__device {
+  width: 89%;
+  margin-bottom: clamp(4px, .57cqw, 11px);
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+}
+.apple-mls-preview__figure[data-device="desktop"] .apple-mls-preview__device::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 112%;
+  height: clamp(5px, .62cqw, 12px);
+  transform: translate(-50%, 100%);
+  border-radius: 0 0 50% 50% / 0 0 85% 85%;
+  background: linear-gradient(#b8bbc0, #747982 35%, #34363a);
+}
+.apple-mls-preview__figure[data-device="tablet"] .apple-mls-preview__device { max-width: 16.65cqw; }
+.apple-mls-preview__figure[data-device="tablet"] .apple-mls-preview__screen { aspect-ratio: 768 / 1024; }
+.apple-mls-preview__figure[data-device="mobile"] .apple-mls-preview__device { max-width: 10.35cqw; }
+.apple-mls-preview__figure[data-device="mobile"] .apple-mls-preview__screen { aspect-ratio: 390 / 844; }
+.apple-mls-preview figcaption {
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  text-align: center;
+  word-break: keep-all;
+}
+.apple-mls-preview figcaption strong { font: 700 clamp(1rem, 2.15cqw, 2.6rem)/1.2 Roboto, Pretendard, sans-serif; }
+.apple-mls-preview figcaption > span, .apple-mls-preview__credit {
+  color: #d8dbe1;
+  font-size: clamp(.875rem, 1.15cqw, 1.375rem);
+  line-height: 1.5;
+}
+.apple-mls-preview figcaption a {
+  display: inline-flex;
+  gap: .3rem;
+  align-items: center;
+  min-height: 44px;
+  color: #e8eaff;
+  text-underline-offset: .22em;
+  font-size: .875rem;
+}
+.apple-mls-preview figcaption a:focus-visible { outline: 2px solid #9ca7ff; outline-offset: 2px; }
+.apple-mls-preview__credit {
+  margin: clamp(1.75rem, 4cqw, 5rem) 0 0;
+  text-align: center;
+  word-break: keep-all;
+}
+
+@media (max-width: 1000px) {
+  .apple-mls-preview__inner { width: calc(100vw - 36px); }
+  .apple-mls-preview__figure[data-device="tablet"] .apple-mls-preview__device { max-width: 20cqw; }
+  .apple-mls-preview__figure[data-device="mobile"] .apple-mls-preview__device { max-width: 12.1cqw; }
+}
+
+@media (max-width: 700px) {
+  .apple-mls-preview__grid {
+    max-width: 480px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .72fr);
+    column-gap: .85rem;
+  }
+  .apple-mls-preview__figure[data-device="desktop"] { grid-column: 1 / -1; }
+  .apple-mls-preview__figure[data-device="tablet"] .apple-mls-preview__device { max-width: min(180px, 44vw); }
+  .apple-mls-preview__figure[data-device="mobile"] .apple-mls-preview__device { max-width: min(111px, 28vw); }
+}

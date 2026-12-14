@@ -641,47 +641,7 @@
         poster.src = 'assets/images/ongsimi-editions/' + key + '.webp';
         poster.alt = '옹심이 ' + name + ' 패키지 · ' + label;
         title.textContent = name;
-        price.textContent = '
-      opener.addEventListener('click', async () => {
-        if (dialog.open) return;
-        selectTab(0);
-        dialog.showModal();
-        streak = lastBanana = 0;
-        status.textContent = viewer ? '' : '원숭이가 오는 중…';
-        try {
-          pending ||= import('./js/robot-monkey/robot-monkey.js?v=render-overscan')
-            .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true }));
-          viewer = await pending;
-          viewer.setView('front').pause(!dialog.open || tab !== 0);
-          buttons.forEach(button => { button.disabled = false; });
-          status.textContent = '';
-        } catch {
-          pending = null;
-          status.textContent = '3D 원숭이를 불러오지 못했어.';
-        }
-      });
-      buttons.forEach(button => button.addEventListener('click', () => viewer?.activatePart(button.dataset.manualPart)));
-      host.addEventListener('robotmonkey:part', ({ detail: { part } }) => {
-        if (part !== 'face') { streak = 0; status.textContent = ''; return; }
-        const now = performance.now();
-        streak = now - lastBanana < 1800 ? streak + 1 : 1;
-        lastBanana = now;
-        status.textContent = streak === 4 ? '나한테 바나나 던지지마.' : '';
-        if (streak === 4) streak = 0;
-      });
-      dialog.addEventListener('click', (event) => {
-        if (event.target !== dialog) return;
-        const rect = dialog.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right ||
-            event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-      });
-      dialog.addEventListener('close', () => {
-        viewer?.pause();
-        if (!dialog.open) opener.focus({ preventScroll: true });
-      });
-    })();
-  </script>
- + cost;
+        price.textContent = '$' + cost;
         note.textContent = description;
         count.textContent = (index + 1) + ' / ' + entries.length;
         feature.style.setProperty('--edition-tint', tint);

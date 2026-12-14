@@ -43,3 +43,23 @@
 .hae-editorial-heading--room-label { top: 106px; }
 .hae-editorial-heading--room-detail { top: 963px; text-align: center; }
 .hae-editorial-heading--room-compare { top: 1710px; text-align: center; }
+
+/* Shared blue caption: the Mobile mockup labels are the visual reference. */
+#hae-page .hae-mockup-caption {
+  position: absolute;
+  top: var(--caption-y);
+  left: var(--caption-x);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 41.3px;
+  padding: 7.2px 37.3px 8.1px;
+  border-radius: 999px;
+  background: #005bb2;
+  color: #fff;
+  font: 700 21.6px/26px Pretendard, "Noto Sans KR", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}

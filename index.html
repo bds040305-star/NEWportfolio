@@ -69,18 +69,12 @@
 </style>
 <link rel="stylesheet" href="css/project-details/section-heading-rhythm.css?v=figma-exact-type">
 <style id="monkey-manual-style">
-  #playground-monkey-box { position:relative }
+  #playground-monkey-box { position:relative;background:transparent;box-shadow:none }
   #dasom-monkey-3d[data-in-playground] { pointer-events:none!important }
   #monkey-manual-open {
-    position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;
-    padding:0 2px 7px;border:0;border-radius:inherit;background:transparent;cursor:pointer;
+    position:absolute;inset:0;display:block;width:100%;
+    padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer;
   }
-  #monkey-manual-open span {
-    display:inline-flex;align-items:center;min-height:28px;padding:0 8px;border:1px solid #eadbd0;
-    border-radius:999px;background:#fffaf6;color:#39271d;font:700 clamp(10px,2.6vw,12px)/1 'Pretendard',sans-serif;
-    white-space:nowrap;box-shadow:0 2px 8px rgb(54 32 20 / 10%);
-  }
-  #monkey-manual-open:hover span { background:#ffeadb;border-color:#d78c60 }
   #monkey-manual {
     box-sizing:border-box;width:min(760px,calc(100% - 28px));max-width:none;
     max-height:calc(100% - 28px);margin:auto;padding:0;border:0;border-radius:20px;
@@ -519,8 +513,8 @@
       <h2 class="portfolio-display" id="playground-title" data-case-type-size="72">VISUAL WORKS</h2>
       <ul class="portfolio-playground-grid">
         <li id="playground-monkey-box">
-          <img src="assets/images/portfolio-layout/frugo.png" width="190" height="190" alt="Frugo 실험 작업" loading="lazy" decoding="async">
-          <button type="button" id="monkey-manual-open" aria-label="원숭이 사용설명서 열기" aria-haspopup="dialog" aria-controls="monkey-manual"><span>사용설명서</span></button>
+          <img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27190%27%20height=%27190%27/%3E" width="190" height="190" alt="" aria-hidden="true">
+          <button type="button" id="monkey-manual-open" aria-label="원숭이 사용설명서 열기" aria-haspopup="dialog" aria-controls="monkey-manual"></button>
         </li>
         <li><img src="assets/images/portfolio-layout/playground-cat.gif" width="190" height="190" alt="움직이는 빨간 고양이" loading="lazy" decoding="async"></li>
         <li><a class="portfolio-playground-card" data-playground-preview href="playground/about-tone.html?v=project-structure" aria-label="어바웃톤 블러 파우더 팩트 상세페이지 보기"><img src="assets/images/playground/about-tone/cover.webp" width="190" height="190" alt="" loading="lazy" decoding="async"></a></li>

@@ -8,14 +8,15 @@
   const surfaces = Object.fromEntries(
     [...panel.querySelectorAll('[data-demo-surface]')].map(surface => [surface.dataset.demoSurface, surface])
   );
-  function placeFrame(surface, title) {
+  function placeFrame(surface, title, source = url, append = false) {
     const frame = document.createElement('iframe');
     frame.className = 'razer-demo__frame';
     frame.title = title;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
-    frame.src = url;
-    surface.replaceChildren(frame);
+    frame.src = source;
+    if (append) surface.append(frame);
+    else surface.replaceChildren(frame);
     return frame;
   }
   for (const button of panel.querySelectorAll('[data-demo-toggle]')) {
@@ -42,12 +43,57 @@
   const smallButton = panel.querySelector('[data-demo-mobile]');
   const screen = dialog.querySelector('[data-demo-surface="dialog"]');
   if (!smallButton || !screen) return;
-  smallButton.addEventListener('click', () => {
+  const dialogLink = dialog.querySelector('a[href]');
+  let dialogOpener;
+  function showDemo(source, trigger) {
+    dialogOpener = trigger;
+    if (dialogLink) dialogLink.href = source;
     if (!dialog.open) dialog.showModal();
-    placeFrame(screen, 'RAZER 모바일 웹 시연');
-  });
+    placeFrame(screen, 'RAZER 모바일 웹 시연', source);
+  }
+  smallButton.addEventListener('click', () => showDemo(url, smallButton));
   dialog.addEventListener('close', () => {
     screen.replaceChildren();
-    smallButton.focus({preventScroll:true});
+    dialogOpener?.focus({preventScroll:true});
   });
+
+  const desktop = matchMedia('(min-width:721px)');
+  for (const slot of document.querySelectorAll('#razer-hero [data-hero-demo]')) {
+    const source = slot.dataset.heroUrl;
+    const opener = slot.querySelector('[data-hero-open]');
+    if (!source || !opener) continue;
+    const title = opener.getAttribute('aria-label');
+    const customize = slot.querySelector('[data-hero-customize]');
+    customize?.addEventListener('click', () => {
+      const target = customize.dataset.heroHref;
+      const current = slot.querySelector('iframe');
+      if (current) {
+        current.src = target;
+        current.focus();
+      } else showDemo(target, customize);
+      customize.hidden = true;
+    });
+    const turn = () => {
+      const mounted = slot.querySelector('iframe');
+      if (!desktop.matches) {
+        mounted?.remove();
+        opener.hidden = false;
+        return;
+      }
+      if (mounted) return;
+      if (customize) customize.hidden = false;
+      const frame = placeFrame(slot, title, source, true);
+      frame.addEventListener('load', () => {
+        frame.dataset.ready = '';
+        opener.hidden = true;
+      }, {once:true});
+    };
+    opener.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showDemo(source, opener);
+    });
+    turn();
+    desktop.addEventListener('change', turn);
+  }
 })();

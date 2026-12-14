@@ -1,0 +1,115 @@
+/* Wells' full-pill targets and two-column project nav, in the Razer palette. */
+#razer-takeaway {
+  --razer-footer-accent: #aeff00;
+  --razer-footer-ink: #111;
+  --razer-footer-fill: linear-gradient(132deg,#aeff00 15.2%,#00ffa6 112.5%);
+}
+#razer-takeaway .razer-takeaway-actions {
+  position: absolute;
+  inset: 664px auto auto 240px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+#razer-takeaway .razer-takeaway-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .2em;
+  box-sizing: border-box;
+  min-height: 66px;
+  padding: 7px 25px;
+  border: 1px solid var(--razer-footer-accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--razer-footer-accent);
+  text-decoration: none;
+  white-space: nowrap;
+  font: 400 24px/1.25 "Razer Pretendard", sans-serif;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+#razer-takeaway .razer-takeaway-action--primary {
+  min-width: 179px;
+  background-image: var(--razer-footer-fill);
+  border-color: transparent;
+  color: var(--razer-footer-ink);
+}
+#razer-takeaway .razer-takeaway-action[aria-disabled="true"] {
+  border-color: #6a755b;
+  color: #a8b194;
+}
+#razer-takeaway .razer-takeaway-action__arrow {
+  flex: 0 0 14px;
+  height: 14px;
+  background-color: currentColor;
+  mask: url("../../../assets/images/razer/cf7eace762dc28d5.svg") center / 12px 12px no-repeat;
+  pointer-events: none;
+}
+#razer-takeaway .razer-takeaway-action:focus-visible {
+  background-color: var(--razer-footer-accent);
+  color: var(--razer-footer-ink);
+}
+#razer-takeaway .razer-takeaway-footer {
+  position: absolute;
+  inset: 884px 240px auto;
+  font: 400 16px/24px "Razer 42dot", "Razer Pretendard", sans-serif;
+}
+#razer-takeaway .razer-takeaway-footer nav {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+#razer-takeaway .razer-takeaway-footer__link {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 44px;
+  color: #a8a8a8;
+  text-decoration: none;
+}
+#razer-takeaway .razer-takeaway-footer__link--next {
+  justify-items: end;
+  color: #fff;
+  text-align: right;
+}
+#razer-takeaway .razer-takeaway-footer__label { color: #a8a8a8; }
+#razer-takeaway .razer-takeaway-footer__link--next .razer-takeaway-footer__label { color: #fff; }
+#razer-takeaway .razer-takeaway-footer strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 36px;
+}
+#razer-takeaway .razer-takeaway-footer__link--next strong { font-weight: 700; }
+#razer-takeaway .razer-takeaway-footer__arrow {
+  display: inline-block;
+  flex: 0 0 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask: url("../../../assets/images/razer/7ebb66563b28b146.svg") center / contain no-repeat;
+}
+#razer-takeaway .razer-takeaway-footer__link--next .razer-takeaway-footer__arrow { scale: -1 1; }
+#razer-takeaway .razer-takeaway-footer__link:focus-visible strong { color: var(--razer-footer-accent); }
+#razer-takeaway .razer-takeaway-footer__link:focus-visible strong [lang] {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+#razer-takeaway :is(.razer-takeaway-action,.razer-takeaway-footer__link):focus-visible {
+  outline: 3px solid var(--razer-footer-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  #razer-takeaway .razer-takeaway-action[href]:hover {
+    background-color: var(--razer-footer-accent);
+    color: var(--razer-footer-ink);
+  }
+  #razer-takeaway .razer-takeaway-footer__link:hover strong { color: var(--razer-footer-accent); }
+  #razer-takeaway .razer-takeaway-footer__link:hover strong [lang] {
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+}

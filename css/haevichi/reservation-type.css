@@ -1,47 +1,45 @@
-/* The editorial font was updated without expanding the old Figma text boxes.
-   Keep the 1920 artboard, inherited zoom, colors and font hierarchy. */
-#hae-page #haevichi-section-13 .hae-layer[data-element-style="387"] {
-  width: 300px !important;
-  height: 42px !important;
+/* Shared typography for editorial section headings, not the hero or UI inside mockups. */
+#hae-page .hae-section .case-heading > .case-heading__eyebrow[data-case-type-size="22"] {
+  font-weight: 700;
+  line-height: 28px;
 }
-#hae-page #haevichi-section-13 [data-node-id="113:10885"] {
-  width: 100% !important;
-  white-space: nowrap !important;
-  word-break: normal !important;
-  overflow-wrap: normal !important;
+#hae-page .hae-section .case-heading > .case-heading__title[data-case-type-size="57"] {
+  font-weight: 700;
+  line-height: 64px;
+  letter-spacing: -.25px;
 }
-#hae-page #haevichi-section-13 .hae-layer[data-element-style="371"] {
-  width: 900px !important;
-  height: 90px !important;
-  top: 310px !important;
-}
-#hae-page #haevichi-section-13 [data-node-id="113:10780"] {
-  width: 100% !important;
-  word-break: keep-all !important;
-  overflow-wrap: normal !important;
-}
-#hae-page #haevichi-section-13 [data-node-id="113:10891"] p {
-  margin: 0;
-  white-space: nowrap;
-}
-/* Other short editorial labels use their natural width rather than a
-   legacy fixed-size text box. No change to the live website mockups. */
-#hae-page #haevichi-section-12 [data-node-id="113:12096"] {
-  width: max-content !important;
-  white-space: nowrap !important;
-  word-break: normal !important;
+#hae-page .hae-section .case-heading > .case-heading__lead[data-case-type-size="16"] {
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: .15px;
 }
 
-/* Login uses the same three title roles and typography tokens as the case study. */
-#hae-page #haevichi-section-17 .hae-login-heading {
+/* Keep existing artboard anchors while the shared heading rules handle the text rhythm. */
+#hae-page .hae-legacy-artboard > .hae-editorial-heading {
   position: absolute;
-  top: 59px;
   inset-inline: 12.5%;
-  text-align: center;
-  color: #171717;
+  color: #fff;
+  z-index: 2;
+  pointer-events: none;
 }
-.hae-login-heading > * { margin: 0; padding: 0; }
-.hae-login-heading .hae-section-label { font-weight: 700; line-height: 28px; }
-.hae-login-heading .hae-section-title { font-weight: 700; line-height: 64px; letter-spacing: -.25px; word-break: keep-all; }
-.hae-login-heading .hae-section-title span { color: #0056b3; }
-.hae-login-heading .hae-section-description { font-weight: 500; line-height: 24px; letter-spacing: .15px; word-break: keep-all; }
+.hae-editorial-heading > * { margin: 0; padding: 0; }
+.hae-editorial-heading .hae-section-title,
+.hae-editorial-heading .hae-section-description { word-break: keep-all; }
+.hae-editorial-heading .hae-section-title span { color: #59b0ff; }
+#hae-page .hae-legacy-artboard > :is(.hae-login-heading, .hae-editorial-heading--mobile) { color: #171717; }
+:is(.hae-login-heading, .hae-editorial-heading--mobile) .hae-section-title span { color: #0056b3; }
+.hae-login-heading { top: 59px; text-align: center; }
+.hae-editorial-heading--mobile { top: 72px; }
+#hae-page .hae-legacy-artboard > :is(.hae-editorial-heading--facility, .hae-editorial-heading--facility-detail, .hae-editorial-heading--reservation) {
+  right: auto;
+  width: 900px;
+}
+.hae-editorial-heading--facility { top: 106px; left: 115px; }
+.hae-editorial-heading--facility-detail { top: 2063px; left: 92px; }
+.hae-editorial-heading--reservation { top: 77px; left: 124px; }
+#hae-page .hae-legacy-artboard > .hae-editorial-heading--facility { left: 115px; }
+#hae-page .hae-legacy-artboard > .hae-editorial-heading--facility-detail { left: 92px; }
+#hae-page .hae-legacy-artboard > .hae-editorial-heading--reservation { left: 124px; }
+.hae-editorial-heading--room-label { top: 106px; }
+.hae-editorial-heading--room-detail { top: 963px; text-align: center; }
+.hae-editorial-heading--room-compare { top: 1710px; text-align: center; }

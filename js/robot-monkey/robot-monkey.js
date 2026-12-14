@@ -2,7 +2,7 @@ import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
 import { createStudioLighting } from './studio-lighting.js';
-import { createPartPicker } from './part-picker.js';
+import { createPartPicker } from './part-picker.js?v=render-overscan';
 import { createBananaHitPlayer } from './banana-hit-player.js?v=parts-v165';
 
 export const expressionNames = ['neutral', 'happy', 'sad', 'surprised', 'sleepy', 'love', 'talking', 'angry'];
@@ -29,6 +29,10 @@ export async function mountRobotMonkey(host, options = {}) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;outline:none;';
+  const overscan = options.overscan === true;
+  if (overscan) Object.assign(renderer.domElement.style, {
+    position: 'absolute', pointerEvents: 'none'
+  });
   host.appendChild(renderer.domElement);
   host.style.touchAction = 'pan-y';
   host.style.cursor = 'grab';
@@ -41,6 +45,7 @@ export async function mountRobotMonkey(host, options = {}) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, .01, 100);
   camera.zoom = options.zoom ?? 1;
+  const renderCamera = overscan ? camera.clone() : camera;
   const studio = createStudioLighting(renderer, scene);
   studio.setProfile('form');
   const decoder = new DRACOLoader();
@@ -227,7 +232,7 @@ export async function mountRobotMonkey(host, options = {}) {
   for (const clip of Object.values(motionNames)) {
     if (clip !== motionNames.scratch && !actions.has(clip)) throw new Error(`Missing animation: ${clip}`);
   }
-  const picker = createPartPicker(renderer, camera, model);
+  const picker = createPartPicker(renderer, camera, model, overscan ? host : renderer.domElement);
   const hitPlayer = createBananaHitPlayer(THREE, model, camera, host, gltf.animations.find(clip => clip.name === motionNames.hit), bananaHit);
   let currentAction, actionName = 'idle', expression = 0, manualBlink = null;
   let autoBlink = true, speaking = false, brightness = 1, faceTimer;
@@ -283,7 +288,7 @@ export async function mountRobotMonkey(host, options = {}) {
     return Math.sin(age*13)*Math.exp(-age*6.3)*(1-THREE.MathUtils.smoothstep(age,.38,.62));
   }
   function renderPose(force,animate){
-    if(actionName!=='hit'||!neck)return studio.render(camera,force,animate);
+    if(actionName!=='hit'||!neck)return studio.render(renderCamera,force,animate);
     const mix=1-THREE.MathUtils.smoothstep(blendAge,0,.13);
     for(const j of joints){
       j.p.copy(j.b.position); j.q.copy(j.b.quaternion);
@@ -295,7 +300,7 @@ export async function mountRobotMonkey(host, options = {}) {
     let tilt=hitPlayer.side*recoil(firstTime);
     for(const f of flights)tilt+=f.player.side*recoil(f.time);
     neck.quaternion.premultiply(roll.setFromAxisAngle(forward,.155*Math.tanh(tilt*1.62)));
-    try{studio.render(camera,force,animate);}
+    try{studio.render(renderCamera,force,animate);}
     finally{
       for(const j of joints){j.b.position.copy(j.p);j.b.quaternion.copy(j.q);}
     }
@@ -457,9 +462,15 @@ export async function mountRobotMonkey(host, options = {}) {
   function resize() {
     const width = host.clientWidth || 600;
     const height = host.clientHeight || 600;
-    renderWidth = width;
-    renderHeight = height;
-    renderer.setSize(width, height, false);
+    const padX = overscan ? Math.round(width * .20) : 0;
+    const padY = overscan ? Math.round(height * .12) : 0;
+    renderWidth = width + 2 * padX;
+    renderHeight = height + 2 * padY;
+    if (overscan) Object.assign(renderer.domElement.style, {
+      left: `${-padX}px`, top: `${-padY}px`,
+      width: `${renderWidth}px`, height: `${renderHeight}px`
+    });
+    renderer.setSize(renderWidth, renderHeight, false);
     updateRenderScale();
     camera.aspect = width / height;
     const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
@@ -467,6 +478,13 @@ export async function mountRobotMonkey(host, options = {}) {
     camera.position.set(0, target.y + size.y * .035, distance);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
+    if (overscan) {
+      // Widen the visible frustum without moving the stage or changing pixels per world unit.
+      renderCamera.copy(camera);
+      renderCamera.aspect = renderWidth / renderHeight;
+      renderCamera.zoom = camera.zoom * height / renderHeight;
+      renderCamera.updateProjectionMatrix();
+    }
   }
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(host);

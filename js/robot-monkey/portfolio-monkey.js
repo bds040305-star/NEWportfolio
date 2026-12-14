@@ -1,4 +1,4 @@
-import { mountRobotMonkey } from './robot-monkey.js?v=parts-v165';
+import { mountRobotMonkey } from './robot-monkey.js?v=render-overscan';
 import { followPortfolioScroll } from './monkey-scroll.js?v=dance-then-snack';
 
 const host = document.getElementById('dasom-monkey-3d');
@@ -8,6 +8,7 @@ if (host) {
     zoom: .77,
     mouseLift: true,
     optimizeGuide: true,
+    overscan: true,
     randomMotions: ['wave', 'eat', 'dance']
   }).then(api => {
     window.robotMonkey = api;

@@ -2,7 +2,7 @@ import * as THREE from './vendor/three.module.js';
 
 // Render only a small patch on press. Shared geometry and skeletons keep the
 // depth test in sync with the visible pose, including the eating skin weights.
-export function createPartPicker(renderer, camera, model) {
+export function createPartPicker(renderer, camera, model, viewport = renderer.domElement) {
   const scene = new THREE.Scene(), view = camera.clone(), pairs = [];
   const parts = [null,'face','body','hand','foot'];
   const target = new THREE.WebGLRenderTarget(1,1,{depthBuffer:true});
@@ -40,7 +40,7 @@ export function createPartPicker(renderer, camera, model) {
     scene.add(proxy); pairs.push([source,proxy]);
   });
   function pick(clientX,clientY,pointerType='mouse'){
-    const rect=renderer.domElement.getBoundingClientRect();
+    const rect=viewport.getBoundingClientRect();
     const x=clientX-rect.left,y=clientY-rect.top;
     if(!(x>=0&&x<rect.width&&y>=0&&y<rect.height))return null;
     const radius=Math.ceil(Math.min(pointerType==='mouse'?5:13,Math.min(rect.width,rect.height)*.065));

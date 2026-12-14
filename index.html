@@ -68,6 +68,52 @@
 #works .v-project-card.project-tile.razer .project-card-art { border-radius: 0 !important; }
 </style>
 <link rel="stylesheet" href="css/project-details/section-heading-rhythm.css?v=figma-exact-type">
+<style id="monkey-manual-style">
+  #playground-monkey-box { position:relative }
+  #dasom-monkey-3d[data-in-playground] { pointer-events:none!important }
+  #monkey-manual-open {
+    position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;
+    padding:0 2px 7px;border:0;border-radius:inherit;background:transparent;cursor:pointer;
+  }
+  #monkey-manual-open span {
+    display:inline-flex;align-items:center;min-height:28px;padding:0 8px;border:1px solid #eadbd0;
+    border-radius:999px;background:#fffaf6;color:#39271d;font:700 clamp(10px,2.6vw,12px)/1 'Pretendard',sans-serif;
+    white-space:nowrap;box-shadow:0 2px 8px rgb(54 32 20 / 10%);
+  }
+  #monkey-manual-open:hover span { background:#ffeadb;border-color:#d78c60 }
+  #monkey-manual {
+    box-sizing:border-box;width:min(760px,calc(100% - 28px));max-width:none;
+    max-height:calc(100% - 28px);margin:auto;padding:0;border:0;border-radius:20px;
+    background:white;color:#352720;box-shadow:0 24px 72px rgb(22 14 9 / 24%);
+    font:500 16px/1.4 'Pretendard',sans-serif;overflow:auto;overscroll-behavior:contain;
+  }
+  #monkey-manual::backdrop { background:rgb(26 22 19 / 62%) }
+  html:has(#monkey-manual[open]) { overflow:hidden }
+  .monkey-manual__header { display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px clamp(14px,4vw,28px) 0 }
+  #monkey-manual h2 { margin:0;font:800 clamp(18px,4vw,25px)/1.2 'Pretendard',sans-serif;letter-spacing:-.035em }
+  #monkey-manual button { cursor:pointer }
+  .monkey-manual__close { display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#f5f3f1;color:#39271d;font:500 26px/1 sans-serif }
+  .monkey-manual__close:hover { background:#f5e7de }
+  #monkey-manual :focus-visible,#monkey-manual-open:focus-visible { outline:2px solid #843e19;outline-offset:2px }
+  .monkey-manual__stage { position:relative;height:min(61dvh,520px,112vw);min-height:230px;overflow:hidden;background:#fff }
+  .monkey-manual__pedestal { position:absolute;left:50%;bottom:2%;translate:-50% 0;width:min(52%,360px);height:27%;border-radius:50% 50% 13% 13% / 39% 39% 20% 20%;background:linear-gradient(100deg,#b1b1b1,#a8a8a8 70%,#9d9d9d);box-shadow:10px 7px 14px rgb(0 0 0 / 17%) }
+  .monkey-manual__pedestal::before { content:"";display:block;width:100%;height:62%;border-radius:50%;background:#fdfdfd;box-shadow:0 -2px 5px rgb(0 0 0 / 4%) }
+  #monkey-manual-model { position:absolute;left:50%;top:44%;translate:-50% -50%;width:100%;height:84%;z-index:1 }
+  #monkey-manual-model:not(.loaded) { pointer-events:none }
+  .monkey-manual__placeholder { position:absolute;z-index:0;left:50%;top:40%;translate:-50% -50%;width:min(24%,145px);height:auto;opacity:.4 }
+  #monkey-manual-model.loaded + .monkey-manual__placeholder { visibility:hidden }
+  .monkey-manual__status { position:absolute;z-index:2;left:50%;top:5px;translate:-50% 0;width:max-content;max-width:90%;margin:0;padding:5px 12px;border-radius:999px;background:#fff4e9;color:#593722;text-align:center;font-size:13px;pointer-events:none }
+  .monkey-manual__status:empty { padding:0 }
+  .monkey-manual__guide { padding:8px clamp(14px,4vw,28px) 18px }
+  .monkey-manual__guide p { margin:0 0 8px;text-align:center;color:#5c4b40;font-size:14px }
+  .monkey-manual__guide ul { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0 }
+  .monkey-manual__guide button { width:100%;min-height:44px;padding:6px 4px;border:1px solid #f0e2d8;border-radius:12px;background:#fff8f2;color:#513522;font:600 13px/1.25 'Pretendard',sans-serif;word-break:keep-all }
+  .monkey-manual__guide button span { font-weight:850 }
+  .monkey-manual__guide button:hover:not(:disabled) { background:#ffe9d9 }
+  @media (max-width:500px) {
+    .monkey-manual__guide ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  }
+</style>
 </head>
 <body>
 <a class="portfolio-skip-link" href="#intro">본문 바로가기</a>
@@ -472,7 +518,10 @@
     <section class="portfolio-playground" id="playground" aria-labelledby="playground-title">
       <h2 class="portfolio-display" id="playground-title" data-case-type-size="72">VISUAL WORKS</h2>
       <ul class="portfolio-playground-grid">
-        <li id="playground-monkey-box"><img src="assets/images/portfolio-layout/frugo.png" width="190" height="190" alt="Frugo 실험 작업" loading="lazy" decoding="async"></li>
+        <li id="playground-monkey-box">
+          <img src="assets/images/portfolio-layout/frugo.png" width="190" height="190" alt="Frugo 실험 작업" loading="lazy" decoding="async">
+          <button type="button" id="monkey-manual-open" aria-label="원숭이 사용설명서 열기" aria-haspopup="dialog" aria-controls="monkey-manual"><span>사용설명서</span></button>
+        </li>
         <li><img src="assets/images/portfolio-layout/playground-cat.gif" width="190" height="190" alt="움직이는 빨간 고양이" loading="lazy" decoding="async"></li>
         <li><a class="portfolio-playground-card" data-playground-preview href="playground/about-tone.html?v=project-structure" aria-label="어바웃톤 블러 파우더 팩트 상세페이지 보기"><img src="assets/images/playground/about-tone/cover.webp" width="190" height="190" alt="" loading="lazy" decoding="async"></a></li>
         <li><a class="portfolio-playground-card" data-playground-preview data-preview-title="바이레도 루즈 카오티크" href="playground/byredo.html?v=visual-works-nine" aria-label="바이레도 루즈 카오티크 제품 콘셉트 컷 보기"><img src="assets/images/playground/byredo/cover.webp?v=surface-retouch" width="190" height="190" alt="" loading="lazy" decoding="async"></a></li>
@@ -513,6 +562,73 @@
   <script src="js/pages/index/script-02.js?v=section-links"></script>
 
 <!-- V11: all case studies embedded in this ONE HTML file -->
+  <dialog id="monkey-manual" aria-labelledby="monkey-manual-title" aria-describedby="monkey-manual-intro">
+    <div class="monkey-manual__header">
+      <h2 id="monkey-manual-title">원숭이 사용설명서</h2>
+      <form method="dialog"><button class="monkey-manual__close" type="submit" autofocus aria-label="사용설명서 닫기">×</button></form>
+    </div>
+    <div class="monkey-manual__stage">
+      <div class="monkey-manual__pedestal" aria-hidden="true"></div>
+      <div id="monkey-manual-model"></div>
+      <img class="monkey-manual__placeholder" src="assets/images/header-robot-logo.svg" alt="" width="101" height="77">
+      <p class="monkey-manual__status" role="status"></p>
+    </div>
+    <div class="monkey-manual__guide">
+      <p id="monkey-manual-intro">내 몸을 콕 눌러봐!</p>
+      <ul>
+        <li><button type="button" data-manual-part="foot" disabled><span>발</span> · 춤추기</button></li>
+        <li><button type="button" data-manual-part="hand" disabled><span>손</span> · 바나나 냠냠</button></li>
+        <li><button type="button" data-manual-part="body" disabled><span>몸통</span> · 인사하기</button></li>
+        <li><button type="button" data-manual-part="face" disabled><span>얼굴</span> · 바나나 던지기</button></li>
+      </ul>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const opener = document.getElementById('monkey-manual-open');
+      const dialog = document.getElementById('monkey-manual');
+      const host = document.getElementById('monkey-manual-model');
+      const status = dialog.querySelector('[role="status"]');
+      const buttons = Array.from(dialog.querySelectorAll('[data-manual-part]'));
+      let pending, viewer, streak = 0, lastBanana = 0;
+      opener.addEventListener('click', async () => {
+        if (dialog.open) return;
+        dialog.showModal();
+        streak = lastBanana = 0;
+        status.textContent = viewer ? '' : '원숭이가 오는 중…';
+        try {
+          pending ||= import('./js/robot-monkey/robot-monkey.js?v=render-overscan')
+            .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true }));
+          viewer = await pending;
+          viewer.setView('front').pause(!dialog.open);
+          buttons.forEach(button => { button.disabled = false; });
+          status.textContent = '';
+        } catch {
+          pending = null;
+          status.textContent = '3D 원숭이를 불러오지 못했어.';
+        }
+      });
+      buttons.forEach(button => button.addEventListener('click', () => viewer?.activatePart(button.dataset.manualPart)));
+      host.addEventListener('robotmonkey:part', ({ detail: { part } }) => {
+        if (part !== 'face') { streak = 0; status.textContent = ''; return; }
+        const now = performance.now();
+        streak = now - lastBanana < 1800 ? streak + 1 : 1;
+        lastBanana = now;
+        status.textContent = streak === 4 ? '나한테 바나나 던지지마.' : '';
+        if (streak === 4) streak = 0;
+      });
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        viewer?.pause();
+        if (!dialog.open) opener.focus({ preventScroll: true });
+      });
+    })();
+  </script>
 <div id="caseStudyOverlay" inert role="dialog" aria-modal="true" aria-label="프로젝트 상세 페이지" aria-hidden="true">
   <button id="caseStudyClose" type="button" aria-label="프로젝트 목록으로 돌아가기">← PROJECTS</button>
   <div id="caseStudyLoading"><span></span><p>PROJECT LOADING</p></div>

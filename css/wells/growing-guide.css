@@ -46,9 +46,11 @@
   box-sizing: border-box;
   text-align: center;
   font-size: max(.84cqw, .75rem);
-  background: url("../../assets/images/wells/d9febc0df08af591f7af4170de636e284e480c91.svg") center / 100% 100% no-repeat;
+  background: url("../../assets/images/wells/growing-guide/speech-left-tail.svg") center / 100% 100% no-repeat;
   color: #14231c;
 }
+
+.wf-guide-bubbles p:first-child { font-weight: 500; }
 
 .wf-guide-bubbles p + p {
   margin: var(--wf-bubble-gap) 0 0 auto;

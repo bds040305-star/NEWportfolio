@@ -26,9 +26,15 @@
 }
 /* Other short editorial labels use their natural width rather than a
    legacy fixed-size text box. No change to the live website mockups. */
-#hae-page #haevichi-section-12 [data-node-id="113:12096"],
-#hae-page #haevichi-section-17 [data-node-id="113:13796"] {
+#hae-page #haevichi-section-12 [data-node-id="113:12096"] {
   width: max-content !important;
   white-space: nowrap !important;
   word-break: normal !important;
+}
+
+/* The Login editorial heading shares a centerline; mockups and labels below stay untouched. */
+#hae-page #haevichi-section-17 :is([data-node-id="113:13796"], [data-node-id="113:13797"], [data-node-id="113:13798"]) {
+  left: 0 !important;
+  width: 100% !important;
+  text-align: center !important;
 }

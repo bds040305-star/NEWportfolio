@@ -32,9 +32,16 @@
   word-break: normal !important;
 }
 
-/* The Login editorial heading shares a centerline; mockups and labels below stay untouched. */
-#hae-page #haevichi-section-17 :is([data-node-id="113:13796"], [data-node-id="113:13797"], [data-node-id="113:13798"]) {
-  left: 0 !important;
-  width: 100% !important;
-  text-align: center !important;
+/* Login uses the same three title roles and typography tokens as the case study. */
+#hae-page #haevichi-section-17 .hae-login-heading {
+  position: absolute;
+  top: 59px;
+  inset-inline: 12.5%;
+  text-align: center;
+  color: #171717;
 }
+.hae-login-heading > * { margin: 0; padding: 0; }
+.hae-login-heading .hae-section-label { font-weight: 700; line-height: 28px; }
+.hae-login-heading .hae-section-title { font-weight: 700; line-height: 64px; letter-spacing: -.25px; word-break: keep-all; }
+.hae-login-heading .hae-section-title span { color: #0056b3; }
+.hae-login-heading .hae-section-description { font-weight: 500; line-height: 24px; letter-spacing: .15px; word-break: keep-all; }

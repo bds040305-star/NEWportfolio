@@ -35,9 +35,6 @@ html:has(#contents > .portfolio-book:is([data-state="about"], [data-state="exper
     max-width: min(72vw, max(760px, calc(160svh - 500px)));
   }
 
-  #contents > .portfolio-book[data-state="contents"] {
-    margin-block-start: clamp(12px, 1.4svh, 18px);
-  }
 }
 
 @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {

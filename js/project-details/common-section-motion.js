@@ -61,6 +61,7 @@
   const rootId = Object.keys(configs).find(id => document.getElementById(id));
   if (!rootId) return;
   const root = document.getElementById(rootId);
+  const entryDirection = root.dataset.caseMotionEnter === 'top' ? -1 : 1;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const pending = new Map(), active = new Map(), done = new Set();
   const stats = { root: rootId, sections: {}, registered: 0, played: 0 };
@@ -95,7 +96,7 @@
         element.matches('a,button,input,select,textarea,iframe,video,canvas') ||
         !element.getClientRects().length || getComputedStyle(element).display === 'contents') return;
     const heading = role === 'heading';
-    const spec = { distance: heading ? 9 : 14, duration: heading ? 420 : 520,
+    const spec = { distance: (heading ? 9 : 14) * entryDirection, duration: heading ? 420 : 520,
       delay: Math.min(index, 4) * (heading ? 45 : 65) };
     element.dataset.caseMotionTarget = role;
     element.dataset.caseMotionState = 'ready';

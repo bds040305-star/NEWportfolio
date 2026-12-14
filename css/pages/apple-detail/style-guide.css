@@ -125,8 +125,6 @@
 .apple-guide__swatch[data-color="opacity50"] { --swatch: #808080; --swatch-ink: #171717; }
 .apple-guide__swatch[data-color="opacity45"] { --swatch: #8c8c8c; --swatch-ink: #171717; }
 
-.apple-guide__examples { display: grid; gap: clamp(1.75rem, 2.91667cqw, 56px); }
-
 .apple-guide__type {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -143,9 +141,22 @@
 .apple-guide__type dt small { font-size: .65rem; }
 .apple-guide__type dd { font-size: clamp(.625rem, calc(var(--sample-size) * .4), 30px); line-height: 1.25; }
 
-.apple-guide__components { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(.75rem, 1.04167cqw, 20px); }
-.apple-guide__components > div { min-width: 0; }
-.apple-guide__components figure + figure { margin-top: 1rem; }
+/* The five examples start at COLOR's left edge and share one continuous row. */
+.apple-guide__component-section {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.apple-guide__components {
+  display: grid;
+  grid-template-columns: minmax(258px, 1.4fr) minmax(205px, 1.17fr) minmax(160px, .92fr) minmax(180px, 1fr) minmax(82px, .45fr);
+  gap: clamp(.75rem, 1.04167cqw, 20px);
+  align-items: start;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-bottom: .75rem;
+}
+.apple-guide__components:focus-visible { outline: 2px solid #4654df; outline-offset: 4px; }
+.apple-guide__components > figure { min-width: 0; }
 .apple-guide__components figcaption { margin-top: .4rem; font: 700 .75rem/1.4 "42dot Sans", Pretendard, sans-serif; }
 
 .apple-guide__nav {
@@ -200,7 +211,7 @@
 
 @media (max-width: 700px) {
   .apple-guide__inner { width: calc(100vw - 36px); }
-  .apple-guide__type, .apple-guide__components { grid-template-columns: 1fr; }
+  .apple-guide__type { grid-template-columns: 1fr; }
   .apple-guide__palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
   .apple-guide__swatch { margin: 0; padding: .75rem; min-height: 4.5rem; }
 }

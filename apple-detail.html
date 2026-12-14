@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/pages/apple-detail/design-direction.css?v=heading-group-8">
 <link rel="stylesheet" href="css/pages/apple-detail/information-architecture.css?v=heading-group-8">
 <link rel="stylesheet" href="css/pages/apple-detail/user-flow.css?v=heading-group-8">
-<link rel="stylesheet" href="css/pages/apple-detail/style-guide.css?v=aligned-color">
+<link rel="stylesheet" href="css/pages/apple-detail/style-guide.css?v=components-row">
 <link rel="stylesheet" href="css/pages/apple-detail/service-switch.css?v=heading-group-8">
 <link rel="stylesheet" href="css/pages/apple-detail/login-authentication.css?v=heading-group-8">
 <link rel="stylesheet" href="css/pages/apple-detail/ott-experience.css?v=heading-group-8">
@@ -397,7 +397,6 @@
           <li class="apple-guide__swatch" data-color="dark-opacity"><strong>D-Opacity</strong><span>#000000 · 50%</span></li>
         </ul>
       </section>
-      <div class="apple-guide__examples">
         <section aria-labelledby="apple-guide-type">
           <h3 id="apple-guide-type" lang="en">TYPOGRAPHY</h3>
           <div class="apple-guide__type">
@@ -459,10 +458,9 @@
           </dl>
           </div>
         </section>
-        <section aria-labelledby="apple-guide-components">
+        <section class="apple-guide__component-section" aria-labelledby="apple-guide-components">
           <h3 id="apple-guide-components" lang="en">COMPONENTS</h3>
-          <div class="apple-guide__components">
-            <div>
+          <div class="apple-guide__components" tabindex="0" role="region" aria-label="컴포넌트 예시 가로 목록">
               <figure class="apple-guide__headers">
             <div class="apple-guide__nav" data-mode="ott" role="img" aria-label="OTT 헤더 예시">
               <img src="assets/images/apple-figma/layer-4-51434.svg" width="43" height="22" alt="">
@@ -482,8 +480,6 @@
                 </div>
                 <figcaption>OTT - 콘텐츠 상세 카드</figcaption>
               </figure>
-            </div>
-            <div>
               <figure class="apple-guide__team">
                 <img src="assets/images/apple-figma/style-guide-team.png" width="284" height="63" alt="콜럼버스와 FC Dallas가 표시된 구단 추가 카드 예시" loading="lazy">
                 <figcaption>Sports - 관심있는 구단 카드</figcaption>
@@ -498,10 +494,8 @@
                 <figcaption>Sports - Hero화면 LIVE카드 / CTA 버튼</figcaption>
               </figure>
               <figure><span class="apple-guide__live">◉ LIVE</span><figcaption>Sports - LIVE 배지</figcaption></figure>
-            </div>
           </div>
         </section>
-      </div>
     </div>
   </div>
 </section>

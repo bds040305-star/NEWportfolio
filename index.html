@@ -111,7 +111,7 @@
     .monkey-manual__guide ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
   }
 </style>
-<link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=1">
+<link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=photo-only">
 </head>
 <body>
 <a class="portfolio-skip-link" href="#intro">본문 바로가기</a>
@@ -587,28 +587,15 @@
     </div>
     </div>
     <section id="monkey-edition-gallery" role="tabpanel" aria-labelledby="monkey-edition-tab" hidden>
-      <div class="edition-feature">
-        <img id="monkey-edition-poster" class="edition-poster" width="1000" height="1000" alt="" decoding="async">
-        <div class="edition-info">
-          <p class="edition-kicker">ONGSIMI TOY SERIES</p>
-          <h3 id="monkey-edition-title">오리지널</h3>
-          <p class="edition-description">햄버거와 감자튀김이 들어 있는 기본 옹심이.</p>
-          <p class="edition-price"><span class="edition-visually-hidden">패키지 표시 가격 </span><span id="monkey-edition-price">$19.9</span></p>
-          <div class="edition-controls">
-            <button type="button" data-edition-step="-1" aria-label="이전 에디션">‹</button>
-            <p class="edition-counter" aria-hidden="true">1 / 7</p>
-            <button type="button" data-edition-step="1" aria-label="다음 에디션">›</button>
-          </div>
-        </div>
-      </div>
+      <img id="monkey-edition-poster" class="edition-poster" width="1000" height="1000" alt="" decoding="async">
       <ul class="edition-options" aria-label="에디션 선택">
-        <li><button type="button" data-monkey-edition="0" aria-pressed="true" aria-label="오리지널 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/standard.webp" width="1000" height="1000" alt="" decoding="async"><span>오리지널</span></button></li>
-        <li><button type="button" data-monkey-edition="1" aria-pressed="false" aria-label="봄 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/spring.webp" width="1000" height="1000" alt="" decoding="async"><span>봄</span></button></li>
-        <li><button type="button" data-monkey-edition="2" aria-pressed="false" aria-label="여름 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/summer.webp" width="1000" height="1000" alt="" decoding="async"><span>여름</span></button></li>
-        <li><button type="button" data-monkey-edition="3" aria-pressed="false" aria-label="가을 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/autumn.webp" width="1000" height="1000" alt="" decoding="async"><span>가을</span></button></li>
-        <li><button type="button" data-monkey-edition="4" aria-pressed="false" aria-label="겨울 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/winter.webp" width="1000" height="1000" alt="" decoding="async"><span>겨울</span></button></li>
-        <li><button type="button" data-monkey-edition="5" aria-pressed="false" aria-label="크리스마스 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/christmas.webp" width="1000" height="1000" alt="" decoding="async"><span>크리스마스</span></button></li>
-        <li><button type="button" data-monkey-edition="6" aria-pressed="false" aria-label="순금 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/gold.webp" width="1000" height="1000" alt="" decoding="async"><span>순금</span></button></li>
+        <li><button type="button" data-monkey-edition="0" aria-pressed="true" aria-label="오리지널 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/standard.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="1" aria-pressed="false" aria-label="봄 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/spring.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="2" aria-pressed="false" aria-label="여름 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/summer.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="3" aria-pressed="false" aria-label="가을 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/autumn.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="4" aria-pressed="false" aria-label="겨울 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/winter.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="5" aria-pressed="false" aria-label="크리스마스 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/christmas.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="6" aria-pressed="false" aria-label="순금 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/gold.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
       </ul>
       <p class="edition-visually-hidden" aria-live="polite" id="monkey-edition-announcement"></p>
     </section>
@@ -623,30 +610,19 @@
       const tabs = [document.getElementById('monkey-play-tab'), document.getElementById('monkey-edition-tab')];
       const panels = [document.getElementById('monkey-play-panel'), document.getElementById('monkey-edition-gallery')];
       const choices = Array.from(dialog.querySelectorAll('[data-monkey-edition]'));
-      const steps = Array.from(dialog.querySelectorAll('[data-edition-step]'));
       const poster = document.getElementById('monkey-edition-poster');
-      const title = document.getElementById('monkey-edition-title');
-      const price = document.getElementById('monkey-edition-price');
-      const note = dialog.querySelector('.edition-description');
-      const count = dialog.querySelector('.edition-counter');
-      const feature = dialog.querySelector('.edition-feature');
       const announcement = document.getElementById('monkey-edition-announcement');
-      const entries = [["standard","오리지널","ORIGINAL","19.9","햄버거와 감자튀김이 들어 있는 기본 옹심이.","#fff0de"],["spring","봄","SPRING EDITION","24.9","벚꽃 반다나와 딸기 샌드로 즐기는 봄 피크닉.","#fceaf0"],["summer","여름","SUMMER EDITION","22.9","노란 선캡과 서핑보드를 챙긴 바닷가 옹심이.","#e5f3fb"],["autumn","가을","AUTUMN EDITION","23.9","갈색 베레모와 무광 미니어처를 담은 단풍 산책.","#f9e9db"],["winter","겨울","WINTER EDITION","26.9","귀마개와 썰매를 챙긴 눈놀이 옹심이.","#edf2fa"],["christmas","크리스마스","CHRISTMAS EDITION","24.9","트리와 마시멜로 핫초코를 담은 크리스마스 한정판.","#edf3e9"],["gold","순금","24K GOLD EDITION","99.9","황금 바나나와 옹심이 코인이 들어 있는 골드 컬렉터 콘셉트.","#fff2d3"]];
+      const entries = [["standard","오리지널","ORIGINAL"],["spring","봄","SPRING EDITION"],["summer","여름","SUMMER EDITION"],["autumn","가을","AUTUMN EDITION"],["winter","겨울","WINTER EDITION"],["christmas","크리스마스","CHRISTMAS EDITION"],["gold","순금","24K GOLD EDITION"]];
       let index = 0, tab = 0, loadedThumbnails = false;
       let pending, viewer, streak = 0, lastBanana = 0;
       function selectEdition(next, announce = true) {
         if (next < 0 || next >= entries.length) return;
         index = next;
-        const [key, name, label, cost, description, tint] = entries[index];
+        const [key, name, label] = entries[index];
         poster.src = 'assets/images/ongsimi-editions/' + key + '.webp';
         poster.alt = '옹심이 ' + name + ' 패키지 · ' + label;
-        title.textContent = name;
-        price.textContent = '$' + cost;
-        note.textContent = description;
-        count.textContent = (index + 1) + ' / ' + entries.length;
-        feature.style.setProperty('--edition-tint', tint);
         choices.forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === index)));
-        steps.forEach(step => step.disabled = index + Number(step.dataset.editionStep) < 0 || index + Number(step.dataset.editionStep) >= entries.length);
+
         if (announce) announcement.textContent = name + ' 에디션, ' + (index + 1) + ' / ' + entries.length;
       }
       function selectTab(next) {
@@ -676,7 +652,7 @@
         });
       });
       choices.forEach((choice, i) => choice.addEventListener('click', () => selectEdition(i)));
-      steps.forEach(step => step.addEventListener('click', () => selectEdition(index + Number(step.dataset.editionStep))));
+
       opener.addEventListener('click', async () => {
         if (dialog.open) return;
         dialog.showModal();

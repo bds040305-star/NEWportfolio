@@ -24,6 +24,7 @@
 
 .apple-device-screens__header {
   display: grid;
+  text-align: center;
   gap: clamp(.75rem, 1.25cqw, 24px);
   width: 83.333%;
   margin: 0 auto clamp(1.75rem, 3.33333cqw, 64px);
@@ -246,4 +247,9 @@
   .apple-mls-preview__figure[data-device="desktop"] { grid-column: 1 / -1; }
   .apple-mls-preview__figure[data-device="tablet"] .apple-mls-preview__device { max-width: min(180px, 44vw); }
   .apple-mls-preview__figure[data-device="mobile"] .apple-mls-preview__device { max-width: min(111px, 28vw); }
+}
+
+/* Keep the exported responsive heading on the same centerline as its TV. */
+#apple-mls-preview > [data-figma-node="4:51663"] > .fig-text {
+  text-align: center !important;
 }

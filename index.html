@@ -111,7 +111,7 @@
     .monkey-manual__guide ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
   }
 </style>
-<link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=photo-only">
+<link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=orange-toggle">
 </head>
 <body>
 <a class="portfolio-skip-link" href="#intro">본문 바로가기</a>
@@ -562,13 +562,14 @@
 <!-- V11: all case studies embedded in this ONE HTML file -->
   <dialog id="monkey-manual" aria-labelledby="monkey-manual-title">
     <div class="monkey-manual__header">
-      <h2 id="monkey-manual-title">원숭이 사용설명서</h2>
-      <form method="dialog"><button class="monkey-manual__close" type="submit" autofocus aria-label="사용설명서 닫기">×</button></form>
-    </div>
+      <h2 id="monkey-manual-title" class="edition-visually-hidden">원숭이 사용설명서</h2>
     <div class="edition-tabs" role="tablist" aria-label="원숭이 팝업 메뉴">
       <button type="button" id="monkey-play-tab" role="tab" aria-selected="true" aria-controls="monkey-play-panel">사용설명서</button>
-      <button type="button" id="monkey-edition-tab" role="tab" aria-selected="false" aria-controls="monkey-edition-gallery" tabindex="-1">에디션 컬렉션 · 7</button>
+      <button type="button" id="monkey-edition-tab" role="tab" aria-selected="false" aria-controls="monkey-edition-gallery" tabindex="-1">에디션</button>
     </div>
+      <form method="dialog"><button class="monkey-manual__close" type="submit" autofocus aria-label="사용설명서 닫기">×</button></form>
+    </div>
+
     <div id="monkey-play-panel" role="tabpanel" aria-labelledby="monkey-play-tab">
     <div class="monkey-manual__stage">
       <div class="monkey-manual__pedestal" aria-hidden="true"></div>
@@ -619,6 +620,7 @@
         if (next < 0 || next >= entries.length) return;
         index = next;
         const [key, name, label] = entries[index];
+        poster.dataset.editionKey = key;
         poster.src = 'assets/images/ongsimi-editions/' + key + '.webp';
         poster.alt = '옹심이 ' + name + ' 패키지 · ' + label;
         choices.forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === index)));

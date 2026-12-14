@@ -1,16 +1,20 @@
-/* Keep edition browsing separate from the original interactive monkey stage. */
+/* Compact header toggle and package-only image treatment. */
 #monkey-manual [hidden] { display:none!important }
-#monkey-manual .edition-tabs { display:flex;gap:8px;padding:6px clamp(14px,4vw,28px) 10px }
-#monkey-manual .edition-tabs button {
-  min-height:40px;padding:7px 14px;border:1px solid #eadbd0;border-radius:999px;color:#583d2d;
-  background:#fff8f3;font:700 14px/1.3 'Pretendard',sans-serif;
+#monkey-manual .monkey-manual__header { padding:10px clamp(14px,4vw,26px) 4px }
+#monkey-manual .edition-tabs {
+  display:inline-flex;gap:2px;padding:2px;border:1px solid #e9e6e3;border-radius:9px;background:#fff;
 }
-#monkey-manual .edition-tabs button[aria-selected="true"] { color:#fff;background:#553223;border-color:#553223 }
+#monkey-manual .edition-tabs button {
+  min-height:28px;padding:5px 10px;border:0;border-radius:6px;color:#302925;background:#fff;
+  font:700 12px/1.25 'Pretendard',sans-serif;white-space:nowrap;
+}
+#monkey-manual .edition-tabs button[aria-selected="true"] { color:#24140b;background:#ff5a1f }
+#monkey-manual .monkey-manual__close { width:36px;height:36px;font-size:23px;background:#fff }
 #monkey-edition-gallery { padding:4px clamp(14px,4vw,28px) 18px }
 #monkey-manual .edition-poster {
   display:block;box-sizing:border-box;
   width:min(100%,540px,max(180px,calc(100dvh - 220px)));height:auto;aspect-ratio:1;object-fit:contain;
-  margin:0 auto;border-radius:14px;background:#f8efe7;
+  margin:0 auto;background:transparent;
 }
 #monkey-manual .edition-options {
   display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;
@@ -25,7 +29,7 @@
   border-color:#6b432c;box-shadow:0 0 0 1px #6b432c;
 }
 #monkey-manual .edition-options img {
-  display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:5px;background:#f5e9e0;
+  display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:transparent;
 }
 #monkey-manual .edition-visually-hidden {
   position:absolute;inline-size:1px;block-size:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
@@ -33,3 +37,15 @@
 @media(max-width:380px) {
   #monkey-manual .edition-options { gap:4px; }
 }
+
+/* Inset the photo to the actual blister-card silhouette; front graphics stay intact. */
+#monkey-manual .edition-poster,
+#monkey-manual .edition-options img {
+  clip-path:inset(var(--package-edge, 3.8% 6.9% 5.1% 6.9% round 2.5%));
+}
+#monkey-manual .edition-poster[data-edition-key="standard"],
+#monkey-manual .edition-options [data-monkey-edition="0"] { --package-edge:3.9% 7% 5.4% 7.4% round 2.5% }
+#monkey-manual .edition-poster:is([data-edition-key="summer"],[data-edition-key="winter"]),
+#monkey-manual .edition-options :is([data-monkey-edition="2"],[data-monkey-edition="4"]) { --package-edge:3.6% 6.9% 3.7% 6.9% round 2.6% }
+#monkey-manual .edition-poster[data-edition-key="gold"],
+#monkey-manual .edition-options [data-monkey-edition="6"] { --package-edge:2.8% 4.9% 4.4% 4.9% round 4.1% }

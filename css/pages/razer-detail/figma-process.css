@@ -1008,11 +1008,35 @@
 #razer-membership :is([data-node-id="212:21770"],[data-node-id="212:21797"]) { position:absolute; margin:0; left:5.38px; top:11.5px; }
 #razer-membership :is([data-node-id="213:21907"],[data-node-id="213:21934"]) { position:absolute; margin:0; left:8.67px; top:18.56px; }
 
-/* Align the five header cells with the top of the points row. */
-#razer-membership [data-node-id="212:21828"] > :is(
-  [data-node-id="I212:21828;2542:28294"],
-  [data-node-id="I212:21828;2551:28329"],
-  [data-node-id="I212:21828;2551:28331"],
-  [data-node-id="I212:21828;2551:28335"],
-  [data-node-id="I212:21828;2551:28339"]
-) { height:35.412px; }
+/* Keep header and body flush on one grid, with a single shared border. */
+#razer-membership .rz-membership-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 0;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  font-size: 6.64px;
+  line-height: 8.853px;
+}
+#razer-membership .rz-membership-table tr { height: 35.412px; }
+#razer-membership .rz-membership-table th,
+#razer-membership .rz-membership-table td {
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid #a5a5a5;
+  vertical-align: middle;
+  text-align: center;
+  font-weight: 400;
+}
+#razer-membership .rz-membership-tier > div { justify-content: center; }
+#razer-membership .rz-membership-tier--welcome { background: #e3ebd1; }
+#razer-membership .rz-membership-tier--silver { background: #e3f8b5; }
+#razer-membership .rz-membership-tier--gold { background: #cef578; }
+#razer-membership .rz-membership-tier--vip { background: #b4ff33; }
+#razer-membership .rz-membership-row-label { background: #222; }
+#razer-membership .rz-membership-corner {
+  background: #222 url('../../../assets/images/razer/figma-flows/a4b30a2a7cae7d25.svg') center / 100% 100% no-repeat;
+}

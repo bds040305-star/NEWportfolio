@@ -1,7 +1,7 @@
 /* Scoped Figma layer styles for the two Razer process spreads. */
 .rzf-section { background:#171717; }
 .rzf-section *, .rzf-section *::before, .rzf-section *::after { box-sizing:border-box; }
-.rzf-section p, .rzf-section h2 { margin:0; }
+:where(.rzf-section) :where(p,h2) { margin:0; }
 .rzf-section a { color:inherit; text-decoration:none; }
 .rzf-section a:focus-visible { outline:2px solid #aeff00; outline-offset:2px; }
 .rzf-chat-entry { position:absolute; inset:0; z-index:2; }
@@ -728,3 +728,179 @@
 .rzf-u720{top:99px} /* top-[99px] */
 .rzf-u721{width:166px} /* w-[166px] */
 .rzf-u722{inset:-2.69% -3.01% 0 0} /* inset-[-2.69%_-3.01%_0_0] */
+.rzf-u723{width:296.471px} /* w-[296.471px] */
+.rzf-u724{background-color:#000} /* bg-black */
+.rzf-u725{height:540.882px} /* h-[540.882px] */
+.rzf-u726{opacity:0.93} /* opacity-93 */
+.rzf-u727{width:1086.177px} /* w-[1086.177px] */
+.rzf-u728{gap:59.118px} /* gap-[59.118px] */
+.rzf-u729{height:660px} /* h-[660px] */
+.rzf-u730{height:624.706px} /* h-[624.706px] */
+.rzf-u731{height:1036.901px} /* h-[1036.901px] */
+.rzf-u732{right:33.37px} /* right-[33.37px] */
+.rzf-u733{height:615.556px} /* h-[615.556px] */
+.rzf-u734{left:72.21px} /* left-[72.21px] */
+.rzf-u735{top:245.67px} /* top-[245.67px] */
+.rzf-u736{width:386.486px} /* w-[386.486px] */
+.rzf-u737{gap:33.199px} /* gap-[33.199px] */
+.rzf-u738{gap:21.026px} /* gap-[21.026px] */
+.rzf-u739{width:307.64px} /* w-[307.64px] */
+.rzf-u740{width:66.12px} /* w-[66.12px] */
+.rzf-u741{padding-inline:3.32px} /* px-[3.32px] */
+.rzf-u742{border-radius:1.107px} /* rounded-[1.107px] */
+.rzf-u743{color:#111} /* text-[#111] */
+.rzf-u744{column-gap:6.639706134796143px} /* gap-x-[6.639706134796143px] */
+.rzf-u745{row-gap:6.639706134796143px} /* gap-y-[6.639706134796143px] */
+.rzf-u746{grid-template-rows:repeat(1,minmax(0,1fr))} /* grid-rows-[repeat(1,minmax(0,1fr))] */
+.rzf-u747{height:67.24px} /* h-[67.24px] */
+.rzf-u748{justify-self:stretch} /* justify-self-stretch */
+.rzf-u749{align-self:stretch} /* self-stretch */
+.rzf-u750{width:150.5px} /* w-[150.5px] */
+.rzf-u751{gap:23.292px} /* gap-[23.292px] */
+.rzf-u752{height:44.831px} /* h-[44.831px] */
+.rzf-u753{margin-left:calc(50% - 148.44px)} /* ml-[calc(50%-148.44px)] */
+.rzf-u754{margin-top:calc(50% - 22.12px)} /* mt-[calc(50%-22.12px)] */
+.rzf-u755{width:129.896px} /* w-[129.896px] */
+.rzf-u756{height:45.393px} /* h-[45.393px] */
+.rzf-u757{width:25.979px} /* w-[25.979px] */
+.rzf-u758{gap:2.687px} /* gap-[2.687px] */
+.rzf-u759{width:80.625px} /* w-[80.625px] */
+.rzf-u760{line-height:14.333px} /* leading-[14.333px] */
+.rzf-u761{font-size:8.958px} /* text-[8.958px] */
+.rzf-u762{line-height:21.5px} /* leading-[21.5px] */
+.rzf-u763{font-size:14.333px} /* text-[14.333px] */
+.rzf-u764{margin-left:51.08%} /* ml-[51.08%] */
+.rzf-u765{margin-left:calc(50% + 8.69px)} /* ml-[calc(50%+8.69px)] */
+.rzf-u766{padding-inline:26.559px} /* px-[26.559px] */
+.rzf-u767{padding-block:8.853px} /* py-[8.853px] */
+.rzf-u768{gap:8.853px} /* gap-[8.853px] */
+.rzf-u769{height:5.533px} /* h-[5.533px] */
+.rzf-u770{width:2.767px} /* w-[2.767px] */
+.rzf-u771{height:2.767px} /* h-[2.767px] */
+.rzf-u772{width:5.533px} /* w-[5.533px] */
+.rzf-u773{inset:-15% -7.5%} /* inset-[-15%_-7.5%] */
+.rzf-u774{gap:18.536px} /* gap-[18.536px] */
+.rzf-u775{width:55.608px} /* w-[55.608px] */
+.rzf-u776{height:137.774px} /* h-[137.774px] */
+.rzf-u777{border-color:#a5a5a5} /* border-[#a5a5a5] */
+.rzf-u778{border-width:0.138px} /* border-[0.138px] */
+.rzf-u779{height:31.539px} /* h-[31.539px] */
+.rzf-u780{width:77.187px} /* w-[77.187px] */
+.rzf-u781{background-color:#e3ebd1} /* bg-[#e3ebd1] */
+.rzf-u782{left:77.19px} /* left-[77.19px] */
+.rzf-u783{padding-left:20.196px} /* pl-[20.196px] */
+.rzf-u784{padding-right:24.346px} /* pr-[24.346px] */
+.rzf-u785{line-height:11.066px} /* leading-[11.066px] */
+.rzf-u786{font-size:8.853px} /* text-[8.853px] */
+.rzf-u787{background-color:#e3f8b5} /* bg-[#e3f8b5] */
+.rzf-u788{left:154.37px} /* left-[154.37px] */
+.rzf-u789{padding-left:3.873px} /* pl-[3.873px] */
+.rzf-u790{padding-right:4.15px} /* pr-[4.15px] */
+.rzf-u791{padding-block:1.383px} /* py-[1.383px] */
+.rzf-u792{border-radius:6.916px} /* rounded-[6.916px] */
+.rzf-u793{width:13.833px;height:13.833px} /* size-[13.833px] */
+.rzf-u794{background-color:#cef578} /* bg-[#cef578] */
+.rzf-u795{left:231.56px} /* left-[231.56px] */
+.rzf-u796{background-color:#b4ff33} /* bg-[#b4ff33] */
+.rzf-u797{left:308.75px} /* left-[308.75px] */
+.rzf-u798{background-clip:text} /* bg-clip-text */
+.rzf-u799{color:transparent} /* text-[transparent] */
+.rzf-u800{height:31.262px} /* h-[31.262px] */
+.rzf-u801{top:0.28px} /* top-[0.28px] */
+.rzf-u802{rotate:22.05deg} /* rotate-[22.05deg] */
+.rzf-u803{width:83.277px} /* w-[83.277px] */
+.rzf-u804{inset:-0.28px 0 0 0} /* inset-[-0.28px_0_0_0] */
+.rzf-u805{top:685.28px} /* top-[685.28px] */
+.rzf-u806{width:208.321px} /* w-[208.321px] */
+.rzf-u807{width:99.042px} /* w-[99.042px] */
+.rzf-u808{gap:2.767px} /* gap-[2.767px] */
+.rzf-u809{padding-right:259.502px} /* pr-[259.502px] */
+.rzf-u810{width:271.675px} /* w-[271.675px] */
+.rzf-u811{gap:4.426px} /* gap-[4.426px] */
+.rzf-u812{left:42.05px} /* left-[42.05px] */
+.rzf-u813{top:50%} /* top-1/2 */
+.rzf-u814{font-size:14.386px} /* text-[14.386px] */
+.rzf-u815{height:71.706px} /* h-[71.706px] */
+.rzf-u816{top:538.09px} /* top-[538.09px] */
+.rzf-u817{top:-66.95px} /* top-[-66.95px] */
+.rzf-u818{height:35.412px} /* h-[35.412px] */
+.rzf-u819{padding-inline:22.132px} /* px-[22.132px] */
+.rzf-u820{top:66.95px} /* top-[66.95px] */
+.rzf-u821{top:102.36px} /* top-[102.36px] */
+.rzf-u822{width:231.56px} /* w-[231.56px] */
+.rzf-u823{gap:67.059px} /* gap-[67.059px] */
+.rzf-u824{padding-top:100.588px} /* pt-[100.588px] */
+.rzf-u825{width:495.882px} /* w-[495.882px] */
+.rzf-u826{gap:19.412px} /* gap-[19.412px] */
+.rzf-u827{height:165.882px} /* h-[165.882px] */
+.rzf-u828{height:37.059px} /* h-[37.059px] */
+.rzf-u829{line-height:24.706px} /* leading-[24.706px] */
+.rzf-u830{font-size:18.529px} /* text-[18.529px] */
+.rzf-u831{height:109.412px} /* h-[109.412px] */
+.rzf-u832{column-gap:10.702497482299805px} /* gap-x-[10.702497482299805px] */
+.rzf-u833{row-gap:10.702497482299805px} /* gap-y-[10.702497482299805px] */
+.rzf-u834{height:108.529px} /* h-[108.529px] */
+.rzf-u835{width:242.59px} /* w-[242.59px] */
+.rzf-u836{gap:37.544px} /* gap-[37.544px] */
+.rzf-u837{height:72.36px} /* h-[72.36px] */
+.rzf-u838{margin-left:calc(50% - 239.28px)} /* ml-[calc(50%-239.28px)] */
+.rzf-u839{margin-top:calc(50% - 35.7px)} /* mt-[calc(50%-35.7px)] */
+.rzf-u840{width:209.378px} /* w-[209.378px] */
+.rzf-u841{height:73.169px} /* h-[73.169px] */
+.rzf-u842{width:41.876px} /* w-[41.876px] */
+.rzf-u843{gap:4.332px} /* gap-[4.332px] */
+.rzf-u844{width:129.959px} /* w-[129.959px] */
+.rzf-u845{line-height:23.104px} /* leading-[23.104px] */
+.rzf-u846{font-size:14.44px} /* text-[14.44px] */
+.rzf-u847{line-height:34.656px} /* leading-[34.656px] */
+.rzf-u848{font-size:23.104px} /* text-[23.104px] */
+.rzf-u849{margin-left:calc(50% + 14.02px)} /* ml-[calc(50%+14.02px)] */
+.rzf-u850{height:248.824px} /* h-[248.824px] */
+.rzf-u851{height:143.824px} /* h-[143.824px] */
+.rzf-u852{border-radius:5.294px} /* rounded-[5.294px] */
+.rzf-u853{height:67.54px} /* h-[67.54px] */
+.rzf-u854{height:295.041px} /* h-[295.041px] */
+.rzf-u855{left:-330.59px} /* left-[-330.59px] */
+.rzf-u856{width:826.471px} /* w-[826.471px] */
+.rzf-u857{border-width:0.296px} /* border-[0.296px] */
+.rzf-u858{width:165.294px} /* w-[165.294px] */
+.rzf-u859{left:165.29px} /* left-[165.29px] */
+.rzf-u860{padding-left:43.249px} /* pl-[43.249px] */
+.rzf-u861{padding-right:52.136px} /* pr-[52.136px] */
+.rzf-u862{padding-block:18.958px} /* py-[18.958px] */
+.rzf-u863{gap:7.109px} /* gap-[7.109px] */
+.rzf-u864{line-height:23.698px} /* leading-[23.698px] */
+.rzf-u865{font-size:18.958px} /* text-[18.958px] */
+.rzf-u866{left:330.59px} /* left-[330.59px] */
+.rzf-u867{padding-left:8.294px} /* pl-[8.294px] */
+.rzf-u868{padding-right:8.887px} /* pr-[8.887px] */
+.rzf-u869{padding-block:2.962px} /* py-[2.962px] */
+.rzf-u870{border-radius:14.811px} /* rounded-[14.811px] */
+.rzf-u871{width:29.623px;height:29.623px} /* size-[29.623px] */
+.rzf-u872{left:495.88px} /* left-[495.88px] */
+.rzf-u873{left:661.18px} /* left-[661.18px] */
+.rzf-u874{height:75.834px} /* h-[75.834px] */
+.rzf-u875{padding-inline:47.396px} /* px-[47.396px] */
+.rzf-u876{top:67.54px} /* top-[67.54px] */
+.rzf-u877{line-height:25.827px} /* leading-[25.827px] */
+.rzf-u878{font-size:19.593px} /* text-[19.593px] */
+.rzf-u879{top:143.37px} /* top-[143.37px] */
+.rzf-u880{top:219.21px} /* top-[219.21px] */
+.rzf-u881{line-height:26.718px} /* leading-[26.718px] */
+.rzf-u882{font-size:17.812px} /* text-[17.812px] */
+.rzf-u883{height:66.947px} /* h-[66.947px] */
+.rzf-u884{top:0.59px} /* top-[0.59px] */
+.rzf-u885{width:178.337px} /* w-[178.337px] */
+.rzf-u886{inset:-0.59px 0 0 0} /* inset-[-0.59px_0_0_0] */
+.rzf-u887{top:-219.21px} /* top-[-219.21px] */
+.rzf-u888{height:102.353px} /* h-[102.353px] */
+.rzf-u889{left:425.29px} /* left-[425.29px] */
+.rzf-u890{top:232.94px} /* top-[232.94px] */
+.rzf-u891{width:146.471px} /* w-[146.471px] */
+.rzf-u892{inset:0 0 -3.88% -3.01%} /* inset-[0_0_-3.88%_-3.01%] */
+.rzf-u893{left:464.12px} /* left-[464.12px] */
+.rzf-u894{top:482.65px} /* top-[482.65px] */
+.rzf-u895{width:107.647px} /* w-[107.647px] */
+.rzf-u896{inset:0 0 -3.66% -4.1%} /* inset-[0_0_-3.66%_-4.1%] */
+
+#razer-chatbot [data-node-id="230:22361"] { z-index:1; }

@@ -1001,3 +1001,9 @@
 .rzf-u990{height:120px} /* h-[120px] */
 .rzf-u991{line-height:50.294px} /* leading-[50.294px] */
 .rzf-u992{font-size:37.941px} /* text-[37.941px] */
+
+/* Figma groups share a 2-column grid, but the ticket artwork and labels
+   are anchored inside each individual card, not the full parent grid. */
+#razer-membership :is([data-node-id="212:21769"],[data-node-id="212:21796"],[data-node-id="213:21906"],[data-node-id="213:21933"]) { margin:0; }
+#razer-membership :is([data-node-id="212:21770"],[data-node-id="212:21797"]) { position:absolute; margin:0; left:5.38px; top:11.5px; }
+#razer-membership :is([data-node-id="213:21907"],[data-node-id="213:21934"]) { position:absolute; margin:0; left:8.67px; top:18.56px; }

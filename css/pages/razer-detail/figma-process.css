@@ -1007,3 +1007,12 @@
 #razer-membership :is([data-node-id="212:21769"],[data-node-id="212:21796"],[data-node-id="213:21906"],[data-node-id="213:21933"]) { margin:0; }
 #razer-membership :is([data-node-id="212:21770"],[data-node-id="212:21797"]) { position:absolute; margin:0; left:5.38px; top:11.5px; }
 #razer-membership :is([data-node-id="213:21907"],[data-node-id="213:21934"]) { position:absolute; margin:0; left:8.67px; top:18.56px; }
+
+/* Align the five header cells with the top of the points row. */
+#razer-membership [data-node-id="212:21828"] > :is(
+  [data-node-id="I212:21828;2542:28294"],
+  [data-node-id="I212:21828;2551:28329"],
+  [data-node-id="I212:21828;2551:28331"],
+  [data-node-id="I212:21828;2551:28335"],
+  [data-node-id="I212:21828;2551:28339"]
+) { height:35.412px; }

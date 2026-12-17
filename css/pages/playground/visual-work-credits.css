@@ -1,0 +1,6 @@
+/* Project metadata for individual visual campaigns. */
+header .visual-work-credits { margin:24px 0 0;padding:0;border-top:1px solid #e7d6ce; }
+.visual-work-credits > div { display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 16px;padding:12px 0;border-bottom:1px solid #e7d6ce; }
+.visual-work-credits dt { font-weight:800; }
+.visual-work-credits dd { margin:0;word-break:keep-all;overflow-wrap:anywhere; }
+@media (max-width:450px) { .visual-work-credits > div { grid-template-columns:1fr;gap:4px; } }

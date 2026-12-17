@@ -93,8 +93,6 @@
   .monkey-manual__close:hover { background:#f5e7de }
   #monkey-manual :focus-visible,#monkey-manual-open:focus-visible { outline:2px solid #843e19;outline-offset:2px }
   .monkey-manual__stage { position:relative;height:min(61dvh,520px,112vw);min-height:230px;overflow:hidden;background:#fff }
-  .monkey-manual__pedestal { position:absolute;left:50%;bottom:2%;translate:-50% 0;width:min(52%,360px);height:27%;border-radius:50% 50% 13% 13% / 39% 39% 20% 20%;background:linear-gradient(100deg,#b1b1b1,#a8a8a8 70%,#9d9d9d);box-shadow:10px 7px 14px rgb(0 0 0 / 17%) }
-  .monkey-manual__pedestal::before { content:"";display:block;width:100%;height:62%;border-radius:50%;background:#fdfdfd;box-shadow:0 -2px 5px rgb(0 0 0 / 4%) }
   #monkey-manual-model { position:absolute;left:50%;top:44%;translate:-50% -50%;width:100%;height:84%;z-index:1 }
   #monkey-manual-model:not(.loaded) { pointer-events:none }
   .monkey-manual__placeholder { position:absolute;z-index:0;left:50%;top:40%;translate:-50% -50%;width:min(24%,145px);height:auto;opacity:.4 }
@@ -111,7 +109,7 @@
     .monkey-manual__guide ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
   }
 </style>
-<link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=action-button-depth">
+<link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=black-turntable">
 </head>
 <body>
 <a class="portfolio-skip-link" href="#intro">본문 바로가기</a>
@@ -572,10 +570,10 @@
 
     <div id="monkey-play-panel" role="tabpanel" aria-labelledby="monkey-play-tab">
     <div class="monkey-manual__stage">
-      <div class="monkey-manual__pedestal" aria-hidden="true"></div>
       <div id="monkey-manual-model"></div>
       <img class="monkey-manual__placeholder" src="assets/images/header-robot-logo.svg" alt="" width="101" height="77">
       <p class="monkey-manual__status" role="status"></p>
+      <button type="button" class="monkey-manual__turntable" hidden>회전 멈추기</button>
     </div>
     <div class="monkey-manual__guide">
       <p id="monkey-manual-intro">내 몸을 콕 눌러봐!</p>
@@ -606,6 +604,13 @@
       const opener = document.getElementById('monkey-manual-open');
       const dialog = document.getElementById('monkey-manual');
       const host = document.getElementById('monkey-manual-model');
+      const rotationButton = dialog.querySelector('.monkey-manual__turntable');
+      let rotationPaused = false;
+      rotationButton.addEventListener('click', () => {
+        rotationPaused = !rotationPaused;
+        viewer?.pauseTurntable(rotationPaused);
+        rotationButton.textContent = rotationPaused ? '회전 시작하기' : '회전 멈추기';
+      });
       const status = dialog.querySelector('[role="status"]');
       const buttons = Array.from(dialog.querySelectorAll('[data-manual-part]'));
       const tabs = [document.getElementById('monkey-play-tab'), document.getElementById('monkey-edition-tab')];
@@ -661,10 +666,11 @@
         streak = lastBanana = 0;
         status.textContent = viewer ? '' : '원숭이가 오는 중…';
         try {
-          pending ||= import('./js/robot-monkey/robot-monkey.js?v=render-overscan')
-            .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true }));
+          pending ||= import('./js/robot-monkey/robot-monkey.js?v=black-turntable')
+            .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true, turntableSeconds: 24, showroom: true }));
           viewer = await pending;
-          viewer.setView('front').pause(!dialog.open);
+          viewer.setView('front').pause(!dialog.open || tab !== 0);
+          rotationButton.hidden = false;
           buttons.forEach(button => { button.disabled = false; });
           status.textContent = '';
         } catch {

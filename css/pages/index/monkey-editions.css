@@ -69,3 +69,23 @@
 @media (prefers-reduced-motion:reduce) {
   #monkey-manual .monkey-manual__guide button { transition:none }
 }
+
+/* A dark turntable for the manual only; edition art and controls stay unchanged. */
+#monkey-manual .monkey-manual__stage {
+  background:
+    radial-gradient(ellipse at 31% 36%, rgb(67 122 201 / 29%), transparent 49%),
+    radial-gradient(ellipse at 69% 52%, rgb(204 111 61 / 22%), transparent 45%),
+    #09090d;
+}
+#monkey-manual-model { top:50%;height:92%; }
+#monkey-manual .monkey-manual__placeholder { top:50%; }
+#monkey-manual .monkey-manual__turntable {
+  position:absolute;z-index:3;right:12px;top:12px;
+  min-height:36px;padding:4px 12px;border:1px solid #8b8694;border-radius:999px;
+  background:#181720;color:#fff;font:600 12px/1.3 'Pretendard',sans-serif;
+}
+#monkey-manual .monkey-manual__turntable:hover { background:#322b39; }
+#monkey-manual .monkey-manual__turntable:focus-visible { outline-color:#fff; }
+@media (prefers-reduced-motion:reduce) {
+  #monkey-manual .monkey-manual__turntable { display:none; }
+}

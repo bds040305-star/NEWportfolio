@@ -3,7 +3,7 @@ import { createLocalOcclusion } from './studio-local-occlusion.js';
 import { RectAreaLightUniformsLib } from './vendor/RectAreaLightUniformsLib.js';
 
 /** r170 studio illumination. No model, animation, LED or camera edits. */
-export function createStudioLighting(renderer, scene) {
+export function createStudioLighting(renderer, scene, { showroom = false } = {}) {
   RectAreaLightUniformsLib.init();
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -121,6 +121,12 @@ export function createStudioLighting(renderer, scene) {
   disk('Studio fill ', 7, 3.5, [4, 3, 2]);
   disk('Studio rim ', 12, 3, [1.5, 4.5, -3]);
   add(new THREE.HemisphereLight(0xffffff, 0xf3e6d3, .8));
+  if (showroom) {
+    const coolRim = add(new THREE.DirectionalLight(0x6cbaff, .85));
+    const warmRim = add(new THREE.DirectionalLight(0xffb875, .65));
+    coolRim.position.set(-3, 2, -2.5);
+    warmRim.position.set(3, 2.5, -2.5);
+  }
 
   // A near-zero-energy directional proxy supplies visibility to the LTC key.
   // It does not replace the disk's broad diffuse/specular integration.
@@ -161,6 +167,7 @@ export function createStudioLighting(renderer, scene) {
     new THREE.MeshBasicMaterial({ map: contact.texture, opacity: .38, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })
   ));
   contactPlane.position.y = -.002; contactPlane.scale.y = -1;
+  ground.visible = contactPlane.visible = !showroom;
   const blur = new THREE.ShaderMaterial({
     uniforms: { image: { value: null }, stepUV: { value: new THREE.Vector2() }, studioFloorTone:lookUniforms.studioFloorTone },
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }',
@@ -330,7 +337,7 @@ export function createStudioLighting(renderer, scene) {
     const rotation = attachedModel?.parent.rotation;
     const viewChanged = rotation && (rotation.x !== viewX || rotation.y !== viewY);
     const changed = forceContact || viewChanged || animated;
-    if (forceContact || viewChanged || (changed && now - lastContactTime > 30) || contactFrame < 0) {
+    if (!showroom && (forceContact || viewChanged || (changed && now - lastContactTime > 30) || contactFrame < 0)) {
       renderContact(); lastContactTime = now; contactFrame++;
     }
     if (forceContact || viewChanged || (changed && now - lastShadowTime > 30) || !shadow.map) {

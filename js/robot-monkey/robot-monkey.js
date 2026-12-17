@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
-import { createStudioLighting } from './studio-lighting.js';
+import { createStudioLighting } from './studio-lighting.js?v=black-turntable';
 import { createPartPicker } from './part-picker.js?v=render-overscan';
 import { createBananaHitPlayer } from './banana-hit-player.js?v=parts-v165';
 
@@ -20,6 +20,9 @@ export async function mountRobotMonkey(host, options = {}) {
   const lifetime = new AbortController();
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   const optimizeGuide = options.optimizeGuide === true;
+  const turntableSpeed = Number.isFinite(options.turntableSeconds) && options.turntableSeconds > 0
+    ? 2 * Math.PI / options.turntableSeconds : 0;
+  let turntablePaused = false;
   const maxPixelRatio = Math.min(devicePixelRatio || 1, options.pixelRatio || (optimizeGuide ? 1.25 : 1.5));
   renderer.setPixelRatio(maxPixelRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -46,7 +49,7 @@ export async function mountRobotMonkey(host, options = {}) {
   const camera = new THREE.PerspectiveCamera(32, 1, .01, 100);
   camera.zoom = options.zoom ?? 1;
   const renderCamera = overscan ? camera.clone() : camera;
-  const studio = createStudioLighting(renderer, scene);
+  const studio = createStudioLighting(renderer, scene, { showroom: options.showroom === true });
   studio.setProfile('form');
   const decoder = new DRACOLoader();
   decoder.setDecoderPath(new URL('../../assets/runtime/draco/', import.meta.url).href);
@@ -579,6 +582,7 @@ export async function mountRobotMonkey(host, options = {}) {
     setTalking(value) { speaking = Boolean(value); return api; },
     setBrightness(value) { brightness = THREE.MathUtils.clamp(Number(value), 0, 2); faceMaterial.emissiveIntensity = 3 * brightness; return api; },
     pause(value = true) { paused = Boolean(value); lastTime = 0; return api; },
+    pauseTurntable(value = true) { turntablePaused = Boolean(value); return api; },
     seek(seconds) {
       for (const action of actions.values()) if (action !== currentAction) action.stop();
       currentAction.stopFading().setEffectiveWeight(1);
@@ -633,6 +637,9 @@ export async function mountRobotMonkey(host, options = {}) {
     updateRenderScale();
     const running = !paused && !reduced.matches;
     const step = running ? dt : 0;
+    if (turntableSpeed && !turntablePaused && activePointer === null && step) {
+      yaw = (yaw + turntableSpeed * step) % (2 * Math.PI);
+    }
     const airborne = [...flights];
     if(actionName==='hit'){
       firstTime+=flightStep(firstTime,step);blendAge+=step;

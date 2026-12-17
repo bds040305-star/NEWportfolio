@@ -267,7 +267,7 @@ body.portfolio-opening #intro .intro-copy {
   left: 0;
   width: 50%;
   height: 100%;
-  background: url("../../assets/images/portfolio-layout/book-contents.webp") left center / 200% 100% no-repeat;
+  background: url("../../assets/images/portfolio-layout/book-contents-beauty.webp") left center / 200% 100% no-repeat;
 }
 
 .portfolio-book-half:nth-child(2) { left: 50%; background-position: right center; }
@@ -312,4 +312,59 @@ body.portfolio-opening #intro .intro-copy {
 
 @media (prefers-reduced-motion: reduce) {
   .portfolio-scroll-arrow { animation: none; }
+}
+
+.portfolio-beauty-lead {
+  margin: 12px 24px 0;
+  color: #58514d;
+  font: 500 clamp(14px, 1vw, 18px)/1.5 "Pretendard Variable", sans-serif;
+}
+
+.portfolio-beauty-featured {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px auto 32px;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.portfolio-beauty-featured a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #e6d4c8;
+  border-radius: 999px;
+  color: #92350e;
+  background: #fff6f0;
+  font: 700 14px/1.35 "Pretendard Variable", sans-serif;
+  text-decoration: none;
+}
+
+.portfolio-beauty-featured a:hover {
+  background: #ffeadc;
+  text-decoration: underline;
+}
+
+.portfolio-beauty-featured a:focus-visible {
+  outline: 2px solid #92350e;
+  outline-offset: 2px;
+}
+
+.portfolio-character-label {
+  position: absolute;
+  z-index: 3;
+  inset: auto auto 4px 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border: 1px solid #e7e1dc;
+  border-radius: 999px;
+  background: #fff;
+  color: #514844;
+  font: 600 clamp(10px, 1.2vw, 12px)/1.25 "Pretendard Variable", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
 }

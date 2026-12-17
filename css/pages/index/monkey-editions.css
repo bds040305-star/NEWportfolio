@@ -50,42 +50,35 @@
 #monkey-manual .edition-poster[data-edition-key="gold"],
 #monkey-manual .edition-options [data-monkey-edition="6"] { --package-edge:2.8% 4.9% 4.4% 4.9% round 4.1% }
 
-/* Raised controls for the four character actions. */
-#monkey-manual .monkey-manual__guide button {
-  border-color:#ebba95;
-  border-radius:999px;
-  background:linear-gradient(180deg,#fffdf9 0%,#ffefdf 56%,#ffe2c9 100%);
-  box-shadow:inset 0 1px 0 #fff,0 4px 0 #d98c59,0 7px 10px -5px rgb(130 70 32 / 42%);
-  transition:transform .14s ease,box-shadow .14s ease,background .14s ease;
-}
-#monkey-manual .monkey-manual__guide button:hover:not(:disabled) {
-  background:linear-gradient(180deg,#fff9ef,#ffd8b8);
-}
-#monkey-manual .monkey-manual__guide button:active:not(:disabled) {
-  transform:translateY(3px);
-  box-shadow:inset 0 1px 3px rgb(130 70 32 / 16%),0 1px 0 #d98c59;
-}
-#monkey-manual .monkey-manual__guide button:disabled { opacity:.58;cursor:default }
-@media (prefers-reduced-motion:reduce) {
-  #monkey-manual .monkey-manual__guide button { transition:none }
-}
-
-/* A dark turntable for the manual only; edition art and controls stay unchanged. */
-#monkey-manual .monkey-manual__stage {
-  background:
-    radial-gradient(ellipse at 31% 36%, rgb(67 122 201 / 29%), transparent 49%),
-    radial-gradient(ellipse at 69% 52%, rgb(204 111 61 / 22%), transparent 45%),
-    #09090d;
-}
+/* One black surface across the modal. Lights are applied to the 3D character. */
+#monkey-manual,
+#monkey-manual .monkey-manual__header,
+#monkey-manual .monkey-manual__stage,
+#monkey-manual .monkey-manual__guide,
+#monkey-edition-gallery { background:#000;color:#fff; }
+#monkey-manual .edition-tabs { background:#000;border-color:#505050; }
+#monkey-manual .edition-tabs button[aria-selected="false"],
+#monkey-manual .monkey-manual__close { color:#fff; }
+#monkey-manual .monkey-manual__close { background:#000; }
+#monkey-manual .monkey-manual__close:hover { background:#242424; }
+#monkey-manual .monkey-manual__status { background:#1c1c1c;color:#fff; }
+#monkey-manual .monkey-manual__guide p { color:#fff; }
+#monkey-manual :focus-visible { outline-color:#fff; }
 #monkey-manual-model { top:50%;height:92%; }
+#monkey-manual-model:focus-visible { outline-offset:-2px; }
 #monkey-manual .monkey-manual__placeholder { top:50%; }
-#monkey-manual .monkey-manual__turntable {
-  position:absolute;z-index:3;right:12px;top:12px;
-  min-height:36px;padding:4px 12px;border:1px solid #8b8694;border-radius:999px;
-  background:#181720;color:#fff;font:600 12px/1.3 'Pretendard',sans-serif;
+
+/* Keep the tactile shape while removing every warm tint from the four buttons. */
+#monkey-manual .monkey-manual__guide button {
+  border:1px solid #fff;border-radius:999px;background:#fff;color:#151515;
+  box-shadow:0 4px 0 #bdbdbd;
+  transition:transform .14s ease,box-shadow .14s ease;
 }
-#monkey-manual .monkey-manual__turntable:hover { background:#322b39; }
-#monkey-manual .monkey-manual__turntable:focus-visible { outline-color:#fff; }
+#monkey-manual .monkey-manual__guide button:hover:not(:disabled) { background:#fff; }
+#monkey-manual .monkey-manual__guide button:active:not(:disabled) {
+  transform:translateY(3px);box-shadow:0 1px 0 #bdbdbd;
+}
+#monkey-manual .monkey-manual__guide button:disabled { opacity:.62;cursor:default; }
 @media (prefers-reduced-motion:reduce) {
-  #monkey-manual .monkey-manual__turntable { display:none; }
+  #monkey-manual .monkey-manual__guide button { transition:none; }
 }

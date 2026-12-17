@@ -109,7 +109,7 @@
     .monkey-manual__guide ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
   }
 </style>
-<link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=black-turntable">
+<link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=studio-black-white">
 </head>
 <body>
 <a class="portfolio-skip-link" href="#intro">본문 바로가기</a>
@@ -573,7 +573,6 @@
       <div id="monkey-manual-model"></div>
       <img class="monkey-manual__placeholder" src="assets/images/header-robot-logo.svg" alt="" width="101" height="77">
       <p class="monkey-manual__status" role="status"></p>
-      <button type="button" class="monkey-manual__turntable" hidden>회전 멈추기</button>
     </div>
     <div class="monkey-manual__guide">
       <p id="monkey-manual-intro">내 몸을 콕 눌러봐!</p>
@@ -604,13 +603,6 @@
       const opener = document.getElementById('monkey-manual-open');
       const dialog = document.getElementById('monkey-manual');
       const host = document.getElementById('monkey-manual-model');
-      const rotationButton = dialog.querySelector('.monkey-manual__turntable');
-      let rotationPaused = false;
-      rotationButton.addEventListener('click', () => {
-        rotationPaused = !rotationPaused;
-        viewer?.pauseTurntable(rotationPaused);
-        rotationButton.textContent = rotationPaused ? '회전 시작하기' : '회전 멈추기';
-      });
       const status = dialog.querySelector('[role="status"]');
       const buttons = Array.from(dialog.querySelectorAll('[data-manual-part]'));
       const tabs = [document.getElementById('monkey-play-tab'), document.getElementById('monkey-edition-tab')];
@@ -666,11 +658,10 @@
         streak = lastBanana = 0;
         status.textContent = viewer ? '' : '원숭이가 오는 중…';
         try {
-          pending ||= import('./js/robot-monkey/robot-monkey.js?v=black-turntable')
+          pending ||= import('./js/robot-monkey/robot-monkey.js?v=studio-reflections')
             .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true, turntableSeconds: 24, showroom: true }));
           viewer = await pending;
           viewer.setView('front').pause(!dialog.open || tab !== 0);
-          rotationButton.hidden = false;
           buttons.forEach(button => { button.disabled = false; });
           status.textContent = '';
         } catch {

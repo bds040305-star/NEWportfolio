@@ -122,10 +122,15 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
   disk('Studio rim ', 12, 3, [1.5, 4.5, -3]);
   add(new THREE.HemisphereLight(0xffffff, 0xf3e6d3, .8));
   if (showroom) {
-    const coolRim = add(new THREE.DirectionalLight(0x6cbaff, .85));
-    const warmRim = add(new THREE.DirectionalLight(0xffb875, .65));
-    coolRim.position.set(-3, 2, -2.5);
-    warmRim.position.set(3, 2.5, -2.5);
+    // Broad panels throw colored specular highlights onto the model, not the background.
+    function accent(color, intensity, width, height, position) {
+      const panel = add(new THREE.RectAreaLight(color, intensity, width, height));
+      panel.userData.showroomAccent = true;
+      panel.position.set(...position);
+      panel.lookAt(0, .95, 0);
+    }
+    accent(0x73bcff, 9.5, 2.6, 3, [-2.7, 2.0, 1.6]);
+    accent(0xffb882, 7, 2.2, 2.8, [2.8, 2.3, .8]);
   }
 
   // A near-zero-energy directional proxy supplies visibility to the LTC key.
@@ -370,8 +375,9 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
     lookUniforms.studioIllustration.value=p.illustration?1:0;
     lookUniforms.studioProtectWhite.value=p.protectWhite?1:0;
     for (const o of owned) if (o.isRectAreaLight) {
+      if (o.userData.showroomAccent) continue;
       const role=o.name.startsWith('Studio key')?'key':o.name.startsWith('Studio fill')?'fill':'rim';
-      o.intensity=p[role];o.color.setRGB(...p[role+'Color']);
+      o.intensity=p[role]*(showroom && role==='rim' ? .68 : 1);o.color.setRGB(...p[role+'Color']);
     } else if (o.isHemisphereLight) o.intensity=p.hemisphere;
     scene.environment=p.finish?finishEnvTarget.texture:p.volumeEnvironment?volumeEnvTarget.texture:p.coloredEnvironment?colorEnvTarget.texture:envTarget.texture;
     scene.environmentIntensity=p.environment;

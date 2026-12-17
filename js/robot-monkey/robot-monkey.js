@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
-import { createStudioLighting } from './studio-lighting.js?v=black-turntable';
+import { createStudioLighting } from './studio-lighting.js?v=studio-reflections';
 import { createPartPicker } from './part-picker.js?v=render-overscan';
 import { createBananaHitPlayer } from './banana-hit-player.js?v=parts-v165';
 
@@ -42,9 +42,10 @@ export async function mountRobotMonkey(host, options = {}) {
   host.tabIndex = 0;
   host.setAttribute('role', 'img');
   const mouseLift = options.mouseLift === true;
+  if (turntableSpeed) host.setAttribute('aria-keyshortcuts', 'P');
   host.setAttribute('aria-label', mouseLift
     ? '반려로봇 원숭이. 마우스로 위로 드래그해 들어 올리기, 얼굴은 바나나 맞기, 손은 먹기, 발은 춤, 몸통은 인사. 키보드 1~4로도 동작'
-    : '반려로봇 원숭이. 드래그로 회전, 얼굴은 바나나 맞기, 손은 먹기, 발은 춤, 몸통은 인사. 키보드 1~4로도 동작');
+    : '반려로봇 원숭이. 드래그로 회전, 얼굴은 바나나 맞기, 손은 먹기, 발은 춤, 몸통은 인사. 키보드 1~4로도 동작' + (turntableSpeed ? '. P 키로 자동 회전 전환' : ''));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, .01, 100);
   camera.zoom = options.zoom ?? 1;
@@ -550,6 +551,11 @@ export async function mountRobotMonkey(host, options = {}) {
     if (activePointer !== null) release({ pointerId: activePointer, type: 'pointercancel' });
   }, eventOptions);
   host.addEventListener('keydown', event => {
+    if (turntableSpeed && event.key.toLowerCase() === 'p') {
+      event.preventDefault();
+      if (!event.repeat) turntablePaused = !turntablePaused;
+      return;
+    }
     const part = ({ '1': 'face', '2': 'hand', '3': 'foot', '4': 'body', Enter: 'body', ' ': 'body' })[event.key];
     if (Object.hasOwn(partActions, part)) { event.preventDefault(); if (!event.repeat) activatePart(part); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); yaw -= .15; }

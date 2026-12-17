@@ -49,3 +49,23 @@
 #monkey-manual .edition-options :is([data-monkey-edition="2"],[data-monkey-edition="4"]) { --package-edge:3.6% 6.9% 3.7% 6.9% round 2.6% }
 #monkey-manual .edition-poster[data-edition-key="gold"],
 #monkey-manual .edition-options [data-monkey-edition="6"] { --package-edge:2.8% 4.9% 4.4% 4.9% round 4.1% }
+
+/* Raised controls for the four character actions. */
+#monkey-manual .monkey-manual__guide button {
+  border-color:#ebba95;
+  border-radius:999px;
+  background:linear-gradient(180deg,#fffdf9 0%,#ffefdf 56%,#ffe2c9 100%);
+  box-shadow:inset 0 1px 0 #fff,0 4px 0 #d98c59,0 7px 10px -5px rgb(130 70 32 / 42%);
+  transition:transform .14s ease,box-shadow .14s ease,background .14s ease;
+}
+#monkey-manual .monkey-manual__guide button:hover:not(:disabled) {
+  background:linear-gradient(180deg,#fff9ef,#ffd8b8);
+}
+#monkey-manual .monkey-manual__guide button:active:not(:disabled) {
+  transform:translateY(3px);
+  box-shadow:inset 0 1px 3px rgb(130 70 32 / 16%),0 1px 0 #d98c59;
+}
+#monkey-manual .monkey-manual__guide button:disabled { opacity:.58;cursor:default }
+@media (prefers-reduced-motion:reduce) {
+  #monkey-manual .monkey-manual__guide button { transition:none }
+}

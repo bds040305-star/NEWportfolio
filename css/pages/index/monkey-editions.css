@@ -2,13 +2,13 @@
 #monkey-manual [hidden] { display:none!important }
 #monkey-manual .monkey-manual__header { padding:10px clamp(14px,4vw,26px) 4px }
 #monkey-manual .edition-tabs {
-  display:inline-flex;gap:2px;padding:2px;border:1px solid #e9e6e3;border-radius:9px;background:#fff;
+  display:inline-flex;gap:2px;padding:2px;border:1px solid #e9e6e3;border-radius:999px;background:#fff;
 }
 #monkey-manual .edition-tabs button {
-  min-height:28px;padding:5px 10px;border:0;border-radius:6px;color:#302925;background:#fff;
+  min-height:28px;padding:5px 10px;border:0;border-radius:999px;color:#302925;background:transparent;
   font:700 12px/1.25 'Pretendard',sans-serif;white-space:nowrap;
 }
-#monkey-manual .edition-tabs button[aria-selected="true"] { color:#24140b;background:#ff5a1f }
+#monkey-manual .edition-tabs button[aria-selected="true"] { color:#fff;background:#c2440b }
 #monkey-manual .monkey-manual__close { width:36px;height:36px;font-size:23px;background:#fff }
 #monkey-edition-gallery { padding:4px clamp(14px,4vw,28px) 18px }
 #monkey-manual .edition-poster {

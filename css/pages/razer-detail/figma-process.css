@@ -1040,3 +1040,75 @@
 #razer-membership .rz-membership-corner {
   background: #222 url('../../../assets/images/razer/figma-flows/a4b30a2a7cae7d25.svg') center / 100% 100% no-repeat;
 }
+
+/* Each label is anchored to the centroid of its triangle, not a padded fourth. */
+#razer-strategy [data-node-id="172:119542"] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  translate: none;
+  transform: none;
+}
+#razer-strategy :is([data-node-id="167:117637"], [data-node-id="167:117641"], [data-node-id="167:117645"], [data-node-id="167:117649"]) {
+  position: absolute;
+  inset-block: 0;
+  left: var(--step-center);
+  width: 16.5%;
+  transform: translateX(-50%);
+  display: block;
+  text-align: center;
+}
+#razer-strategy [data-node-id="167:117637"] { --step-center: 17.04%; }
+#razer-strategy [data-node-id="167:117641"] { --step-center: 33.52%; }
+#razer-strategy [data-node-id="167:117645"] { --step-center: 66.48%; }
+#razer-strategy [data-node-id="167:117649"] { --step-center: 82.96%; }
+#razer-strategy :is([data-node-id="179:24419"], [data-node-id="179:24422"], [data-node-id="179:24425"], [data-node-id="179:24428"]) {
+  position: absolute;
+  inset-inline: 0;
+  top: 34.235%;
+  height: auto;
+  padding-inline: 0;
+  gap: 6px;
+  transform: translateY(-50%);
+}
+#razer-strategy :is([data-node-id="179:24419"], [data-node-id="179:24422"], [data-node-id="179:24425"], [data-node-id="179:24428"]) > div:first-child p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+#razer-strategy :is([data-node-id="179:24419"], [data-node-id="179:24422"], [data-node-id="179:24425"], [data-node-id="179:24428"]) > div:last-child p {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+}
+#razer-strategy :is([data-node-id="167:117640"], [data-node-id="167:117644"], [data-node-id="167:117648"], [data-node-id="167:117652"]) {
+  position: absolute;
+  inset: 83% 0 auto;
+  font-size: 22px;
+}
+#razer-strategy :is([data-node-id="167:117640"], [data-node-id="167:117644"], [data-node-id="167:117648"], [data-node-id="167:117652"]) p {
+  margin: 0;
+  line-height: 34px;
+}
+
+/* Original Figma frames at the dimensions of their existing clipping windows. */
+#razer-brand [data-node-id="240:22322"],
+#razer-membership [data-node-id="212:21754"] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.razer-artboard .rz-clean-screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.razer-artboard .rz-clean-hotspot {
+  position: absolute;
+  border-radius: 4px;
+}
+.rz-clean-hotspot--account { left: 11.56%; top: 11.42%; width: 37.9%; height: 19.61%; }
+.rz-clean-hotspot--membership { left: 39.29%; top: 62.24%; width: 21.24%; height: 4.16%; }

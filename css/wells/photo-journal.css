@@ -54,53 +54,67 @@
 }
 
 .wf-photo-experience {
-  position: relative;
-  isolation: isolate;
   padding-block: 1rem 1.5rem;
 }
 
-.wf-photo-experience:has(.wf-photo-editor[open]) {
-  padding-block: clamp(1.5rem, 3cqw, 3rem);
-}
-
-.wf-photo-experience:has(.wf-photo-editor[open])::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 calc(-1 * var(--wf-side-bleed));
-  background: #e8f0e7;
-  content: "";
-}
-
+/* The summary itself fills the card, so every part of the header can open it. */
 .wf-photo-editor {
-  position: relative;
   box-sizing: border-box;
-  width: min(36rem, 88%);
+  width: min(36rem, 92%);
   margin-inline: auto;
+  border: 1px solid #a8c4af;
   border-radius: .85rem;
-  padding: .25rem 1rem;
-  background: #f8fbf7;
+  background: #fff;
 }
 
-.wf-photo-editor[open] {
-  width: min(44rem, 88%);
-  padding: .5rem clamp(1rem, 2.5cqw, 2rem) 1rem;
-  box-shadow: 0 8px 24px rgb(20 69 43 / 10%);
-}
-
-.wf-photo-editor[open] summary { border-bottom: 1px solid #cfdfd1; }
-
-.wf-photo-editor summary {
-  display: list-item;
-  align-content: center;
-  min-height: 44px;
+.wf-photo-editor > summary {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 52px;
+  padding: .75rem 1rem;
+  border-radius: inherit;
+  background: #f0f6ef;
+  list-style: none;
   font-weight: 700;
   cursor: pointer;
+}
+
+.wf-photo-editor > summary::-webkit-details-marker { display: none; }
+.wf-photo-editor > summary::marker { content: ""; }
+.wf-photo-editor > summary::after {
+  content: "";
+  box-sizing: border-box;
+  flex: 0 0 .625rem;
+  width: .625rem;
+  height: .625rem;
+  margin-inline: .125rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-20%) rotate(45deg);
+}
+
+@media (hover: hover) {
+  .wf-photo-editor > summary:hover { background: #e6f0e5; }
+}
+
+.wf-photo-editor[open] > summary {
+  border-radius: .8rem .8rem 0 0;
+  border-bottom: 1px solid #a8c4af;
+  background: #e4efe3;
+}
+
+.wf-photo-editor[open] > summary::after {
+  transform: translateY(20%) rotate(225deg);
 }
 
 .wf-photo-editor form {
   display: grid;
   gap: .55rem;
-  padding-block: 1rem .5rem;
+  padding: 1rem;
+  min-width: 0;
 }
 
 .wf-photo-editor :is(input, textarea, button) {

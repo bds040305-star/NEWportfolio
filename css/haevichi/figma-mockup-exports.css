@@ -1,0 +1,54 @@
+/* Approved Figma screens replace only the inside of each device or card. */
+.hae-figma-mockup-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.hae-layer > .hae-figma-mockup-frame {
+  position: relative;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: var(--mockup-ratio);
+  margin-inline: auto;
+}
+
+.hae-figma-mockup-frame > .hae-figma-mockup-image {
+  position: absolute;
+  inset: 0;
+}
+
+.hae-figma-mockup-hit {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: var(--hit-x);
+  inset-block-start: var(--hit-y);
+  width: var(--hit-w);
+  height: var(--hit-h);
+  border: 0;
+  border-radius: 4px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hae-figma-mockup-hit:hover,
+.hae-figma-mockup-hit[aria-pressed="true"] {
+  background: rgb(89 165 225 / 28%);
+}
+.hae-inspector .hae-figma-mockup-hit { display: none; }
+
+.hae-figma-phone {
+  position: absolute;
+  left: var(--phone-x);
+  top: var(--phone-y);
+  width: 349px;
+  height: 524px;
+}
+
+.hae-architecture__map > img,
+.hae-inspector .hae-inspector-sitemap {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 19.398%, 9.295% 19.398%, 9.295% 18.675%, 0 18.675%) !important;
+}

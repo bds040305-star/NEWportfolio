@@ -84,7 +84,8 @@
   addLive(node('113:10337'), 'Facility · Twin Pool 상세', 'facility-ss.html#Twin%20Pool', 1920);
   addLive(node('113:10411')?.querySelector('[data-name="image 313"]'), '다이닝 태블릿', 'dining.html', 1920);
   addLive(node('113:13915'), '스페셜 오퍼', 'offers.html', 1920);
-  addLive(node('113:9833'), '모바일 메인 · 예약바', '', 390);
+  addLive(node('113:9833'), '모바일 메인 · 예약바', '', 390,
+    { left: '62px', top: '19px', right: 'auto', bottom: 'auto', width: '225px', height: '489px', borderRadius: '30px' });
   // The same phone shell occurs three times; reuse its measured first-screen
   // inset for the third phone without stretching or replacing the shell.
   addLive(node('113:10045'), '모바일 Facility 상세', 'facility-ss.html#Twin%20Pool', 390,
@@ -108,6 +109,7 @@
       stage.append(copy); content.append(stage); inspector.setAttribute('aria-label', 'Figma 객실 비교 시안 · ' + [...selectedRooms].join(', '));
     } else {
       const image = document.createElement('img'); image.src = source.currentSrc || source.src;
+      if (source.closest('.hae-architecture__map')) image.classList.add('hae-inspector-sitemap');
       image.alt = source.alt || source.closest('.hae-section')?.getAttribute('aria-label') || '해비치 디자인 상세';
       content.append(image); inspector.setAttribute('aria-label', '이미지 상세 보기');
     }

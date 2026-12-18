@@ -10,7 +10,7 @@
   const node = id => page.querySelector('[data-node-id="' + id + '"]');
   const on = (el, type, fn, options) => el.addEventListener(type, fn, { ...options, signal });
   const live = [], selectedRooms = new Set(), disposers = [];
-  let active = null, motion = null, inspector = null, lastFocus = null, resizeFrame = 0;
+  let active = null, motion = null, resizeFrame = 0;
   const legacyCanvas = page.querySelector('.hae-legacy-canvas');
   const takeaway = document.getElementById('haevichi-section-19');
   const compactTakeaway = matchMedia('(max-width: 760px)');
@@ -91,30 +91,6 @@
   addLive(node('113:10045'), '모바일 Facility 상세', 'facility-ss.html#Twin%20Pool', 390,
     { left: '62px', top: '19px', right: 'auto', bottom: 'auto', width: '225px', height: '489px', borderRadius: '30px' });
 
-  function inspect(source, comparison) {
-    lastFocus = document.activeElement;
-    if (!inspector) {
-      inspector = document.createElement('dialog'); inspector.className = 'hae-inspector';
-      const close = button('×', 'close-inspector', 'hae-inspector-close'); close.setAttribute('aria-label', '확대 화면 닫기');
-      const content = document.createElement('div'); content.className = 'hae-inspector-content';
-      inspector.append(close, content); document.body.append(inspector);
-      on(inspector, 'click', e => { if (e.target === inspector) inspector.close(); });
-      on(inspector, 'close', () => { content.replaceChildren(); lastFocus?.focus({ preventScroll: true }); });
-    }
-    const content = inspector.querySelector('.hae-inspector-content'); content.replaceChildren();
-    if (comparison) {
-      const stage = document.createElement('div'); stage.className = 'hae-compare-inspect';
-      const copy = (source.closest('.hae-layer') || source).cloneNode(true);
-      Object.assign(copy.style, { position: 'relative', left: '0', top: '0', margin: '0' });
-      stage.append(copy); content.append(stage); inspector.setAttribute('aria-label', 'Figma 객실 비교 시안 · ' + [...selectedRooms].join(', '));
-    } else {
-      const image = document.createElement('img'); image.src = source.currentSrc || source.src;
-      if (source.closest('.hae-architecture__map')) image.classList.add('hae-inspector-sitemap');
-      image.alt = source.alt || source.closest('.hae-section')?.getAttribute('aria-label') || '해비치 디자인 상세';
-      content.append(image); inspector.setAttribute('aria-label', '이미지 상세 보기');
-    }
-    inspector.showModal(); inspector.querySelector('button').focus();
-  }
   function mockupButton(text) {
     let parent = text.parentElement;
     while (parent && parent !== page) {
@@ -135,7 +111,7 @@
   ['113:13633', '113:13788'].forEach(id => {
     const text = node(id); if (!text) return;
     const el = mockupButton(text); el.dataset.haeAction = 'compare'; el.setAttribute('role', 'button'); el.tabIndex = 0;
-    el.setAttribute('aria-label', el.textContent.trim() + ' · 선택 객실 비교 시안 확대');
+    el.setAttribute('aria-label', el.textContent.trim() + ' · 선택 객실 비교 목록 확인');
   });
   const status = document.createElement('span'); status.className = 'hae-sr-only'; status.setAttribute('aria-live', 'polite'); page.append(status);
   ['113:12067', '113:12073', '113:12081'].forEach(id => {
@@ -192,11 +168,6 @@
       el.setAttribute('role', 'link'); el.tabIndex = 0;
     }
   });
-  page.querySelectorAll('.hae-section img').forEach(img => {
-    if (img.closest('[data-gallery],.hae-portfolio-hero,.hae-portfolio-journey')) return;
-    const r = img.getBoundingClientRect();
-    if (r.width >= 180 && r.height >= 90 && !/\.svg$/.test(img.getAttribute('src') || '')) { img.dataset.haeZoom = 'true'; img.style.pointerEvents = 'auto'; }
-  });
   function action(el, event) {
     switch (el.dataset.haeAction) {
       case 'back': goBack(event); break;
@@ -205,20 +176,23 @@
       case 'live': openLive(live[+el.closest('.hae-live').dataset.liveIndex]); break;
       case 'stop-live': closeLive(); break;
       case 'external': window.open(el.dataset.url, '_blank', 'noopener'); break;
-      case 'close-inspector': inspector?.close(); break;
       case 'select-room': {
         const room = el.dataset.room; selectedRooms.has(room) ? selectedRooms.delete(room) : selectedRooms.add(room);
         page.querySelectorAll('[data-room="' + room + '"]').forEach(e => e.setAttribute('aria-pressed', String(selectedRooms.has(room))));
         status.textContent = 'Figma 비교 시안: ' + [...selectedRooms].join(', '); break;
       }
-      case 'compare': if (node('113:13422')) inspect(node('113:13422'), true); break;
+      case 'compare': {
+        const rooms = [...selectedRooms];
+        status.textContent = rooms.length
+          ? '비교에 담은 객실: ' + rooms.join(', ')
+          : '비교할 객실을 담아 주세요.';
+        break;
+      }
     }
   }
   on(document, 'click', e => {
     const target = e.target.closest('[data-hae-action]');
     if (target) { e.preventDefault(); action(target, e); return; }
-    const image = e.target.closest('img[data-hae-zoom]');
-    if (image && !image.closest('.hae-live') && !image.parentElement.querySelector('.hae-live')) inspect(image);
   });
   on(document, 'keydown', e => {
     const target = e.target.closest('[data-hae-action]');
@@ -287,7 +261,7 @@
     disposers.push(() => cancelAnimationFrame(raf));
   });
   function settle() { motion?.revert(); motion = null; page.dataset.motionReady = 'settled'; window.HaevichiOcean?.stop(); }
-  const api = { live, selectedRooms, settle, closeLive, get active() { return active; }, destroy() { closeLive(); inspector?.close(); settle(); abort.abort(); cancelAnimationFrame(resizeFrame); disposers.forEach(fn => fn()); } };
+  const api = { live, selectedRooms, settle, closeLive, get active() { return active; }, destroy() { closeLive(); settle(); abort.abort(); cancelAnimationFrame(resizeFrame); disposers.forEach(fn => fn()); } };
   window.__haevichiDetail = api;
   on(window, 'pagehide', () => api.destroy(), { once: true });
 })();

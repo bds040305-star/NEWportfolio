@@ -52,3 +52,42 @@
 .hae-inspector .hae-inspector-sitemap {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 19.398%, 9.295% 19.398%, 9.295% 18.675%, 0 18.675%) !important;
 }
+
+/* The Figma exports already include their own card, so no second shell. */
+.hae-service-mockup-single {
+  background: transparent;
+  box-shadow: none;
+}
+.hae-service-mockup-single > .hae-live {
+  border-radius: 36px;
+}
+
+.hae-final-previews .hae-validation-mockup {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 342px;
+  padding: 18px 24px;
+  border: 1px dashed #b9cee3;
+  border-radius: 16px;
+  background: #f2f7fa;
+}
+.hae-final-previews .hae-validation-screen {
+  display: block;
+  box-sizing: border-box;
+  height: 100%;
+  aspect-ratio: 1.11;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: none;
+}
+.hae-final-previews .hae-validation-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  box-shadow: none;
+}

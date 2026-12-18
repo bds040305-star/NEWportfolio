@@ -54,67 +54,44 @@
 }
 
 .wf-photo-experience {
-  padding-block: 1rem 1.5rem;
+  padding-block: .25rem .75rem;
+  background: #719c7a;
+  box-shadow: 0 0 0 100vmax #719c7a;
+  clip-path: inset(0 -100vmax);
 }
 
-/* The summary itself fills the card, so every part of the header can open it. */
 .wf-photo-editor {
-  box-sizing: border-box;
   width: min(36rem, 92%);
   margin-inline: auto;
-  border: 1px solid #a8c4af;
-  border-radius: .85rem;
-  background: #fff;
 }
 
 .wf-photo-editor > summary {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  min-height: 52px;
-  padding: .75rem 1rem;
-  border-radius: inherit;
-  background: #f0f6ef;
+  display: grid;
+  width: max-content;
+  min-height: 44px;
+  margin-inline: auto;
+  padding-inline: .5rem;
+  place-items: center;
+  color: #0c2919;
+  cursor: pointer;
   list-style: none;
   font-weight: 700;
-  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .23em;
 }
 
 .wf-photo-editor > summary::-webkit-details-marker { display: none; }
 .wf-photo-editor > summary::marker { content: ""; }
-.wf-photo-editor > summary::after {
-  content: "";
-  box-sizing: border-box;
-  flex: 0 0 .625rem;
-  width: .625rem;
-  height: .625rem;
-  margin-inline: .125rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-20%) rotate(45deg);
-}
-
-@media (hover: hover) {
-  .wf-photo-editor > summary:hover { background: #e6f0e5; }
-}
-
-.wf-photo-editor[open] > summary {
-  border-radius: .8rem .8rem 0 0;
-  border-bottom: 1px solid #a8c4af;
-  background: #e4efe3;
-}
-
-.wf-photo-editor[open] > summary::after {
-  transform: translateY(20%) rotate(225deg);
-}
 
 .wf-photo-editor form {
   display: grid;
   gap: .55rem;
   padding: 1rem;
   min-width: 0;
+  margin-block: .25rem .75rem;
+  border: 1px solid #a8c4af;
+  border-radius: .85rem;
+  background: #fff;
 }
 
 .wf-photo-editor :is(input, textarea, button) {
@@ -167,4 +144,94 @@
   .wf-photo-after { inset: 0 4cqw auto auto; width: 42cqw; }
   .wf-photo-arrow { inset: 28cqw auto auto 48.6cqw; }
   .wf-photo-pami { width: 23cqw; left: 0; }
+}
+
+/* The existing phone edges and photo are retained; draw the interface text at screen resolution. */
+.wf-photo-scene .wf-phone-status { container-type: inline-size; }
+.wf-photo-journal-screen {
+  position: absolute;
+  inset: 2.35% 17.55% 1.43%;
+  display: flex;
+  flex-direction: column;
+  padding: 8.7cqw 3.9cqw 2.1cqw;
+  color: #203e2d;
+  background: #f7faf4;
+  overflow: hidden;
+  border-radius: 14% / 7%;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  font-size: 2.25cqw;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.wf-photo-after .wf-photo-journal-screen { inset-block: 3.95% 2.92%; }
+
+.wf-photo-journal-bar {
+  position: relative;
+  text-align: center;
+  font-size: 2.75cqw;
+  font-weight: 700;
+}
+.wf-photo-journal-bar > span {
+  position: absolute;
+  inset: 0 auto auto 1%;
+}
+.wf-photo-journal-title {
+  margin-block: 7.7cqw 4.2cqw;
+  font-size: 4.05cqw;
+  line-height: 1.32;
+}
+.wf-photo-journal-intro {
+  display: grid;
+  gap: .85cqw;
+  padding: 2.55cqw 3cqw;
+  border-radius: 3.1cqw;
+  background: #e6f1e6;
+  color: #3c5948;
+}
+.wf-photo-journal-intro strong { color: #1a7137; font-size: 2.7cqw; }
+.wf-photo-journal-upload {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1cqw;
+  height: 30cqw;
+  flex-shrink: 0;
+  margin-block: 3.2cqw 2.4cqw;
+  padding: 2.2cqw 3cqw;
+  border: max(.5px, .22cqw) solid #bfd6c3;
+  border-radius: 3.2cqw;
+  background: #fff;
+  color: #375443;
+}
+.wf-photo-journal-upload strong, .wf-photo-journal-field strong { color: #203e2d; font-size: 2.65cqw; }
+.wf-photo-journal-plus { color: #1a7137; font-size: 7cqw; line-height: 1; margin-block-end: 2.3cqw; }
+.wf-photo-journal-upload--filled { align-items: center; text-align: center; padding-block: 1.3cqw; }
+.wf-photo-journal-lettuce {
+  display: block;
+  width: 29cqw;
+  flex-shrink: 0;
+  aspect-ratio: 1.24;
+  background: url("../../assets/images/wells/photo-journal/after.png?v=20261204-mockups") 50% 50.1% / 312.5% auto no-repeat;
+}
+.wf-photo-journal-field { display: grid; gap: .75cqw; margin-block-end: 2.4cqw; }
+.wf-photo-journal-field > span {
+  min-width: 0;
+  padding: 1.6cqw 2.25cqw;
+  border: max(.5px, .22cqw) solid #bfd6c3;
+  border-radius: 1.75cqw;
+  background: #fff;
+}
+.wf-photo-journal-note { flex: 1 0 0; min-height: 17.3cqw; grid-template-rows: min-content 1fr; }
+.wf-photo-journal-note > span { display: flex; flex-direction: column; justify-content: space-between; }
+.wf-photo-journal-note small { align-self: end; font-size: 1.8cqw; }
+.wf-photo-journal-save {
+  display: grid;
+  flex: 0 0 6cqw;
+  place-items: center;
+  margin-block: auto 0;
+  border-radius: 3cqw;
+  background: #1d7e3c;
+  color: #fff;
+  font-weight: 700;
 }

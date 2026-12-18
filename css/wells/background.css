@@ -187,13 +187,21 @@
   text-underline-offset: .15em;
 }
 
+/* The two dark surfaces overlap one CSS pixel to avoid a hairline at fractional zoom. */
+#wf-page { --wf-target-surface: #1e2226; }
+#wf-page > #wells-section-1 + #wells-section-2 {
+  --wf-scene-color: var(--wf-target-surface);
+  margin-block-start: -1px;
+}
+#wells-section-2 .wf-target-users { background-color: var(--wf-target-surface); }
+
 .wf-background-transition {
   display: grid;
   place-items: center;
   margin-top: -3.4cqw;
   margin-inline: calc(-1 * var(--wf-side-bleed));
   width: auto;
-  background: linear-gradient(to bottom, #9dc7aa 50%, #1e2226 50%);
+  background: linear-gradient(to bottom, #9dc7aa 50%, var(--wf-target-surface) 50%);
 }
 
 .wf-background-transition a {

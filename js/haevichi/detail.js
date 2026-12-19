@@ -14,10 +14,19 @@
   const legacyCanvas = page.querySelector('.hae-legacy-canvas');
   const takeaway = document.getElementById('haevichi-section-19');
   const compactTakeaway = matchMedia('(max-width: 760px)');
+  const roomSection = document.getElementById('haevichi-section-12');
   function resize() {
     const viewportWidth = document.documentElement.clientWidth;
     legacyCanvas.style.width = Math.max(1920, viewportWidth) + 'px';
-    legacyCanvas.style.zoom = String(Math.min(viewportWidth / 1920, 1));
+    const artboardZoom = Math.min(viewportWidth / 1920, 1);
+    legacyCanvas.style.zoom = String(artboardZoom);
+    if (roomSection && compactTakeaway.matches) {
+      const roomContentWidth = Math.min(viewportWidth - 40, 544);
+      roomSection.style.setProperty('--hae-room-viewport', viewportWidth + 'px');
+      roomSection.style.setProperty('--hae-room-counter-zoom', String(1 / artboardZoom));
+      roomSection.style.setProperty('--hae-room-detail-desktop-zoom', String(roomContentWidth / 628));
+      roomSection.style.setProperty('--hae-room-detail-phone-zoom', String(Math.min(roomContentWidth * .76, 264) / 297));
+    }
     // On phones the text and links must not inherit the 1920px artboard zoom.
     const takeawayHost = compactTakeaway.matches ? page : legacyCanvas;
     if (takeaway && takeaway.parentElement !== takeawayHost) takeawayHost.append(takeaway);

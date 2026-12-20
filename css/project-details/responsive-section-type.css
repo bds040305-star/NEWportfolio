@@ -3,7 +3,7 @@
 @media (max-width: 1024px) {
   main:is(#view-lh, #apple-main, #wf-page, #hae-page, #razer-view) .case-heading--section {
     --case-section-title: 32px;
-    --case-section-label: 14px;
+    --case-section-label: 12px;
     --case-section-copy: 16px;
   }
 
@@ -30,8 +30,8 @@
 
 @media (max-width: 760px) {
   main:is(#view-lh, #apple-main, #wf-page, #hae-page, #razer-view) .case-heading--section {
-    --case-section-title: 26px;
+    --case-section-title: 24px;
     --case-section-label: 12px;
-    --case-section-copy: 15px;
+    --case-section-copy: 16px;
   }
 }

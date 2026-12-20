@@ -37,10 +37,10 @@
 }
 [data-case-type-size="16"] { --case-type-size: 16px; }
 [data-case-type-size="20"] { --case-type-size: 20px; }
-[data-case-type-size="22"] { --case-type-size: 22px; }
+[data-case-type-size="22"] { --case-type-size: 20px; }
 [data-case-type-size="24"] { --case-type-size: 24px; }
-[data-case-type-size="26"] { --case-type-size: 26px; }
+[data-case-type-size="26"] { --case-type-size: 28px; }
 [data-case-type-size="32"] { --case-type-size: 32px; }
 [data-case-type-size="56"] { --case-type-size: 56px; }
-[data-case-type-size="57"] { --case-type-size: 57px; }
+[data-case-type-size="57"] { --case-type-size: 56px; }
 [data-case-type-size="72"] { --case-type-size: 72px; }

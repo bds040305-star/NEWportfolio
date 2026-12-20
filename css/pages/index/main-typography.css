@@ -27,7 +27,7 @@
 /* Preserve desktop type and step down the WHAT I DO caption at each breakpoint. */
 @media (max-width: 1024px) {
   #portfolio-main #keywords .portfolio-skills-caption {
-    --case-type-size: 18px;
+    --case-type-size: 16px;
     line-height: 1.45;
     word-break: keep-all;
     text-wrap: balance;
@@ -43,7 +43,7 @@
 /* One scale for the four peer headings on the landing page. */
 @media (max-width: 1024px) {
   #portfolio-main h2.portfolio-section-title[data-case-type-size] {
-    --case-type-size: 54px;
+    --case-type-size: 52px;
     font-size: var(--case-type-size) !important;
     line-height: 1.1 !important;
     overflow-wrap: normal;
@@ -53,6 +53,17 @@
 
 @media (max-width: 760px) {
   #portfolio-main h2.portfolio-section-title[data-case-type-size] {
-    --case-type-size: min(42px, 9vw);
+    --case-type-size: 40px;
   }
+}
+
+/* Whole-pixel 4px steps, including at widths between design frames. */
+@media (max-width: 422px) {
+  #portfolio-main h2.portfolio-section-title[data-case-type-size] { --case-type-size: 36px; }
+}
+@media (max-width: 377px) {
+  #portfolio-main h2.portfolio-section-title[data-case-type-size] { --case-type-size: 32px; }
+}
+@media (max-width: 333px) {
+  #portfolio-main h2.portfolio-section-title[data-case-type-size] { --case-type-size: 28px; }
 }

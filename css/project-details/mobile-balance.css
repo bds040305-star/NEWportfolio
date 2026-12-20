@@ -5,7 +5,7 @@
   .wf-contribution-mark,
   .apple-contribution__role p:first-child,
   .apple-research__number {
-    font-size: clamp(32px, 8.5vw, 40px);
+    font-size: 32px;
     line-height: 1.12;
   }
 }
@@ -21,4 +21,17 @@
     grid-template-columns: 72px minmax(0, 1fr);
     column-gap: 12px;
   }
+}
+
+@media (min-width: 424px) and (max-width: 760px) {
+  .lh-contribution__share strong,
+  .hae-portfolio-contribution__scope strong,
+  .wf-contribution-mark,
+  .apple-contribution__role p:first-child,
+  .apple-research__number { font-size: 36px; }
+}
+
+@media (max-width: 760px) {
+  main:is(.saem-project, .sidmool-project, .at-project__main, .rouge-project, .joseon-project, .beecee-project) h1 { font-size: 32px; }
+  main:is(.saem-project, .sidmool-project, .at-project__main, .rouge-project, .joseon-project, .beecee-project) h2 { font-size: 24px; }
 }

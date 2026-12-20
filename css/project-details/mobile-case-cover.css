@@ -19,14 +19,14 @@
   }
 
   :is(#view-lh, #apple-main, #wf-page, #hae-page) .case-heading--cover > .case-heading__lead {
-    --case-hero-mobile-size: 18px;
+    --case-hero-mobile-size: 16px;
     line-height: 1.45;
     margin-block-start: 12px !important;
   }
 
   /* Razer uses a scaled Figma artboard rather than a native heading group. */
   #razer-hero #razer-hero-title {
-    font-size: 330px;
+    font-size: 328px;
     line-height: 412px;
   }
 

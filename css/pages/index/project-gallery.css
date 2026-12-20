@@ -38,18 +38,18 @@
 }
 #works .project-gallery__name {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
 }
 #works .project-gallery__type {
-  font-size: .75rem;
+  font-size: 12px;
   color: #d4d4d4;
 }
 #works .project-gallery__summary {
   flex: 0 0 100%;
   margin: 0;
-  font-size: .875rem;
+  font-size: 16px;
   line-height: 1.5;
   color: #e2e2e2;
 }
@@ -86,7 +86,7 @@
   #works .project-gallery__item { width: min(70vw, 320px); }
   #works .project-gallery__caption { padding-top: 10px; }
   #works .project-gallery__name { font-size: 16px; line-height: 1.35; }
-  #works .project-gallery__summary { --portfolio-description-size: 14px; }
+  #works .project-gallery__summary { --portfolio-description-size: 12px; }
   #works .project-gallery__control { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

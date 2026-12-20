@@ -1,0 +1,231 @@
+/* Mobile Haevichi case layout: group each problem with its evidence and
+   take design strategy out of the desktop absolute-positioned canvas. */
+@media (max-width: 760px) {
+  #hae-page .hae-background__comparison {
+    gap: 16px;
+  }
+
+  #hae-page #haevichi-section-2 .hae-background__comparison-card {
+    box-sizing: border-box;
+    height: auto;
+    padding: 16px;
+    border: 1px solid #35414e;
+    border-radius: 16px;
+    background: #1c232d;
+    text-align: center;
+  }
+
+  #hae-page #haevichi-section-2 .hae-background__comparison-card > header {
+    max-width: 34ch;
+    margin-inline: auto;
+  }
+
+  #hae-page #haevichi-section-2 .hae-background__comparison-card > header > .hae-background__comparison-label {
+    margin: 0 0 4px;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+  }
+
+  #hae-page #haevichi-section-2 .hae-background__comparison-card > header > .hae-card-title {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 28px !important;
+    text-wrap: balance;
+  }
+
+  #hae-page #haevichi-section-2 .hae-background__comparison-card > header > .hae-card-description {
+    margin-top: 8px;
+    font-size: 12px !important;
+    font-weight: 300 !important;
+    line-height: 20px !important;
+  }
+
+  #hae-page #haevichi-section-2 .hae-background__comparison-card .hae-background__image-set {
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  #hae-page #haevichi-section-6.hae-strategy {
+    background: radial-gradient(ellipse at 50% 0, #35495c 0, #121820 34%);
+  }
+
+  #hae-page #haevichi-section-6 > .hae-strategy__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    aspect-ratio: auto;
+    box-sizing: border-box;
+    padding: 48px 20px;
+  }
+
+  #hae-page #haevichi-section-6 > :is(.hae-strategy__glow, .hae-strategy__curve) { display: none; }
+
+  #hae-page #haevichi-section-6 :is(.hae-section-header, .hae-strategy__grid) {
+    position: static;
+    inset: auto;
+    width: 100%;
+  }
+
+  #hae-page #haevichi-section-6 .hae-strategy__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  #hae-page #haevichi-section-6 .hae-strategy__pair {
+    display: grid;
+    gap: 12px;
+  }
+
+  #hae-page #haevichi-section-6 .hae-strategy__card {
+    height: auto;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+  }
+
+  #hae-page #haevichi-section-6 .hae-strategy__card--as {
+    border: 1px solid #3c4f60;
+  }
+
+  #hae-page #haevichi-section-6 .hae-strategy__card--as::after {
+    border-inline-width: 8px;
+    border-block-start-width: 8px;
+  }
+
+  #hae-page #haevichi-section-6 .hae-strategy__icon {
+    width: 40px;
+    height: 40px;
+    margin-top: 8px;
+  }
+
+  #hae-page #haevichi-section-6 .hae-strategy__icon-crop {
+    width: 28px;
+    height: 28px;
+  }
+
+  #hae-page #haevichi-section-6 .hae-strategy__card > .hae-card-title { margin-top: 4px; }
+  #hae-page #haevichi-section-6 .hae-strategy__card > .hae-card-description { margin-top: 4px; }
+}
+
+@media (max-width: 760px) {
+  #hae-page #haevichi-section-12 > .hae-fullbleed-room-background { display: none !important; }
+  #hae-page .hae-legacy-canvas > #haevichi-section-12 > .hae-legacy-artboard { padding-block-end: 40px; }
+
+  #hae-page #haevichi-section-12 .hae-legacy-artboard > [data-room-layout$="-label"] {
+    margin-block: 4px -8px;
+  }
+
+  #hae-page #haevichi-section-12 .hae-legacy-artboard > [data-room-layout$="-label"] > div {
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    min-height: 20px;
+    padding: 2px 8px !important;
+    border-radius: 999px;
+  }
+
+  #hae-page #haevichi-section-12 .hae-legacy-artboard > [data-room-layout$="-label"] p {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 16px !important;
+  }
+
+  #hae-page .hae-legacy-canvas > #haevichi-section-14.hae-services {
+    height: auto !important;
+  }
+
+  #hae-page .hae-legacy-canvas > #haevichi-section-14 > .hae-services__inner,
+  #hae-page .hae-legacy-canvas > #haevichi-section-14.hae-fluid-editorial > .hae-services__inner {
+    zoom: calc(1 / var(--hae-legacy-zoom, 1));
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 24px;
+    width: calc(1920px * var(--hae-legacy-zoom, 1)) !important;
+    height: auto !important;
+    padding: 8px 20px 36px;
+    isolation: isolate;
+  }
+
+  #hae-page #haevichi-section-14 .hae-services__inner > :is(.hae-services__landscape, .hae-services__glow) {
+    display: none;
+  }
+
+  #hae-page #haevichi-section-14 .hae-service-card {
+    position: relative;
+    inset: auto;
+    display: grid;
+    justify-items: center;
+    width: min(100%, 480px);
+    gap: 8px;
+  }
+
+  #hae-page #haevichi-section-14 .hae-service-card__header {
+    position: static;
+    inset: auto;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  #hae-page #haevichi-section-14 .hae-service-card__label {
+    margin: 0;
+    padding: 4px 12px;
+    font-family: Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  #hae-page #haevichi-section-14 .hae-service-card__header > .hae-card-description {
+    margin: 0;
+    color: #17334b;
+    font-family: Pretendard, sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 20px;
+  }
+
+  #hae-page #haevichi-section-14 .hae-service-card__mockup {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: var(--hae-service-aspect);
+    pointer-events: auto;
+  }
+  #hae-page #haevichi-section-14 .hae-service-card--wedding { --hae-service-aspect: 790 / 610; }
+  #hae-page #haevichi-section-14 .hae-service-card--concierge { --hae-service-aspect: 656 / 396; }
+  #hae-page #haevichi-section-14 .hae-service-card--membership { --hae-service-aspect: 589 / 454; }
+
+  #hae-page #haevichi-section-14 .hae-service-card__mockup > .hae-service-mockup-single {
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+  }
+}
+
+/* Original horizontal bookingBar component exported from the initial Figma design. */
+.hae-initial__booking-art { display: none; }
+
+@media (max-width: 760px) {
+  #hae-page #haevichi-first-design .hae-initial__booking { display: none !important; }
+  #hae-page #haevichi-first-design .hae-initial__booking-art {
+    display: block;
+    width: 100%;
+    margin: 12px auto 0;
+  }
+  #hae-page #haevichi-first-design .hae-initial__booking-art a,
+  #hae-page #haevichi-first-design .hae-initial__booking-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #hae-page #haevichi-first-design .hae-initial__booking-art a:focus-visible {
+    outline: 2px solid #8ccfff;
+    outline-offset: 4px;
+  }
+}

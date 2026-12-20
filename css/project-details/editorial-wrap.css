@@ -1,0 +1,18 @@
+/* Keep Korean words intact; break an overlong token only to prevent overflow. */
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+body :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, caption, figcaption, th, td, a, button, label, summary, strong, em, small, span):not(:where(pre *, code *, svg *, math *)) {
+  word-break: keep-all !important;
+  overflow-wrap: anywhere;
+}
+
+.case-footer .case-footer__neighbor-name > span:not(.case-footer__arrow) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}

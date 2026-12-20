@@ -27,7 +27,7 @@
 .case-footer__inner {
   inline-size: min(100%, 1440px);
   margin-inline: auto;
-  padding: 48px var(--cf-gutter) 104px;
+  padding: 48px var(--cf-gutter) max(24px, env(safe-area-inset-bottom, 0px));
   display: grid;
   gap: var(--cf-section-gap);
 }
@@ -115,5 +115,12 @@ main[id] .case-footer .case-footer__heading > .case-heading__lead { color: var(-
 @media (min-width: 761px) {
   .case-footer { --cf-gutter: 48px; --cf-section-gap: 28px; --cf-grid-gap: 12px; }
   .case-footer__inner { padding-block-start: 56px; }
+}
+
+@media (min-width: 1025px) {
   .case-footer .case-footer__actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* The final visible page surface is the footer, including iOS overscroll. */
+html:has(#apple-main > .case-footer) { background-color: #fff; }
+body:has(#apple-main > .case-footer) { background: linear-gradient(to top, #fff 128px, #15161a 128px); }

@@ -3,7 +3,8 @@
   position: fixed;
   z-index: 1000;
   right: max(32px, calc(env(safe-area-inset-right, 0px) + 8px));
-  bottom: max(32px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+  --case-top-edge: max(32px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+  bottom: calc(var(--case-top-edge) + var(--case-top-shift, 0px));
   display: grid;
   place-items: center;
   width: 72px;
@@ -43,7 +44,7 @@
 @media (max-width: 760px) {
   .case-top {
     right: max(16px, calc(env(safe-area-inset-right, 0px) + 8px));
-    bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+    --case-top-edge: max(16px, calc(env(safe-area-inset-bottom, 0px) + 8px));
     width: 56px;
     height: 56px;
   }
@@ -58,9 +59,3 @@
   50% { translate: 0 -6px; }
 }
 
-/* Scroll the final controls fully above the fixed TOP button on phones. */
-@media (max-width: 760px) {
-  #view-lh, #apple-main, #hae-page, #wf-page {
-    padding-block-end: max(80px, calc(env(safe-area-inset-bottom, 0px) + 72px));
-  }
-}

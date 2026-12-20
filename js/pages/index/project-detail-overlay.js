@@ -6,7 +6,7 @@
   const confirmTitle=document.getElementById('projectDetailConfirmTitle');
   const confirmAccept=document.getElementById('projectDetailConfirmAccept');
   const confirmCancel=confirmDialog.querySelector('.project-detail-confirm__cancel');
-  const pageRegions=document.querySelectorAll('body > header, #portfolio-main, #contact, body > .portfolio-skip-link, body > .pc-top');
+  const pageRegions=()=>document.querySelectorAll('body > header, #portfolio-main, #contact, body > .portfolio-skip-link, body > .pc-top');
   const cards=[...document.querySelectorAll('.v-project-card')];
   const keys=['apple','razer','haevichi','lh','wells'];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
@@ -15,7 +15,7 @@
   const WELLS_CASE_STANDALONE = "wells-detail.html?v=shared-heading";
   let opener;
   function setBackgroundInert(inert) {
-    pageRegions.forEach(region => { region.inert = inert; });
+    pageRegions().forEach(region => { region.inert = inert; });
   }
   function restoreProjectFocus() {
     setBackgroundInert(false);

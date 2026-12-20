@@ -1,25 +1,25 @@
 /* Same four role classes in every case study.
    Section-specific classes remain responsible for art direction and layout. */
 @media (max-width: 1024px) {
-  .case-heading--section {
+  main:is(#view-lh, #apple-main, #wf-page, #hae-page, #razer-view) .case-heading--section {
     --case-section-title: 32px;
     --case-section-label: 14px;
     --case-section-copy: 16px;
   }
 
-  .case-heading--section :is(.case-heading__title, h2.case-heading__eyebrow) {
+  main:is(#view-lh, #apple-main, #wf-page, #hae-page, #razer-view) .case-heading--section :is(.case-heading__title, h2.case-heading__eyebrow) {
     font-size: var(--case-section-title) !important;
     line-height: 1.3 !important;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
 
-  .case-heading--section .case-heading__eyebrow:not(h2) {
+  main:is(#view-lh, #apple-main, #wf-page, #hae-page, #razer-view) .case-heading--section .case-heading__eyebrow:not(h2) {
     font-size: var(--case-section-label) !important;
     line-height: 1.4 !important;
   }
 
-  .case-heading--section .case-heading__lead {
+  main:is(#view-lh, #apple-main, #wf-page, #hae-page, #razer-view) .case-heading--section .case-heading__lead {
     font-size: var(--case-section-copy) !important;
     font-weight: 400 !important;
     line-height: 1.6 !important;
@@ -29,7 +29,7 @@
 }
 
 @media (max-width: 760px) {
-  .case-heading--section {
+  main:is(#view-lh, #apple-main, #wf-page, #hae-page, #razer-view) .case-heading--section {
     --case-section-title: 26px;
     --case-section-label: 12px;
     --case-section-copy: 15px;

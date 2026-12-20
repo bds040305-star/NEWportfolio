@@ -382,7 +382,6 @@
     width: min(74%, 228px);
     height: auto;
     aspect-ratio: 350 / 524;
-    transform: translateX(6.4%);
   }
   #hae-page #haevichi-section-18 [data-node-id="113:9833"] { order: 1; }
   #hae-page #haevichi-section-18 [data-node-id="113:9826"] { order: 2; }

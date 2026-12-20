@@ -128,3 +128,10 @@
   }
   .razer-reading__link:focus-visible { outline: 2px solid #c3f768; outline-offset: 2px; }
 }
+
+/* Preserve the existing tablet artboard height when the mobile panel is a hidden sibling. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  #razer-view .razer-section[data-razer-reading-ready] > .razer-mobile-heading:not(:empty) ~ .razer-section__frame {
+    height: var(--section-height);
+  }
+}

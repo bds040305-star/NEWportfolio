@@ -113,7 +113,7 @@
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== frame.contentWindow ||
         overlay.inert || event.data?.type !== 'lh-case-navigate' ||
-        !['haevichi', 'wells'].includes(event.data.key)) return;
+        !keys.includes(event.data.key)) return;
     opener = cards.find(card => card.dataset.case === event.data.key && card.tabIndex >= 0) || opener;
     openCase(event.data.key);
     closeBtn.focus({preventScroll:true});

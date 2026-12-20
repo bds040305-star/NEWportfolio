@@ -1,0 +1,39 @@
+/* Compact only the opening title groups on phones. */
+@media (max-width: 760px) {
+  :is(#lh-hero, #apple-hero, #wells-section-0, #haevichi-section-0) .case-heading > h1,
+  :is(#lh-hero, #apple-hero, #wells-section-0, #haevichi-section-0) .case-heading > .case-heading__lead {
+    font-size: var(--case-hero-mobile-size) !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  :is(#lh-hero, #apple-hero, #wells-section-0, #haevichi-section-0) .case-heading > h1 {
+    --case-hero-mobile-size: 28px;
+    line-height: 1.2;
+  }
+
+  :is(#lh-hero, #apple-hero, #wells-section-0, #haevichi-section-0) .case-heading > .case-heading__lead {
+    --case-hero-mobile-size: 18px;
+    line-height: 1.45;
+    margin-block-start: 12px !important;
+  }
+
+  /* Razer uses a scaled Figma artboard rather than a native heading group. */
+  #razer-hero #razer-hero-title {
+    font-size: 330px;
+    line-height: 412px;
+  }
+
+  #razer-hero [data-node-id="1:9235"] {
+    gap: 64px;
+  }
+
+  #razer-hero [data-node-id="52:3986"] {
+    width: 296px;
+    height: 44px;
+  }
+
+  #razer-hero [data-node-id="1:9238"] {
+    font-size: 24px;
+  }
+}

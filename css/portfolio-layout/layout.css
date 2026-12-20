@@ -104,7 +104,7 @@ body #works .project-marquee-head {
   text-align: center !important;
 }
 
-body #works .project-title {
+body #works [id="works-title"] {
   margin: 0 !important;
   color: #fff !important;
   font: 700 var(--portfolio-heading)/1.22 var(--portfolio-display) !important;

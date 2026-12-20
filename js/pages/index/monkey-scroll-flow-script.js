@@ -9,7 +9,7 @@
   const bridgeSticky = document.getElementById('monkeyBridgeSticky');
   const toolFlow = document.getElementById('toolFlow');
   const works = document.getElementById('works');
-  const projectTitle = document.querySelector('.project-title');
+  const projectTitle = document.getElementById('works-title');
 
   if(
     !heroZone || !character || !wave || !side || !bridge || !toolFlow ||

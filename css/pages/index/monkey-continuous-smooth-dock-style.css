@@ -15,7 +15,7 @@
   position:relative;
   overflow:visible!important;
 }
-.project-title{
+[id="works-title"]{
   position:relative;
   overflow:visible!important;
 }

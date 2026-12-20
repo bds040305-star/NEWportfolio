@@ -24,19 +24,6 @@
   }
 }
 
-/* Keep these two landing-page headings whole on phones. */
-@media (max-width: 760px) {
-  #portfolio-main :is(#contents-title, #keywords-title) {
-    --case-type-size: min(54px, 12vw);
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-
-  #portfolio-main #keywords-title > span {
-    white-space: inherit;
-  }
-}
-
 /* Preserve desktop type and step down the WHAT I DO caption at each breakpoint. */
 @media (max-width: 1024px) {
   #portfolio-main #keywords .portfolio-skills-caption {
@@ -53,18 +40,19 @@
   }
 }
 
-/* Keep the longer Beauty Design heading on one line without shrinking other titles. */
+/* One scale for the four peer headings on the landing page. */
 @media (max-width: 1024px) {
-  #portfolio-main #playground-title[data-case-type-size] {
+  #portfolio-main h2.portfolio-section-title[data-case-type-size] {
     --case-type-size: 54px;
     font-size: var(--case-type-size) !important;
-    line-height: 1.1;
+    line-height: 1.1 !important;
+    overflow-wrap: normal;
     white-space: nowrap;
   }
 }
 
 @media (max-width: 760px) {
-  #portfolio-main #playground-title[data-case-type-size] {
+  #portfolio-main h2.portfolio-section-title[data-case-type-size] {
     --case-type-size: min(42px, 9vw);
   }
 }

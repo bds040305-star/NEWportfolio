@@ -31,6 +31,6 @@
   pointer-events:none!important;
 }
 .project-marquee-head,
-.project-title{
+[id="works-title"]{
   overflow:visible!important;
 }

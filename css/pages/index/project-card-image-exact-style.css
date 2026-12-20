@@ -2,7 +2,7 @@
 .v-order{background:#efefef!important;padding-top:92px!important;padding-bottom:86px!important;overflow:hidden!important}
 .project-marquee-head{padding:0 clamp(22px,4.5vw,78px) 26px!important}
 .project-subtitle{margin:0 0 12px!important;font:800 clamp(28px,2.5vw,52px)/1.15 'Pretendard Variable','DM Sans',sans-serif!important;letter-spacing:-.045em!important;color:#080808!important}
-.project-title{margin:0!important;font:900 clamp(108px,13vw,230px)/.84 'Bricolage Grotesque','Archivo Black',sans-serif!important;letter-spacing:-.09em!important;color:#050505!important}
+[id="works-title"]{margin:0!important;font:900 clamp(108px,13vw,230px)/.84 'Bricolage Grotesque','Archivo Black',sans-serif!important;letter-spacing:-.09em!important;color:#050505!important}
 .project-marquee-wrap{padding-top:10px!important}
 .project-marquee-note,.project-marquee-mask{display:none!important}
 .project-marquee-viewport{overflow:hidden!important;padding:16px 0 6px!important;cursor:grab!important;user-select:none!important}
@@ -41,7 +41,7 @@
 @media(max-width:760px){
   .v-order{padding-top:76px!important;padding-bottom:70px!important}
   .project-marquee-head{padding-left:18px!important;padding-right:18px!important;padding-bottom:20px!important}
-  .project-title{font-size:clamp(86px,24vw,150px)!important}
+  [id="works-title"]{font-size:clamp(86px,24vw,150px)!important}
   .project-subtitle{font-size:clamp(22px,6.2vw,32px)!important}
   .project-marquee-track{gap:18px!important;padding:0 18px!important}
   .v-project-card.project-tile{flex-basis:82vw!important;width:82vw!important;height:82vw!important;max-width:380px!important;max-height:380px!important;border-radius:22px!important}

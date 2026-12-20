@@ -1,5 +1,5 @@
 /* Refined project heading: clean Inter typography and a quiet orange eyebrow. */
-  #works .project-title {
+  #works [id="works-title"] {
     font-family: 'Inter', sans-serif !important;
     font-weight: 800 !important;
     letter-spacing: -0.075em !important;

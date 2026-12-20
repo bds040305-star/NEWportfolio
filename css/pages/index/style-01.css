@@ -378,7 +378,7 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
   letter-spacing:-.04em;
   color:#090909;
 }
-.project-title{
+[id="works-title"]{
   margin:0;
   font:900 clamp(92px,13vw,220px)/.86 'Bricolage Grotesque','Archivo Black',sans-serif;
   letter-spacing:-.09em;
@@ -466,7 +466,7 @@ body.vertical-ready .intro{height:100svh;min-height:620px}
 .project-tile.apple .apple-logo b{font-weight:900;letter-spacing:-.09em}
 .project-tile.apple .apple-logo em{font-style:normal;font-size:.84em;margin-left:2px}
 @media(max-width:1024px){
-  .project-title{font-size:clamp(84px,18vw,180px)}
+  [id="works-title"]{font-size:clamp(84px,18vw,180px)}
   .project-subtitle{font-size:clamp(22px,3.8vw,40px)}
   .v-project-card.project-tile{flex-basis:clamp(320px,50vw,440px);height:clamp(240px,38vw,360px)}
 }

@@ -25,7 +25,7 @@
     font-weight:650!important;letter-spacing:.035em!important;
     margin-bottom:15px!important;
   }
-  #works .project-title{
+  #works [id="works-title"]{
     color:#fffaf5!important;
     font-family:'Inter',sans-serif!important;
     font-size:clamp(94px,12.6vw,216px)!important;
@@ -61,7 +61,7 @@
   @media(max-width:760px){
     #works.v-order{padding:78px 0 66px!important}
     #works .project-marquee-head{padding:0 22px 22px!important}
-    #works .project-title{font-size:clamp(84px,23vw,148px)!important}
+    #works [id="works-title"]{font-size:clamp(84px,23vw,148px)!important}
     #works .project-subtitle{font-size:11px!important;margin-bottom:13px!important}
     #works .project-marquee-viewport{padding:14px 0 14px!important;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 2%,#000 98%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0%,#000 2%,#000 98%,transparent 100%)!important}
     #works .project-marquee-track{gap:16px!important;padding:0!important}

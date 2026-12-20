@@ -16,3 +16,21 @@ body :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, caption, figcaption, th, td, 
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
+
+/* Make normal reading copy reflow without a stranded last word.
+   Style is separate from wrap mode, so deliberate no-wrap labels stay one line. */
+body { text-wrap-style: pretty; }
+
+body :where(h1, h2, h3, h4, h5, h6, .case-footer__neighbor-name, .case-footer__button) {
+  text-wrap-style: balance;
+}
+
+body :where(p, li, dt, dd, blockquote, caption, figcaption, th, td, label, summary) {
+  text-wrap-style: pretty;
+}
+
+.editorial-phrase { white-space: nowrap; }
+
+@supports (text-wrap: balance) and (not (text-wrap-style: balance)) {
+  body :where(h1, h2, h3, h4, h5, h6):not(.portfolio-section-title) { text-wrap: balance; }
+}

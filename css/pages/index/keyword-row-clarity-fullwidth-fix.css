@@ -9,7 +9,7 @@
   padding: clamp(20px, 2.3vw, 34px) 0 !important; opacity: 1 !important; filter: none !important;
   animation: vMarquee 38s linear infinite !important; will-change: transform;
 }
-.v-keywords .keyword-row.reverse { animation-direction: reverse !important; animation-duration: 44s !important; border-top: 1px solid rgba(23,23,23,.14) !important; }
+.v-keywords .keyword-row.reverse { animation-direction: reverse !important; animation-duration: 44s !important; border-top: 0 !important; }
 .v-keywords .keyword-chip {
   display: inline-flex !important; align-items: center !important; justify-content: center !important;
   white-space: nowrap !important; padding: clamp(15px, 1.45vw, 23px) clamp(22px, 2.1vw, 34px) !important;

@@ -364,7 +364,11 @@
   #hae-page #haevichi-section-17 :is([data-node-id="113:13805"], [data-node-id="113:13806"]) {
     position: static !important;
     inset: auto !important;
+    width: 100%;
     margin: 0 0 8px;
+    text-align: center;
+    transform: none !important;
+    translate: none !important;
     font-size: 14px !important;
     line-height: 20px;
     font-weight: 700;

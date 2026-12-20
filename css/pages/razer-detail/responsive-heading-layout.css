@@ -1,6 +1,5 @@
 /* The same live heading is moved here on small screens without cloning its text. */
 .razer-mobile-heading { display: none; }
-#razer-takeaway-title > span { display: block; }
 
 @media (max-width: 1024px) {
   .razer-artboard .razer-section:has(> .razer-mobile-heading:not(:empty)) { height: auto; }
@@ -49,51 +48,3 @@
   }
 }
 
-/* Keep the project links usable instead of shrinking the desktop hit boxes. */
-@media (max-width: 1024px) {
-  .razer-artboard #razer-takeaway > .razer-section__frame {
-    zoom: calc(1 / var(--razer-zoom, 1));
-    width: calc(1920px * var(--razer-zoom, 1));
-    height: auto;
-    box-sizing: border-box;
-    padding: 12px 20px 32px;
-    background: #171717;
-  }
-  #razer-takeaway [data-node-id="49:3884"] {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-  }
-  #razer-takeaway [data-node-id="49:3884"] > :not(.razer-takeaway-actions):not([data-case-heading-source]) { display: none; }
-  #razer-takeaway .razer-takeaway-actions {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  #razer-takeaway .razer-takeaway-action {
-    min-width: 0;
-    min-height: 44px;
-    padding: 8px;
-    font-size: 14px;
-    white-space: normal;
-  }
-  #razer-takeaway .razer-takeaway-footer {
-    position: static;
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid #414141;
-    font-size: 12px;
-    line-height: 1.45;
-  }
-  #razer-takeaway .razer-takeaway-footer nav { align-items: stretch; }
-  #razer-takeaway .razer-takeaway-footer__link { flex: 1; min-width: 0; min-height: 44px; }
-  #razer-takeaway .razer-takeaway-footer strong {
-    font-size: 14px;
-    line-height: 1.35;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  #razer-takeaway .razer-takeaway-footer__arrow { flex-basis: 16px; height: 16px; }
-}

@@ -12,8 +12,7 @@
   const live = [], selectedRooms = new Set(), disposers = [];
   let active = null, motion = null, resizeFrame = 0;
   const legacyCanvas = page.querySelector('.hae-legacy-canvas');
-  const takeaway = document.getElementById('haevichi-section-19');
-  const compactTakeaway = matchMedia('(max-width: 1024px)');
+  const compactLayout = matchMedia('(max-width: 1024px)');
   const roomSection = document.getElementById('haevichi-section-12');
   const fluidSections = Array.from(legacyCanvas.querySelectorAll(
     ':scope > :is(#haevichi-section-13, #haevichi-section-14, #haevichi-section-15, #haevichi-section-16, #haevichi-section-17, #haevichi-section-18, #haevichi-final-design)'
@@ -62,17 +61,14 @@
     const artboardZoom = Math.min(viewportWidth / 1920, 1);
     legacyCanvas.style.zoom = String(artboardZoom);
     legacyCanvas.style.setProperty('--hae-legacy-zoom', String(artboardZoom));
-    placeFluidHeadings(compactTakeaway.matches);
-    if (roomSection && compactTakeaway.matches) {
+    placeFluidHeadings(compactLayout.matches);
+    if (roomSection && compactLayout.matches) {
       const roomContentWidth = Math.min(viewportWidth - 40, 544);
       roomSection.style.setProperty('--hae-room-viewport', viewportWidth + 'px');
       roomSection.style.setProperty('--hae-room-counter-zoom', String(1 / artboardZoom));
       roomSection.style.setProperty('--hae-room-detail-desktop-zoom', String(roomContentWidth / 628));
       roomSection.style.setProperty('--hae-room-detail-phone-zoom', String(Math.min(roomContentWidth * .76, 264) / 297));
     }
-    // On phones the text and links must not inherit the 1920px artboard zoom.
-    const takeawayHost = compactTakeaway.matches ? page : legacyCanvas;
-    if (takeaway && takeaway.parentElement !== takeawayHost) takeawayHost.append(takeaway);
   }
   resize();
   // Coordinate-only groups span the design canvas. Their transparent extent

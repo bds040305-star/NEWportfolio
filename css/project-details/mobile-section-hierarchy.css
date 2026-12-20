@@ -156,3 +156,31 @@
     white-space: normal;
   }
 }
+
+/* Keep role-based desktop marks; show the design-headcount calculation on phones. */
+.case-contribution-mark__mobile-credit { display: none; }
+
+@media (max-width: 760px) {
+  .case-contribution-mark > .case-contribution-mark__original-value { display: none !important; }
+  .case-contribution-mark > .case-contribution-mark__mobile-credit { display: contents; }
+
+  .case-contribution-mark__mobile-credit > .case-contribution-mark__value {
+    font: 700 var(--case-mobile-title)/1.25 Pretendard, sans-serif !important;
+  }
+
+  .apple-contribution__role .case-contribution-mark__mobile-credit > .case-contribution-mark__value { color: #8a91ff; }
+  #razer-contribution .case-contribution-mark__mobile-credit > .case-contribution-mark__value { color: #aeff00; }
+
+  .case-contribution-mark__mobile-credit > .case-contribution-mark__basis {
+    font-family: Pretendard, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+    word-break: keep-all;
+  }
+
+  .case-contribution-mark__mobile-credit + .case-contribution-mark__caption {
+    font-size: 12px !important;
+    line-height: 20px !important;
+  }
+}

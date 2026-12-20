@@ -214,3 +214,24 @@
     overflow-wrap: anywhere;
   }
 }
+
+@media (max-width: 760px) {
+  #hae-page .hae-user-test__card > header > .hae-user-test__badge {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 100%;
+    height: auto;
+    min-height: 24px;
+    padding: 4px 12px;
+    font-family: Pretendard, sans-serif;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 16px !important;
+    white-space: nowrap;
+  }
+
+  #hae-page .hae-opportunity__card > .hae-card-description {
+    text-wrap: pretty;
+    word-break: keep-all;
+  }
+}

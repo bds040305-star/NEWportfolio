@@ -1,0 +1,130 @@
+
+/* Keep the original live-device artboard; render the hero copy at phone size. */
+.razer-mobile-cover { display: none; }
+
+@media (max-width: 760px) {
+  #razer-hero {
+    display: flow-root;
+    height: auto;
+    background: #111;
+  }
+
+  #razer-hero > .razer-mobile-cover {
+    display: block;
+    zoom: calc(1 / var(--razer-zoom, 1));
+    width: calc(1920px * var(--razer-zoom, 1));
+    box-sizing: border-box;
+    padding: 64px 20px 0;
+    font-family: Pretendard, "Razer Pretendard", sans-serif;
+  }
+  .razer-mobile-cover :is(p, dl, dd) { margin: 0; }
+  .razer-mobile-cover__name { color: #aeff00; font-size: 28px; font-weight: 700; line-height: 36px; }
+  .razer-mobile-cover__lead { margin-top: 8px !important; color: #fff; font-size: 16px; font-weight: 700; line-height: 24px; }
+  .razer-mobile-cover__meta {
+    display: grid;
+    grid-template-columns: minmax(104px, 1fr) minmax(0, 2fr);
+    gap: 12px 16px;
+    margin-top: 20px !important;
+  }
+  .razer-mobile-cover__meta > div:last-child { grid-column: 1 / -1; }
+  .razer-mobile-cover__meta dt { color: #bdc9af; font-size: 12px; font-weight: 600; line-height: 16px; }
+  .razer-mobile-cover__meta dd { margin-top: 4px; color: #fff; font-size: 16px; line-height: 24px; word-break: keep-all; overflow-wrap: anywhere; }
+
+  #razer-hero > .razer-section__frame {
+    height: var(--section-height);
+    margin-block-end: -248px;
+    clip-path: inset(0 0 248px);
+  }
+
+  #razer-hero :is([data-node-id="1:9235"], [data-node-id="1:9239"]) { display: none; }
+}
+
+/* Native mobile reading panels do not affect the desktop artboards. */
+.razer-reading { display: none; }
+
+@media (max-width: 760px) {
+  #razer-view .razer-section[data-razer-reading-ready] { height: auto; }
+
+  #razer-view .razer-reading {
+    display: grid;
+    gap: 12px;
+    zoom: calc(1 / var(--razer-zoom, 1));
+    width: calc(1920px * var(--razer-zoom, 1));
+    box-sizing: border-box;
+    padding: 8px 20px 28px;
+    background: #171717;
+    color: #fff;
+    font: 400 14px/22px Pretendard, "Razer Pretendard", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  #razer-view .razer-section[data-razer-reading-ready] > .razer-section__frame {
+    height: var(--section-height);
+  }
+
+  #razer-view .razer-section[data-razer-reading-ready]:not([data-razer-reading-board-open], [data-razer-reading-keep]) > .razer-section__frame {
+    display: none;
+  }
+
+  .razer-reading__card {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #393d35;
+    border-radius: 12px;
+    background: #1e201d;
+  }
+
+  .razer-reading__card .razer-reading__card {
+    padding: 12px 0 0;
+    border: 0;
+    border-block-start: 1px solid #393d35;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .razer-reading :is(p, h3, figure, dl, dd) { margin: 0; }
+  .razer-reading__title { color: #fff; font-size: 16px; font-weight: 700; line-height: 24px; }
+  .razer-reading__copy { color: #d5dad2; }
+  .razer-reading__source { color: #bac4b5; font-size: 12px; line-height: 20px; }
+  .razer-reading :is(.razer-reading__badge, .razer-reading__take) { color: #c3f768; font-size: 12px; font-weight: 600; line-height: 20px; }
+
+  .razer-reading__media { display: grid; gap: 8px; }
+  .razer-reading__media img {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .razer-reading__media--portrait img { width: 72px; max-height: 88px; border-radius: 0; }
+  .razer-reading__media--icon img { width: 40px; max-height: 40px; border-radius: 0; }
+
+  .razer-reading__facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; }
+  .razer-reading__facts dt { color: #bac4b5; font-size: 12px; }
+
+  .razer-reading__list { margin: 0; padding-inline-start: 20px; list-style: revert; }
+  .razer-reading__list li + li { margin-block-start: 4px; }
+
+  .razer-reading__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    min-height: 44px;
+    padding-inline: 12px;
+    color: #c3f768;
+    font: 600 14px/20px Pretendard, sans-serif;
+    background: transparent;
+    border: 1px solid #647b47;
+    border-radius: 8px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .razer-reading__link:focus-visible { outline: 2px solid #c3f768; outline-offset: 2px; }
+}

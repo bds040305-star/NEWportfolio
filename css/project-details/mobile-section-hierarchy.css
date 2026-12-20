@@ -1,8 +1,9 @@
 /* Mobile case-study section roles. Keep cover titles, mockup UI and wider layouts unchanged. */
 @media (max-width: 760px) {
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) { --case-mobile-title: 28px; }
+
   main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) {
     --case-mobile-label: 12px;
-    --case-mobile-title: 28px;
     --case-mobile-lead: 12px;
     row-gap: 0 !important;
   }
@@ -56,9 +57,7 @@
 }
 
 @media (max-width: 360px) {
-  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) {
-    --case-mobile-title: 24px;
-  }
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) { --case-mobile-title: 24px; }
 
   main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > :is(.case-heading__title, :is(h2, h3).case-heading__eyebrow) {
     line-height: 32px !important;
@@ -97,4 +96,63 @@
     white-space: normal !important;
   }
   #apple-mls-preview .apple-mls-preview__tv > .fig-layer { translate: 0 var(--apple-mobile-heading-room); }
+}
+
+/* Preserve the original Razer positioning on the wider artboard. */
+.case-contribution-mark--razer,
+.razer-contribution-work { display: contents; }
+
+@media (max-width: 760px) {
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-contribution-mark {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-contribution-mark > .case-contribution-mark__value {
+    margin-block: 0;
+    font-size: var(--case-mobile-title) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+
+  .apple-contribution__body { grid-template-columns: minmax(0, 1fr); }
+
+  #razer-contribution > .razer-section__frame {
+    zoom: calc(1 / var(--razer-zoom, 1));
+    width: calc(1920px * var(--razer-zoom, 1));
+    height: auto !important;
+    box-sizing: border-box;
+    padding: 16px 20px 24px;
+  }
+
+  #razer-contribution :is(.case-contribution-mark__value, .case-contribution-mark__caption, .razer-contribution-work__item) {
+    position: static;
+    width: auto;
+    margin: 0;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  #razer-contribution .case-contribution-mark__caption {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  #razer-contribution .razer-contribution-work { display: grid; margin-top: 16px; }
+  #razer-contribution .razer-contribution-work__rule { display: none; }
+  #razer-contribution .razer-contribution-work__item {
+    padding-block: 8px;
+    border-block-start: 1px solid #555;
+    font-size: 12px;
+    line-height: 20px;
+  }
+
+  #razer-contribution .razer-contribution-work__item > p {
+    margin: 0;
+    line-height: inherit;
+    white-space: normal;
+  }
 }

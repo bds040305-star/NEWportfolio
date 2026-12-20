@@ -83,7 +83,11 @@
 }
 #works .project-gallery__viewport:focus-visible { outline-offset: -4px; }
 @media (max-width: 760px) {
-  #works .project-gallery__item { width: min(82vw, 380px); }
+  #works .project-gallery__item { width: min(70vw, 320px); }
+  #works .project-gallery__caption { padding-top: 10px; }
+  #works .project-gallery__name { font-size: 16px; line-height: 1.35; }
+  #works .project-gallery__summary { --portfolio-description-size: 14px; }
+  #works .project-gallery__control { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #works .project-gallery__viewport { scroll-behavior: auto !important; }

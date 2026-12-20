@@ -79,9 +79,47 @@
 @media (max-width: 760px) {
   #view-lh .lh-hero > .lh-hero__inner {
     grid-template-columns: minmax(0, 1fr);
-    width: calc(100% - 40px);
-    padding-block: 2.75rem 1.5rem;
+    width: min(calc(100% - 40px), 560px);
+    padding-block: 64px 24px;
   }
-  .lh-hero__copy { padding: 0; }
-  .lh-hero__art { margin-top: 1.25rem; }
+
+  .lh-hero__copy {
+    padding: 0;
+    font-family: Pretendard, "42dot Sans", sans-serif;
+  }
+
+  .lh-hero__copy .case-heading__title { font-family: inherit; }
+  .lh-hero__copy .case-heading__lead { max-width: none; }
+  .lh-hero__lead-phrase { white-space: nowrap; }
+  .lh-hero__period-divider { display: none; }
+  .lh-hero__period-duration { display: block; }
+
+  .lh-hero__copy dl {
+    grid-template-columns: minmax(112px, 1fr) minmax(0, 2fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .lh-hero__copy dl > div { min-width: 0; }
+  .lh-hero__copy dl > div:last-child { grid-column: 1 / -1; }
+
+  .lh-hero__copy dt {
+    color: #d7e6f4;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+  }
+
+  .lh-hero__copy dd {
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .lh-hero__art {
+    width: min(100%, 400px);
+    margin: 24px auto 0;
+  }
 }

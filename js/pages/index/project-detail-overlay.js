@@ -33,7 +33,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('razer-detail.html?v=type-grid',document.baseURI).href;
+      frame.src=new URL('razer-detail.html?v=single-top',document.baseURI).href;
       return;
     }
     if(key==='haevichi'){
@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=type-grid',document.baseURI).href;
+      frame.src=new URL('lh.html?v=mobile-cover-rhythm',document.baseURI).href;
       return;
     }
     if(key==='wells'){

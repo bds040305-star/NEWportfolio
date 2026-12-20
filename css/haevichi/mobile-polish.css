@@ -242,3 +242,88 @@
     line-height: 20px !important;
   }
 }
+
+/* Use the same intact booking image in both mobile booking examples. */
+.hae-guide__booking-art,
+.hae-reservation-mobile-steps { display: none; }
+
+@media (max-width: 760px) {
+  #hae-page #haevichi-section-10 .hae-guide__booking { display: none !important; }
+  #hae-page #haevichi-section-10 .hae-guide__booking-art {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 8px auto 0;
+  }
+  #hae-page #haevichi-section-10 .hae-guide__booking-art :is(a, img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #hae-page #haevichi-section-10 .hae-guide__booking-art a:focus-visible {
+    outline: 2px solid #1a5fa1;
+    outline-offset: 4px;
+  }
+
+  #hae-page .hae-legacy-canvas > #haevichi-section-13.hae-fluid-editorial > .hae-legacy-artboard {
+    display: none;
+  }
+
+  #hae-page #haevichi-section-13.hae-fluid-editorial > .hae-reservation-mobile-steps {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    zoom: calc(1 / var(--hae-legacy-zoom, 1));
+    box-sizing: border-box;
+    width: calc(1920px * var(--hae-legacy-zoom, 1));
+    margin: 0;
+    padding: 16px 20px 32px;
+    list-style: none;
+    text-align: center;
+    font-family: Pretendard, sans-serif;
+  }
+
+  #hae-page .hae-reservation-mobile-steps > li {
+    display: grid;
+    gap: 4px;
+    width: min(100%, 480px);
+  }
+
+  #hae-page .hae-reservation-mobile-steps :is(h3, p, figure) { margin: 0; }
+
+  #hae-page .hae-reservation-mobile-steps h3 {
+    color: #59b0ff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  #hae-page .hae-reservation-mobile-steps p {
+    color: #d7e4f1;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 20px;
+    word-break: keep-all;
+  }
+
+  #hae-page .hae-reservation-mobile-steps figure { margin-block-start: 8px; }
+  #hae-page .hae-reservation-mobile-steps img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  #hae-page #haevichi-section-14 .hae-service-card__label {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: normal;
+    border-radius: 999px;
+  }
+}

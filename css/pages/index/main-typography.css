@@ -23,3 +23,16 @@
     line-height: var(--portfolio-description-leading) !important;
   }
 }
+
+/* Keep these two landing-page headings whole on phones. */
+@media (max-width: 760px) {
+  #portfolio-main :is(#contents-title, #keywords-title) {
+    --case-type-size: min(54px, 12vw);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  #portfolio-main #keywords-title > span {
+    white-space: inherit;
+  }
+}

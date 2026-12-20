@@ -118,8 +118,77 @@ main[id] .case-footer .case-footer__heading > .case-heading__lead { color: var(-
   .case-footer__inner { padding-block-start: 56px; }
 }
 
+/* Desktop actions keep their original content-sized pills. The two-column
+   grid above remains the small-screen layout. */
 @media (min-width: 1025px) {
-  .case-footer .case-footer__actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .case-footer {
+    --cf-action-ink: #0056b3;
+    --cf-action-fill-ink: #fff;
+    --cf-action-padding: clamp(16px, 1.35vw, 26px);
+    --cf-action-padding-y: clamp(9px, .88vw, 17px);
+    --cf-action-gap: clamp(12px, 1.25vw, 24px);
+    --cf-action-height: 44px;
+  }
+
+  .case-footer--apple { --cf-action-ink: #493ac8; --cf-action-border: #5865f2; }
+  .case-footer--wells {
+    --cf-action-ink: #217536;
+    --cf-action-padding: clamp(14px, 1.55vw, 30px);
+    --cf-action-padding-y: 7px;
+    --cf-action-gap: clamp(12px, 1.45vw, 28px);
+    --cf-action-height: clamp(44px, 3.25vw, 62px);
+  }
+  .case-footer--haevichi { --cf-action-height: clamp(44px, 3.333vw, 64px); }
+  .case-footer--razer {
+    --cf-action-ink: #aeff00;
+    --cf-action-fill-ink: #171717;
+    --cf-action-padding: clamp(16px, 1.3vw, 25px);
+    --cf-action-padding-y: 7px;
+    --cf-action-height: clamp(44px, 3.4375vw, 66px);
+  }
+
+  .case-footer .case-footer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cf-action-gap);
+  }
+
+  .case-footer .case-footer__button {
+    display: inline-flex;
+    gap: .2em;
+    min-block-size: var(--cf-action-height);
+    padding: var(--cf-action-padding-y) var(--cf-action-padding);
+    font-size: clamp(16px, 1.25vw, 24px);
+    font-weight: 400;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .case-footer .case-footer__button[href] {
+    background: transparent;
+    border-color: var(--cf-action-border, var(--cf-action-ink));
+    color: var(--cf-action-ink);
+  }
+
+  .case-footer .case-footer__button > .case-footer__arrow { font-size: .72em; }
+  .case-footer .case-footer__button[href]:focus-visible {
+    background: var(--cf-action-ink);
+    border-color: var(--cf-action-ink);
+    color: var(--cf-action-fill-ink);
+  }
+  @media (hover: hover) {
+    .case-footer .case-footer__button[href]:hover {
+      background: var(--cf-action-ink);
+      border-color: var(--cf-action-ink);
+      color: var(--cf-action-fill-ink);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .case-footer .case-footer__button[href] {
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+  }
 }
 
 /* The final visible page surface is the footer, including iOS overscroll. */

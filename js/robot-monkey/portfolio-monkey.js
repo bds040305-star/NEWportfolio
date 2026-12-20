@@ -1,5 +1,5 @@
 import { mountRobotMonkey } from './robot-monkey.js?v=render-overscan';
-import { followPortfolioScroll } from './monkey-scroll.js?v=dance-then-snack';
+import { followPortfolioScroll } from './monkey-scroll.js?v=restore-mascot';
 
 const host = document.getElementById('dasom-monkey-3d');
 if (host) {

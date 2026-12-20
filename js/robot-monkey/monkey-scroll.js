@@ -9,15 +9,24 @@ export function followPortfolioScroll(host) {
   const contentsTitle = document.getElementById('contents-title');
   const fixedNav = document.getElementById('ds-fixed-nav');
   const keywords = document.getElementById('keywords');
-  const skillsTitle = keywords.querySelector('h2 span');
+  const skillsTitle = document.getElementById('keywords-title');
   const keywordCloud = keywords.querySelector('.keyword-cloud');
   const restSpace = keywords.querySelector('.skills-monkey-rest');
   const bridge = document.getElementById('monkeyBridge');
   const works = document.getElementById('works');
-  const projectTitle = works.querySelector('.project-title span');
+  const projectTitle = document.getElementById('works-title');
   const playgroundTile = document.querySelector('#playground-monkey-box img');
   const originalParent = host.parentElement;
+  if (!skillsTitle || !projectTitle) return;
   const updateDialogue = createMonkeyDialogue(host);
+
+  // Measure the title text, not the full heading box, when docking beside it.
+  const titleTextBounds = (heading) => {
+    const range = document.createRange();
+    range.selectNodeContents(heading);
+    const bounds = range.getBoundingClientRect();
+    return bounds.width ? bounds : heading.getBoundingClientRect();
+  };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const smallScreen = matchMedia('(max-width: 760px)');
 
@@ -118,7 +127,7 @@ export function followPortfolioScroll(host) {
     const worksStart = top(works);
     const vw = window.innerWidth;
     const bounds = book.getBoundingClientRect();
-    const title = projectTitle.getBoundingClientRect();
+    const title = titleTextBounds(projectTitle);
     const tile = playgroundTile.getBoundingClientRect();
     const canvasWidth = host.clientWidth || (mobile ? vw : Math.min(vw * .58, 810));
     const canvasHeight = host.clientHeight || (mobile ? vh * .65 : Math.min(vh * .83, 790));
@@ -181,7 +190,7 @@ export function followPortfolioScroll(host) {
     let scale = interpolate(3);
     let opacity = interpolate(4);
     const turnStart = poses[4][0];
-    const skillsBounds = skillsTitle.getBoundingClientRect();
+    const skillsBounds = titleTextBounds(skillsTitle);
     const skillsScale = Math.min(mobile ? .24 : .28, (vw - skillsBounds.right - 14) / canvasWidth);
     const skillsX = (skillsBounds.right + 8 + canvasWidth * skillsScale * .5) / vw;
     const skillsY = skillsBounds.top + skillsBounds.height * .5;

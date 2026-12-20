@@ -327,3 +327,149 @@
     border-radius: 999px;
   }
 }
+
+
+/* Keep the original mockups but show them at a readable size on phones. */
+@media (max-width: 760px) {
+  #hae-page .hae-legacy-canvas > :is(#haevichi-section-17, #haevichi-section-18, #haevichi-final-design).hae-fluid-editorial > .hae-legacy-artboard {
+    zoom: calc(1 / var(--hae-legacy-zoom, 1));
+    width: calc(1920px * var(--hae-legacy-zoom, 1)) !important;
+    height: auto !important;
+    padding: 16px 20px 36px;
+  }
+
+  #hae-page :is(#haevichi-section-17, #haevichi-section-18) > .hae-legacy-artboard {
+    display: grid;
+    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #hae-page :is(#haevichi-section-17, #haevichi-section-18) .hae-mockup-caption {
+    position: static;
+    transform: none;
+    min-height: 20px;
+    margin: 8px 0 24px;
+    padding: 2px 8px;
+    font: 600 12px/16px Pretendard, sans-serif;
+  }
+
+  #hae-page #haevichi-section-17 :is([data-node-id="113:13803"], [data-node-id="113:13804"]) { display: none; }
+
+  #hae-page #haevichi-section-17 :is([data-node-id="113:13807"], [data-node-id="113:13876"]) {
+    position: relative !important;
+    inset: auto !important;
+    zoom: .69;
+  }
+
+  #hae-page #haevichi-section-17 :is([data-node-id="113:13805"], [data-node-id="113:13806"]) {
+    position: static !important;
+    inset: auto !important;
+    margin: 0 0 8px;
+    font-size: 14px !important;
+    line-height: 20px;
+    font-weight: 700;
+  }
+  #hae-page #haevichi-section-17 [data-node-id="113:13805"] { order: 1; }
+  #hae-page #haevichi-section-17 [data-node-id="113:13807"] { order: 2; }
+  #hae-page #haevichi-section-17 [data-node-id="113:13801"] { order: 3; }
+  #hae-page #haevichi-section-17 [data-node-id="113:13806"] { order: 4; }
+  #hae-page #haevichi-section-17 [data-node-id="113:13876"] { order: 5; }
+  #hae-page #haevichi-section-17 [data-node-id="113:13799"] { order: 6; margin-bottom: 0; }
+
+  #hae-page #haevichi-section-18 .hae-figma-phone {
+    position: relative !important;
+    inset: auto !important;
+    width: min(74%, 228px);
+    height: auto;
+    aspect-ratio: 350 / 524;
+    transform: translateX(6.4%);
+  }
+  #hae-page #haevichi-section-18 [data-node-id="113:9833"] { order: 1; }
+  #hae-page #haevichi-section-18 [data-node-id="113:9826"] { order: 2; }
+  #hae-page #haevichi-section-18 [data-node-id="113:9869"] { order: 3; }
+  #hae-page #haevichi-section-18 [data-node-id="113:9828"] { order: 4; }
+  #hae-page #haevichi-section-18 [data-node-id="113:10045"] { order: 5; }
+  #hae-page #haevichi-section-18 [data-node-id="113:9830"] { order: 6; margin-bottom: 0; }
+
+  #hae-page #haevichi-final-design :is(.hae-research-tasks, .hae-research-result, .hae-final-previews) {
+    position: static;
+    width: min(100%, 540px);
+    margin-inline: auto;
+  }
+  #hae-page #haevichi-final-design .hae-research-tasks {
+    gap: 8px;
+    margin-block: 0 8px;
+  }
+  #hae-page #haevichi-final-design .hae-research-tasks li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    height: auto;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  #hae-page #haevichi-final-design .hae-research-tasks h3 {
+    font-size: 14px !important;
+    font-weight: 700;
+    line-height: 20px !important;
+  }
+  #hae-page #haevichi-final-design :is(.hae-research-tasks p, .hae-research-result) {
+    font-size: 12px !important;
+    font-weight: 400;
+    line-height: 18px !important;
+  }
+  #hae-page #haevichi-final-design .hae-final-previews {
+    margin-block-start: 24px;
+    padding-block-start: 16px;
+    border-top: 1px solid #c6d8e9;
+  }
+  #hae-page #haevichi-final-design .hae-final-previews::before { display: none; }
+  #hae-page #haevichi-final-design .hae-final-previews > h3 {
+    font-size: 18px !important;
+    font-weight: 700;
+    line-height: 24px !important;
+  }
+  #hae-page #haevichi-final-design .hae-research-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-block-start: 12px;
+  }
+  #hae-page #haevichi-final-design .hae-research-grid figure { margin: 0; }
+  #hae-page #haevichi-final-design figcaption {
+    margin-bottom: 4px;
+    font-size: 14px !important;
+    line-height: 20px !important;
+  }
+  #hae-page #haevichi-final-design .hae-validation-mockup {
+    height: auto;
+    padding: 4px;
+    border-radius: 8px;
+  }
+  #hae-page #haevichi-final-design .hae-validation-screen {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    border-radius: 4px;
+  }
+  #hae-page #haevichi-final-design .hae-validation-screen img { height: auto; }
+}
+
+@media (max-width: 360px) {
+  #hae-page #haevichi-section-17 :is([data-node-id="113:13807"], [data-node-id="113:13876"]) { zoom: .64; }
+}
+
+@media (min-width: 560px) and (max-width: 760px) {
+  #hae-page #haevichi-section-17 :is([data-node-id="113:13807"], [data-node-id="113:13876"]) { zoom: .82; }
+
+  #hae-page #haevichi-section-18 > .hae-legacy-artboard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  #hae-page #haevichi-section-18 .hae-figma-phone {
+    grid-row: 1;
+    width: min(100%, 228px);
+  }
+  #hae-page #haevichi-section-18 .hae-mockup-caption {
+    grid-row: 2;
+    margin-bottom: 0;
+  }
+}

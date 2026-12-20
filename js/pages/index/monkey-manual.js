@@ -1,5 +1,15 @@
 (() => {
       const opener = document.getElementById('monkey-manual-open');
+      const tile = document.getElementById('playground-monkey-box');
+      const grid = tile?.parentElement;
+      const mobileGrid = matchMedia('(max-width: 760px)');
+      function placeManualTile() {
+        if (!grid) return;
+        if (mobileGrid.matches && grid.lastElementChild !== tile) grid.append(tile);
+        if (!mobileGrid.matches && grid.firstElementChild !== tile) grid.prepend(tile);
+      }
+      placeManualTile();
+      mobileGrid.addEventListener('change', placeManualTile);
       const dialog = document.getElementById('monkey-manual');
       const host = document.getElementById('monkey-manual-model');
       const status = dialog.querySelector('[role="status"]');

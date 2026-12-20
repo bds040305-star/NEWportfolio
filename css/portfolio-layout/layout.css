@@ -319,3 +319,23 @@ body.portfolio-opening #intro .intro-copy {
   color: #58514d;
   font: 500 clamp(14px, 1vw, 18px)/1.5 "Pretendard Variable", sans-serif;
 }
+
+/* On phones, show artwork first in two columns; the mascot is not a work tile. */
+@media (max-width: 760px) {
+  #playground .portfolio-playground-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: min(100%, 400px);
+    margin-block-start: 28px;
+  }
+  #playground .portfolio-playground-grid > li:has(> .portfolio-playground-card) {
+    max-width: none;
+  }
+  #playground .portfolio-playground-card img { width: 100%; }
+  #playground-monkey-box {
+    order: 1;
+    grid-column: 1 / -1;
+    width: 72px;
+    aspect-ratio: 1;
+  }
+}

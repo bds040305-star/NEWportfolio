@@ -1,0 +1,100 @@
+/* Mobile case-study section roles. Keep cover titles, mockup UI and wider layouts unchanged. */
+@media (max-width: 760px) {
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) {
+    --case-mobile-label: 12px;
+    --case-mobile-title: 28px;
+    --case-mobile-lead: 16px;
+    row-gap: 0 !important;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > :is(.case-heading__eyebrow, .case-heading__title, .case-heading__lead) {
+    margin-block: 0 !important;
+    font-family: Pretendard, "Razer Pretendard", sans-serif !important;
+    font-variation-settings: normal !important;
+    letter-spacing: normal !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > .case-heading__eyebrow:not(:is(h2, h3)) {
+    font-size: var(--case-mobile-label) !important;
+    font-weight: 700 !important;
+    line-height: 16px !important;
+    margin-block-end: 8px !important;
+  }
+
+  /* A standalone section heading (e.g. STYLE GUIDE) is a title, not an eyebrow. */
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > :is(.case-heading__title, :is(h2, h3).case-heading__eyebrow) {
+    font-size: var(--case-mobile-title) !important;
+    font-weight: 700 !important;
+    line-height: 36px !important;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > .case-heading__lead {
+    font-size: var(--case-mobile-lead) !important;
+    font-weight: 400 !important;
+    line-height: 24px !important;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > :is(.case-heading__title, :is(h2, h3).case-heading__eyebrow) + .case-heading__lead {
+    margin-block-start: 12px !important;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > .case-heading__lead + .case-heading__lead {
+    margin-block-start: 8px !important;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > :is(.case-heading__lead, .case-heading__title) :is(span, strong, em, b) {
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > .case-heading__title :is(span, strong, em, b) {
+    font-weight: inherit !important;
+    font-variation-settings: inherit !important;
+  }
+}
+
+@media (max-width: 360px) {
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) {
+    --case-mobile-title: 24px;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > :is(.case-heading__title, :is(h2, h3).case-heading__eyebrow) {
+    line-height: 32px !important;
+  }
+}
+
+/* The exported Apple MLS text is retained untouched on larger screens. */
+.apple-mls-mobile-heading > :is(.case-heading__eyebrow, .case-heading__lead) { display: none; }
+@media (max-width: 760px) {
+  #view-lh .case-heading--section .case-heading__mobile-soft-break { display: none; }
+
+  #apple-mls-preview.fig-section {
+    --apple-mobile-heading-room: max(0px, calc(192px - 24vw));
+    padding-block-start: calc(84.5cqw + var(--apple-mobile-heading-room));
+  }
+  #apple-mls-preview > .apple-mls-legacy-heading { display: none !important; }
+  #apple-mls-preview > .apple-mls-mobile-heading {
+    position: absolute;
+    inset: clamp(24px, 8vw, 64px) 0 auto;
+    inline-size: min(calc(100vw - 36px), 724px);
+    margin-inline: auto;
+    color: #fff;
+    text-align: center;
+    z-index: 1;
+  }
+  #apple-mls-preview > .apple-mls-mobile-heading > :is(.case-heading__eyebrow, .case-heading__lead) { display: block; }
+  #apple-mls-preview > .apple-mls-mobile-heading > .case-heading__eyebrow { color: #aab4ff; }
+  #apple-mls-preview > .apple-mls-mobile-heading > h2.portfolio-sr-only {
+    position: static !important;
+    inline-size: auto !important;
+    block-size: auto !important;
+    padding: 0 !important;
+    clip: auto !important;
+    clip-path: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  #apple-mls-preview .apple-mls-preview__tv > .fig-layer { translate: 0 var(--apple-mobile-heading-room); }
+}

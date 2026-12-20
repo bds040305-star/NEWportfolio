@@ -11,8 +11,8 @@
   const keys=["lh","apple","razer","wells","haevichi"];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
-  const APPLE_CASE_STANDALONE = "apple-detail.html?v=compact-desktop-footer";
-  const WELLS_CASE_STANDALONE = "wells-detail.html?v=compact-desktop-footer";
+  const APPLE_CASE_STANDALONE = "apple-detail.html?v=mobile-title-hierarchy";
+  const WELLS_CASE_STANDALONE = "wells-detail.html?v=mobile-title-hierarchy";
   let opener;
   function setBackgroundInert(inert) {
     pageRegions().forEach(region => { region.inert = inert; });
@@ -33,7 +33,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('razer-detail.html?v=compact-desktop-footer',document.baseURI).href;
+      frame.src=new URL('razer-detail.html?v=mobile-title-hierarchy',document.baseURI).href;
       return;
     }
     if(key==='haevichi'){
@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=compact-desktop-footer',document.baseURI).href;
+      frame.src=new URL('haevichi-detail.html?v=mobile-title-hierarchy',document.baseURI).href;
       return;
     }
     if(key==='lh'){
@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=compact-desktop-footer',document.baseURI).href;
+      frame.src=new URL('lh.html?v=mobile-title-hierarchy',document.baseURI).href;
       return;
     }
     if(key==='wells'){

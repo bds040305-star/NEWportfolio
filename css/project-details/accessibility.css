@@ -57,3 +57,6 @@
 @media (prefers-reduced-motion: reduce) {
   #keywords .keyword-row { animation: none !important; }
 }
+
+/* A closed legacy project dialog must not take keyboard focus. */
+.soi-project-modal:not(.open) { visibility: hidden; }

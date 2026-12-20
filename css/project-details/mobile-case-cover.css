@@ -1,18 +1,24 @@
+/* The project name stays distinct from the body-level heading groups. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .case-heading--cover > h1 { font-size: 36px !important; line-height: 1.2; }
+  .case-heading--cover > .case-heading__lead { font-size: 20px !important; line-height: 1.45; }
+}
+
 /* Compact only the opening title groups on phones. */
 @media (max-width: 760px) {
-  :is(#lh-hero, #apple-hero, #wells-section-0, #haevichi-section-0) .case-heading > h1,
-  :is(#lh-hero, #apple-hero, #wells-section-0, #haevichi-section-0) .case-heading > .case-heading__lead {
+  .case-heading--cover > h1,
+  .case-heading--cover > .case-heading__lead {
     font-size: var(--case-hero-mobile-size) !important;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
 
-  :is(#lh-hero, #apple-hero, #wells-section-0, #haevichi-section-0) .case-heading > h1 {
+  .case-heading--cover > h1 {
     --case-hero-mobile-size: 28px;
     line-height: 1.2;
   }
 
-  :is(#lh-hero, #apple-hero, #wells-section-0, #haevichi-section-0) .case-heading > .case-heading__lead {
+  .case-heading--cover > .case-heading__lead {
     --case-hero-mobile-size: 18px;
     line-height: 1.45;
     margin-block-start: 12px !important;

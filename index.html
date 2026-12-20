@@ -62,53 +62,10 @@
 <link rel="stylesheet" id="book-experience-style" href="css/pages/index/book-experience-style.css">
 <link rel="stylesheet" id="book-experience-album-style" href="css/pages/index/book-experience-album-style.css">
 <link rel="stylesheet" href="css/pages/index/element-styles.css" media="not all" data-element-styles>
-<link rel="stylesheet" href="css/project-details/accessibility.css">
-<style id="razer-card-corner-fix">
-#works .v-project-card.project-tile.razer { background: #141414 !important; }
-#works .v-project-card.project-tile.razer .project-card-art { border-radius: 0 !important; }
-</style>
+<link rel="stylesheet" href="css/project-details/accessibility.css?v=dialog-focus">
+<link rel="stylesheet" id="razer-card-corner-fix" href="css/pages/index/razer-card-corner-fix.css?v=asset-separation">
 <link rel="stylesheet" href="css/project-details/section-heading-rhythm.css?v=figma-exact-type">
-<style id="monkey-manual-style">
-  #playground-monkey-box { position:relative;background:transparent;box-shadow:none }
-  @media (prefers-reduced-motion:reduce) {
-    #monkey-manual-open { background:transparent url("assets/images/portfolio-media/539f086c533b088dd95e5e94.webp") center / 76% auto no-repeat }
-  }
-  #dasom-monkey-3d[data-in-playground] { pointer-events:none!important }
-  #monkey-manual-open {
-    position:absolute;inset:0;display:block;width:100%;
-    padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer;
-  }
-  #monkey-manual {
-    box-sizing:border-box;width:min(760px,calc(100% - 28px));max-width:none;
-    max-height:calc(100% - 28px);margin:auto;padding:0;border:0;border-radius:20px;
-    background:white;color:#352720;box-shadow:0 24px 72px rgb(22 14 9 / 24%);
-    font:500 16px/1.4 'Pretendard',sans-serif;overflow:auto;overscroll-behavior:contain;
-  }
-  #monkey-manual::backdrop { background:rgb(26 22 19 / 62%) }
-  html:has(#monkey-manual[open]) { overflow:hidden }
-  .monkey-manual__header { display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px clamp(14px,4vw,28px) 0 }
-  #monkey-manual h2 { margin:0;font:800 clamp(18px,4vw,25px)/1.2 'Pretendard',sans-serif;letter-spacing:-.035em }
-  #monkey-manual button { cursor:pointer }
-  .monkey-manual__close { display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#f5f3f1;color:#39271d;font:500 26px/1 sans-serif }
-  .monkey-manual__close:hover { background:#f5e7de }
-  #monkey-manual :focus-visible,#monkey-manual-open:focus-visible { outline:2px solid #843e19;outline-offset:2px }
-  .monkey-manual__stage { position:relative;height:min(61dvh,520px,112vw);min-height:230px;overflow:hidden;background:#fff }
-  #monkey-manual-model { position:absolute;left:50%;top:44%;translate:-50% -50%;width:100%;height:84%;z-index:1 }
-  #monkey-manual-model:not(.loaded) { pointer-events:none }
-  .monkey-manual__placeholder { position:absolute;z-index:0;left:50%;top:40%;translate:-50% -50%;width:min(24%,145px);height:auto;opacity:.4 }
-  #monkey-manual-model.loaded + .monkey-manual__placeholder { visibility:hidden }
-  .monkey-manual__status { position:absolute;z-index:2;left:50%;top:5px;translate:-50% 0;width:max-content;max-width:90%;margin:0;padding:5px 12px;border-radius:999px;background:#fff4e9;color:#593722;text-align:center;font-size:13px;pointer-events:none }
-  .monkey-manual__status:empty { padding:0 }
-  .monkey-manual__guide { padding:8px clamp(14px,4vw,28px) 18px }
-  .monkey-manual__guide p { margin:0 0 8px;text-align:center;color:#5c4b40;font-size:14px }
-  .monkey-manual__guide ul { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0 }
-  .monkey-manual__guide button { width:100%;min-height:44px;padding:6px 4px;border:1px solid #f0e2d8;border-radius:12px;background:#fff8f2;color:#513522;font:600 13px/1.25 'Pretendard',sans-serif;word-break:keep-all }
-  .monkey-manual__guide button span { font-weight:850 }
-  .monkey-manual__guide button:hover:not(:disabled) { background:#ffe9d9 }
-  @media (max-width:500px) {
-    .monkey-manual__guide ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  }
-</style>
+<link rel="stylesheet" id="monkey-manual-style" href="css/pages/index/monkey-manual-style.css?v=asset-separation">
 <link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=studio-black-white">
 </head>
 <body>
@@ -516,7 +473,7 @@
       <p class="portfolio-beauty-lead">뷰티 상세페이지 리디자인 · 제품 연출 · 광고 배너</p>
       <ul class="portfolio-playground-grid">
         <li id="playground-monkey-box">
-          <img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27190%27%20height=%27190%27/%3E" width="190" height="190" alt="" aria-hidden="true">
+          <img src="assets/images/portfolio-media/transparent-placeholder.svg" width="190" height="190" alt="" aria-hidden="true">
           <button type="button" id="monkey-manual-open" aria-label="옹심이 사용설명서 열기" aria-haspopup="dialog" aria-controls="monkey-manual"></button>
         </li>
         <li><a class="portfolio-playground-card" data-playground-preview data-preview-title="더샘 키스홀릭 립스틱 매트 RD07" href="playground/the-saem.html?v=rd07-production-date" aria-label="더샘 키스홀릭 립스틱 매트 RD07 트리플 레드 상세페이지 보기"><img src="assets/images/playground/the-saem/cover.webp" width="190" height="190" alt="" loading="lazy" decoding="async"></a></li>
@@ -586,114 +543,23 @@
     </div>
     </div>
     <section id="monkey-edition-gallery" role="tabpanel" aria-labelledby="monkey-edition-tab" hidden>
-      <img id="monkey-edition-poster" class="edition-poster" width="1000" height="1000" alt="" decoding="async">
+      <img src="assets/images/portfolio-media/transparent-placeholder.svg" id="monkey-edition-poster" class="edition-poster" width="1000" height="1000" alt="" decoding="async">
       <ul class="edition-options" aria-label="에디션 선택">
-        <li><button type="button" data-monkey-edition="0" aria-pressed="true" aria-label="오리지널 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/standard.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="1" aria-pressed="false" aria-label="봄 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/spring.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="2" aria-pressed="false" aria-label="여름 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/summer.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="3" aria-pressed="false" aria-label="가을 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/autumn.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="4" aria-pressed="false" aria-label="겨울 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/winter.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="5" aria-pressed="false" aria-label="크리스마스 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/christmas.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="6" aria-pressed="false" aria-label="순금 에디션 보기"><img data-edition-src="assets/images/ongsimi-editions/gold.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="0" aria-pressed="true" aria-label="오리지널 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/standard.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="1" aria-pressed="false" aria-label="봄 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/spring.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="2" aria-pressed="false" aria-label="여름 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/summer.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="3" aria-pressed="false" aria-label="가을 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/autumn.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="4" aria-pressed="false" aria-label="겨울 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/winter.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="5" aria-pressed="false" aria-label="크리스마스 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/christmas.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
+        <li><button type="button" data-monkey-edition="6" aria-pressed="false" aria-label="순금 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/gold.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
       </ul>
       <p class="edition-visually-hidden" aria-live="polite" id="monkey-edition-announcement"></p>
     </section>
   </dialog>
-  <script>
-    (() => {
-      const opener = document.getElementById('monkey-manual-open');
-      const dialog = document.getElementById('monkey-manual');
-      const host = document.getElementById('monkey-manual-model');
-      const status = dialog.querySelector('[role="status"]');
-      const buttons = Array.from(dialog.querySelectorAll('[data-manual-part]'));
-      const tabs = [document.getElementById('monkey-play-tab'), document.getElementById('monkey-edition-tab')];
-      const panels = [document.getElementById('monkey-play-panel'), document.getElementById('monkey-edition-gallery')];
-      const choices = Array.from(dialog.querySelectorAll('[data-monkey-edition]'));
-      const poster = document.getElementById('monkey-edition-poster');
-      const announcement = document.getElementById('monkey-edition-announcement');
-      const entries = [["standard","오리지널","ORIGINAL"],["spring","봄","SPRING EDITION"],["summer","여름","SUMMER EDITION"],["autumn","가을","AUTUMN EDITION"],["winter","겨울","WINTER EDITION"],["christmas","크리스마스","CHRISTMAS EDITION"],["gold","순금","24K GOLD EDITION"]];
-      let index = 0, tab = 0, loadedThumbnails = false;
-      let pending, viewer, streak = 0, lastBanana = 0;
-      function selectEdition(next, announce = true) {
-        if (next < 0 || next >= entries.length) return;
-        index = next;
-        const [key, name, label] = entries[index];
-        poster.dataset.editionKey = key;
-        poster.src = 'assets/images/ongsimi-editions/' + key + '.webp';
-        poster.alt = '옹심이 ' + name + ' 패키지 · ' + label;
-        choices.forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === index)));
-
-        if (announce) announcement.textContent = name + ' 에디션, ' + (index + 1) + ' / ' + entries.length;
-      }
-      function selectTab(next) {
-        tab = next;
-        tabs.forEach((trigger, i) => {
-          trigger.setAttribute('aria-selected', String(i === tab));
-          trigger.tabIndex = i === tab ? 0 : -1;
-          panels[i].hidden = i !== tab;
-        });
-        viewer?.pause(!dialog.open || tab !== 0);
-        if (tab === 1) {
-          selectEdition(index, false);
-          if (!loadedThumbnails) {
-            dialog.querySelectorAll('[data-edition-src]').forEach(img => img.src = img.dataset.editionSrc);
-            loadedThumbnails = true;
-          }
-        }
-      }
-      tabs.forEach((trigger, i) => {
-        trigger.addEventListener('click', () => selectTab(i));
-        trigger.addEventListener('keydown', (event) => {
-          const next = ({ArrowLeft:1-i, ArrowRight:1-i, Home:0, End:1})[event.key];
-          if (next === undefined) return;
-          event.preventDefault();
-          selectTab(next);
-          tabs[next].focus();
-        });
-      });
-      choices.forEach((choice, i) => choice.addEventListener('click', () => selectEdition(i)));
-
-      opener.addEventListener('click', async () => {
-        if (dialog.open) return;
-        dialog.showModal();
-        streak = lastBanana = 0;
-        status.textContent = viewer ? '' : '원숭이가 오는 중…';
-        try {
-          pending ||= import('./js/robot-monkey/robot-monkey.js?v=studio-reflections')
-            .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true, turntableSeconds: 24, showroom: true }));
-          viewer = await pending;
-          viewer.setView('front').pause(!dialog.open || tab !== 0);
-          buttons.forEach(button => { button.disabled = false; });
-          status.textContent = '';
-        } catch {
-          pending = null;
-          status.textContent = '3D 원숭이를 불러오지 못했어.';
-        }
-      });
-      buttons.forEach(button => button.addEventListener('click', () => viewer?.activatePart(button.dataset.manualPart)));
-      host.addEventListener('robotmonkey:part', ({ detail: { part } }) => {
-        if (part !== 'face') { streak = 0; status.textContent = ''; return; }
-        const now = performance.now();
-        streak = now - lastBanana < 1800 ? streak + 1 : 1;
-        lastBanana = now;
-        status.textContent = streak === 4 ? '나한테 바나나 던지지마.' : '';
-        if (streak === 4) streak = 0;
-      });
-      dialog.addEventListener('click', (event) => {
-        if (event.target !== dialog) return;
-        const rect = dialog.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right ||
-            event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-      });
-      dialog.addEventListener('close', () => {
-        viewer?.pause();
-        if (!dialog.open) opener.focus({ preventScroll: true });
-      });
-    })();
-  </script>
+  <script src="js/pages/index/monkey-manual.js?v=asset-separation" defer></script>
 <div id="caseStudyOverlay" inert role="dialog" aria-modal="true" aria-label="프로젝트 상세 페이지" aria-hidden="true">
   <button id="caseStudyClose" type="button" aria-label="프로젝트 목록으로 돌아가기">← PROJECTS</button>
-  <div id="caseStudyLoading"><span></span><p>PROJECT LOADING</p></div>
+  <div id="caseStudyLoading" role="status" aria-atomic="true"><span aria-hidden="true"></span><p>PROJECT LOADING</p></div>
   <iframe id="caseStudyFrame" title="프로젝트 상세 페이지"></iframe>
 </div>
 <link rel="stylesheet" id="case-study-overlay-style" href="css/pages/index/case-study-overlay-style.css">
@@ -710,7 +576,7 @@
   </div>
 </div>
 <link rel="stylesheet" id="project-detail-confirm-style" href="css/pages/index/project-detail-confirm-style.css">
-<script src="js/pages/index/project-detail-overlay.js?v=section-type"></script>
+<script src="js/pages/index/project-detail-overlay.js?v=shared-heading"></script>
 
 
 <script src="js/pages/index/project-gallery.js?v=2" defer></script>
@@ -791,7 +657,7 @@
 <link rel="stylesheet" id="project-title-tool-white-refinement" href="css/pages/index/project-title-tool-white-refinement.css">
 
 
-<link rel="stylesheet" id="keyword-row-clarity-fullwidth-fix" href="css/pages/index/keyword-row-clarity-fullwidth-fix.css?v=20261206-white">
+<link rel="stylesheet" id="keyword-row-clarity-fullwidth-fix" href="css/pages/index/keyword-row-clarity-fullwidth-fix.css?v=contrast">
 
 
 <link rel="stylesheet" id="project-title-requested-override" href="css/pages/index/project-title-requested-override.css">

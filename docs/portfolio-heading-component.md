@@ -1,0 +1,7 @@
+# Portfolio case-study heading
+
+The component is a `div.case-heading.case-heading--section`. Use a small `.case-heading__eyebrow` label if it adds context, an `h2.case-heading__title` for the section's main message, and a `p.case-heading__lead` for optional supporting copy. Use an `h3` for the headline of a nested subsection. Keep the headline's ID unique and reference it with `aria-labelledby` on the section. The first heading group uses `.case-heading--cover` and a single page `h1`.
+
+The role classes get type size from `css/project-details/responsive-section-type.css`: at up to 760 CSS px, section heading/label/lead are 26/12/15 px; at 761–1024 CSS px, 32/14/16 px. Keep brand color and placement in project CSS without reintroducing size overrides for those roles. Desktop art direction remains project-specific. Razer and Haevichi move existing editorial headings out of the scaled mockup surfaces so text is readable without duplicating accessible content.
+
+Store editorial images in `assets/images`, font files in `assets/fonts`, styling in `css`, and behavior in `js`. Give an informative screenshot an appropriate equivalent (alt text, nearby description, or both); keep decorative images out of the accessibility tree. After adding a heading or interactive preview, verify it at a 320 px narrow viewport, a representative phone and tablet, and at desktop width. Check navigation by keyboard as well as pointer.

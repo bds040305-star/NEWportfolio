@@ -1,6 +1,6 @@
 /* Reflow the original room artboard without shrinking editorial type or
    replacing the comparison buttons and gallery controls. */
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
   #hae-page #haevichi-section-12 {
     width: var(--hae-room-viewport, 100vw) !important;
     height: auto !important;
@@ -90,4 +90,15 @@
   #hae-page #haevichi-section-12 .hae-legacy-artboard > [data-room-layout="compare-desktop"] { order: 8; width: 100% !important; height: auto !important; }
   #hae-page #haevichi-section-12 .hae-legacy-artboard > [data-room-layout="compare-phone-label"] { order: 9; }
   #hae-page #haevichi-section-12 .hae-legacy-artboard > [data-room-layout="compare-phone"] { order: 10; width: min(76%, 264px) !important; height: auto !important; }
+}
+
+/* Keep room-comparison touch targets centered on their original screenshot controls. */
+@media (max-width: 1024px) {
+  #haevichi-section-12 .hae-figma-mockup-hit {
+    inset-inline-start: calc(var(--hit-x) + var(--hit-w) / 2);
+    inset-block-start: calc(var(--hit-y) + var(--hit-h) / 2);
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    translate: -50% -50%;
+  }
 }

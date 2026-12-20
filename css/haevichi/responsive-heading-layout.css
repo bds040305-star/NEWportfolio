@@ -1,0 +1,44 @@
+/* Keep editorial text out of the legacy mockup scale without copying content. */
+@media (max-width: 1024px) {
+  #hae-page .hae-legacy-canvas > :is(section[id], #haevichi-section-13, #haevichi-section-15).hae-fluid-editorial {
+    height: auto !important;
+  }
+  #hae-page .hae-legacy-canvas > :is(section[id], #haevichi-section-13).hae-fluid-editorial > .hae-legacy-artboard {
+    height: var(--hae-fluid-art-height) !important;
+  }
+  #hae-page .hae-legacy-canvas > #haevichi-section-15.hae-fluid-editorial > .hae-legacy-artboard {
+    height: 2063px !important;
+    overflow: hidden !important;
+  }
+  #hae-page .hae-legacy-canvas .hae-fluid-editorial > .hae-fluid-heading {
+    position: relative !important;
+    inset: auto !important;
+    zoom: calc(1 / var(--hae-legacy-zoom, 1));
+    width: calc(1920px * var(--hae-legacy-zoom, 1)) !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 24px 20px 8px !important;
+    box-sizing: border-box;
+    text-align: left;
+    transform: none !important;
+    translate: none !important;
+    color: #10263d;
+  }
+  #hae-page :is(#haevichi-section-13, #haevichi-section-15, #haevichi-section-16) > .hae-fluid-heading { color: #fff; }
+  #hae-page .hae-fluid-heading .case-heading__title { color: inherit !important; }
+  #hae-page :is(#haevichi-section-13, #haevichi-section-15, #haevichi-section-16) > .hae-fluid-heading .case-heading__lead { color: #d4e2ee !important; }
+  #hae-page .hae-facility-tail {
+    position: relative;
+    width: 1920px;
+    margin-inline: auto;
+    zoom: .79;
+    height: 1591px;
+    overflow: hidden;
+  }
+  #hae-page .hae-facility-tail__art {
+    position: relative;
+    width: 1920px;
+    height: 3654px;
+    top: -2063px;
+  }
+}

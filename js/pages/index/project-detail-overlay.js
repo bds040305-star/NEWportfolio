@@ -6,13 +6,13 @@
   const confirmTitle=document.getElementById('projectDetailConfirmTitle');
   const confirmAccept=document.getElementById('projectDetailConfirmAccept');
   const confirmCancel=confirmDialog.querySelector('.project-detail-confirm__cancel');
-  const pageRegions=document.querySelectorAll('body > header, #portfolio-main, #contact');
+  const pageRegions=document.querySelectorAll('body > header, #portfolio-main, #contact, body > .portfolio-skip-link, body > .pc-top');
   const cards=[...document.querySelectorAll('.v-project-card')];
   const keys=['apple','razer','haevichi','lh','wells'];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
-  const APPLE_CASE_STANDALONE = "apple-detail.html?v=section-type";
-  const WELLS_CASE_STANDALONE = "wells-detail.html?v=section-type";
+  const APPLE_CASE_STANDALONE = "apple-detail.html?v=shared-heading";
+  const WELLS_CASE_STANDALONE = "wells-detail.html?v=shared-heading";
   let opener;
   function setBackgroundInert(inert) {
     pageRegions.forEach(region => { region.inert = inert; });
@@ -33,7 +33,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('razer-detail.html?v=section-type',document.baseURI).href;
+      frame.src=new URL('razer-detail.html?v=shared-heading',document.baseURI).href;
       return;
     }
     if(key==='haevichi'){
@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=section-type',document.baseURI).href;
+      frame.src=new URL('haevichi-detail.html?v=shared-heading',document.baseURI).href;
       return;
     }
     if(key==='lh'){
@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=section-type',document.baseURI).href;
+      frame.src=new URL('lh.html?v=shared-heading',document.baseURI).href;
       return;
     }
     if(key==='wells'){

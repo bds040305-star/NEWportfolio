@@ -1,0 +1,99 @@
+/* The same live heading is moved here on small screens without cloning its text. */
+.razer-mobile-heading { display: none; }
+#razer-takeaway-title > span { display: block; }
+
+@media (max-width: 1024px) {
+  .razer-artboard .razer-section:has(> .razer-mobile-heading:not(:empty)) { height: auto; }
+  .razer-artboard .razer-mobile-heading:not(:empty) + div { height: var(--section-height); }
+
+  .razer-artboard .razer-mobile-heading:not(:empty) {
+    display: block;
+    zoom: calc(1 / var(--razer-zoom, 1));
+    width: calc(1920px * var(--razer-zoom, 1));
+    box-sizing: border-box;
+    padding: 24px 20px 8px;
+    background: #171717;
+  }
+
+  .razer-artboard .razer-mobile-heading > .case-heading {
+    position: static !important;
+    translate: none !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .razer-artboard .razer-mobile-heading .case-heading > * {
+    position: static !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-family: "Razer Pretendard", sans-serif !important;
+    white-space: normal !important;
+    letter-spacing: normal !important;
+  }
+
+  .razer-artboard .razer-mobile-heading .case-heading__title { color: #fff; font-weight: 700; }
+  .razer-artboard .razer-mobile-heading .case-heading__eyebrow { color: #aeff00; font-weight: 700; }
+  .razer-artboard .razer-mobile-heading .case-heading__lead { color: #b1b5ae; }
+  .razer-artboard .razer-mobile-heading .case-heading__title > span {
+    display: inline !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+  }
+}
+
+/* Keep the project links usable instead of shrinking the desktop hit boxes. */
+@media (max-width: 1024px) {
+  .razer-artboard #razer-takeaway > .razer-section__frame {
+    zoom: calc(1 / var(--razer-zoom, 1));
+    width: calc(1920px * var(--razer-zoom, 1));
+    height: auto;
+    box-sizing: border-box;
+    padding: 12px 20px 32px;
+    background: #171717;
+  }
+  #razer-takeaway [data-node-id="49:3884"] {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+  #razer-takeaway [data-node-id="49:3884"] > :not(.razer-takeaway-actions):not([data-case-heading-source]) { display: none; }
+  #razer-takeaway .razer-takeaway-actions {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #razer-takeaway .razer-takeaway-action {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px;
+    font-size: 14px;
+    white-space: normal;
+  }
+  #razer-takeaway .razer-takeaway-footer {
+    position: static;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #414141;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  #razer-takeaway .razer-takeaway-footer nav { align-items: stretch; }
+  #razer-takeaway .razer-takeaway-footer__link { flex: 1; min-width: 0; min-height: 44px; }
+  #razer-takeaway .razer-takeaway-footer strong {
+    font-size: 14px;
+    line-height: 1.35;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #razer-takeaway .razer-takeaway-footer__arrow { flex-basis: 16px; height: 16px; }
+}

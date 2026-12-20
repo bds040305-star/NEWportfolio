@@ -46,7 +46,7 @@
 #hae-page #haevichi-section-19 .hae-takeaway__navigation{box-sizing:border-box}
 #hae-page #haevichi-section-19 .hae-takeaway__project strong{white-space:nowrap}
 
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
   #hae-page > #haevichi-section-19.hae-takeaway {
     width: 100%;
     height: auto !important;

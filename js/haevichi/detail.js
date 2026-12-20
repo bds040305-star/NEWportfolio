@@ -13,13 +13,56 @@
   let active = null, motion = null, resizeFrame = 0;
   const legacyCanvas = page.querySelector('.hae-legacy-canvas');
   const takeaway = document.getElementById('haevichi-section-19');
-  const compactTakeaway = matchMedia('(max-width: 760px)');
+  const compactTakeaway = matchMedia('(max-width: 1024px)');
   const roomSection = document.getElementById('haevichi-section-12');
+  const fluidSections = Array.from(legacyCanvas.querySelectorAll(
+    ':scope > :is(#haevichi-section-13, #haevichi-section-14, #haevichi-section-15, #haevichi-section-16, #haevichi-section-17, #haevichi-section-18, #haevichi-final-design)'
+  ), (section) => {
+    const board = section.querySelector(':scope > .hae-legacy-artboard');
+    return { section, board, children: Array.from(board.childNodes),
+      headings: Array.from(board.querySelectorAll(':scope > .case-heading--section')),
+      tail: null };
+  }).filter(({ headings }) => headings.length);
+
+  function placeFluidHeadings(mobile) {
+    // Measure before moving any title or resizing an artboard.
+    const changes = fluidSections.filter(({ section }) =>
+      section.classList.contains('hae-fluid-editorial') !== mobile);
+    const heights = mobile ? changes.map(({ board }) => getComputedStyle(board).height) : [];
+    for (const [index, record] of changes.entries()) {
+      const { section, board, children, headings } = record;
+      if (mobile) {
+        section.style.setProperty('--hae-fluid-art-height', heights[index]);
+        section.classList.add('hae-fluid-editorial');
+        for (const h of headings) h.classList.add('hae-fluid-heading');
+        section.insertBefore(headings[0], board);
+        if (headings.length === 2 && section.id === 'haevichi-section-15') {
+          const tail = document.createElement('div');
+          tail.className = 'hae-facility-tail';
+          const art = document.createElement('div');
+          art.className = 'hae-facility-tail__art';
+          art.append(...children.slice(children.indexOf(headings[1]) + 1));
+          tail.append(art);
+          section.append(headings[1], tail);
+          record.tail = tail;
+        }
+      } else {
+        board.replaceChildren(...children);
+        record.tail?.remove();
+        record.tail = null;
+        for (const h of headings) h.classList.remove('hae-fluid-heading');
+        section.classList.remove('hae-fluid-editorial');
+        section.style.removeProperty('--hae-fluid-art-height');
+      }
+    }
+  }
   function resize() {
     const viewportWidth = document.documentElement.clientWidth;
     legacyCanvas.style.width = Math.max(1920, viewportWidth) + 'px';
     const artboardZoom = Math.min(viewportWidth / 1920, 1);
     legacyCanvas.style.zoom = String(artboardZoom);
+    legacyCanvas.style.setProperty('--hae-legacy-zoom', String(artboardZoom));
+    placeFluidHeadings(compactTakeaway.matches);
     if (roomSection && compactTakeaway.matches) {
       const roomContentWidth = Math.min(viewportWidth - 40, 544);
       roomSection.style.setProperty('--hae-room-viewport', viewportWidth + 'px');
@@ -270,7 +313,7 @@
     disposers.push(() => cancelAnimationFrame(raf));
   });
   function settle() { motion?.revert(); motion = null; page.dataset.motionReady = 'settled'; window.HaevichiOcean?.stop(); }
-  const api = { live, selectedRooms, settle, closeLive, get active() { return active; }, destroy() { closeLive(); settle(); abort.abort(); cancelAnimationFrame(resizeFrame); disposers.forEach(fn => fn()); } };
+  const api = { live, selectedRooms, settle, closeLive, get active() { return active; }, destroy() { closeLive(); settle(); abort.abort(); cancelAnimationFrame(resizeFrame); placeFluidHeadings(false); disposers.forEach(fn => fn()); } };
   window.__haevichiDetail = api;
   on(window, 'pagehide', () => api.destroy(), { once: true });
 })();

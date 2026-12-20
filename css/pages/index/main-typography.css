@@ -52,3 +52,19 @@
     --case-type-size: 16px;
   }
 }
+
+/* Keep the longer Beauty Design heading on one line without shrinking other titles. */
+@media (max-width: 1024px) {
+  #portfolio-main #playground-title[data-case-type-size] {
+    --case-type-size: 54px;
+    font-size: var(--case-type-size) !important;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  #portfolio-main #playground-title[data-case-type-size] {
+    --case-type-size: min(42px, 9vw);
+  }
+}

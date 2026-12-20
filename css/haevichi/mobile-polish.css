@@ -232,3 +232,13 @@
     outline-offset: 4px;
   }
 }
+
+@media (max-width: 760px) {
+  #hae-page #haevichi-section-2 .hae-background__issue > div > .hae-card-description {
+    font-family: Pretendard, sans-serif;
+    font-size: 12px !important;
+    font-weight: 300 !important;
+    font-variation-settings: normal !important;
+    line-height: 20px !important;
+  }
+}

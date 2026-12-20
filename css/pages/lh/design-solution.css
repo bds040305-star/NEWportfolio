@@ -76,8 +76,12 @@
   #view-lh .lh-design-solution__inner { width: calc(100% - 40px); }
   .lh-design-solution__steps { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .lh-design-solution__steps li:not(:last-child)::after {
-    top: 100%; left: 0; width: 100%;
-    transform: none;
-    content: "↓" / "";
+    top: calc(100% + .75rem);
+    left: 50%;
+    width: var(--lh-flow-chevron-width);
+    height: var(--lh-flow-chevron-height);
+    background: var(--lh-flow-chevron) center / contain no-repeat;
+    transform: translate(-50%, -50%) rotate(90deg);
+    content: "";
   }
 }

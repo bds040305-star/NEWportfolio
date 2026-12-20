@@ -11,8 +11,8 @@
   const keys=["lh","apple","razer","wells","haevichi"];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
-  const APPLE_CASE_STANDALONE = "apple-detail.html?v=mobile-role-details";
-  const WELLS_CASE_STANDALONE = "wells-detail.html?v=mobile-role-details";
+  const APPLE_CASE_STANDALONE = "apple-detail.html?v=mobile-metrics";
+  const WELLS_CASE_STANDALONE = "wells-detail.html?v=mobile-metrics";
   let opener;
   function setBackgroundInert(inert) {
     pageRegions().forEach(region => { region.inert = inert; });
@@ -33,7 +33,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('razer-detail.html?v=mobile-role-details',document.baseURI).href;
+      frame.src=new URL('razer-detail.html?v=mobile-metrics',document.baseURI).href;
       return;
     }
     if(key==='haevichi'){
@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=mobile-role-details',document.baseURI).href;
+      frame.src=new URL('haevichi-detail.html?v=mobile-metrics',document.baseURI).href;
       return;
     }
     if(key==='lh'){
@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=mobile-role-details',document.baseURI).href;
+      frame.src=new URL('lh.html?v=mobile-metrics',document.baseURI).href;
       return;
     }
     if(key==='wells'){

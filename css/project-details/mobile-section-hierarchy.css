@@ -104,17 +104,19 @@
 
 @media (max-width: 760px) {
   main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-contribution-mark {
+    --case-mobile-contribution-size: 64px;
     display: grid;
     justify-items: center;
     gap: 4px;
+    padding-block: 12px;
     text-align: center;
   }
 
   main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-contribution-mark > .case-contribution-mark__value {
     margin-block: 0;
-    font-size: var(--case-mobile-title) !important;
+    font-size: var(--case-mobile-contribution-size) !important;
     font-weight: 700 !important;
-    line-height: 1.25 !important;
+    line-height: 72px !important;
   }
 
   .apple-contribution__body { grid-template-columns: minmax(0, 1fr); }
@@ -165,7 +167,7 @@
   .case-contribution-mark > .case-contribution-mark__mobile-credit { display: contents; }
 
   .case-contribution-mark__mobile-credit > .case-contribution-mark__value {
-    font: 700 var(--case-mobile-title)/1.25 Pretendard, sans-serif !important;
+    font: 700 var(--case-mobile-contribution-size)/72px Pretendard, sans-serif !important;
   }
 
   .apple-contribution__role .case-contribution-mark__mobile-credit > .case-contribution-mark__value { color: #8a91ff; }
@@ -217,4 +219,50 @@
   }
 
   .case-work-item .case-work-separator + .case-work-detail { margin-block-start: 4px !important; }
+}
+
+/* This semantic facts row uses the existing Razer artboard positions on larger screens. */
+.razer-overview-facts,
+.razer-overview-facts > div { display: contents; }
+
+@media (max-width: 760px) {
+  #razer-overview > .razer-section__frame {
+    zoom: calc(1 / var(--razer-zoom, 1));
+    width: calc(1920px * var(--razer-zoom, 1));
+    height: auto !important;
+    box-sizing: border-box;
+    padding: 8px 20px 24px;
+    background: #171717;
+  }
+
+  #razer-overview .razer-overview-facts__rule { display: none; }
+
+  #razer-overview .razer-overview-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding-block-start: 12px;
+    border-block-start: 1px solid #414541;
+  }
+
+  #razer-overview .razer-overview-facts > div {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    gap: 4px;
+  }
+
+  #razer-overview .razer-overview-facts :is(dt, dd) {
+    position: static;
+    width: auto;
+    margin: 0;
+    font-family: Pretendard, sans-serif;
+    line-height: 20px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  #razer-overview .razer-overview-facts dt { font-size: 12px; font-weight: 500; }
+  #razer-overview .razer-overview-facts dd { font-size: 16px; font-weight: 700; }
 }

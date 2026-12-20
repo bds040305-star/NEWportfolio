@@ -99,6 +99,22 @@ ul.lh-problem-evidence__questions {
   #view-lh .lh-problem-evidence { background: linear-gradient(#fff 210px, #eaf1ff 300px, #fff); }
   #view-lh .lh-problem-evidence > .lh-problem-evidence__inner { width: calc(100% - 40px); }
   ul.lh-problem-evidence__questions { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+
+  .lh-problem-evidence__questions h3 {
+    margin-top: 8px;
+    font-family: Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  .lh-problem-evidence__questions p {
+    margin-top: 4px;
+    font-family: Pretendard, sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 20px;
+  }
   ul.lh-problem-evidence__sources { display: grid; }
 }
 

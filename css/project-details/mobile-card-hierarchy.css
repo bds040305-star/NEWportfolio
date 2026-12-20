@@ -181,3 +181,36 @@
   #apple-main .apple-persona__bubbles { grid-column: 1; }
   #apple-main .apple-persona__bubbles li { padding: 12px 16px; }
 }
+
+/* Research sources are secondary to each finding, not a second headline. */
+@media (max-width: 760px) {
+  #hae-page .hae-portfolio-research__sources > li { text-align: center; }
+
+  #hae-page .hae-portfolio-research__sources > li > h3 {
+    max-inline-size: none;
+    margin-inline: auto;
+    font-size: var(--card-key-size) !important;
+    font-weight: 700 !important;
+    font-variation-settings: normal !important;
+    line-height: var(--card-key-leading) !important;
+    text-wrap: balance;
+  }
+
+  #hae-page .hae-portfolio-research__sources > li > p,
+  #hae-page .hae-portfolio-research__observation {
+    max-inline-size: 42ch;
+    margin-inline: auto;
+    font-size: var(--card-informed-size) !important;
+    font-weight: 300 !important;
+    font-variation-settings: normal !important;
+    line-height: var(--card-informed-leading) !important;
+    text-align: center;
+  }
+
+  #hae-page .hae-portfolio-research__sources > li > a {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+    overflow-wrap: anywhere;
+  }
+}

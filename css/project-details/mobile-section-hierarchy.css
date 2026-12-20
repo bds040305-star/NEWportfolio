@@ -3,7 +3,7 @@
   main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) {
     --case-mobile-label: 12px;
     --case-mobile-title: 28px;
-    --case-mobile-lead: 16px;
+    --case-mobile-lead: 12px;
     row-gap: 0 !important;
   }
 
@@ -32,8 +32,8 @@
 
   main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > .case-heading__lead {
     font-size: var(--case-mobile-lead) !important;
-    font-weight: 400 !important;
-    line-height: 24px !important;
+    font-weight: 300 !important;
+    line-height: 20px !important;
   }
 
   main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > :is(.case-heading__title, :is(h2, h3).case-heading__eyebrow) + .case-heading__lead {
@@ -49,7 +49,7 @@
     line-height: inherit !important;
   }
 
-  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > .case-heading__title :is(span, strong, em, b) {
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-heading:is(.case-heading--section, .case-heading--mobile-section) > :is(.case-heading__title, .case-heading__lead) :is(span, strong, em, b) {
     font-weight: inherit !important;
     font-variation-settings: inherit !important;
   }

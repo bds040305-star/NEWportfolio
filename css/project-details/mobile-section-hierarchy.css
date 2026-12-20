@@ -184,3 +184,37 @@
     line-height: 20px !important;
   }
 }
+
+/* Shared responsibility rows, separate from headline and contribution percentage styles. */
+@media (max-width: 760px) {
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-work-list .case-work-item {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+    padding-block: 8px;
+  }
+
+  .case-work-list .case-work-separator { display: none; }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-work-item :is(.case-work-label, .case-work-detail) {
+    display: block;
+    margin: 0;
+    font-family: Pretendard, "Razer Pretendard", sans-serif;
+    font-variation-settings: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-work-item .case-work-label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+
+  main:is(#view-lh, #apple-main, #razer-view, #wf-page, #hae-page) .case-work-item .case-work-detail {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 20px;
+  }
+
+  .case-work-item .case-work-separator + .case-work-detail { margin-block-start: 4px !important; }
+}

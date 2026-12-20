@@ -92,7 +92,7 @@
   .lh-information-architecture__menus li span { font-size: .875rem; }
   .lh-information-architecture__outline ul { padding: 0; list-style: none; }
 }
-.lh-information-architecture__mobile-name { display: none; }
+.lh-information-architecture__original { display: none; }
 
 @media (max-width: 760px) {
   #view-lh {
@@ -100,8 +100,18 @@
     --lh-flow-chevron-height: 16px;
     --lh-flow-chevron: url("../../../assets/images/lh-figma/ia-arrow.svg");
   }
-  .lh-information-architecture__wide-name { display: none; }
-  .lh-information-architecture__mobile-name { display: inline; }
+  .lh-information-architecture__original,
+  .lh-information-architecture__original > img { display: block; width: 100%; }
+  .lh-information-architecture__original > img { height: auto; }
+  .lh-information-architecture__original:focus-visible { outline: 2px solid #0056b3; outline-offset: 4px; }
+  .lh-information-architecture__outline {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 @media (max-width: 600px) {

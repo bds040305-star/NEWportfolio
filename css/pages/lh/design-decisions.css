@@ -110,7 +110,25 @@
   #view-lh .lh-design-decisions > .lh-design-decisions__inner { width: calc(100% - 40px); }
   .lh-design-decisions__grid, .lh-design-decisions__flow ol { grid-template-columns: minmax(0, 1fr); }
   .lh-design-decisions__pair { grid-row: auto; grid-template-rows: auto; gap: .75rem; }
-  .lh-design-decisions__flow li:not(:last-child)::after { top: calc(100% + .625rem); left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
+  .lh-design-decisions {
+    --lh-decision-chevron-width: 16px;
+    --lh-decision-chevron-height: 10px;
+  }
+  .lh-design-decisions__arrow {
+    width: var(--lh-decision-chevron-width);
+    height: var(--lh-decision-chevron-height);
+    object-fit: contain;
+  }
+  .lh-design-decisions__flow li:not(:last-child)::after {
+    top: calc(100% + .625rem);
+    left: 50%;
+    width: var(--lh-decision-chevron-width);
+    height: var(--lh-decision-chevron-height);
+    background: #fff;
+    -webkit-mask: url("../../../assets/images/lh-figma/decisions-down.svg") center / contain no-repeat;
+    mask: url("../../../assets/images/lh-figma/decisions-down.svg") center / contain no-repeat;
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* Keep the original layout and reading order while the next row enters. */

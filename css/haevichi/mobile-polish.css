@@ -366,7 +366,8 @@
     inset: auto !important;
     width: 100%;
     margin: 0 0 8px;
-    text-align: center;
+    text-align: center !important;
+    text-indent: 0 !important;
     transform: none !important;
     translate: none !important;
     font-size: 14px !important;

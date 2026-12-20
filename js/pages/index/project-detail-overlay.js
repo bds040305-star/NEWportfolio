@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=haevichi-login-center',document.baseURI).href;
+      frame.src=new URL('haevichi-detail.html?v=haevichi-login-centered',document.baseURI).href;
       return;
     }
     if(key==='lh'){
@@ -57,7 +57,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=mobile-ia-diagram',document.baseURI).href;
+      frame.src=new URL('lh.html?v=original-diagram',document.baseURI).href;
       return;
     }
     if(key==='wells'){

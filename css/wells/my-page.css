@@ -119,3 +119,33 @@
     color: #fff;
   }
 }
+
+/* Phone-only: attach the callouts to the mockup and keep all actions together. */
+@media (max-width: 760px) {
+  .wf-mypage-content { row-gap: 0; }
+
+  .wf-mypage-callout {
+    animation: none !important;
+    translate: none !important;
+    transform: none !important;
+  }
+
+  .wf-mypage-records { margin-block-start: 12px; }
+
+  .wf-mypage-links {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-block-start: 12px;
+  }
+
+  .wf-mypage-links a {
+    min-height: 36px;
+    padding-inline: 8px;
+    border-radius: 8px;
+    font-family: Pretendard, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+}

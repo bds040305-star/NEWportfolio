@@ -1,0 +1,183 @@
+/* Mobile editorial card roles. Preserve the art, embedded controls, and original layouts. */
+@media (max-width: 760px) {
+  :is(#view-lh, #apple-main, #wf-page, #hae-page) {
+    --card-key-size: 16px;
+    --card-key-leading: 24px;
+    --card-informed-size: 12px;
+    --card-informed-leading: 20px;
+  }
+
+  #view-lh .lh-design-decisions__answer,
+  #apple-main .apple-persona__profile {
+    --card-key-size: 20px;
+    --card-key-leading: 28px;
+  }
+
+  #view-lh :is(
+    .lh-design-decisions__card,
+    .lh-problem-evidence__questions > li,
+    .lh-problem-evidence__card,
+    .lh-persona__card > header,
+    .lh-core-problem__questions > li,
+    .lh-design-strategy__problem,
+    .lh-matched-notices__steps > li > div,
+    .lh-document-preparation__steps > li > div,
+    .lh-sign-notes > article,
+    .lh-project-reflection__notes > article,
+    .lh-information-architecture__flow
+  ) > :is(h3, h4):not(.case-heading__title, .portfolio-sr-only, .wf-visually-hidden),
+  #apple-main :is(
+    .apple-overview__details > section,
+    .apple-research__card,
+    .apple-research__update,
+    .apple-persona__profile,
+    .apple-direction__card,
+    .apple-direction__hypothesis,
+    .apple-ia__player,
+    .apple-switch__features > section > div,
+    .apple-discovery__search-copy,
+    .apple-discovery__filter-copy,
+    .apple-upcoming__confirmation > div:has(> h3),
+    .apple-upcoming__management > div:has(> h3),
+    .apple-sports-home__example > figcaption,
+    .apple-match__layout figure > figcaption,
+    .apple-fan__cards > li,
+    .apple-outcome__cards > li,
+    .apple-outcome__validation,
+    .apple-reflection__notes > li
+  ) > :is(h3, h4):not(.case-heading__title, .portfolio-sr-only, .wf-visually-hidden),
+  #wf-page :is(
+    .wf-overview-scope,
+    .wf-background-card,
+    .wf-background-card > div,
+    .wf-purchase-question,
+    .wf-purchase-direction,
+    .wf-purchase-goal,
+    .wf-strategy-before,
+    .wf-strategy-after,
+    .wf-harvest-step > figcaption,
+    .wf-notifications-step > figcaption,
+    .wf-mypage-callout,
+    .wf-style-character-copy,
+    .wf-reflection-note-copy
+  ) > :is(h3, h4):not(.case-heading__title, .portfolio-sr-only, .wf-visually-hidden),
+  #hae-page :is(
+    .hae-background__comparison-card > header,
+    .hae-background__issue,
+    .hae-target__card,
+    .hae-target__card > header,
+    .hae-initial__card,
+    .hae-initial__card > header,
+    .hae-user-test__card,
+    .hae-user-test__card > header,
+    .hae-opportunity__card,
+    .hae-opportunity__card > header,
+    .hae-strategy__card,
+    .hae-architecture__step,
+    .hae-portfolio-journey__steps > li
+  ) > :is(h3, h4):not(.case-heading__title, .portfolio-sr-only, .wf-visually-hidden),
+  #wf-page :is(.wf-target-card-heading, .wf-background-evidence li) > p {
+    font-family: Pretendard, sans-serif !important;
+    font-size: var(--card-key-size) !important;
+    font-weight: 700 !important;
+    font-variation-settings: normal !important;
+    line-height: var(--card-key-leading) !important;
+  }
+
+  #view-lh .lh-design-decisions__card > h3 + p,
+  #view-lh :is(
+    .lh-problem-evidence__questions > li,
+    .lh-problem-evidence__card,
+    .lh-persona__card > header,
+    .lh-core-problem__questions > li,
+    .lh-design-strategy__problem,
+    .lh-matched-notices__steps > li > div,
+    .lh-document-preparation__steps > li > div,
+    .lh-sign-notes > article,
+    .lh-project-reflection__notes > article,
+    .lh-information-architecture__flow
+  ) > p:not(.case-heading__lead, .apple-research__number, .apple-persona__type, .wf-strategy-label, .wf-background-label, .hae-background__comparison-label, .hae-card-label, .hae-user-test__badge, .hae-strategy__label),
+  #apple-main :is(
+    .apple-overview__details > section,
+    .apple-research__card,
+    .apple-research__update,
+    .apple-persona__profile,
+    .apple-direction__card,
+    .apple-direction__hypothesis,
+    .apple-ia__player,
+    .apple-switch__features > section > div,
+    .apple-discovery__search-copy,
+    .apple-discovery__filter-copy,
+    .apple-upcoming__confirmation > div:has(> h3),
+    .apple-upcoming__management > div:has(> h3),
+    .apple-sports-home__example > figcaption,
+    .apple-match__layout figure > figcaption,
+    .apple-fan__cards > li,
+    .apple-outcome__cards > li,
+    .apple-outcome__validation,
+    .apple-reflection__notes > li
+  ) > p:not(.case-heading__lead, .apple-research__number, .apple-persona__type, .wf-strategy-label, .wf-background-label, .hae-background__comparison-label, .hae-card-label, .hae-user-test__badge, .hae-strategy__label),
+  #wf-page :is(
+    .wf-overview-scope,
+    .wf-background-card,
+    .wf-background-card > div,
+    .wf-purchase-question,
+    .wf-purchase-direction,
+    .wf-purchase-goal,
+    .wf-strategy-before,
+    .wf-strategy-after,
+    .wf-harvest-step > figcaption,
+    .wf-notifications-step > figcaption,
+    .wf-mypage-callout,
+    .wf-style-character-copy,
+    .wf-reflection-note-copy
+  ) > p:not(.case-heading__lead, .apple-research__number, .apple-persona__type, .wf-strategy-label, .wf-background-label, .hae-background__comparison-label, .hae-card-label, .hae-user-test__badge, .hae-strategy__label),
+  #hae-page :is(
+    .hae-background__comparison-card > header,
+    .hae-background__issue,
+    .hae-target__card,
+    .hae-target__card > header,
+    .hae-initial__card,
+    .hae-initial__card > header,
+    .hae-user-test__card,
+    .hae-user-test__card > header,
+    .hae-opportunity__card,
+    .hae-opportunity__card > header,
+    .hae-strategy__card,
+    .hae-architecture__step,
+    .hae-portfolio-journey__steps > li
+  ) > p:not(.case-heading__lead, .apple-research__number, .apple-persona__type, .wf-strategy-label, .wf-background-label, .hae-background__comparison-label, .hae-card-label, .hae-user-test__badge, .hae-strategy__label),
+  #apple-main .apple-persona__bubbles > li,
+  #wf-page :is(.wf-target-description > p, .wf-background-evidence li > a),
+  #view-lh .lh-persona__card :is(.lh-persona__scenario, dd) {
+    font-family: Pretendard, sans-serif !important;
+    font-size: var(--card-informed-size) !important;
+    font-weight: 300 !important;
+    font-variation-settings: normal !important;
+    line-height: var(--card-informed-leading) !important;
+  }
+
+  #view-lh .lh-design-decisions__card > p:first-child,
+  #apple-main .apple-persona__profile > .apple-persona__type,
+  #wf-page :is(.wf-strategy-label, .wf-background-label, .wf-target-card-heading > h3),
+  #hae-page :is(.hae-background__comparison-label, .hae-card-label, .hae-user-test__badge, .hae-strategy__label):not(.hae-legacy-canvas *) {
+    font-size: var(--card-informed-size) !important;
+    font-weight: 500 !important;
+    line-height: var(--card-informed-leading) !important;
+  }
+
+  #view-lh .lh-design-decisions__card > h3 + p { margin-block-start: 4px; }
+
+  #apple-main .apple-persona__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #apple-main .apple-persona__profile {
+    justify-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+  #apple-main .apple-persona__icon { justify-self: center; width: 64px; }
+  #apple-main .apple-persona__bubbles { grid-column: 1; }
+  #apple-main .apple-persona__bubbles li { padding: 12px 16px; }
+}

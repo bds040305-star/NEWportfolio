@@ -36,3 +36,19 @@
     white-space: inherit;
   }
 }
+
+/* Preserve desktop type and step down the WHAT I DO caption at each breakpoint. */
+@media (max-width: 1024px) {
+  #portfolio-main #keywords .portfolio-skills-caption {
+    --case-type-size: 18px;
+    line-height: 1.45;
+    word-break: keep-all;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 760px) {
+  #portfolio-main #keywords .portfolio-skills-caption {
+    --case-type-size: 16px;
+  }
+}

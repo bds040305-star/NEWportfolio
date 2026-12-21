@@ -221,7 +221,15 @@
 #hae-page .hae-portfolio-hero__meta div:nth-child(2) { transform: none; }
 #hae-page .hae-portfolio-hero__meta div:last-child { grid-column: auto; }
 #hae-page .hae-portfolio-hero .hae-portfolio-hero__device { width: min(69vw, 1325px); margin-top: clamp(24px, 2.3vw, 44px); }
-.hae-cover-stage { position: relative; }
+/* The iframe can use its own z-index, but it must stay behind the
+   foreground devices and never paint outside the laptop screen. */
+.hae-cover-stage { position: relative; isolation: isolate; }
+#hae-page .hae-cover-stage > .hae-hero-preview {
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(2px, .22vw, 4px);
+}
 .hae-cover-stage > img:first-child { display: block; width: 100%; height: auto; }
 .hae-cover-stage__phone,.hae-cover-stage__right { display: block; position: absolute; pointer-events: none; height: auto; }
 .hae-cover-stage__phone { width: 22%; left: -9.2%; top: 36%; z-index: 2; }

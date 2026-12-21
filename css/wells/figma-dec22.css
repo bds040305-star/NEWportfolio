@@ -146,3 +146,47 @@
 @media (min-width: 761px) and (max-width: 980px) {
   #wf-page .wf-figma-icon-library ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Editable, semantic reproduction of the Figma journey graphic. */
+#wf-page .wf-figma-journey-table { padding: min(.94vw, 18px) 6.22% min(.94vw, 18px); }
+#wf-page .wf-figma-journey-table table {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+  color: #f5faf6; font: 400 16px/24px "Noto Sans KR", Pretendard, sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+#wf-page .wf-figma-journey-table .wf-figma-journey-row-label { width: 9.08%; }
+#wf-page .wf-figma-journey-table :is(th,td) { border-bottom: 1px solid #49514e; text-align: center; }
+#wf-page .wf-figma-journey-table tr > :not(:first-child) { border-left: 1px solid #394240; }
+#wf-page .wf-figma-journey-table tr > :last-child { border-right: 1px solid #394240; }
+#wf-page .wf-figma-journey-table tr > :first-child { color: #c3cdc6; text-align: left; padding-inline-start: 14px; font-weight: 600; font-size: 14px; }
+#wf-page .wf-figma-journey-table thead tr { height: 60px; }
+#wf-page .wf-figma-journey-table thead th:not(:first-child) { background: #2b3133; font-size: 18px; font-weight: 700; }
+#wf-page .wf-figma-journey-table thead :is(th:nth-child(3),th:nth-child(4)) { background: #2c4036; }
+#wf-page .wf-figma-journey-table tbody tr { height: 90px; }
+#wf-page .wf-figma-journey-table tbody tr:last-child { height: 125px; }
+#wf-page .wf-figma-journey-table .wf-figma-journey-emotion { height: 179px; }
+#wf-page .wf-figma-journey-emotion td { position: relative; }
+#wf-page .wf-figma-journey-emotion .wf-figma-emotion { position: absolute; z-index: 1; inset-inline: 0; top: var(--wf-journey-emotion-y); color: #8ad7a5; font-weight: 700; }
+#wf-page .wf-figma-emotion-1 { --wf-journey-emotion-y: 78px; }
+#wf-page .wf-figma-emotion-2 { --wf-journey-emotion-y: 45px; }
+#wf-page .wf-figma-emotion-3 { --wf-journey-emotion-y: 3px; }
+#wf-page .wf-figma-emotion-4 { --wf-journey-emotion-y: 30px; }
+#wf-page .wf-figma-emotion-5 { --wf-journey-emotion-y: 9px; }
+#wf-page .wf-figma-journey-curve { position: absolute; inset: 0 auto auto 0; width: 500%; max-width: none; height: 100%; pointer-events: none; }
+@media (min-width: 1101px) {
+  #wf-page .wf-figma-journey { display: none; }
+  #wf-page #wells-section-5 .wf-journey-content { margin-top: min(3.55vw, 68px); }
+}
+@media (max-width: 1100px) {
+  #wf-page .wf-figma-journey-table { display: none; }
+}
+@media (min-width: 1201px) {
+  #wf-page #wells-section-7 .wf-figma-icons { margin-block: min(2.08vw, 40px) min(3.02vw, 58px); }
+  #wf-page #wells-section-7 .wf-figma-icons + .wf-style-character { margin-block-start: 0; }
+}
+@media (min-width: 1440px) {
+  #wf-page #wells-section-0 .wf-hero-wordmark { inset-block-start: -9.69cqw; }
+  #wf-page #wells-section-0 .wf-hero-heading { top: 17.14cqw; }
+  #wf-page #wells-section-0 .wf-hero-facts { top: 28.02cqw; gap: 1.98cqw; max-width: 21.98cqw; }
+  #wf-page #wells-section-0 .wf-hero-mascot { top: 30.73cqw; left: 88.49cqw; width: 29.11cqw; }
+}

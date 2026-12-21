@@ -1,0 +1,219 @@
+/* Native case-study sections. The 1,920 px design uses a 1,440 px content rail. */
+.rz-editorial {
+  --rz-accent: #aeff00;
+  --rz-muted: #b3b3b3;
+  background: #171717;
+  color: #fff;
+  font-family: "Razer Pretendard", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.rz-editorial__inner { width: 1440px; max-width: calc(100% - 48px); margin: 0 auto; padding: 100px 0; }
+.rz-editorial :is(p, h2, h3, h4, dl, dd, figure) { margin: 0; }
+.rz-editorial__reset { list-style: none; margin: 0; padding: 0; }
+.rz-editorial__head { display: grid; gap: 24px; }
+.rz-editorial__label { color: var(--rz-accent); font: 700 22px/28px "Razer Roboto", "Razer Pretendard", sans-serif; }
+.rz-editorial__head :is(h2, h3) { font: 700 57px/64px "Razer Roboto", "Razer Pretendard", sans-serif; letter-spacing: -0.25px; }
+.rz-editorial__lead { color: var(--rz-muted); font: 400 16px/24px "Razer Roboto", "Razer Pretendard", sans-serif; }
+.rz-intro { background: #252525; text-align: center; }
+.rz-intro .rz-editorial__inner { min-height: 452px; }
+.rz-intro .rz-editorial__lead { color: #fff; }
+.rz-design-strategy .rz-editorial__inner { min-height: 951px; }
+.rz-design-strategy__grid { display: grid; grid-template-columns: 842px minmax(0,1fr); gap: 56px; align-items: center; margin-top: 108px; }
+.rz-design-strategy__grid figure { aspect-ratio: 842 / 517; overflow: hidden; position: relative; }
+.rz-design-strategy__grid figure::after { content: ""; position: absolute; inset: 0; background: #0003; pointer-events: none; }
+.rz-design-strategy__grid figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rz-design-strategy__grid ol { display: grid; gap: 70px; }
+.rz-design-strategy__grid h3 { margin-bottom: 16px; font-size: 24px; line-height: 28px; }
+.rz-design-strategy__grid p { color: #c8c8c8; font-size: 16px; font-weight: 600; line-height: 24px; }
+.rz-personas .rz-editorial__inner { min-height: 1740px; }
+.rz-personas > .rz-editorial__inner > header { text-align: center; }
+.rz-personas__grid, .rz-research__grid, .rz-reflection__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.rz-personas__grid { gap: 36px; margin-top: 54px; }
+.rz-persona-card { min-height: 552px; border-radius: 16px; background: #222; text-align: center; padding: 36px 30px; }
+.rz-persona-card img { display: block; margin: 0 auto 8px; }
+.rz-persona-card h3 { font-size: 32px; line-height: 48px; }
+.rz-persona-card__type { color: var(--rz-accent); font-size: 24px; line-height: 36px; font-weight: 700; }
+.rz-persona-card dl { display: grid; gap: 36px; margin-top: 32px; text-align: left; }
+.rz-persona-card dt { color: var(--rz-muted); font-size: 22px; line-height: 34px; }
+.rz-persona-card dd { font-size: 24px; line-height: 38px; }
+.rz-journey { margin-top: 60px; }
+.rz-journey .rz-editorial__head { gap: 16px; }
+.rz-journey figure { position: relative; margin-top: 32px; }
+.rz-journey__curve { position: absolute; top: 50px; left: 0; width: 100%; height: auto; }
+.rz-journey__stages { width: 1098px; margin-inline: auto; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.rz-journey__stages li { padding: 0 12px; }
+.rz-journey__stages h4 { text-align: center; font-size: 24px; line-height: 36px; }
+.rz-journey__stages p { margin: 340px 0 20px; font-size: 26px; font-weight: 700; line-height: 38px; min-height: 76px; }
+.rz-journey__stages strong { display: block; color: var(--rz-accent); font-size: 20px; line-height: 24px; }
+.rz-research { background: #000; }
+.rz-research .rz-editorial__inner { min-height: 814px; }
+.rz-research__grid { gap: 48px; margin: 96px 0; }
+.rz-research__grid li { display: grid; grid-template-rows: auto 102px auto; gap: 24px; }
+.rz-research__grid h3 { display: flex; gap: 16px; align-items: center; font-size: 36px; line-height: 48px; }
+.rz-research__grid h3 span { display: grid; place-items: center; min-width: 48px; height: 48px; background: #282828; color: var(--rz-accent); border-radius: 8px; font-size: 24px; line-height: 32px; }
+.rz-research__grid p { color: var(--rz-muted); font-size: 22px; line-height: 34px; }
+.rz-research__grid strong { color: var(--rz-accent); border-top: 2px solid #444; padding-top: 24px; font-size: 28px; line-height: 38px; }
+.rz-research .rz-research__source { color: #aaa; font-size: 18px; line-height: 28px; }
+.rz-reflection .rz-editorial__inner { min-height: 814px; }
+.rz-reflection__grid { gap: 24px; margin-top: 34px; }
+.rz-reflection__grid li { color-scheme: light; min-height: 289px; border-radius: 33px; background: #fff; color: #111; padding: 58px 30px 30px; box-shadow: 0 0 33px #00184626; }
+.rz-reflection__grid h3 { font: 400 24px/32px "Razer Roboto", "Razer Pretendard", sans-serif; text-align: center; margin-bottom: 20px; }
+.rz-reflection__grid p { font: 400 16px/24px "Razer Roboto", "Razer Pretendard", sans-serif; }
+.rz-grid-samples { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 20px; width: 828px; }
+.rz-grid-sample { display: grid; gap: 8px; }
+.rz-grid-sample h4 { margin: 0; color: #fff; font: 700 19px/28px "Razer Pretendard",sans-serif; }
+.rz-grid-sample p { margin: 0; color: #aeb5a8; font: 700 16px/24px "Razer Pretendard",sans-serif; }
+.rz-grid-sample__cols { display: grid; height: 36px; border-radius: 4px; background: #272a27; box-sizing: border-box; }
+.rz-grid-sample__cols i { border-radius: 2px; background: #608633; }
+.rz-grid-sample__cols--12 { grid-template-columns: repeat(12,minmax(0,1fr)); padding-inline: 25px; gap: 5px; }
+.rz-grid-sample__cols--8 { grid-template-columns: repeat(8,minmax(0,1fr)); padding-inline: 12px; gap: 9px; }
+.rz-grid-sample__cols--4 { grid-template-columns: repeat(4,minmax(0,1fr)); padding-inline: 18px; gap: 13px; }
+.rz-grid-details { position: absolute; top: 244px; right: 240px; z-index: 1; color: #fff; font: 400 16px/24px "Razer Pretendard",sans-serif; display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+.rz-grid-details:focus-visible { outline: 2px solid #aeff00; outline-offset: 3px; }
+@media (max-width: 1024px) {
+  .rz-editorial { width: calc(1920px * var(--razer-zoom,1)); zoom: calc(1 / var(--razer-zoom,1)); }
+  .rz-editorial__inner { max-width: calc(100% - 48px); padding-block: 56px; min-height: 0 !important; }
+  .rz-editorial__head { gap: 12px; }
+  .rz-editorial__label { font-size: 12px; line-height: 16px; }
+  .rz-editorial__head :is(h2,h3) { font-size: 32px; line-height: 40px; }
+  .rz-editorial__lead { font-size: 14px; line-height: 22px; }
+  .rz-design-strategy__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; margin-top: 32px; }
+  .rz-design-strategy__grid ol { gap: 24px; }
+  .rz-design-strategy__grid h3 { font-size: 18px; line-height: 24px; margin-bottom: 8px; }
+  .rz-design-strategy__grid p { font-size: 14px; line-height: 22px; }
+  .rz-personas__grid { gap: 16px; margin-top: 28px; }
+  .rz-persona-card { padding: 20px 16px; min-height: 282px; }
+  .rz-persona-card img { width: 80px; height: 80px; }
+  .rz-persona-card h3 { font-size: 20px; line-height: 28px; }
+  .rz-persona-card__type { font-size: 14px; line-height: 20px; }
+  .rz-persona-card dl { margin-top: 20px; gap: 14px; }
+  .rz-persona-card dt, .rz-persona-card dd { font-size: 14px; line-height: 20px; }
+  .rz-journey { margin-top: 40px; }
+  .rz-journey figure { margin-top: 24px; }
+  .rz-journey__curve { top: 28px; }
+  .rz-journey__stages { width: 76.25%; }
+  .rz-journey__stages li { padding-inline: 6px; }
+  .rz-journey__stages h4 { font-size: 16px; line-height: 24px; }
+  .rz-journey__stages p { margin: calc((100vw - 48px) * .20 + 12px) 0 12px; font-size: 16px; line-height: 24px; min-height: 72px; }
+  .rz-journey__stages strong { font-size: 14px; line-height: 20px; }
+  .rz-research__grid { gap: 16px; margin: 32px 0; }
+  .rz-research__grid li { grid-template-rows: auto 1fr auto; gap: 12px; }
+  .rz-research__grid h3 { padding-inline-start: 0; gap: 8px; font-size: 18px; line-height: 24px; }
+  .rz-research__grid h3 span { min-width: 28px; height: 28px; font-size: 14px; line-height: 20px; }
+  .rz-research__grid p, .rz-research .rz-research__source { font-size: 14px; line-height: 22px; }
+  .rz-research__grid strong { padding-top: 12px; font-size: 16px; line-height: 24px; }
+  .rz-reflection__grid { gap: 16px; }
+  .rz-reflection__grid li { min-height: 0; padding: 24px 16px; border-radius: 16px; }
+  .rz-reflection__grid h3 { margin-bottom: 16px; font-size: 20px; line-height: 28px; }
+  .rz-reflection__grid p { font-size: 14px; line-height: 22px; }
+}
+@media (max-width: 640px) {
+  .rz-editorial__inner { max-width: calc(100% - 40px); padding-block: 40px; }
+  .rz-editorial__head :is(h2,h3) { font-size: 28px; line-height: 36px; }
+  .rz-intro .rz-editorial__lead br { display: none; }
+  .rz-personas__grid, .rz-reflection__grid, .rz-research__grid, .rz-design-strategy__grid { grid-template-columns: minmax(0,1fr); }
+  .rz-persona-card { min-height: 0; }
+  .rz-persona-card dl { margin-top: 16px; }
+  .rz-journey__curve { position: static; display: block; margin-bottom: 16px; }
+  .rz-journey__stages { width: 100%; grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .rz-journey__stages li { padding: 12px 16px; background: #222; border-radius: 8px; }
+  .rz-journey__stages h4 { text-align: left; }
+  .rz-journey__stages p { margin: 8px 0; min-height: 0; }
+}
+
+/* Preserve the device preview; expose equivalent touch targets below it on phones. */
+.rz-compact-routes { display: none; }
+:is(#razer-benchmark, #razer-implementation) [class*="text-[#666]"] { color: #a5a5a5; }
+[data-node-id="I212:21999;2551:28360"] > .rzf-u877 { color: #171717; }
+.rzf-u562:focus-visible, .rz-compact-routes a:focus-visible { outline: 2px solid #aeff00; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .rz-compact-routes {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    padding: 16px 20px 24px;
+    width: calc(1920px * var(--razer-zoom,1));
+    zoom: calc(1 / var(--razer-zoom,1));
+    background: #171717;
+  }
+  .rz-compact-routes a { border: 1px solid #686868; border-radius: 8px; display: grid; place-content: center; grid-auto-flow: column; gap: 8px; min-height: 44px; color: #fff; font-size: 14px; }
+  [data-compact-route] { pointer-events: none; }
+}
+
+/* Figma's design-system board: exact desktop rail, readable cards at smaller widths. */
+.rz-style { background: #111; }
+.rz-style .rz-editorial__inner { min-height: 1811px; }
+.rz-style .rz-editorial__head { position: relative; }
+.rz-style .rz-grid-details { top: auto; right: 0; bottom: -16px; }
+.rz-style__matrix { display: grid; grid-template-columns: 532px minmax(0,1fr); grid-template-rows: repeat(4,auto); column-gap: 24px; margin-top: 84px; align-items: start; }
+.rz-style__panel { border: 1px solid #30352d; border-radius: 20px; padding: 28px; background: #171717; }
+.rz-style__panel header { margin-bottom: 16px; }
+.rz-style__panel header h3 { font-size: 30px; line-height: 40px; }
+.rz-style__panel h4, .rz-style .rz-grid-sample h4 { margin: 0; font-size: 19px; line-height: 28px; }
+.rz-style__number { color: #aeff00; font-size: 16px; font-weight: 700; line-height: 24px; letter-spacing: 1px; }
+.rz-style__typing { grid-column: 1; grid-row: 1/3; }
+.rz-style__colors { grid-column: 2; grid-row: 1; margin-bottom: 24px; }
+.rz-style__grid { grid-column: 2; grid-row: 2/4; }
+.rz-style__radii { grid-column: 1; grid-row: 3; margin-top: 24px; }
+.rz-style__components { grid-column: 1/-1; grid-row: 4; margin-top: 24px; }
+.rz-style__type-table { width: 100%; border-collapse: collapse; color: #aeb5a8; font-size: 16px; line-height: 24px; }
+.rz-style__type-table :is(th,td) { padding: 2px 3px; text-align: right; white-space: nowrap; }
+.rz-style__type-table th:first-child { width: 52%; text-align: left; white-space: normal; }
+.rz-style__type-table tbody th { color: #ddd; font-size: var(--rz-font); line-height: var(--rz-leading); font-weight: var(--rz-weight); }
+.rz-style__type-table thead th:first-child { font-size: 22px; line-height: 28px; }
+.rz-style__wordmark { border-top: 1px solid #30352d; margin-top: 16px; padding-top: 20px; color: #aeb5a8; }
+.rz-style__wordmark p { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size:16px; line-height:24px; }
+.rz-style__wordmark strong { font-size:22px; }
+.rz-style__wordmark b { color: #ddd; font: 400 60px/76px "Razer Stalinist",sans-serif; }
+.rz-style__swatches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px 12px; }
+.rz-style__swatches i { display: block; height: 52px; border: 1px solid #30352d; border-radius: 8px; margin-bottom: 4px; background: var(--rz-swatch); }
+.rz-style__swatches dt { font-size: 18px; line-height: 24px; font-weight: 700; }
+.rz-style__swatches dd, .rz-style__metric, .rz-style__spacing li, .rz-style__radii-list li { color: #aeb5a8; font-size: 16px; line-height: 24px; }
+.rz-style__metric { font-weight: 700; }
+.rz-style .rz-grid-samples { width: 100%; margin-top: 16px; }
+.rz-style__spacing { border-top: 1px solid #30352d; margin-top: 16px; padding-top: 16px; }
+.rz-style__spacing ul { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 12px 8px; margin-top: 12px; }
+.rz-style__spacing li i { display: block; inline-size: min(var(--rz-sample),100%); height: 5px; margin-top: 8px; border-radius: 2px; background: #83a955; }
+.rz-style__radii-list { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 16px; margin-bottom: 16px; }
+.rz-style__radii-list i { display: block; height: 36px; border: 1px solid #30352d; border-radius: var(--rz-radius); background: #242a20; margin-bottom: 4px; }
+.rz-style__components-grid, .rz-style__examples { display: grid; gap: 24px; }
+.rz-style__components-grid { grid-template-columns: 406px minmax(0,1fr); }
+.rz-style__examples { grid-template-columns: 1.38fr 1fr; }
+.rz-style__components-grid h4 { color: #aeb5a8; margin-bottom: 12px; }
+.rz-style__example-button { display: grid; place-items: center; min-height: 54px; border: 1px solid #444; border-radius: 8px; color: #fff; font-size: 16px; }
+.rz-style .rz-style__example-button--primary { margin-top: 12px; background: #aeff00; color: #111; border-color: #aeff00; }
+.rz-style__examples dt { margin-bottom: 8px; font-size: 18px; line-height: 24px; font-weight: 700; }
+.rz-style__examples dd + dt { margin-top: 20px; }
+.rz-style__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rz-style__chips li { border: 1px solid #30352d; border-radius: 4px; padding: 8px 12px; font-size: 14px; line-height: 20px; }
+.rz-style__chips .rz-style__chip--selected { border-color: #aaa; background: #343434; }
+.rz-style__chips--rgb { width: fit-content; max-width: 100%; background: #222; padding: 6px; border-radius: 4px; }
+.rz-style__layout dd { display: flex; align-items:center; gap: 8px; min-height: 52px; padding: 8px; background: #000; font-size: 14px; }
+.rz-style__layout dd::before { content: ""; width: 36px; height: 36px; background: #666; }
+.rz-style__layout dd::after { content: ""; width: 10px; height: 10px; background: #ddd; border-radius: 50%; margin-left: auto; }
+@media (max-width:1024px) {
+  .rz-style__matrix { grid-template-columns: minmax(0,1fr); grid-template-rows: none; gap: 16px; margin-top: 24px; }
+  .rz-style__matrix > * { grid-column: auto; grid-row: auto; margin: 0; }
+  .rz-style__panel { padding: 20px; border-radius: 16px; }
+  .rz-style__panel header h3 { font-size: 24px; line-height: 32px; }
+  .rz-style__number { font-size: 12px; line-height: 20px; }
+  .rz-style .rz-grid-details { position: static; justify-self: start; font-size: 14px; line-height: 20px; }
+  .rz-style__swatches dd,.rz-style__metric,.rz-style__spacing li,.rz-style__radii-list li,.rz-style .rz-grid-sample p { font-size: 14px; line-height: 20px; }
+  .rz-style__components-grid { grid-template-columns: minmax(0,1fr); }
+  .rz-style__type-table tbody th { font-size: min(var(--rz-font),28px); line-height: min(var(--rz-leading),36px); }
+}
+@media (max-width:640px) {
+  .rz-style__examples, .rz-style .rz-grid-samples { grid-template-columns: minmax(0,1fr); }
+  .rz-style__swatches { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .rz-style__radii-list, .rz-style__spacing ul { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .rz-style__type-table { font-size: 12px; line-height: 18px; }
+  .rz-style__type-table thead th:first-child { font-size: 16px; }
+  .rz-style__wordmark b { font-size: 32px; line-height: 48px; }
+  .rz-style__wordmark strong { font-size: 16px; }
+}
+
+#razer-responsive [data-node-id="I1:10036;232:5474"],
+#razer-responsive [data-node-id="I1:10037;232:5474"],
+#razer-responsive [data-node-id="I1:10043;232:5474"],
+#razer-responsive [data-node-id="I1:10044;232:5474"] { color: #a5a5a5; }

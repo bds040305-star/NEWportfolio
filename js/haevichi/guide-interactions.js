@@ -10,7 +10,22 @@
   const say = message => { status.textContent = message; };
   const selectNav = button => { nav.forEach(b => b.setAttribute('aria-pressed',String(b===button))); say(button.textContent+' 선택'); };
   nav.forEach(button => button.addEventListener('click',()=>selectNav(button)));
-  function close() { if(pop.matches(':popover-open')) pop.hidePopover(); }
+  function resetExpansion() {
+    menu.setAttribute('aria-expanded','false');
+    date.setAttribute('aria-expanded','false');
+    anchor=null;
+  }
+  function close(restoreFocus=false) {
+    const trigger=anchor;
+    if(pop.matches(':popover-open')) pop.hidePopover();
+    resetExpansion();
+    if(restoreFocus) trigger?.focus({preventScroll:true});
+  }
+  document.addEventListener('keydown', event=>{
+    if(event.key!=='Escape' || !pop.matches(':popover-open')) return;
+    event.preventDefault();
+    close(true);
+  });
   function open(button,build) {
     if(pop.matches(':popover-open') && anchor===button) {close();return;}
     close();anchor=button;pop.replaceChildren();build(pop);pop.showPopover();
@@ -19,8 +34,8 @@
     pop.style.left=Math.max(12,Math.min(r.left,innerWidth-p.width-12))+'px';
     pop.style.top=Math.max(12,Math.min(r.bottom+8,innerHeight-p.height-12))+'px';
   }
-  pop.addEventListener('toggle',()=>{if(!pop.matches(':popover-open')){menu.setAttribute('aria-expanded','false');date.setAttribute('aria-expanded','false');anchor=null;}});
-  window.addEventListener('resize',close);
+  pop.addEventListener('toggle',()=>{if(!pop.matches(':popover-open')) resetExpansion();});
+  window.addEventListener('resize',()=>close());
   menu.addEventListener('click',()=>open(menu,root=>{
     const list=document.createElement('div');list.className='hae-guide__demo-menu';
     nav.forEach(b=>{const item=document.createElement('button');item.type='button';item.textContent=b.textContent;item.addEventListener('click',()=>{selectNav(b);close();menu.focus();});list.append(item);});root.append(list);
@@ -33,5 +48,5 @@
   }));
   panel.querySelectorAll('.hae-guide__states button:not(:disabled),.hae-guide__outline').forEach(b=>b.addEventListener('click',()=>say('컴포넌트 '+b.textContent.trim()+' 눌림')));
   // Reservation button demonstrates hover and press only; no popup or booking.
-  panel.querySelector('.hae-guide__booking-submit').addEventListener('click',close);
+  panel.querySelector('.hae-guide__booking-submit').addEventListener('click',()=>close());
 })();

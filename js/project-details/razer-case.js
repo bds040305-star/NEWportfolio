@@ -5,6 +5,12 @@
   syncScale();
   if ('ResizeObserver' in window) new ResizeObserver(syncScale).observe(view);
   else window.addEventListener('resize', syncScale, { passive: true });
+  // Device mockups have a full-size equivalent navigation on narrow screens.
+  const phone = matchMedia('(max-width: 640px)');
+  const mockupLinks = view.querySelectorAll('[data-compact-route]');
+  const syncMockupControls = () => mockupLinks.forEach(link => { link.inert = phone.matches; });
+  syncMockupControls();
+  phone.addEventListener('change', syncMockupControls);
   const top = document.querySelector('.case-top');
   top?.addEventListener('click', (event) => {
     event.preventDefault();

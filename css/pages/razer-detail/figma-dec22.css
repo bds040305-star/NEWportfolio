@@ -62,7 +62,7 @@
 .rz-reflection__grid p { font: 400 16px/24px "Razer Roboto", "Razer Pretendard", sans-serif; }
 .rz-grid-samples { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 20px; width: 828px; }
 .rz-grid-sample { display: grid; gap: 8px; }
-.rz-grid-sample h4 { margin: 0; color: #fff; font: 700 19px/28px "Razer Pretendard",sans-serif; }
+.rz-grid-sample h3 { margin: 0; color: #fff; font: 700 19px/28px "Razer Pretendard",sans-serif; }
 .rz-grid-sample p { margin: 0; color: #aeb5a8; font: 700 16px/24px "Razer Pretendard",sans-serif; }
 .rz-grid-sample__cols { display: grid; height: 36px; border-radius: 4px; background: #272a27; box-sizing: border-box; }
 .rz-grid-sample__cols i { border-radius: 2px; background: #608633; }
@@ -120,4 +120,23 @@
   .rz-journey__stages li { padding: 12px 16px; background: #222; border-radius: 8px; }
   .rz-journey__stages h4 { text-align: left; }
   .rz-journey__stages p { margin: 8px 0; min-height: 0; }
+}
+
+/* Preserve the device preview; expose equivalent touch targets below it on phones. */
+.rz-compact-routes { display: none; }
+:is(#razer-benchmark, #razer-implementation) [class*="text-[#666]"] { color: #a5a5a5; }
+[data-node-id="I212:21999;2551:28360"] > .rzf-u877 { color: #171717; }
+.rzf-u562:focus-visible, .rz-compact-routes a:focus-visible { outline: 2px solid #aeff00; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .rz-compact-routes {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    padding: 16px 20px 24px;
+    width: calc(1920px * var(--razer-zoom,1));
+    zoom: calc(1 / var(--razer-zoom,1));
+    background: #171717;
+  }
+  .rz-compact-routes a { border: 1px solid #686868; border-radius: 8px; display: grid; place-content: center; grid-auto-flow: column; gap: 8px; min-height: 44px; color: #fff; font-size: 14px; }
+  [data-compact-route] { pointer-events: none; }
 }

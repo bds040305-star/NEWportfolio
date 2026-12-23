@@ -1,7 +1,8 @@
 import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
-import { createStudioLighting } from './studio-lighting.js?v=studio-reflections';
+import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
+import { createStudioLighting } from './studio-lighting.js?v=lazy-profile-env';
 import { createPartPicker } from './part-picker.js?v=render-overscan';
 import { createBananaHitPlayer } from './banana-hit-player.js?v=parts-v165';
 
@@ -57,12 +58,12 @@ export async function mountRobotMonkey(host, options = {}) {
   const decoder = new DRACOLoader();
   decoder.setDecoderPath(new URL('../../assets/runtime/draco/', import.meta.url).href);
   decoder.setWorkerLimit(1);
-  const loader = new GLTFLoader().setDRACOLoader(decoder);
+  const loader = new GLTFLoader().setDRACOLoader(decoder).setMeshoptDecoder(MeshoptDecoder);
   const textures = new THREE.TextureLoader();
   let gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling, bananaHit;
   try {
     [gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling, bananaHit] = await Promise.all([
-      loader.loadAsync(new URL('../../assets/models/robot-monkey/robot-monkey.glb?v=model-v157-0633da9', import.meta.url).href),
+      loader.loadAsync(new URL('../../assets/models/robot-monkey/robot-monkey.glb?v=lossless-meshopt-20261223', import.meta.url).href),
       textures.loadAsync(new URL('../../assets/images/robot-monkey/face-atlas.png?v=skin-dance-land', import.meta.url).href),
       textures.loadAsync(new URL('../../assets/images/robot-monkey/face-mask.png', import.meta.url).href),
       fetch(new URL('../../assets/data/robot-monkey/eat-banana.json', import.meta.url)).then(response => {
@@ -635,16 +636,15 @@ export async function mountRobotMonkey(host, options = {}) {
   setExpression('neutral');
   play('idle');
   resize();
-  // During scroll, avoid queuing stale poses behind a busy GPU. Never wait
-  // synchronously or change the render settings. Pointer gestures take priority.
+  // Keep at most one expensive pose in flight on the guide. Poll the GPU
+  // without waiting synchronously; preserve the authored render settings.
   const gpu = renderer.getContext();
-  let pendingFrame = null, scrollUntil = 0, submittedAt = 0;
-  if (optimizeGuide) window.addEventListener('scroll', () => {
-    scrollUntil = performance.now() + 140;
-  }, { passive: true, signal: lifetime.signal });
+  let pendingFrame = null;
   renderer.setAnimationLoop(time => {
     if (disposed) return;
-    const hiddenGuide = optimizeGuide && host.style.getPropertyValue('--monkey-opacity') === '0';
+    const hiddenGuide = optimizeGuide && (host.style.getPropertyValue('--monkey-opacity') === '0' ||
+      host.hasAttribute('data-offstage') || document.body.classList.contains('case-overlay-open') ||
+      document.body.classList.contains('project-confirm-open'));
     if (!visible || document.hidden || hiddenGuide) { lastTime = 0; return; }
     const poseChanging = held || activePointer !== null || actionName !== 'idle' ||
       Math.abs(pivot.rotation.y - yaw - guideYaw) > .001 ||
@@ -653,10 +653,8 @@ export async function mountRobotMonkey(host, options = {}) {
       const interval = time - lastTime;
       if (activePointer === null && interval < (lightMode && !poseChanging ? 48 : 31)) return;
     }
-    const scrolling = time < scrollUntil && activePointer === null;
     if (pendingFrame) {
-      if (scrolling && time - submittedAt < 100 &&
-          gpu.clientWaitSync(pendingFrame, 0, 0) === gpu.TIMEOUT_EXPIRED) return;
+      if (optimizeGuide && gpu.clientWaitSync(pendingFrame, 0, 0) === gpu.TIMEOUT_EXPIRED) return;
       gpu.deleteSync(pendingFrame);
       pendingFrame = null;
     }
@@ -717,9 +715,9 @@ export async function mountRobotMonkey(host, options = {}) {
     pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
     if (bookGrip && !held && actionName !== 'eat') poseBookGrip();
     renderPose(false, poseChanging || running);
-    if (scrolling) {
+    if (optimizeGuide) {
       pendingFrame = gpu.fenceSync(gpu.SYNC_GPU_COMMANDS_COMPLETE, 0);
-      submittedAt = time;
+      gpu.flush();
     }
   });
   host.dataset.loaded = 'true';

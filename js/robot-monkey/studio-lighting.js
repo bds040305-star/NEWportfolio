@@ -7,11 +7,18 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
   RectAreaLightUniformsLib.init();
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.shadowMap.autoUpdate = false;
-  const environment = new THREE.Scene();
-  environment.background = new THREE.Color(.27, .27, .27);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTarget = pmrem.fromScene(environment);
-  scene.environment = envTarget.texture;
+  let envTarget, colorEnvTarget, volumeEnvTarget, finishEnvTarget;
+  // Generate only the environment selected by the existing lighting profile.
+  // Each factory retains the original geometry, palette, resolution and PMREM settings.
+  function getEnvTarget() {
+    if (!envTarget) {
+      const environment = new THREE.Scene();
+      environment.background = new THREE.Color(.27, .27, .27);
+      envTarget = pmrem.fromScene(environment);
+    }
+    return envTarget;
+  }
   scene.environmentIntensity = .75;
   const lookUniforms = {
     studioBodyDepth:{value:0},
@@ -27,13 +34,15 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
     studioFloorTone: {value: new THREE.Color(0,0,0)},
   };
   // Low-frequency environment, deliberately art-directed, not a solved GI field.
+  const lower = new THREE.Color(.33,.265,.22);
+  const middle = new THREE.Color(.265,.27,.28);
+  const upper = new THREE.Color(.25,.28,.32);
+  function getColorEnvTarget() {
+  if (colorEnvTarget) return colorEnvTarget;
   const colorEnvironment = new THREE.Scene();
   const sphereGeometry = new THREE.SphereGeometry(12,32,16);
   const positions = sphereGeometry.attributes.position;
   const colors = [];
-  const lower = new THREE.Color(.33,.265,.22);
-  const middle = new THREE.Color(.265,.27,.28);
-  const upper = new THREE.Color(.25,.28,.32);
   for (let i=0;i<positions.count;i++) {
     const y = positions.getY(i)/12;
     const c = y<0 ? middle.clone().lerp(lower,-y) : middle.clone().lerp(upper,y);
@@ -42,10 +51,14 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
   sphereGeometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   const sphereMaterial = new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide});
   colorEnvironment.add(new THREE.Mesh(sphereGeometry,sphereMaterial));
-  const colorEnvTarget = pmrem.fromScene(colorEnvironment);
+  colorEnvTarget = pmrem.fromScene(colorEnvironment);
   sphereGeometry.dispose();sphereMaterial.dispose();
+  return colorEnvTarget;
+  }
   // Broad warm lower-front reflector: a low-frequency radiance field.
   // Complements the directional lights without hard reflection rectangles.
+  function getVolumeEnvTarget() {
+  if (volumeEnvTarget) return volumeEnvTarget;
   const volumeEnvironment = new THREE.Scene();
   const volumeGeometry = new THREE.SphereGeometry(12,64,32);
   const volumePositions=volumeGeometry.attributes.position,volumeColors=[];
@@ -59,8 +72,12 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
   volumeGeometry.setAttribute('color',new THREE.Float32BufferAttribute(volumeColors,3));
   const volumeMaterial=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide});
   volumeEnvironment.add(new THREE.Mesh(volumeGeometry,volumeMaterial));
-  const volumeEnvTarget=pmrem.fromScene(volumeEnvironment);
+  volumeEnvTarget=pmrem.fromScene(volumeEnvironment);
   volumeGeometry.dispose();volumeMaterial.dispose();
+  return volumeEnvTarget;
+  }
+  function getFinishEnvTarget() {
+  if (finishEnvTarget) return finishEnvTarget;
   const finishEnvironment=new THREE.Scene(),finishGeometry=new THREE.SphereGeometry(12,64,32),finishColors=[];
   const finishPositions=finishGeometry.attributes.position,keyDirection=new THREE.Vector3(-.45,.60,.65).normalize();
   for(let i=0;i<finishPositions.count;i++){
@@ -74,7 +91,9 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
   }
   finishGeometry.setAttribute('color',new THREE.Float32BufferAttribute(finishColors,3));
   const finishMaterial=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide});finishEnvironment.add(new THREE.Mesh(finishGeometry,finishMaterial));
-  const finishEnvTarget=pmrem.fromScene(finishEnvironment);finishGeometry.dispose();finishMaterial.dispose();
+  finishEnvTarget=pmrem.fromScene(finishEnvironment);finishGeometry.dispose();finishMaterial.dispose();
+  return finishEnvTarget;
+  }
   const profiles = {
     baseline: {label:'기존', key:12,fill:7,rim:12,keyColor:[1,1,1],fillColor:[1,1,1],rimColor:[1,1,1],
       shadow:[.30,.30,.30],bounce:0,bounceTint:[1,.76,.53],environment:.75,hemisphere:.8,
@@ -360,7 +379,7 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
     shadow.map?.dispose(); shadow.mapPass?.dispose();
     localOcclusion.dispose();
     contact.dispose(); temporary.dispose(); depth.dispose(); blur.dispose(); quad.geometry.dispose();
-    envTarget.dispose(); colorEnvTarget.dispose(); volumeEnvTarget.dispose(); finishEnvTarget.dispose(); pmrem.dispose();
+    envTarget?.dispose(); colorEnvTarget?.dispose(); volumeEnvTarget?.dispose(); finishEnvTarget?.dispose(); pmrem.dispose();
   }
   function setProfile(name) {
     if (!(name in profiles)) throw new RangeError('Unknown shading profile');
@@ -379,7 +398,7 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
       const role=o.name.startsWith('Studio key')?'key':o.name.startsWith('Studio fill')?'fill':'rim';
       o.intensity=p[role]*(showroom && role==='rim' ? .68 : 1);o.color.setRGB(...p[role+'Color']);
     } else if (o.isHemisphereLight) o.intensity=p.hemisphere;
-    scene.environment=p.finish?finishEnvTarget.texture:p.volumeEnvironment?volumeEnvTarget.texture:p.coloredEnvironment?colorEnvTarget.texture:envTarget.texture;
+    scene.environment=p.finish?getFinishEnvTarget().texture:p.volumeEnvironment?getVolumeEnvTarget().texture:p.coloredEnvironment?getColorEnvTarget().texture:getEnvTarget().texture;
     scene.environmentIntensity=p.environment;
     lookUniforms.studioShadowTint.value.setRGB(...p.shadow);
     lookUniforms.studioBounceTint.value.setRGB(...p.bounceTint);

@@ -1,4 +1,4 @@
-import { mountRobotMonkey } from './robot-monkey.js?v=gpuqueue1';
+import { mountRobotMonkey } from './robot-monkey.js?v=lossless-perf-20261223';
 import { followPortfolioScroll } from './monkey-scroll.js?v=restore-mascot';
 
 const host = document.getElementById('dasom-monkey-3d');

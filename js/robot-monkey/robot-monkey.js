@@ -23,7 +23,9 @@ export async function mountRobotMonkey(host, options = {}) {
   const turntableSpeed = Number.isFinite(options.turntableSeconds) && options.turntableSeconds > 0
     ? 2 * Math.PI / options.turntableSeconds : 0;
   let turntablePaused = false;
-  const maxPixelRatio = Math.min(devicePixelRatio || 1, options.pixelRatio || (optimizeGuide ? 1.25 : 1.5));
+  const limited = optimizeGuide && ((navigator.deviceMemory || 8) <= 4 ||
+    (navigator.hardwareConcurrency || 8) <= 4 || navigator.connection?.saveData);
+  const maxPixelRatio = Math.min(devicePixelRatio || 1, options.pixelRatio || (limited ? 1 : optimizeGuide ? 1.25 : 1.5));
   renderer.setPixelRatio(maxPixelRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -453,12 +455,14 @@ export async function mountRobotMonkey(host, options = {}) {
     return true;
   }
   let renderWidth, renderHeight;
+  // Back off only after sustained slow frames. Keep all gestures and animations.
+  let slowFrames = 0, lightMode = limited;
   function updateRenderScale() {
     if (!optimizeGuide) return;
     const scale = Number(host.style.getPropertyValue('--monkey-scale')) || 1;
     // Wait for a meaningful size change before reallocating the drawing buffer.
     const tier = scale < .34 ? .42 : scale < .67 ? .75 : 1;
-    const ratio = maxPixelRatio * tier;
+    const ratio = maxPixelRatio * tier * (lightMode ? .8 : 1);
     if (renderer.getPixelRatio() !== ratio) {
       renderer.setDrawingBufferSize(renderWidth, renderHeight, ratio);
     }
@@ -637,7 +641,14 @@ export async function mountRobotMonkey(host, options = {}) {
     const poseChanging = held || activePointer !== null || actionName !== 'idle' ||
       Math.abs(pivot.rotation.y - yaw - guideYaw) > .001 ||
       Math.abs(pivot.rotation.x - pitch - guidePitch) > .001;
-    if (optimizeGuide && lastTime && activePointer === null && time - lastTime < 31) return;
+    if (optimizeGuide && lastTime) {
+      const interval = time - lastTime;
+      if (activePointer === null && interval < (lightMode && !poseChanging ? 48 : 31)) return;
+      if (!lightMode) {
+        slowFrames = interval > 55 && interval < 250 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+        if (slowFrames >= 10) lightMode = true;
+      }
+    }
     const dt = lastTime ? Math.min(Math.max(0, time - lastTime) / 1000, actionName === 'hit' ? .15 : optimizeGuide ? .12 : .05) : 0;
     lastTime = Math.max(time, lastTime);
     updateRenderScale();

@@ -1,4 +1,4 @@
-import { mountRobotMonkey } from './robot-monkey.js?v=render-overscan';
+import { mountRobotMonkey } from './robot-monkey.js?v=light01';
 import { followPortfolioScroll } from './monkey-scroll.js?v=restore-mascot';
 
 const host = document.getElementById('dasom-monkey-3d');

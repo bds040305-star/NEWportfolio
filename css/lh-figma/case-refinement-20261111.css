@@ -118,7 +118,7 @@
 #view-lh [data-frame-id="124:16332"] .lh-background-plane::before,
 #view-lh [data-frame-id="124:16332"] .lh-background-plane::after{
  content:"";position:absolute;top:418px;width:1983px;height:793px;pointer-events:none;
- background-image:url("../../assets/images/lh-figma/adcd0f6ae8d4df60273c03e852741485e8006861.png");
+ background-image:url("../../assets/images/lh-figma/adcd0f6ae8d4df60273c03e852741485e8006861.webp");
  background-size:cover;background-position:center;
  transform:scaleX(-1);
 }

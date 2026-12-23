@@ -46,7 +46,7 @@
       renderer.setPixelRatio(1); renderer.setSize(960, 753);
       canvas = renderer.domElement; canvas.className = 'hae-ocean'; canvas.setAttribute('aria-hidden', 'true');
       root.prepend(canvas);
-      texture = await new THREE.TextureLoader().loadAsync('assets/images/haevichi/hero-ocean.png');
+      texture = await new THREE.TextureLoader().loadAsync('assets/images/haevichi/hero-ocean.webp');
       material = new THREE.ShaderMaterial({ transparent: true, depthTest: false, uniforms: {
         image: { value: texture }, time: { value: 0 }, amount: { value: 0 }, pointer: { value: new THREE.Vector2(.5, .5) }
       }, vertexShader: 'varying vec2 uvImage;void main(){uvImage=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `

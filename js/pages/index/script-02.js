@@ -386,11 +386,14 @@ function hydrateVerticalMonkeys(){
 hydrateVerticalMonkeys();
 
 // Hero stays a single opening scene; scrolling now moves the document downward instead of scrubbing sideways.
+let previousHeroProgress = -1;
 window.addEventListener('scroll',()=>{
   if(!hasEntered) return;
   const y=window.scrollY;
   const vh=innerHeight || 800;
   const p=Math.min(1,Math.max(0,y/(vh*.9)));
+  if (p === previousHeroProgress) return;
+  previousHeroProgress = p;
   const heroFlowZone=document.querySelector('.character-zone');
   if(heroFlowZone && !heroFlowZone.classList.contains('flow-master')) gsap.to(heroFlowZone,{y:p*42,scale:1-p*.08,duration:.25,overwrite:'auto'});
   const bgX=50+(p*1.1), bgY=50-(p*.8);
@@ -402,6 +405,15 @@ let heroTouchY=null;
 studio.addEventListener('pointermove',(e)=>{
   if(!hasEntered || window.scrollY>innerHeight*.9) return;
 });
+
+// Keep the wide looping strips off the compositor when far from view.
+const stripObserver = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (isIntersecting) target.style.removeProperty('animation-play-state');
+    else target.style.setProperty('animation-play-state', 'paused', 'important');
+  }
+}, {rootMargin: '300px 0px'});
+document.querySelectorAll('.keyword-row, .ha-logo-track').forEach(el => stripObserver.observe(el));
 
 // Reveal sections as they enter the viewport.
 const revealTargets=[...$$('.v-reveal'),...verticalCards,...processSteps,$('.v-story-monkey')].filter(Boolean);

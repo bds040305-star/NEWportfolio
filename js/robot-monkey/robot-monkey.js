@@ -18,7 +18,7 @@ export async function mountRobotMonkey(host, options = {}) {
   if (!(host instanceof HTMLElement)) throw new TypeError('A character container is required.');
   if (host.robotMonkey) return host.robotMonkey;
   const lifetime = new AbortController();
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: options.optimizeGuide ? 'high-performance' : 'low-power' });
   const optimizeGuide = options.optimizeGuide === true;
   const turntableSpeed = Number.isFinite(options.turntableSeconds) && options.turntableSeconds > 0
     ? 2 * Math.PI / options.turntableSeconds : 0;
@@ -620,6 +620,7 @@ export async function mountRobotMonkey(host, options = {}) {
       if (activePointer !== null) release({ pointerId: activePointer, type: 'pointercancel' });
       clearFlights();
       disposed = true; clearTimeout(faceTimer); lifetime.abort(); renderer.setAnimationLoop(null);
+      if (pendingFrame) gpu.deleteSync(pendingFrame);
       picker.dispose();
       resizeObserver.disconnect(); visibilityObserver.disconnect(); mixer.stopAllAction();
       model.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const m of [o.material].flat()) {
@@ -634,6 +635,13 @@ export async function mountRobotMonkey(host, options = {}) {
   setExpression('neutral');
   play('idle');
   resize();
+  // During scroll, avoid queuing stale poses behind a busy GPU. Never wait
+  // synchronously or change the render settings. Pointer gestures take priority.
+  const gpu = renderer.getContext();
+  let pendingFrame = null, scrollUntil = 0, submittedAt = 0;
+  if (optimizeGuide) window.addEventListener('scroll', () => {
+    scrollUntil = performance.now() + 140;
+  }, { passive: true, signal: lifetime.signal });
   renderer.setAnimationLoop(time => {
     if (disposed) return;
     const hiddenGuide = optimizeGuide && host.style.getPropertyValue('--monkey-opacity') === '0';
@@ -644,10 +652,18 @@ export async function mountRobotMonkey(host, options = {}) {
     if (optimizeGuide && lastTime) {
       const interval = time - lastTime;
       if (activePointer === null && interval < (lightMode && !poseChanging ? 48 : 31)) return;
-      if (!lightMode) {
-        slowFrames = interval > 55 && interval < 250 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
-        if (slowFrames >= 10) lightMode = true;
-      }
+    }
+    const scrolling = time < scrollUntil && activePointer === null;
+    if (pendingFrame) {
+      if (scrolling && time - submittedAt < 100 &&
+          gpu.clientWaitSync(pendingFrame, 0, 0) === gpu.TIMEOUT_EXPIRED) return;
+      gpu.deleteSync(pendingFrame);
+      pendingFrame = null;
+    }
+    if (optimizeGuide && lastTime && !lightMode) {
+      const interval = time - lastTime;
+      slowFrames = interval > 55 && interval < 250 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+      if (slowFrames >= 10) lightMode = true;
     }
     const dt = lastTime ? Math.min(Math.max(0, time - lastTime) / 1000, actionName === 'hit' ? .15 : optimizeGuide ? .12 : .05) : 0;
     lastTime = Math.max(time, lastTime);
@@ -701,6 +717,10 @@ export async function mountRobotMonkey(host, options = {}) {
     pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
     if (bookGrip && !held && actionName !== 'eat') poseBookGrip();
     renderPose(false, poseChanging || running);
+    if (scrolling) {
+      pendingFrame = gpu.fenceSync(gpu.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      submittedAt = time;
+    }
   });
   host.dataset.loaded = 'true';
   host.classList.add('loaded');

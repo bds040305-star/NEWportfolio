@@ -52,14 +52,14 @@ export function followPortfolioScroll(host) {
 
   function updateCoverGrip(now, active) {
     const model = host.robotMonkey;
-    if (!active) return null;
+    if (!active || !model) return null;
     coverPeekStart ??= now;
     const elapsed = now - coverPeekStart;
     const phase = Math.max(0, Math.min(1, (elapsed - 140) / 700));
     const rise = 1 - (1 - phase) ** 3;
-    const handLine = model?.getBookGripLine() ?? .62;
+    const handLine = model.getBookGripLine();
     if (elapsed < 1310) schedule();
-    if (model && elapsed >= 1010 && !coverBlinked) {
+    if (elapsed >= 1010 && !coverBlinked) {
       coverBlinked = true;
       model.setBlink(1);
       blinkTimer = setTimeout(() => model.setBlink(null), 150);
@@ -372,7 +372,7 @@ export function followPortfolioScroll(host) {
     }
     host.style.setProperty('--monkey-x', `${x * 100}vw`);
     host.style.setProperty('--monkey-y', `${screenY}px`);
-    host.inert = opacity < .9 || (model && !peeking && !settledBySkills && !relieved && scale < .45 && nextIndex < 9);
+    host.inert = opacity < .9 || (!peeking && !settledBySkills && !relieved && scale < .45 && nextIndex < 9);
     host.style.setProperty('--monkey-scale', scale);
     host.style.setProperty('--monkey-opacity', opacity);
 

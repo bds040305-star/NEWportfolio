@@ -634,14 +634,7 @@ export async function mountRobotMonkey(host, options = {}) {
   setExpression('neutral');
   play('idle');
   resize();
-  // Keep the last pose on screen while the page moves.
-  let resumeAfter = 0;
-  if (optimizeGuide && !options.showroom) {
-    window.addEventListener('scroll', () => { resumeAfter = performance.now() + 130; },
-      { passive: true, signal: lifetime.signal });
-  }
   renderer.setAnimationLoop(time => {
-    if (time < resumeAfter && lastTime && activePointer === null) return;
     if (disposed) return;
     const hiddenGuide = optimizeGuide && host.style.getPropertyValue('--monkey-opacity') === '0';
     if (!visible || document.hidden || hiddenGuide) { lastTime = 0; return; }

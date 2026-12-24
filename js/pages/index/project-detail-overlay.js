@@ -12,7 +12,7 @@
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
   const APPLE_CASE_STANDALONE = "apple-detail.html?v=mobile-card-focus";
-  const WELLS_CASE_STANDALONE = "wells-detail.html?v=case-sync-dec22";
+  const WELLS_CASE_STANDALONE = "wells-detail.html?v=case-sync-dec24-389";
   let opener;
   function setBackgroundInert(inert) {
     pageRegions().forEach(region => { region.inert = inert; });

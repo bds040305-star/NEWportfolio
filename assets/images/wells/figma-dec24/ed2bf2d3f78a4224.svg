@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ICON / LOCK">
+<path id="Vector" d="M11.2857 17H27.7143C29.5289 17 31 18.4497 31 20.2381V30.7619C31 32.5503 29.5289 34 27.7143 34H11.2857C9.47106 34 8 32.5503 8 30.7619V20.2381C8 18.4497 9.47106 17 11.2857 17Z" stroke-width="2" stroke="#2F8F4E"/>
+<path id="Vector_2" d="M13 17V12.2857C13 8.82857 15.925 6 19.5 6C23.075 6 26 8.82857 26 12.2857V17" stroke-width="2" stroke-linecap="round" stroke="#2F8F4E"/>
+<g id="Vector_3">
+<path d="M19 27C20.1046 27 21 26.1046 21 25C21 23.8954 20.1046 23 19 23C17.8954 23 17 23.8954 17 25C17 26.1046 17.8954 27 19 27Z" fill="#2F8F4E"/>
+<mask id="stroke0_0_56" fill="white">
+<path d="M19 27C20.1046 27 21 26.1046 21 25C21 23.8954 20.1046 23 19 23C17.8954 23 17 23.8954 17 25C17 26.1046 17.8954 27 19 27Z"/>
+</mask>
+<path d="M21 25C21 26.1046 20.1046 27 19 27C17.8954 27 17 26.1046 17 25C17 23.8954 17.8954 23 19 23C20.1046 23 21 23.8954 21 25Z" stroke-width="2" stroke="#2F8F4E" mask="url(#stroke0_0_56)"/>
+</g>
+<path id="Vector_4" d="M19 27V30" stroke-width="2" stroke-linecap="round" stroke="#2F8F4E"/>
+</g>
+</svg>

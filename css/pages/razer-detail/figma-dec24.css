@@ -229,22 +229,22 @@
  .rz-hero-latest .rz-hero-meta{position:static}
 }
 
-/* 1920×1080 Figma takeaway. The whole artboard is scaled once by razer-case.js. */
-#razer-takeaway { inline-size:100%; background:radial-gradient(ellipse 620px 285px at 48% 0%,#2d3814 0%,#171717 100%); }
+/* Figma takeaway 1920×1080, scaled to the actual portfolio container. */
+#razer-takeaway { inline-size:100%; container-type:inline-size; background:radial-gradient(ellipse 620px 285px at 48% 0%,#2d3814 0%,#171717 100%); }
 #razer-takeaway .case-footer__button--primary[href] { background:linear-gradient(127deg,#aeff00 15%,#00ffa6 100%); color:#111; border-color:transparent; font-weight:700; }
 #razer-takeaway .case-footer__bottom { border-image:linear-gradient(90deg,#aeff00,#00ffa6) 1; }
 @media(min-width:1025px){
- #razer-takeaway .case-footer__inner{box-sizing:border-box;width:1440px;max-width:1440px;min-height:1080px;height:1080px;padding:100px 0 124px;gap:0;grid-template-rows:228px 108px 198px 48px 68px 92px 114px;align-content:start}
- #razer-takeaway .case-footer__heading{grid-row:1;max-width:962px;width:962px;align-content:start;gap:24px}
- #razer-takeaway .case-footer__heading .case-heading__eyebrow{font-size:22px;line-height:28px;font-weight:700}
- #razer-takeaway .case-footer__heading .case-heading__title{font-size:57px;line-height:64px;max-width:none;margin:0;letter-spacing:-.25px}
- #razer-takeaway .case-footer__heading .case-heading__lead{font-size:16px;line-height:24px;font-weight:500;color:#fff;max-inline-size:962px;margin:0}
- #razer-takeaway .case-footer__scan{grid-row:3;margin:0 0 0 6px;gap:24px;align-content:start;justify-items:start;font-size:16px;line-height:24px;color:#fff}
- #razer-takeaway .case-footer__qr,#razer-takeaway .case-footer__qr img{width:150px;height:150px}
- #razer-takeaway .case-footer__resources{grid-row:5;margin-left:5px;align-self:start}
- #razer-takeaway .case-footer__actions{gap:24px}
- #razer-takeaway .case-footer__button{height:68px;min-height:68px;font-size:24px;padding:17px 25px}
- #razer-takeaway .case-footer__bottom{grid-row:7;margin:0;padding-top:47px;align-self:start}
- #razer-takeaway .case-footer__neighbor-label{font-size:16px;line-height:24px}
- #razer-takeaway .case-footer__neighbor-name{font-size:26px;line-height:38px}
+ #razer-takeaway .case-footer__inner{--u:min(.0520833333cqw,1px);box-sizing:border-box;width:min(75cqw,1440px);max-width:75%;min-height:0;height:calc(1080 * var(--u));padding:calc(100 * var(--u)) 0 calc(124 * var(--u));gap:0;grid-template-rows:calc(228 * var(--u)) calc(108 * var(--u)) calc(198 * var(--u)) calc(48 * var(--u)) calc(68 * var(--u)) calc(92 * var(--u)) calc(114 * var(--u));align-content:start}
+ #razer-takeaway .case-footer__heading{grid-row:1;max-width:calc(962 * var(--u));width:calc(962 * var(--u));align-content:start;gap:calc(24 * var(--u))}
+ #razer-takeaway .case-footer__heading .case-heading__eyebrow{font-size:calc(22 * var(--u));line-height:calc(28 * var(--u));font-weight:700}
+ #razer-takeaway .case-footer__heading .case-heading__title{font-size:calc(57 * var(--u));line-height:calc(64 * var(--u));max-width:none;margin:0;letter-spacing:-.25px}
+ #razer-takeaway .case-footer__heading .case-heading__lead{font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));font-weight:500;color:#fff;max-inline-size:100%;margin:0}
+ #razer-takeaway .case-footer__scan{grid-row:3;margin:0 0 0 calc(6 * var(--u));gap:calc(24 * var(--u));align-content:start;justify-items:start;font-size:calc(16 * var(--u));line-height:calc(24 * var(--u));color:#fff}
+ #razer-takeaway .case-footer__qr,#razer-takeaway .case-footer__qr img{width:calc(150 * var(--u));height:calc(150 * var(--u))}
+ #razer-takeaway .case-footer__resources{grid-row:5;margin-left:calc(5 * var(--u));align-self:start}
+ #razer-takeaway .case-footer__actions{gap:calc(24 * var(--u))}
+ #razer-takeaway .case-footer__button{height:calc(68 * var(--u));min-height:calc(68 * var(--u));font-size:calc(24 * var(--u));padding:calc(17 * var(--u)) calc(25 * var(--u))}
+ #razer-takeaway .case-footer__bottom{grid-row:7;margin:0;padding-top:calc(47 * var(--u));align-self:start}
+ #razer-takeaway .case-footer__neighbor-label{font-size:calc(16 * var(--u));line-height:calc(24 * var(--u))}
+ #razer-takeaway .case-footer__neighbor-name{font-size:calc(26 * var(--u));line-height:calc(38 * var(--u))}
 }

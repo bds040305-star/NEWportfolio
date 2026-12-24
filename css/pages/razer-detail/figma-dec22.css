@@ -25,7 +25,7 @@
 .rz-design-strategy__grid figure > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rz-design-strategy__grid ol { display: grid; gap: 70px; }
 .rz-design-strategy__grid ol h3 { margin-bottom: 16px; font-size: 24px; line-height: 28px; }
-.rz-design-strategy__grid ol p { color: #c8c8c8; font-size: 16px; font-weight: 600; line-height: 24px; }
+.rz-design-strategy__grid ol p { color: #a4a4a4; font-size: 16px; font-weight: 600; line-height: 24px; }
 .rz-personas .rz-editorial__inner { min-height: 1740px; }
 .rz-personas > .rz-editorial__inner > header { text-align: center; }
 .rz-personas__grid, .rz-research__grid, .rz-reflection__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8.00625" height="8.00625" viewBox="0 0 8.00625 8.00625" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="keyboard-sparkle 1">
+<path id="&#235;&#178;&#161;&#237;&#132;&#176; / keyboard-sparkle 1" d="M6.60508 2.50162V5.20373C6.60508 5.53535 6.33624 5.80419 6.00461 5.80419H1.20086C0.869228 5.80419 0.600389 5.53535 0.600389 5.20373V3.00201C0.600389 2.67038 0.869228 2.40154 1.20086 2.40154H5.80445" stroke-width="0.444792" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_603)"/>
+<path id="&#235;&#178;&#161;&#237;&#132;&#176; / keyboard-sparkle 1_2" d="M1.60113 3.40295H2.00144M2.80207 3.40295H3.20238M4.003 3.40295H4.40332M5.20394 3.40295H5.60425M1.60113 4.40373H2.00144M2.80207 4.40373H3.20238M4.003 4.40373H5.60425M6.20472 0.600762L6.60504 1.60154L7.60582 2.00186L6.60504 2.40217L6.20472 3.40295L5.80441 2.40217L4.80363 2.00186L5.80441 1.60154L6.20472 0.600762Z" stroke-width="0.444792" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint1_linear_0_603)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_603" x1="2.60195" y1="1.04047" x2="8.41483" y2="4.40472" gradientUnits="userSpaceOnUse">
+<stop stop-color="#AEFF00"/>
+<stop offset="1" stop-color="#00FFA6"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_603" x1="3.60269" y1="-0.920425" x2="9.7218" y2="2.24826" gradientUnits="userSpaceOnUse">
+<stop stop-color="#AEFF00"/>
+<stop offset="1" stop-color="#00FFA6"/>
+</linearGradient>
+</defs>
+</svg>

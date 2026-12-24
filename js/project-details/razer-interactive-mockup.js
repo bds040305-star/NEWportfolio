@@ -73,25 +73,22 @@
       } else showDemo(target, customize);
       customize.hidden = true;
     });
+    // Render the authored HTML preview first. Load the live external site only on request.
     const turn = () => {
       const mounted = slot.querySelector('iframe');
-      if (!desktop.matches) {
-        mounted?.remove();
-        opener.hidden = false;
-        return;
-      }
-      if (mounted) return;
-      if (customize) customize.hidden = false;
+      if (!desktop.matches) mounted?.remove();
+      opener.hidden = Boolean(slot.querySelector('iframe'));
+    };
+    opener.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!desktop.matches) { showDemo(source, opener); return; }
+      if (slot.querySelector('iframe')) return;
       const frame = placeFrame(slot, title, source, true);
       frame.addEventListener('load', () => {
         frame.dataset.ready = '';
         opener.hidden = true;
       }, {once:true});
-    };
-    opener.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      showDemo(source, opener);
     });
     turn();
     desktop.addEventListener('change', turn);

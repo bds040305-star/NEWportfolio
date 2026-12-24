@@ -1,0 +1,184 @@
+/* Latest Razer portfolio. Shared title roles match the Figma title component.
+   Mockup canvas leaves preserve original product assets and live HTML, not page images. */
+.razer-artboard { --surface\/page:#111; --text\/primary:#fff; --rz-accent:#aeff00; }
+.razer-artboard .rz-section-title{font-family:"Razer Roboto","Razer Pretendard",sans-serif;font-weight:700;letter-spacing:-.25px;word-break:keep-all}
+.razer-artboard .rz-section-kicker{font-family:"Razer Roboto","Razer Pretendard",sans-serif;font-weight:700}
+.razer-artboard .rz-section-summary{font-family:"Razer Roboto","Razer Pretendard",sans-serif;font-weight:400;word-break:keep-all}
+@media(min-width:1025px){
+ .razer-artboard .rz-section-title{font-size:57px;line-height:64px}
+ .razer-artboard .rz-section-kicker{font-size:22px;line-height:28px}
+ .razer-artboard .rz-section-summary{font-size:16px;line-height:24px}
+}
+.rz-visual{width:100%;aspect-ratio:var(--rz-visual-ratio);position:relative;overflow:hidden;isolation:isolate}
+.rz-visual__canvas{position:absolute;inset:0 auto auto 0;transform-origin:top left;transform:scale(var(--rz-visual-scale,1));pointer-events:none}
+.rz-visual__canvas img{display:block}
+.rz-native-shader{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,#535a55,#111 70%)}
+.rz-strategy-visual{min-width:0;aspect-ratio:854/488!important;overflow:hidden}
+.rz-design-strategy__grid figure.rz-strategy-visual::after{display:none}
+/* Figma mockup's native classes, not the legacy figure-wide image rule. */
+@media(min-width:1025px){
+ .rz-design-strategy__grid{grid-template-columns:854px minmax(0,1fr);gap:56px;margin-top:89px}
+ .rz-design-strategy__grid figure{margin-left:-12px}
+ .rz-design-strategy__grid ol{gap:70px}
+}
+.rz-hero-latest{position:relative;overflow:hidden;background:#111;min-height:1491px;color:#fff}
+.rz-hero-stage{position:relative;height:1145px;overflow:hidden}
+.rz-hero-canvas{width:1920px;height:1491px!important;position:absolute;inset:0 auto auto 0}
+.rz-hero-canvas [data-node-id="381:74009"] img{width:100%;height:100%;object-fit:cover}
+.rz-hero-latest .razer-hero-demo__surface--pc{left:466px;top:249px;width:988px;height:619px}
+.rz-hero-latest .razer-hero-demo__surface--phone{left:1482.02px;top:643.64px;width:169.122px;height:346.172px;border-radius:0 0 21px 21px}
+.rz-hero-latest .razer-hero-demo__surface--phone .razer-demo__frame{width:390px;height:799px;transform:scale(.433646)}
+.rz-hero-tablet-link{position:absolute;left:1200.49px;top:451.22px;width:369.159px;height:488.318px;z-index:2;border-radius:6px}
+.rz-hero-tablet-link:focus-visible{outline:4px solid #aeff00;outline-offset:-4px}
+.rz-hero-meta{margin:0;position:absolute;top:1226px;left:512px;display:grid;grid-template-columns:212px 212px 224px 368px;gap:12px 12px;font-family:"Razer 42dot","Razer Pretendard",sans-serif;color:#fff}
+.rz-hero-meta>div:last-child{margin-left:40px;min-width:368px}
+.rz-hero-meta dt{font-size:30px;line-height:45px;margin-bottom:12px;font-weight:400}
+.rz-hero-meta dd{font-size:16px;line-height:24px;margin:0}
+.rz-hero-meta ul{list-style:disc;padding-left:24px;margin:0}
+.rz-hero-meta li{font-size:16px;line-height:24px}
+.rz-hero-latest [data-node-id="381:74003"]{pointer-events:none}
+.rz-my-page{background:#333}
+.rz-my-page .rz-editorial__inner{padding-top:70px;padding-bottom:49px;min-height:1080px}
+.rz-my-page .rz-editorial__head{gap:12px}
+.rz-my-list{display:grid;margin-top:75px;gap:16px}
+.rz-my-row{display:grid;grid-template-columns:610px minmax(0,830px);align-items:center;border-bottom:1px solid #393939;padding-bottom:16px}
+.rz-my-row:last-child{border-bottom:0;padding-bottom:0}
+.rz-my-explanation{display:grid;grid-template-columns:67px minmax(0,1fr);align-items:start}
+.rz-my-number{color:#aeff00;font:700 24px/1.37 "Noto Sans KR","Razer Pretendard",sans-serif;padding-top:7px}
+.rz-my-explanation h3{color:#fff;font:700 34px/1.37 "Noto Sans KR","Razer Pretendard",sans-serif;margin-bottom:16px}
+.rz-my-explanation p{color:#d0d1d3;font:400 25px/1.37 "Noto Sans KR","Razer Pretendard",sans-serif}
+.rz-my-preview{background:#171717;border-radius:12px;overflow:hidden;min-width:0;font-family:"Razer Pretendard",sans-serif;color:#fff}
+.rz-my-row--orders .rz-my-preview{height:247px;background:#111;padding:18px}
+.rz-my-row--delivery .rz-my-preview{height:186px}
+.rz-my-row--warranty .rz-my-preview{height:255px}
+.rz-order-list{font-size:11px;line-height:1.4}
+.rz-order-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.rz-order-heading strong{font-size:16px}
+.rz-order-tabs{display:flex;gap:18px;color:#aaa;font-weight:600;list-style:none;margin:0 0 14px;padding:0}
+.rz-order-tabs li:first-child{color:#aeff00;border-bottom:2px solid #aeff00;padding-bottom:4px}
+.rz-order-card{background:#111;border:1px solid #303030;border-radius:5px;overflow:hidden;margin-bottom:8px}
+.rz-order-card header{display:flex;gap:10px;align-items:center;background:#171717;padding:11px 16px;color:#aaa;font-size:9px}
+.rz-order-card header strong{color:#fff;font-size:12px}
+.rz-order-detail{margin-left:auto;color:#fff}
+.rz-order-body{display:grid;grid-template-columns:72px minmax(0,1fr) 105px 88px;align-items:center;gap:14px;padding:14px 16px}
+.rz-order-body img{width:72px;height:72px;object-fit:contain;background:#222;border-radius:4px}
+.rz-order-body b,.rz-registered-device b{display:block;font-size:14px;line-height:20px;color:white}
+.rz-order-body small,.rz-registered-device small{display:block;font-size:10px;color:#aaa;line-height:16px}
+.rz-order-body strong{font-size:13px;display:block;margin-top:3px}
+.rz-order-state,.rz-delivery-panel strong,.rz-warranty-panel strong{font-weight:600;color:#aeff00}
+.rz-ui-button{border:1px solid #4b4b4b;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:6px 12px;color:#fff;white-space:nowrap;font-size:11px;line-height:1.4}
+.rz-delivery-panel,.rz-warranty-panel{padding:18px;font-size:12px;color:#a5a5a5}
+.rz-delivery-panel h4,.rz-warranty-panel h4{font-size:17px;font-weight:700;margin:0 0 17px;color:#fff}
+.rz-delivery-panel p,.rz-warranty-panel p{margin:17px 0;color:#aaa;line-height:1.5}
+.rz-delivery-panel strong,.rz-warranty-panel strong{display:block;font-size:13px}
+.rz-registered-device{display:flex;align-items:center;gap:18px;margin-bottom:21px}
+.rz-registered-device img{width:70px;height:56px;object-fit:contain}
+.rz-warranty-actions{display:flex;flex-wrap:wrap;gap:10px}
+.rz-followup{background:#000}
+.rz-followup .rz-editorial__inner{min-height:1080px}
+.rz-check-table{display:grid;gap:14px;margin-top:56px}
+.rz-check-header,.rz-check-row{display:grid;grid-template-columns:336px 492px minmax(0,1fr);align-items:stretch}
+.rz-check-header{font:700 27px/36px "Noto Sans KR","Razer Pretendard",sans-serif;color:#bdc0c5;padding-bottom:10px}
+.rz-check-header span{padding-inline:28px}
+.rz-check-header span:last-child{color:#aeff00}
+.rz-check-row{min-height:142px;background:#212224;border-radius:16px;padding:6px;gap:0}
+.rz-check-row>[role=rowheader]{display:flex;gap:20px;align-items:center;padding:20px 22px}
+.rz-check-row strong{font-size:29px;line-height:1.45}
+.rz-check-row img{width:48px;height:48px;object-fit:contain;flex:none}
+.rz-check-row p{display:flex;align-items:center;padding:20px 24px;color:#c6c8cd;font:400 24px/1.45 "Noto Sans KR","Razer Pretendard",sans-serif}
+.rz-check-row p:last-child{background:#2b2d30;border-radius:16px;color:#fff}
+.rz-responsive-home{background:#171717}
+.rz-responsive-home .rz-editorial__inner{min-height:1080px}
+.rz-responsive-grid{display:grid;grid-template-columns:748fr 379fr 229fr;gap:42px;align-items:start;margin-top:78px}
+.rz-responsive-grid figure{min-width:0}
+.rz-responsive-grid figcaption{font:700 23px/28px "Razer Pretendard",sans-serif;color:#fff;margin:0 0 26px}
+.rz-responsive-grid .rz-visual{border:1px solid #484848;border-radius:8px;background:#111}
+.rz-reflection-latest{background:#000}
+.rz-reflection-latest .rz-editorial__inner{min-height:977px}
+.rz-reflection-latest .rz-section-kicker{color:#fff}
+.rz-reflection-rows{display:grid;gap:16px;margin-top:58px;max-width:1421px}
+.rz-reflection-rows li{display:grid;grid-template-columns:395px minmax(0,1fr);align-items:center;min-height:177px;border-radius:17px;background:#fff;color:#111;padding:24px 32px}
+.rz-reflection-rows li:nth-child(2){background:#333;color:#fff}
+.rz-reflection-row__label{display:flex;align-items:center;gap:26px;border-right:1px solid #d5e3ef;min-height:98px;padding-right:20px}
+.rz-reflection-row__label h3{font-size:32px;line-height:1.25;font-weight:500;color:#0b2b4a}
+.rz-reflection-rows li:nth-child(2) h3{color:white}
+.rz-reflection-row__label img{width:75px;height:75px;flex:none}
+.rz-reflection-rows li p{padding:0 12px 0 44px;font:400 24px/32px "Razer Roboto","Razer Pretendard",sans-serif;color:inherit}
+.case-footer--razer{background:radial-gradient(ellipse at 47% -20%,#35411a 0,#171717 48%);color:#fff}
+@media(min-width:1025px){
+ .case-footer--razer .case-footer__inner{width:1440px;max-width:calc(100% - 48px);min-height:1080px;padding-top:100px}
+ .case-footer--razer .case-footer__heading{max-width:1200px}
+ .case-footer--razer .case-footer__heading h2{max-width:790px}
+ .case-footer--razer .case-footer__scan{margin-top:100px;align-items:start}
+ .case-footer--razer .case-footer__scan .case-footer__qr{width:150px;height:150px}
+ .case-footer--razer .case-footer__bottom{margin-top:86px}
+}
+@media(max-width:1024px){
+ .razer-artboard .rz-hero-latest{min-height:0;height:auto}
+ .razer-artboard .rz-hero-latest .rz-hero-meta{position:static;zoom:calc(1/var(--razer-zoom,1));width:calc(1920px * var(--razer-zoom,1));padding:20px 24px 36px;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .rz-hero-meta>div:last-child{min-width:0;margin:0;grid-column:1/-1}
+ .rz-hero-meta dt{font-size:16px;line-height:24px;margin-bottom:6px}
+ .rz-hero-meta dd,.rz-hero-meta li{font-size:13px;line-height:20px}
+ .rz-hero-meta ul{padding-left:18px}
+ .rz-my-page .rz-editorial__inner,.rz-followup .rz-editorial__inner,.rz-responsive-home .rz-editorial__inner,.rz-reflection-latest .rz-editorial__inner{min-height:0;padding-block:56px}
+ .rz-my-list{margin-top:32px;gap:16px}
+ .rz-my-row{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
+ .rz-my-explanation{grid-template-columns:32px minmax(0,1fr)}
+ .rz-my-number{font-size:14px}
+ .rz-my-explanation h3{font-size:20px;margin-bottom:8px}
+ .rz-my-explanation p{font-size:14px;line-height:22px}
+ .rz-my-preview{height:auto!important}
+ .rz-order-tabs{gap:8px;flex-wrap:wrap}
+ .rz-order-card header{flex-wrap:wrap;padding:8px 10px}
+ .rz-order-body{grid-template-columns:50px minmax(0,1fr);padding:10px;gap:8px}
+ .rz-order-body img{width:50px;height:50px}
+ .rz-order-state,.rz-order-body .rz-ui-button{grid-column:auto}
+ .rz-check-table{margin-top:32px;gap:10px}
+ .rz-check-header,.rz-check-row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.5fr)}
+ .rz-check-header{font-size:16px;line-height:24px}
+ .rz-check-header span{padding-inline:10px}
+ .rz-check-row{min-height:0;border-radius:10px}
+ .rz-check-row>[role=rowheader]{padding:14px 8px;gap:8px;align-items:flex-start}
+ .rz-check-row strong{font-size:16px;line-height:24px}
+ .rz-check-row img{width:28px;height:28px}
+ .rz-check-row p{padding:12px 10px;font-size:14px;line-height:22px}
+ .rz-check-row p:last-child{border-radius:8px}
+ .rz-responsive-grid{gap:14px;margin-top:32px}
+ .rz-responsive-grid figcaption{font-size:14px;line-height:20px;margin-bottom:12px}
+ .rz-reflection-rows{margin-top:32px;gap:12px}
+ .rz-reflection-rows li{grid-template-columns:190px minmax(0,1fr);padding:16px;min-height:0}
+ .rz-reflection-row__label{gap:10px;min-height:66px}
+ .rz-reflection-row__label img{width:44px;height:44px}
+ .rz-reflection-row__label h3{font-size:20px}
+ .rz-reflection-rows li p{font-size:14px;line-height:22px;padding-left:20px}
+}
+@media(max-width:640px){
+ .razer-artboard .rz-hero-latest .rz-hero-meta{padding:16px 20px 32px;gap:16px}
+ .rz-hero-meta>div:nth-child(3){grid-column:1/-1}
+ .rz-my-page .rz-editorial__inner,.rz-followup .rz-editorial__inner,.rz-responsive-home .rz-editorial__inner,.rz-reflection-latest .rz-editorial__inner{padding-block:40px}
+ .rz-my-row{grid-template-columns:1fr;gap:14px}
+ .rz-my-preview{max-width:100%}
+ .rz-my-row--orders .rz-my-preview{padding:12px}
+ .rz-order-card header{font-size:9px}
+ .rz-check-header{display:none}
+ .rz-check-row{grid-template-columns:1fr;padding:6px}
+ .rz-check-row>[role=rowheader]{align-items:center}
+ .rz-check-row p{padding:10px 12px}
+ .rz-check-row p:nth-child(2)::before{content:"확인한 내용";display:block;font-weight:700;color:#aaa;margin-bottom:4px}
+ .rz-check-row p:last-child::before{content:"개선된 점";display:block;font-weight:700;color:#aeff00;margin-bottom:4px}
+ .rz-check-row p{display:block}
+ .rz-responsive-grid{grid-template-columns:1fr;gap:24px}
+ .rz-responsive-grid figure:nth-child(3){width:min(100%,250px);margin-inline:auto}
+ .rz-reflection-rows li{grid-template-columns:1fr;gap:14px}
+ .rz-reflection-row__label{border-right:none;border-bottom:1px solid #d5e3ef;padding:0 0 14px;min-height:0}
+ .rz-reflection-rows li p{padding:0;font-size:15px;line-height:24px}
+}
+@media(prefers-reduced-motion:reduce){.rz-visual__canvas *,.rz-hero-canvas *{animation:none!important;transition-duration:0s!important}}
+.rz-strategy-product{position:absolute;left:432.34px;top:83.62px;width:369px;font-family:"Razer Pretendard",sans-serif;color:white}
+.rz-strategy-title{font-size:17px;font-weight:700;line-height:1.3;margin-bottom:10px}
+.rz-strategy-price{font-size:16px;margin-bottom:16px}
+.rz-strategy-label{font-size:11px;margin-bottom:10px}
+.rz-strategy-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rz-strategy-options div{min-width:0;text-align:center;font-size:9px;line-height:13px}
+.rz-strategy-options img{width:100%;height:45px;object-fit:cover;border-radius:2px}
+.rz-strategy-options span{display:block;padding-top:4px}

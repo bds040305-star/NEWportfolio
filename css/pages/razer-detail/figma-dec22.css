@@ -223,3 +223,7 @@
 @media (min-width: 1025px) {
   #razer-strategy [data-node-id="167:117614"] { top: 80px; }
 }
+
+/* Restore the vertical GOLD label on both original coupon stubs. */
+#razer-membership-details :is([data-node-id="214:22018"], [data-node-id="214:22053"]) { z-index: 2; overflow: visible; }
+#razer-membership-details :is([data-node-id="214:22018"], [data-node-id="214:22053"]) p { color: #ffd36a !important; -webkit-text-fill-color: #ffd36a; background: none !important; white-space: nowrap; }

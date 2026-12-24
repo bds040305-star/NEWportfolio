@@ -125,6 +125,7 @@
 /* Preserve the device preview; expose equivalent touch targets below it on phones. */
 .rz-compact-routes { display: none; }
 :is(#razer-benchmark, #razer-implementation) [class*="text-[#666]"] { color: #a5a5a5; }
+#razer-benchmark :is([data-node-id="167:117537"], [data-node-id="167:117545"], [data-node-id="167:117553"]) > span[class*="Pretendard:Bold"] { color: #aeff00; }
 [data-node-id="I212:21999;2551:28360"] > .rzf-u877 { color: #171717; }
 .rzf-u562:focus-visible, .rz-compact-routes a:focus-visible { outline: 2px solid #aeff00; outline-offset: 3px; }
 @media (max-width: 640px) {

@@ -218,3 +218,8 @@
 #razer-responsive [data-node-id="I1:10037;232:5474"],
 #razer-responsive [data-node-id="I1:10043;232:5474"],
 #razer-responsive [data-node-id="I1:10044;232:5474"] { color: #a5a5a5; }
+
+/* Keep the diagram and its captions together, below the section heading. */
+@media (min-width: 1025px) {
+  #razer-strategy [data-node-id="167:117614"] { top: 80px; }
+}

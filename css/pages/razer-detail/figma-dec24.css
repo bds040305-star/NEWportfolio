@@ -228,3 +228,23 @@
  .rz-hero-latest .rz-hero-stage{height:1145px}
  .rz-hero-latest .rz-hero-meta{position:static}
 }
+
+/* 1920×1080 Figma takeaway. The whole artboard is scaled once by razer-case.js. */
+#razer-takeaway { inline-size:100%; background:radial-gradient(ellipse 620px 285px at 48% 0%,#2d3814 0%,#171717 100%); }
+#razer-takeaway .case-footer__button--primary[href] { background:linear-gradient(127deg,#aeff00 15%,#00ffa6 100%); color:#111; border-color:transparent; font-weight:700; }
+#razer-takeaway .case-footer__bottom { border-image:linear-gradient(90deg,#aeff00,#00ffa6) 1; }
+@media(min-width:1025px){
+ #razer-takeaway .case-footer__inner{box-sizing:border-box;width:1440px;max-width:1440px;min-height:1080px;height:1080px;padding:100px 0 124px;gap:0;grid-template-rows:228px 108px 198px 48px 68px 92px 114px;align-content:start}
+ #razer-takeaway .case-footer__heading{grid-row:1;max-width:962px;width:962px;align-content:start;gap:24px}
+ #razer-takeaway .case-footer__heading .case-heading__eyebrow{font-size:22px;line-height:28px;font-weight:700}
+ #razer-takeaway .case-footer__heading .case-heading__title{font-size:57px;line-height:64px;max-width:none;margin:0;letter-spacing:-.25px}
+ #razer-takeaway .case-footer__heading .case-heading__lead{font-size:16px;line-height:24px;font-weight:500;color:#fff;max-inline-size:962px;margin:0}
+ #razer-takeaway .case-footer__scan{grid-row:3;margin:0 0 0 6px;gap:24px;align-content:start;justify-items:start;font-size:16px;line-height:24px;color:#fff}
+ #razer-takeaway .case-footer__qr,#razer-takeaway .case-footer__qr img{width:150px;height:150px}
+ #razer-takeaway .case-footer__resources{grid-row:5;margin-left:5px;align-self:start}
+ #razer-takeaway .case-footer__actions{gap:24px}
+ #razer-takeaway .case-footer__button{height:68px;min-height:68px;font-size:24px;padding:17px 25px}
+ #razer-takeaway .case-footer__bottom{grid-row:7;margin:0;padding-top:47px;align-self:start}
+ #razer-takeaway .case-footer__neighbor-label{font-size:16px;line-height:24px}
+ #razer-takeaway .case-footer__neighbor-name{font-size:26px;line-height:38px}
+}

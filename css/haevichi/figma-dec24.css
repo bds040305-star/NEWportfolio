@@ -223,27 +223,8 @@
 #hae-page .hae-login-social img:last-child{background:#fff;border:1px solid #eee;padding:1.2cqw}
 @media(min-width:1051px){#hae-page .hae-portfolio-hero{padding-bottom:min(7.1875vw,138px)}#hae-page .hae-opportunity{min-height:min(89.2708vw,1714px)}}
 
-/* The same title roles share a responsive scale in every unscaled section.
-   Legacy artboards have their own proportional zoom, so do not scale twice. */
+/* Shared section title scale below applies to every case-heading--section. */
 @media(min-width:1025px){
- #hae-page > .hae-section:not(.hae-portfolio-hero) .case-heading--section {
-  --hae-section-title-size:clamp(30px,2.916667vw,56px);
-  --hae-section-eyebrow-size:clamp(14px,1.041667vw,20px);
-  --hae-section-lead-size:clamp(14px,.833333vw,16px);
- }
- #hae-page > .hae-section:not(.hae-portfolio-hero) .case-heading--section > .case-heading__title {
-  font-family:Pretendard,sans-serif!important;font-size:var(--hae-section-title-size)!important;
-  font-weight:700!important;line-height:1.15!important;letter-spacing:-.25px;
-  white-space:normal!important;word-break:keep-all;
- }
- #hae-page > .hae-section:not(.hae-portfolio-hero) .case-heading--section > .case-heading__eyebrow:not(h2) {
-  font-family:Pretendard,sans-serif!important;font-size:var(--hae-section-eyebrow-size)!important;
-  font-weight:700!important;line-height:1.4!important;
- }
- #hae-page > .hae-section:not(.hae-portfolio-hero) .case-heading--section > .case-heading__lead {
-  font-family:Pretendard,sans-serif!important;font-size:var(--hae-section-lead-size)!important;
-  font-weight:400!important;line-height:1.5!important;
- }
  #hae-page .hae-background .hae-section-header{left:12.5%;width:75%;height:auto;overflow:visible}
  #hae-page .hae-background .hae-background__hero{top:19.42%}
  #hae-page .hae-background .hae-background__issue--2{left:65.3%;top:36.27%;width:21.2%;gap:2.13cqw}
@@ -276,4 +257,187 @@
  #hae-page .hae-background .hae-background__image--room-b{left:13.49cqw;top:16.82cqw;width:21.3cqw;height:14.38cqw}
  #hae-page .hae-background .hae-background__comparison-card--choice .hae-background__image--room-small{left:0;top:13.18cqw;width:23.906cqw;height:13.594cqw}
  #hae-page .hae-background .hae-background__comparison-card--choice .hae-background__image--menu{left:22.08cqw;top:10.99cqw;width:11.094cqw;height:25cqw}
+}
+
+/* Content-safe guide: keep the Figma rails and minimum tracks, then let a
+   track grow if the controls or icon labels require more vertical room. */
+@media(min-width:801px){
+ #hae-page #haevichi-section-10 .hae-guide__inner{
+   aspect-ratio:auto;min-height:min(69.84375vw,1341px);height:auto;
+   padding:min(4.791667vw,92px) 0 min(4.6875vw,90px);
+   box-sizing:border-box;
+ }
+ #hae-page #haevichi-section-10 .hae-section-header{
+   position:static;inset:auto;width:83.3333%;margin:0 auto;transform:none;
+ }
+ #hae-page #haevichi-section-10 .hae-guide__grid{
+   position:static;inset:auto;width:83.3333%;margin:min(2.5vw,48px) auto 0;transform:none;
+   grid-template-rows:minmax(14.8958cqw,auto) minmax(28.90625cqw,auto) minmax(9.9479cqw,auto);
+   gap:1.25cqw 1.6667cqw;align-items:stretch;
+ }
+ #hae-page #haevichi-section-10 .hae-guide__components{min-height:max-content}
+ #hae-page #haevichi-section-10 .hae-guide__icon-geometry{max-width:100%;box-sizing:border-box;margin-top:1.55cqw}
+}
+#hae-page #haevichi-section-10 .hae-guide__components{overflow:visible}
+#hae-page #haevichi-section-10 .hae-guide__icon-geometry{padding:0;box-sizing:border-box;max-width:100%}
+
+/* Text and device mockup are separate grid rows where their horizontal
+   positions overlap. Preserve the original horizontal device composition. */
+@media(min-width:761px){
+ #hae-page .hae-reservation__step:is(.hae-reservation__step--2,.hae-reservation__step--3,.hae-reservation__step--4){
+   grid-template-rows:auto auto;row-gap:clamp(20px,1.25vw,24px);align-content:start;
+ }
+ #hae-page .hae-reservation__step:is(.hae-reservation__step--2,.hae-reservation__step--3,.hae-reservation__step--4) .hae-reservation__caption{
+   grid-row:1;padding-top:0;
+ }
+ #hae-page .hae-reservation__step:is(.hae-reservation__step--2,.hae-reservation__step--3,.hae-reservation__step--4) .hae-reservation__devices{
+   grid-row:2;margin-top:0;
+ }
+ #hae-page .hae-reservation__step--2 .hae-reservation__caption{grid-column:6/15}
+ #hae-page .hae-reservation__step--2 .hae-reservation__mobile{transform:translate(-61%,0)}
+}
+@media(min-width:761px) and (max-width:1050px){
+ #hae-page .hae-reservation__step--2 .hae-reservation__mobile{transform:translate(-38%,0)}
+}
+
+/* Concierge: source frame 3:44384. Scale its annotation positions and
+   connector geometry together instead of scaling their text independently. */
+#hae-page .hae-concierge-compare{container-type:inline-size}
+#hae-page .hae-concierge-compare figure > figcaption{font-family:Pretendard,sans-serif;font-weight:600}
+@media(min-width:1051px){
+ #hae-page .hae-concierge-compare__notes{
+   grid-template-rows:calc(310 * 100cqw / 1440) calc(380 * 100cqw / 1440) calc(155 * 100cqw / 1440) auto;
+   padding-inline:calc(46 * 100cqw / 1440)!important;
+ }
+ #hae-page .hae-concierge-compare__notes li{position:relative;min-width:0;width:calc(176 * 100cqw / 1440)}
+ #hae-page .hae-concierge-compare__notes li:first-child{width:calc(203 * 100cqw / 1440)}
+ #hae-page .hae-concierge-compare__notes h3{
+   font-family:Pretendard,sans-serif!important;font-size:calc(22 * 100cqw / 1440)!important;
+   font-weight:700!important;line-height:calc(28 * 100cqw / 1440)!important;margin:0;
+   word-break:keep-all;white-space:nowrap;
+ }
+ #hae-page .hae-concierge-compare__notes p{
+   font-family:Pretendard,sans-serif!important;font-size:calc(14 * 100cqw / 1440)!important;
+   font-weight:400!important;line-height:calc(20 * 100cqw / 1440)!important;margin:0;
+   word-break:keep-all;
+ }
+ #hae-page .hae-concierge-compare figure > figcaption{
+   font-size:calc(16 * 100cqw / 1440);line-height:calc(24 * 100cqw / 1440);
+   padding:calc(11 * 100cqw / 1440) calc(30 * 100cqw / 1440);
+   margin-bottom:calc(28 * 100cqw / 1440);
+ }
+ #hae-page .hae-concierge-compare__arrow{
+   left:50.7%;top:calc(389 * 100cqw / 1440);width:calc(227 * 100cqw / 1440);
+   height:calc(48 * 100cqw / 1440);z-index:3;transform:scaleY(-1);
+ }
+ #hae-page .hae-concierge-compare__arrow--two{top:calc(637 * 100cqw / 1440);width:calc(196 * 100cqw / 1440);transform:none}
+ #hae-page .hae-concierge-compare__arrow--three{left:50.55%;top:calc(791 * 100cqw / 1440);width:calc(196 * 100cqw / 1440);transform:none}
+ #hae-page .hae-concierge-compare__notes li::after{
+   content:"";position:absolute;
+   width:calc(11 * 100cqw / 1440);height:calc(11 * 100cqw / 1440);
+   border-radius:50%;background:#005bb2;z-index:4;pointer-events:none;transform:translate(-50%,-50%);
+   left:calc(294 * 100cqw / 1440);top:calc(-53 * 100cqw / 1440);
+ }
+ #hae-page .hae-concierge-compare__notes li:first-child::after{left:calc(326 * 100cqw / 1440);top:calc(127 * 100cqw / 1440)}
+ #hae-page .hae-concierge-compare__notes li:nth-child(3)::after{left:calc(292 * 100cqw / 1440);top:calc(-54 * 100cqw / 1440)}
+}
+@media(min-width:761px) and (max-width:1050px){
+ #hae-page .hae-concierge-compare{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ #hae-page .hae-concierge-compare__before{grid-area:1/1}
+ #hae-page .hae-concierge-compare__after{grid-area:1/2}
+ #hae-page .hae-concierge-compare__notes{grid-area:2/1/3/3;grid-template: auto / repeat(3,minmax(0,1fr));gap:16px;padding:0!important}
+ #hae-page .hae-concierge-compare__notes li:nth-child(n){grid-row:auto}
+ #hae-page .hae-concierge-compare__arrow{display:none}
+}
+@media(max-width:760px){#hae-page .hae-concierge-compare__arrow{display:none!important}}
+/* Native AFTER viewport: original 583×989 screen and original component
+   coordinates. Individual photos and text remain separate assets/elements. */
+#hae-page .hae-concierge-screen__body{position:absolute;inset:0;padding:0}
+#hae-page .hae-concierge-screen__body>h3{position:absolute;left:12.4357cqw;top:40.5334cqw;font-size:2.81cqw;line-height:3.02cqw;font-weight:500;margin:0}
+#hae-page .hae-concierge-screen__body>p{position:absolute;left:12.4357cqw;top:44.4871cqw;width:74.61cqw;font-size:1.145cqw;line-height:1.4;margin:0}
+#hae-page .hae-concierge-screen__photo{position:absolute;left:12.4357cqw;top:50.1063cqw;width:74.614cqw;height:40.3767cqw;aspect-ratio:auto}
+#hae-page .hae-concierge-screen__facts{position:absolute;left:12.8cqw;top:93.34cqw;width:74.25cqw;height:6.56cqw;padding:0;gap:2cqw;font-size:1.249cqw;line-height:1.4}
+#hae-page .hae-concierge-screen__facts span{display:flex;align-items:center;gap:1.6cqw;padding:0}
+#hae-page .hae-concierge-screen__facts i{display:grid;place-items:center;width:4.21cqw;height:4.21cqw;border-radius:50%;background:#eaf2f8;color:#172c42;font:700 2.15cqw/1 sans-serif;flex:none}
+.hae-fact-clock::before{content:"◷"}.hae-fact-phone::before{content:"☎"}.hae-fact-price::before{content:"▣"}
+#hae-page .hae-concierge-screen__body>h4{position:absolute;left:12.4357cqw;top:106.46cqw;font-size:1.353cqw;line-height:1.25;margin:0}
+#hae-page .hae-concierge-screen__services{
+ position:absolute;left:12.4357cqw;top:108.9cqw;width:74.77cqw;height:27.213cqw;min-height:0;
+ padding:1.665cqw;border:calc(.303 * 100cqw / 583) solid #d7d7d7;display:grid;
+ grid-template-columns:1.1fr .9fr;align-items:center;gap:5cqw;font-size:1.041cqw;line-height:1.35;
+}
+#hae-page .hae-concierge-screen__services p{font-size:inherit;line-height:inherit;margin:.55cqw 0 0}
+#hae-page .hae-concierge-screen__services ul{font-size:inherit;line-height:inherit;margin:.6cqw 0 0;padding-left:1.2em;list-style:disc}
+#hae-page .hae-concierge-screen__services strong{font-size:1.145cqw;font-weight:500}
+#hae-page .hae-concierge-screen__mom{position:absolute;left:12.07cqw;top:146.678cqw;width:74.614cqw;height:40.3767cqw;aspect-ratio:auto;margin:0}
+
+@media(max-width:1050px){#hae-page .hae-concierge-compare img.hae-concierge-compare__arrow{display:none!important}}
+#hae-page .hae-concierge-screen img.hae-concierge-screen__photo,
+#hae-page .hae-concierge-screen img.hae-concierge-screen__mom{height:40.3767cqw;object-fit:cover}
+
+/* ONE section-title system for Haevichi. The legacy 1920px canvas is already
+   zoomed by the layout script, so it inherits design units, not viewport units
+   a second time. The heading layout itself (left/center) stays with the section. */
+#hae-page{--hae-heading-unit:min(1px,.0520833333vw)}
+#hae-page .case-heading.case-heading--section:has(>.case-heading__title){
+ --hae-heading-title:calc(56 * var(--hae-heading-unit));
+ --hae-heading-label:calc(20 * var(--hae-heading-unit));
+ --hae-heading-lead:calc(16 * var(--hae-heading-unit));
+ --hae-heading-label-gap:calc(24 * var(--hae-heading-unit));
+ --hae-heading-lead-gap:calc(24 * var(--hae-heading-unit));
+ display:flex;flex-direction:column;align-items:stretch;gap:0!important;
+}
+@media(min-width:1025px){
+ #hae-page .hae-legacy-canvas{--hae-heading-unit:1px}
+}
+@media(max-width:1024px){
+ #hae-page .case-heading.case-heading--section:has(>.case-heading__title){
+  --hae-heading-title:32px;--hae-heading-label:12px;--hae-heading-lead:16px;
+  --hae-heading-label-gap:12px;--hae-heading-lead-gap:16px;
+ }
+}
+@media(max-width:760px){
+ #hae-page .case-heading.case-heading--section:has(>.case-heading__title){
+  --hae-heading-title:28px;--hae-heading-label:12px;--hae-heading-lead:12px;
+  --hae-heading-label-gap:8px;--hae-heading-lead-gap:12px;
+ }
+}
+@media(max-width:360px){#hae-page .case-heading.case-heading--section:has(>.case-heading__title){--hae-heading-title:24px}}
+#hae-page .case-heading.case-heading--section:has(>.case-heading__title)>:is(.case-heading__eyebrow,.case-heading__title,.case-heading__lead){
+ font-family:Pretendard,sans-serif!important;font-variation-settings:normal!important;
+ margin-block:0!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;
+}
+#hae-page .case-heading.case-heading--section:has(>.case-heading__title)>.case-heading__eyebrow{
+ font-size:var(--hae-heading-label)!important;font-weight:700!important;line-height:1.4!important;
+ margin-block-end:var(--hae-heading-label-gap)!important;letter-spacing:0!important;
+}
+#hae-page .case-heading.case-heading--section:has(>.case-heading__title)>.case-heading__title{
+ font-size:var(--hae-heading-title)!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.25px!important;
+}
+#hae-page .case-heading.case-heading--section:has(>.case-heading__title)>.case-heading__lead{
+ font-size:var(--hae-heading-lead)!important;font-weight:400!important;line-height:1.5!important;
+ margin-block-start:var(--hae-heading-lead-gap)!important;letter-spacing:0!important;
+}
+#hae-page .case-heading.case-heading--section:has(>.case-heading__title)>:is(.case-heading__title,.case-heading__lead) :is(span,strong,b,em){
+ font-size:inherit!important;line-height:inherit!important;font-family:inherit!important;font-weight:inherit!important;
+}
+@media(max-width:760px){
+ #hae-page .case-heading.case-heading--section:has(>.case-heading__title)>.case-heading__title{line-height:1.285714!important}
+ #hae-page .case-heading.case-heading--section:has(>.case-heading__title)>.case-heading__lead{font-weight:300!important;line-height:1.666667!important}
+}
+
+#hae-page .hae-concierge-screen__facts i{background-color:#156aaf14;background-repeat:no-repeat;background-position:center;background-size:48% auto}
+#hae-page .hae-concierge-screen__facts i::before{content:none}
+#hae-page .hae-concierge-screen__facts .hae-fact-clock{background-image:url("../../assets/images/haevichi/case-study/figma-dec24/concierge-clock.svg")}
+#hae-page .hae-concierge-screen__facts .hae-fact-phone{background-image:url("../../assets/images/haevichi/case-study/figma-dec24/concierge-phone.svg");background-color:transparent;background-size:100%}
+#hae-page .hae-concierge-screen__facts .hae-fact-price{background-image:url("../../assets/images/haevichi/case-study/figma-dec24/concierge-price.svg")}
+
+/* The facility artboard itself has a second historical 79% zoom. Undo that
+   only for the editorial title, not for the authored device artwork. */
+@media(min-width:1025px){
+ #hae-page #haevichi-section-15 > .hae-legacy-artboard{--hae-heading-unit:calc(1px / .79)}
+ #hae-page #haevichi-section-15 > .hae-legacy-artboard > .hae-editorial-heading{width:calc(900px / .79)}
+}
+@media(min-width:801px) and (max-width:960px){
+ #hae-page .hae-background :is(.hae-background__hero,.hae-background__issues,.hae-background__comparison,.hae-background__lines){translate:0 24px}
 }

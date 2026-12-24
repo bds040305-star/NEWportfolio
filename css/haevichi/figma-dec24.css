@@ -441,3 +441,82 @@
 @media(min-width:801px) and (max-width:960px){
  #hae-page .hae-background :is(.hae-background__hero,.hae-background__issues,.hae-background__comparison,.hae-background__lines){translate:0 24px}
 }
+
+/* FACILITY — latest Figma section 3:44536 (1920 × 2921).
+   Two native browser previews; the Twin Pool photograph is static. */
+#hae-page .hae-facility-dec24{position:relative;width:100%;overflow:hidden;background:linear-gradient(180deg,#1b3b5b 0%,#000 100%);color:#fff}
+#hae-page .hae-facility-art{position:relative;width:min(100%,1920px);margin:auto;aspect-ratio:1920 / 2921;container-type:inline-size;--fu:calc(100cqw / 1920)}
+#hae-page .hae-facility-heading{position:absolute;top:calc(100 * var(--fu));left:50%;transform:translateX(-50%);width:calc(1200 * var(--fu));text-align:center;color:#fff}
+#hae-page .hae-facility-heading :is(.case-heading__title,.case-heading__eyebrow){color:#fff}
+.hae-facility-group{position:absolute;left:0;width:100%;height:calc(1125 * var(--fu));isolation:isolate}
+.hae-facility-group--main{top:calc(373 * var(--fu))}
+.hae-facility-group--detail{top:calc(1630 * var(--fu));height:calc(1127 * var(--fu))}
+#hae-page .hae-facility-backdrop{position:absolute;display:block;object-fit:cover;left:50%;transform:translateX(-50%);width:calc(1434 * var(--fu));height:calc(497.12 * var(--fu));border-radius:calc(34.6 * var(--fu));top:calc(303.19 * var(--fu));z-index:0}
+#hae-page .hae-facility-group--detail .hae-facility-backdrop{top:calc(486.18 * var(--fu));width:calc(1438 * var(--fu));height:calc(498.507 * var(--fu))}
+.hae-facility-window{position:absolute;left:calc(383 * var(--fu));top:0;width:calc(1180 * var(--fu));background:#fff;color:#171717;box-shadow:0 calc(8 * var(--fu)) calc(28 * var(--fu)) #0002;overflow:hidden;z-index:1;container-type:inline-size;--fwu:calc(100cqw / 1180);font-family:Pretendard,sans-serif}
+.hae-facility-window--main{aspect-ratio:1180/633}
+.hae-facility-window--detail{aspect-ratio:1180/886}
+.hae-facility-chrome{height:calc(47.8 * var(--fwu));background:#2a2a28;display:flex;align-items:center;justify-content:space-between;padding:0 calc(50 * var(--fwu)) 0 calc(20 * var(--fwu))}
+.hae-facility-dots{display:flex;align-items:center;gap:calc(11.4 * var(--fwu))}
+.hae-facility-dots i{display:block;width:calc(16.4 * var(--fwu));height:calc(16.4 * var(--fwu));border-radius:50%;background:#a5a5a5}
+#hae-page .hae-facility-chrome a{display:grid;place-items:center;width:calc(119 * var(--fwu));height:calc(26.4 * var(--fwu));border-radius:999px;background:#d9d9d9;color:#171717;text-decoration:none;font-size:calc(11.4 * var(--fwu));font-weight:700;white-space:nowrap;line-height:1}
+.hae-facility-chrome a:focus-visible,.hae-facility-main-title a:focus-visible,.hae-facility-gallery-copy a:focus-visible{outline:2px solid #1a5fa1;outline-offset:2px}
+.hae-facility-main-screen{position:absolute;left:calc(60.2 * var(--fwu));top:calc(48.26 * var(--fwu));width:calc(1058.884 * var(--fwu));height:calc(559.244 * var(--fwu))}
+.hae-facility-main-title{position:absolute;left:0;top:calc(66.96 * var(--fwu));display:flex;align-items:center;gap:calc(47 * var(--fwu));white-space:nowrap}
+#hae-page .hae-facility-main-title h3{margin:0;color:#171717;font:500 calc(39.736 * var(--fwu))/1.4 "Minion Pro",Georgia,serif;letter-spacing:.02em}
+#hae-page .hae-facility-main-title p{margin:0;color:#454545;font:400 calc(10.302 * var(--fwu))/1.3 Pretendard,sans-serif}
+#hae-page .hae-facility-main-title a{font:400 calc(8.83 * var(--fwu))/1.5 Pretendard,sans-serif;color:#1a5fa1;text-decoration:none}
+.hae-facility-tabs{position:absolute;left:calc(5.89 * var(--fwu));top:calc(122.89 * var(--fwu));display:flex;align-items:center;gap:calc(36.792 * var(--fwu));margin:0;padding:0;list-style:none;height:calc(36.057 * var(--fwu))}
+#hae-page .hae-facility-tabs li{padding:0 calc(5.887 * var(--fwu));font:400 calc(13.245 * var(--fwu))/1.4 Pretendard,sans-serif;color:#6e6e6e;white-space:nowrap}
+#hae-page .hae-facility-tabs li:first-child{color:#171717;font-weight:500}
+.hae-facility-gallery{position:absolute;top:29.87%;left:0;width:100%;height:68.81%;display:grid;grid-template-columns:62.96% 17.44% 17.44%;grid-template-rows:51% 47%;column-gap:1.08%;row-gap:2%;overflow:hidden}
+#hae-page .hae-facility-gallery img{width:100%;height:100%;display:block;object-fit:cover}
+.hae-facility-gallery-main{grid-column:1;grid-row:1/3}
+.hae-facility-gallery-twin{position:relative;grid-column:2/4;grid-row:1;overflow:hidden}
+.hae-facility-gallery-twin::after{content:"";position:absolute;inset:0;background:#000000a1;pointer-events:none}
+.hae-facility-gallery-copy{position:absolute;inset:calc(34 * var(--fwu)) auto auto calc(42 * var(--fwu));color:#fff;z-index:1}
+#hae-page .hae-facility-gallery-copy h4{color:#fff;margin:0 0 calc(8 * var(--fwu));font:500 calc(20 * var(--fwu))/1.4 Pretendard,sans-serif}
+#hae-page .hae-facility-gallery-copy p{color:#fff;margin:0 0 calc(12 * var(--fwu));font:400 calc(10.5 * var(--fwu))/1.5 Pretendard,sans-serif}
+#hae-page .hae-facility-gallery-copy a{color:#fff;border:1px solid #ffffffa0;padding:calc(4 * var(--fwu)) calc(8 * var(--fwu));font:400 calc(8 * var(--fwu))/1.2 Pretendard,sans-serif;text-decoration:none}
+.hae-facility-gallery-spa{position:relative;grid-area:2/2;overflow:hidden}
+#hae-page .hae-facility-gallery-spa img{position:absolute;width:273.83%;height:100%;max-width:none;left:-21.87%;object-fit:fill;top:.27%}
+.hae-facility-gallery-tennis{grid-area:2/3}
+.hae-facility-detail-screen{position:absolute;top:calc(47.55 * var(--fwu));width:100%;height:calc(838.445 * var(--fwu))}
+.hae-twin-title{position:absolute;left:calc(146.97 * var(--fwu));top:calc(39.17 * var(--fwu));color:#171717}
+#hae-page .hae-twin-title h3{margin:0;font:500 calc(30.729 * var(--fwu))/1.1 "Minion Pro",Georgia,serif;letter-spacing:-.01em}
+#hae-page .hae-twin-title p{margin:0;font:400 calc(14.75 * var(--fwu))/1.3 Pretendard,sans-serif}
+#hae-page .hae-twin-photo{position:absolute;left:calc(144.43 * var(--fwu));top:calc(148.05 * var(--fwu));width:calc(881.312 * var(--fwu));height:calc(470.771 * var(--fwu));overflow:hidden;margin:0}
+#hae-page .hae-twin-photo img{position:absolute;width:171.65%;height:116.97%;left:-55.25%;top:0;max-width:none;object-fit:fill;display:block}
+#hae-page .hae-twin-description{position:absolute;left:calc(144.51 * var(--fwu));top:calc(653.76 * var(--fwu));margin:0;color:#171717;font:400 calc(15.979 * var(--fwu))/1.73 Pretendard,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.hae-twin-facts{position:absolute;left:calc(144.51 * var(--fwu));top:calc(728 * var(--fwu));width:calc(881.312 * var(--fwu));display:grid;grid-template-columns:repeat(3,1fr);gap:calc(12 * var(--fwu));margin:0;align-items:center}
+.hae-twin-facts>div{display:flex;align-items:center;gap:calc(19.052 * var(--fwu));min-width:0}
+.hae-twin-fact-icon{display:block;flex:none;width:calc(49.781 * var(--fwu));height:calc(49.781 * var(--fwu));border-radius:50%;background-color:#156aaf14;background-position:center;background-repeat:no-repeat;background-size:48% auto}
+.hae-twin-clock{background-image:url("../../assets/images/haevichi/case-study/figma-dec24/facility/7546a5bb25a43864.svg")}
+.hae-twin-restriction{background-image:url("../../assets/images/haevichi/case-study/figma-dec24/facility/9a6eb0fc96d5ffc2.svg")}
+.hae-twin-calendar{background-image:url("../../assets/images/haevichi/case-study/figma-dec24/facility/cb067f1d1b7d8fd0.svg");background-color:transparent;background-size:100%}
+#hae-page .hae-twin-facts dd{margin:0;color:#171717;font:500 calc(14.75 * var(--fwu))/1.4 Pretendard,sans-serif;white-space:nowrap}
+#hae-page .hae-twin-facts small{display:block;color:#999;font:400 calc(9.833 * var(--fwu))/1.4 Pretendard,sans-serif;margin-top:calc(4.3 * var(--fwu))}
+.hae-facility-note{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:calc(13 * var(--fu));padding:calc(36 * var(--fu)) calc(42 * var(--fu));box-sizing:border-box;background:#ffffff80;border-radius:calc(24 * var(--fu));color:#000;z-index:2}
+#hae-page .hae-facility-note h3{margin:0;font:700 calc(32 * var(--fu))/1.25 Pretendard,sans-serif;color:#000;white-space:nowrap}
+#hae-page .hae-facility-note p{margin:0;font:400 calc(16 * var(--fu))/1.5 Pretendard,sans-serif;color:#171717;white-space:nowrap}
+.hae-facility-note--tabs{left:calc(324 * var(--fu));top:calc(687.26 * var(--fu));width:calc(412 * var(--fu));height:calc(172 * var(--fu))}
+.hae-facility-note--space{left:calc(1204 * var(--fu));top:calc(777.28 * var(--fu));width:calc(412 * var(--fu));height:calc(144 * var(--fu))}
+.hae-facility-note--indoor{left:calc(213 * var(--fu));top:calc(955 * var(--fu));width:calc(438 * var(--fu));height:calc(172 * var(--fu))}
+.hae-facility-note--info{left:calc(1166 * var(--fu));top:calc(918 * var(--fu));width:calc(468 * var(--fu));height:calc(142 * var(--fu))}
+.hae-facility-arrow{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.hae-facility-mobile-arrow{display:none}
+@media(max-width:760px){
+ #hae-page .hae-facility-art{aspect-ratio:auto;padding:48px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px}
+ #hae-page .hae-facility-heading{position:static;inset:auto;transform:none;width:100%}
+ .hae-facility-group{position:relative;inset:auto;height:auto!important;display:grid;gap:12px;width:100%}
+ #hae-page .hae-facility-backdrop,#hae-page .hae-facility-group--detail .hae-facility-backdrop{left:50%;top:18%;width:100%;height:auto;aspect-ratio:2.88;border-radius:12px}
+ .hae-facility-window{position:relative;inset:auto;width:100%}
+ .hae-facility-note{position:relative;inset:auto;width:100%;height:auto;gap:8px;padding:16px;border-radius:12px;background:#ffffffc9}
+ #hae-page .hae-facility-note h3{font:700 18px/1.3 Pretendard,sans-serif;white-space:normal}
+ #hae-page .hae-facility-note p{font:400 13px/1.5 Pretendard,sans-serif;white-space:normal}
+ .hae-facility-arrow{display:none}
+ .hae-facility-mobile-arrow{display:block;text-align:center;color:#fff;font-size:32px;line-height:1;margin:-4px 0}
+}
+
+#hae-page #haevichi-section-15.hae-facility-dec24{height:auto!important;min-height:0!important;background:linear-gradient(180deg,#1b3b5b 0%,#000 100%)}
+#hae-page .hae-legacy-canvas:empty{display:none}

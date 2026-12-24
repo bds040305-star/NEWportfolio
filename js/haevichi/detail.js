@@ -145,8 +145,8 @@
   addLive(document.querySelector('.hae-hero-preview'), '메인 · 호텔/리조트 · 예약바', '', 1920);
   addLive(node('113:9728'), '웨딩', 'wedding_business.html#wedding', 1920);
   addLive(node('113:9782'), '멤버십', 'membership.html', 1920);
-  addLive(node('113:10253'), 'Facility · 시설 탐색', 'facility.html#fitness', 1920);
-  addLive(node('113:10337'), 'Facility · Twin Pool 상세', 'facility-ss.html#Twin%20Pool', 1920);
+  // Facility case-study windows show their exact authored screen composition.
+  // Twin Pool detail remains the original, static Figma photograph.
   addLive(node('113:10411')?.querySelector('[data-name="image 313"]'), '다이닝 태블릿', 'dining.html', 1920);
   addLive(node('113:13915'), '스페셜 오퍼', 'offers.html', 1920);
   addLive(node('113:9833'), '모바일 메인 · 예약바', '', 390,

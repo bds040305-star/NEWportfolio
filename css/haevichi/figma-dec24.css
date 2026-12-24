@@ -260,3 +260,20 @@
 @media(max-width:760px){#hae-page .hae-case-journey > .hae-case-journey__inner {width:calc(100% - 40px)}}
 #hae-page .hae-persona-dec24,#hae-page .hae-persona-dec24 > .hae-target__inner {background:#171a21}
 #hae-page .hae-background > .hae-background__transition{background:#171a21;box-shadow:0 2px 0 #171a21}
+
+/* Match the existing tablet and mobile content rails as well as desktop. */
+@media(min-width:761px) and (max-width:1050px){
+ #hae-page .hae-case-journey > .hae-case-journey__inner { width:min(90%,1440px); }
+}
+@media(min-width:761px){
+ .hae-case-journey__steps p:last-child{min-height:2.834em;box-sizing:content-box}
+}
+@media(min-width:801px) and (max-width:1024px){
+ #hae-page .hae-background .hae-section-header{left:12.5%;width:75%;height:auto;overflow:visible}
+ #hae-page .hae-background .hae-background__issue--2{left:65.3%;top:36.27%;width:21.2%;gap:2.13cqw}
+ #hae-page .hae-background .hae-background__comparison{top:46.26%;left:12.5%;width:75%;grid-template-columns:700fr 637fr;column-gap:5.3125cqw}
+ #hae-page .hae-background .hae-background__image--room-a{left:0;top:10.99cqw;width:21.93cqw;height:14.74cqw}
+ #hae-page .hae-background .hae-background__image--room-b{left:13.49cqw;top:16.82cqw;width:21.3cqw;height:14.38cqw}
+ #hae-page .hae-background .hae-background__comparison-card--choice .hae-background__image--room-small{left:0;top:13.18cqw;width:23.906cqw;height:13.594cqw}
+ #hae-page .hae-background .hae-background__comparison-card--choice .hae-background__image--menu{left:22.08cqw;top:10.99cqw;width:11.094cqw;height:25cqw}
+}

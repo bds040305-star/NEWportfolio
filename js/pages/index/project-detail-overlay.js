@@ -45,7 +45,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=case-sync-dec24',document.baseURI).href;
+      frame.src=new URL('haevichi-detail.html?v=case-polish-dec24',document.baseURI).href;
       return;
     }
     if(key==='lh'){

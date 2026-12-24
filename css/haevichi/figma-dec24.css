@@ -7,11 +7,11 @@
 #hae-page .hae-portfolio-hero .case-heading--cover{margin:auto;gap:min(1.0417vw,20px)}
 #hae-page .hae-portfolio-hero .case-heading__title{font-size:min(2.9167vw,56px);line-height:1.25;color:#fff;margin:0}
 #hae-page .hae-portfolio-hero .case-heading__lead{font-size:min(1.3542vw,26px);line-height:1.385;font-weight:700;margin:0;color:#fff}
-#hae-page .hae-portfolio-hero .hae-portfolio-hero__meta{max-width:none;width:100%;margin:min(1.7708vw,34px) auto 0;display:grid;grid-template-columns:211.5fr 371fr 211.5fr 347fr;gap:min(4.427vw,85px);text-align:left;align-items:start}
+#hae-page .hae-portfolio-hero .hae-portfolio-hero__meta{max-width:none;width:100%;margin:min(1.7708vw,34px) auto 0;display:grid;grid-template-columns:211.5fr 211.5fr 347fr 371fr;gap:min(4.427vw,85px);text-align:left;align-items:start}
 #hae-page .hae-portfolio-hero__meta dt{font-size:min(1.5625vw,30px);line-height:1.5;font-weight:400;margin:0}
 #hae-page .hae-portfolio-hero__meta dd{max-width:none;font-size:min(.83333vw,16px);line-height:1.5;margin:min(.625vw,12px) 0 0;font-weight:400}
 #hae-page .hae-portfolio-hero__meta dd ul{list-style:disc;margin:0;padding-inline-start:1.3em}
-#hae-page .hae-portfolio-hero__meta div:nth-child(2) dd{max-width:none}
+#hae-page .hae-portfolio-hero__meta div:nth-child(4) dd{max-width:none}
 #hae-page .hae-portfolio-hero .hae-portfolio-hero__device{width:min(69.01vw,1325px);margin:min(4.0625vw,78px) auto 0;filter:none}
 #hae-page .hae-cover-stage{position:relative;aspect-ratio:1325/866.18;isolation:isolate}
 #hae-page .hae-cover-stage .hae-hero-laptop-frame{width:100%;height:94.69%;object-fit:fill;display:block}
@@ -222,3 +222,41 @@
 #hae-page .hae-login-social img:nth-child(2){background:#fee500}
 #hae-page .hae-login-social img:last-child{background:#fff;border:1px solid #eee;padding:1.2cqw}
 @media(min-width:1051px){#hae-page .hae-portfolio-hero{padding-bottom:min(7.1875vw,138px)}#hae-page .hae-opportunity{min-height:min(89.2708vw,1714px)}}
+
+/* The same title roles share a responsive scale in every unscaled section.
+   Legacy artboards have their own proportional zoom, so do not scale twice. */
+@media(min-width:1025px){
+ #hae-page > .hae-section:not(.hae-portfolio-hero) .case-heading--section {
+  --hae-section-title-size:clamp(30px,2.916667vw,56px);
+  --hae-section-eyebrow-size:clamp(14px,1.041667vw,20px);
+  --hae-section-lead-size:clamp(14px,.833333vw,16px);
+ }
+ #hae-page > .hae-section:not(.hae-portfolio-hero) .case-heading--section > .case-heading__title {
+  font-family:Pretendard,sans-serif!important;font-size:var(--hae-section-title-size)!important;
+  font-weight:700!important;line-height:1.15!important;letter-spacing:-.25px;
+  white-space:normal!important;word-break:keep-all;
+ }
+ #hae-page > .hae-section:not(.hae-portfolio-hero) .case-heading--section > .case-heading__eyebrow:not(h2) {
+  font-family:Pretendard,sans-serif!important;font-size:var(--hae-section-eyebrow-size)!important;
+  font-weight:700!important;line-height:1.4!important;
+ }
+ #hae-page > .hae-section:not(.hae-portfolio-hero) .case-heading--section > .case-heading__lead {
+  font-family:Pretendard,sans-serif!important;font-size:var(--hae-section-lead-size)!important;
+  font-weight:400!important;line-height:1.5!important;
+ }
+ #hae-page .hae-background .hae-section-header{left:12.5%;width:75%;height:auto;overflow:visible}
+ #hae-page .hae-background .hae-background__hero{top:19.42%}
+ #hae-page .hae-background .hae-background__issue--2{left:65.3%;top:36.27%;width:21.2%;gap:2.13cqw}
+ #hae-page .hae-background .hae-background__comparison{top:46.26%;left:12.5%;width:75%;grid-template-columns:700fr 637fr;column-gap:5.3125cqw}
+ #hae-page .hae-background .hae-background__image--room-a{left:0;top:10.99cqw;width:21.93cqw;height:14.74cqw}
+ #hae-page .hae-background .hae-background__image--room-b{left:13.49cqw;top:16.82cqw;width:21.3cqw;height:14.38cqw}
+ #hae-page .hae-background .hae-background__comparison-card--choice .hae-background__image--room-small{left:0;top:13.18cqw;width:23.906cqw;height:13.594cqw}
+ #hae-page .hae-background .hae-background__comparison-card--choice .hae-background__image--menu{left:22.08cqw;top:10.99cqw;width:11.094cqw;height:25cqw}
+}
+#hae-page .hae-portfolio-overview__lead span {font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important}
+#hae-page .hae-reference--research .hae-reference__findings h3 {font-weight:700!important}
+#hae-page .hae-case-journey > .hae-case-journey__inner {width:min(75vw,1440px)}
+#hae-page .hae-case-journey .hae-reference__heading {padding-inline:0}
+@media(max-width:760px){#hae-page .hae-case-journey > .hae-case-journey__inner {width:calc(100% - 40px)}}
+#hae-page .hae-persona-dec24,#hae-page .hae-persona-dec24 > .hae-target__inner {background:#171a21}
+#hae-page .hae-background > .hae-background__transition{background:#171a21;box-shadow:0 2px 0 #171a21}

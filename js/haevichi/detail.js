@@ -81,49 +81,66 @@
     const el = document.createElement('button'); el.type = 'button'; el.textContent = label;
     el.dataset.haeAction = action; el.className = cls || ''; return el;
   }
+  // Automatically load the real website inside each visible mockup, without
+  // confirmation, focus stealing, external windows or overlay toolbars.
+  function sizeLive(item) {
+    const ratio = item.host.clientWidth / item.width;
+    if (!item.iframe || !ratio || !item.host.clientHeight) return;
+    Object.assign(item.iframe.style, {
+      width: item.width + 'px',
+      height: Math.ceil(item.host.clientHeight / ratio) + 'px',
+      transform: 'scale(' + ratio + ')'
+    });
+  }
   function closeLive() {
-    if (!active) return;
-    clearTimeout(active.timer); active.iframe?.remove(); active.iframe = null;
-    active.host.dataset.liveState = 'idle'; active.start.hidden = false; active.tools.hidden = true;
-    active.start.focus({ preventScroll: true }); active = null;
+    for (const item of live) {
+      clearTimeout(item.timer);
+      item.iframe?.remove();
+      item.iframe = null;
+    }
+    active = null;
   }
   function openLive(item) {
-    closeLive(); active = item;
-    const iframe = document.createElement('iframe'); item.iframe = iframe;
-    iframe.className = 'hae-live-frame'; iframe.title = item.label + ' — 실제 퍼블리싱 사이트';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin'; iframe.allow = 'fullscreen';
-    const ratio = item.host.clientWidth / item.width;
-    Object.assign(iframe.style, { width: item.width + 'px', height: item.host.clientHeight / ratio + 'px', transform: 'scale(' + ratio + ')' });
-    item.host.dataset.liveState = 'loading'; item.start.hidden = true; item.tools.hidden = false;
+    if (!item || item.iframe || !item.host.clientWidth || !item.host.clientHeight) return;
+    const iframe = document.createElement('iframe');
+    item.iframe = iframe;
+    iframe.className = 'hae-live-frame';
+    iframe.title = item.label + ' — 실제 퍼블리싱 사이트';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
+    iframe.loading = 'eager';
+    item.host.dataset.liveState = 'pending';
     const fail = () => {
-      if (active !== item) return;
-      clearTimeout(item.timer); iframe.remove(); item.iframe = null;
-      item.host.dataset.liveState = 'fallback'; item.start.hidden = false;
-      item.start.querySelector('span').textContent = '사이트 직접 체험하기 ↗';
-      item.start.dataset.haeAction = 'external'; item.start.dataset.url = item.url;
+      if (item.iframe !== iframe) return;
+      clearTimeout(item.timer);
+      iframe.remove();
+      item.iframe = null;
+      item.host.dataset.liveState = 'fallback';
+      item.host.style.pointerEvents = 'none';
     };
     iframe.addEventListener('load', () => {
-      if (active !== item || !item.iframe) return;
-      clearTimeout(item.timer); item.host.dataset.liveState = 'ready'; iframe.focus({ preventScroll: true });
+      if (item.iframe !== iframe) return;
+      clearTimeout(item.timer);
+      item.host.dataset.liveState = 'ready';
+      item.host.style.pointerEvents = 'auto';
     }, { once: true });
     iframe.addEventListener('error', fail, { once: true });
-    // Set src before insertion: an initial about:blank load must not consume
-    // the one-shot load listener and leave a live screen's timeout running.
     item.timer = setTimeout(fail, 18000);
-    iframe.src = item.url; item.host.insertBefore(iframe, item.tools);
+    iframe.src = item.url;
+    item.host.append(iframe);
+    sizeLive(item);
   }
-  // Only verified, corresponding published screens are embedded. The initial
-  // Figma view and every original frame remain intact until the user opts in.
   function addLive(target, label, path, width, region) {
-    if (!target) return;
-    const host = document.createElement('div'); host.className = 'hae-live'; host.dataset.liveState = 'idle'; host.dataset.liveLabel = label; host.dataset.nativeWidth = String(width);
+    if (!target || designMode) return;
+    const host = document.createElement('div');
+    host.className = 'hae-live';
+    host.dataset.liveState = 'idle';
+    host.dataset.liveLabel = label;
+    host.dataset.nativeWidth = String(width);
+    host.style.pointerEvents = 'none';
     if (region) Object.assign(host.style, region);
-    const start = button('', 'live', 'hae-live-start'), span = document.createElement('span');
-    span.textContent = '사이트 직접 체험하기'; start.append(span); start.setAttribute('aria-label', label + ' 목업 안에서 실제 사이트 탐색');
-    const tools = document.createElement('div'); tools.className = 'hae-live-tools'; tools.hidden = true;
-    const external = document.createElement('a'); external.href = base + path; external.target = '_blank'; external.rel = 'noopener'; external.textContent = '새 창 ↗';
-    tools.append(external, button('시안으로 돌아가기', 'stop-live')); host.append(start, tools); target.append(host);
-    host.dataset.liveIndex = String(live.length); live.push({ host, start, tools, label, width, url: base + path, iframe: null });
+    target.append(host);
+    live.push({ host, label, width, url: base + path, iframe: null });
   }
   addLive(document.querySelector('.hae-hero-preview'), '메인 · 호텔/리조트 · 예약바', '', 1920);
   addLive(node('113:9728'), '웨딩', 'wedding_business.html#wedding', 1920);
@@ -138,6 +155,28 @@
   // inset for the third phone without stretching or replacing the shell.
   addLive(node('113:10045'), '모바일 Facility 상세', 'facility-ss.html#Twin%20Pool', 390,
     { left: '62px', top: '19px', right: 'auto', bottom: 'auto', width: '225px', height: '489px', borderRadius: '30px' });
+
+  const liveObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const item = live.find(item => item.host === entry.target);
+      openLive(item);
+      if (item?.iframe) liveObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: '80px' }) : null;
+  const liveResize = 'ResizeObserver' in window ? new ResizeObserver(entries => {
+    for (const entry of entries) {
+      const item = live.find(item => item.host === entry.target);
+      if (item) sizeLive(item);
+    }
+  }) : null;
+  live.forEach(item => {
+    if (liveObserver) liveObserver.observe(item.host);
+    else openLive(item);
+    liveResize?.observe(item.host);
+  });
+  on(window, 'resize', () => live.forEach(sizeLive), { passive:true });
+  disposers.push(() => { liveObserver?.disconnect(); liveResize?.disconnect(); });
 
   function mockupButton(text) {
     let parent = text.parentElement;
@@ -221,8 +260,6 @@
       case 'back': goBack(event); break;
       case 'next-project': location.href = new URL('lh.html', document.baseURI).href; break;
       case 'demo-button': el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true')); break;
-      case 'live': openLive(live[+el.closest('.hae-live').dataset.liveIndex]); break;
-      case 'stop-live': closeLive(); break;
       case 'external': window.open(el.dataset.url, '_blank', 'noopener'); break;
       case 'select-room': {
         const room = el.dataset.room; selectedRooms.has(room) ? selectedRooms.delete(room) : selectedRooms.add(room);
@@ -245,7 +282,6 @@
   on(document, 'keydown', e => {
     const target = e.target.closest('[data-hae-action]');
     if (target && e.target.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); action(target, e); }
-    if (e.key === 'Escape') closeLive();
   });
   let back = document.getElementById('hae-back');
   if (back?.classList.contains('hae-coordinate-group')) {
@@ -300,7 +336,7 @@
     if (!root || !image) return;
     let raf = 0;
     on(root, 'pointermove', e => {
-      if (e.pointerType === 'touch' || active?.host.parentElement === root) return;
+      if (e.pointerType === 'touch' || live.some(item => item.iframe && item.host.parentElement === root)) return;
       cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
         const r = root.getBoundingClientRect(); gsap.to(image, { x: ((e.clientX - r.x) / r.width - .5) * 5, y: ((e.clientY - r.y) / r.height - .5) * 5, scale: 1.012, duration: .55, overwrite: 'auto' });
       });

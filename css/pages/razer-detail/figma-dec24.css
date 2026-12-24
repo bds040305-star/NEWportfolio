@@ -25,11 +25,6 @@
 .rz-hero-stage{position:relative;height:1145px;overflow:hidden}
 .rz-hero-canvas{width:1920px;height:1491px!important;position:absolute;inset:0 auto auto 0}
 .rz-hero-canvas [data-node-id="381:74009"] img{width:100%;height:100%;object-fit:cover}
-.rz-hero-latest .razer-hero-demo__surface--pc{left:466px;top:249px;width:988px;height:619px}
-.rz-hero-latest .razer-hero-demo__surface--phone{left:1482.02px;top:643.64px;width:169.122px;height:346.172px;border-radius:0 0 21px 21px}
-.rz-hero-latest .razer-hero-demo__surface--phone .razer-demo__frame{width:390px;height:799px;transform:scale(.433646)}
-.rz-hero-tablet-link{position:absolute;left:1200.49px;top:451.22px;width:369.159px;height:488.318px;z-index:2;border-radius:6px}
-.rz-hero-tablet-link:focus-visible{outline:4px solid #aeff00;outline-offset:-4px}
 .rz-hero-meta{margin:0;position:absolute;top:1226px;left:512px;display:grid;grid-template-columns:212px 212px 224px 368px;gap:12px 12px;font-family:"Razer 42dot","Razer Pretendard",sans-serif;color:#fff}
 .rz-hero-meta>div:last-child{margin-left:40px;min-width:368px}
 .rz-hero-meta dt{font-size:30px;line-height:45px;margin-bottom:12px;font-weight:400}
@@ -182,3 +177,54 @@
 .rz-strategy-options div{min-width:0;text-align:center;font-size:9px;line-height:13px}
 .rz-strategy-options img{width:100%;height:45px;object-fit:cover;border-radius:2px}
 .rz-strategy-options span{display:block;padding-top:4px}
+
+/* Corrected from the actual Figma bounds, not inferred from the old artboard. */
+.razer-artboard > section,.razer-artboard > footer{position:relative;overflow:hidden;isolation:isolate}
+.razer-artboard .razer-section__frame{overflow:hidden}
+.rz-hero-latest{height:1491px}
+.rz-hero-latest .rz-hero-stage{height:1491px}
+.rz-hero-latest .rz-hero-meta{z-index:6}
+.rz-hero-latest [data-node-id="381:74001"]{pointer-events:none}
+.rz-hero-latest [data-node-id="381:74008"],.rz-hero-latest [data-node-id="381:74029"],.rz-hero-latest [data-node-id="381:74028"] :is(div,img){filter:none;box-shadow:none}
+.rz-hero-latest [data-node-id="381:74028"],.rz-hero-latest [data-node-id="381:74029"]{z-index:2}
+.rz-hero-latest [data-node-id="381:74054"],.rz-hero-latest [data-node-id="381:74055"],.rz-hero-latest [data-node-id="381:74098"]{z-index:4}
+.rz-hero-latest [data-node-id="381:74056"],.rz-hero-latest [data-node-id="381:74075"]{z-index:6}
+.rz-hero-latest [data-node-id="381:74005"]{font-family:"Razer 42dot","Razer Pretendard",sans-serif;font-size:26px;line-height:36px;font-weight:700;color:white}
+.rz-hero-latest [data-node-id="381:74005"] p{font-size:inherit;line-height:inherit;margin:0;white-space:nowrap}
+.rz-hero-latest [data-node-id="381:74004"] img{object-fit:cover}
+.rz-hero-latest [data-node-id="381:74003"]{z-index:6}
+.rz-hero-latest [data-node-id="381:74054"]{overflow:hidden}
+.rz-hero-latest [data-node-id="381:74098"]{clip-path:inset(0 round 21px)}
+#razer-goals [data-node-id="167:117508"],#razer-goals .razer-section__frame{background:#000}
+#razer-validation{overflow:hidden;background:#171717}
+#razer-responsive .responsive-piece--1,#razer-responsive .responsive-piece--2{overflow:hidden}
+.rz-inline-frame{max-width:100%}
+.rz-design-strategy__grid ol{min-width:0}
+.rz-design-strategy__grid .rz-visual__canvas{font-family:"Razer Pretendard",sans-serif;overflow:hidden}
+.rz-design-strategy__grid .rz-visual__canvas img{max-width:none}
+.rz-design-strategy__grid .rz-visual__canvas p{margin:0}
+.rz-responsive-grid .rz-visual{overflow:hidden}
+@media(min-width:1025px){
+ .razer-artboard .case-heading[data-case-heading-source] {width:var(--rz-heading-width,1440px)!important;max-width:1440px;left:var(--rz-heading-x,240px)!important;top:var(--rz-heading-y,100px)!important;position:absolute!important;right:auto!important;bottom:auto!important;transform:none!important;translate:none!important;margin:0!important;display:flex!important;flex-flow:column nowrap!important;gap:24px!important;align-items:flex-start!important}
+ .razer-artboard .case-heading[data-case-heading-source]>:is(p,h2,h3){width:100%;max-width:100%;margin:0;font-variation-settings:normal}
+ .razer-artboard .case-heading[data-case-heading-source] .rz-section-summary,.rz-editorial__lead{font-weight:500;line-height:24px}
+ #razer-goals{--rz-heading-x:238px;--rz-heading-width:905px}
+ #razer-benchmark{--rz-heading-width:675px}
+ #razer-implementation{--rz-heading-width:380px}
+ #razer-strategy{--rz-heading-y:212px}
+ #razer-problem{--rz-heading-x:198px;--rz-heading-width:972px}
+ #razer-architecture{--rz-heading-x:241px;--rz-heading-width:944px}
+ #razer-validation{--rz-heading-width:564px}
+ #razer-responsive .case-heading[data-case-heading-source]{left:0!important;top:0!important;width:974px!important}
+ #razer-customization .case-heading[data-case-heading-source],#razer-chatbot .case-heading[data-case-heading-source],#razer-brand .case-heading[data-case-heading-source],#razer-membership .case-heading[data-case-heading-source],#razer-membership-details .case-heading[data-case-heading-source]{position:relative!important;left:0!important;top:0!important}
+ .rz-design-strategy__grid{margin-top:108px;grid-template-columns:854px minmax(0,1fr);gap:56px;min-height:517px}
+ .rz-design-strategy__grid figure.rz-strategy-visual{width:854px;max-width:854px;margin:29px 0 0 -12px;align-self:start}
+ .rz-design-strategy__grid ol h3{font-size:24px;line-height:29px;font-weight:700}
+ .rz-design-strategy__grid ol p{font-size:16px;line-height:24px;font-weight:600}
+ .rz-responsive-grid{margin-top:84px;gap:42px}
+}
+@media(max-width:1024px){
+ .rz-hero-latest{height:auto}
+ .rz-hero-latest .rz-hero-stage{height:1145px}
+ .rz-hero-latest .rz-hero-meta{position:static}
+}

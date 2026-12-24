@@ -1,48 +1,12 @@
-.razer-demo__bar{position:absolute;left:241px;top:316px;z-index:2}
-.razer-demo__controls{display:flex;align-items:center;gap:8px;width:max-content;transform:scale(calc(1 / var(--razer-zoom, 1)));transform-origin:top left}
-.razer-demo__button,.razer-demo__external,.razer-demo__dialog button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 12px;border:1px solid #526b27;border-radius:6px;background:#191e12;color:#e4ffbf;text-decoration:none;font:600 13px/1.2 "Razer Pretendard",sans-serif;white-space:nowrap;cursor:pointer}
-.razer-demo__button:hover,.razer-demo__button[aria-expanded="true"],.razer-demo__dialog button:hover{color:#111;background:#aeff00;border-color:#aeff00}
-.razer-demo__external{color:#d4edb4;border-color:transparent;background:transparent}
-.razer-demo__external:hover{text-decoration:underline}
-.razer-demo__button:focus-visible,.razer-demo__external:focus-visible,.razer-demo__dialog button:focus-visible,.razer-demo__frame:focus-visible{outline:2px solid #aeff00;outline-offset:3px}
-.razer-demo__surface{position:absolute;inset:0;overflow:hidden;background:#111;z-index:1;isolation:isolate}
-.razer-demo__surface[hidden],.razer-demo__button[data-demo-mobile]{display:none}
-.razer-demo__frame{display:block;margin:0;border:0;background:#111}
-.razer-demo__surface[data-demo-surface="pc"] .razer-demo__frame{width:1440px;height:860px;transform:scale(.7847222222);transform-origin:top left}
-.razer-demo__surface[data-demo-surface="phone"] .razer-demo__frame{width:390px;height:995px;transform:scale(.7692307692);transform-origin:top left}
-.razer-demo__surface[data-demo-surface="phone"]{border-radius:12px}
-.razer-demo__preview[inert]{visibility:hidden}
-.razer-demo__dialog{position:fixed;inset:0;margin:auto;width:min(100% - 24px,420px);height:min(100% - 24px,880px);max-width:none;max-height:none;padding:12px;border:1px solid #526b27;border-radius:16px;background:#111;color:#fff;overflow:hidden}
-.razer-demo__dialog[open]{display:flex;flex-direction:column;gap:8px}
-.razer-demo__dialog::backdrop{background:#000c}
-.razer-demo__dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.razer-demo__dialog-bar h2{font:700 16px/1.2 "Razer Pretendard",sans-serif}
-.razer-demo__dialog-screen{flex:1;min-height:0;overflow:hidden;border:1px solid #343434;border-radius:8px}
-.razer-demo__dialog-screen .razer-demo__frame{width:100%;height:100%}
-.razer-demo__dialog .razer-demo__external{align-self:flex-start}
-.razer-demo__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:720px){
-  .razer-demo__bar{top:280px}
-  .razer-demo__button[data-demo-toggle]{display:none}
-  .razer-demo__button[data-demo-mobile]{display:inline-flex}
-  .razer-demo__controls{gap:4px}
-  .razer-demo__button,.razer-demo__external{min-height:34px;padding-inline:8px;font-size:12px}
-}
-
-/* The first fold uses the same live demo, clipped to the original devices' screen openings. */
-.razer-hero-demo__surface{position:absolute;overflow:hidden;isolation:isolate}
-.razer-hero-demo__surface--pc{left:465px;top:278px;width:988px;height:619px}
-.razer-hero-demo__surface--phone{left:1384.49px;top:610.11px;width:217.153px;height:444.485px;border-radius:0 0 26px 26px}
-.razer-hero-demo__surface--pc .razer-demo__frame{width:1440px;height:903px;transform:scale(.6861111111);transform-origin:top left}
-.razer-hero-demo__surface--phone .razer-demo__frame{width:390px;height:799px;transform:scale(.5568025641);transform-origin:top left}
-.razer-hero-demo__start{position:absolute;inset:0;display:block;cursor:pointer}
-.razer-hero-demo__start:focus-visible{outline:3px solid #aeff00;outline-offset:-4px}
-.razer-hero-demo__surface .razer-demo__frame{position:absolute;inset:0 auto auto 0}
-.razer-hero-demo__surface .razer-demo__frame:not([data-ready]){opacity:0;pointer-events:none}
-@media(max-width:720px){.razer-hero-demo__surface .razer-demo__frame{display:none}}
-
-.razer-hero-demo__customize{position:absolute;z-index:2;left:50%;bottom:105px;transform:translateX(-50%);display:inline-flex;align-items:center;min-height:36px;padding:0 28px;border:0;border-radius:4px;background:linear-gradient(135deg,#aeff00,#00ffa6);color:#111;font:700 13px/1.2 "Razer Pretendard",sans-serif;cursor:pointer;white-space:nowrap}
-.razer-hero-demo__customize:hover{filter:brightness(1.12)}
-.razer-hero-demo__customize:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.razer-hero-demo__customize[hidden]{display:none}
-@media(max-width:720px){.razer-hero-demo__customize{display:none}}
+/* Actual Razer application embedded directly within the existing screen aperture. */
+.rz-inline-frame{position:absolute;overflow:hidden;isolation:isolate;border:none;background:transparent;pointer-events:none}
+.rz-inline-frame iframe{display:block;position:absolute;inset:0 auto auto 0;border:0;margin:0;background:#111;transform-origin:top left;pointer-events:auto;opacity:0}
+.rz-inline-frame iframe[data-ready]{opacity:1}
+.rz-inline-frame iframe:focus-visible{outline:2px solid #aeff00;outline-offset:-2px}
+.rz-inline-hero--pc{left:466px;top:249px;width:988px;height:619px;z-index:1}
+.rz-inline-hero--tablet{left:1200.49px;top:451.22px;width:369.159px;height:488.318px;border-radius:6.231px;z-index:3}
+.rz-inline-hero--phone{left:1482.02px;top:643.64px;width:169.122px;height:346.172px;border-radius:0 0 21.028px 21.028px;z-index:5;clip-path:inset(0 round 0 0 21.028px 21.028px)}
+.rz-inline-responsive,.rz-inline-stage--pc,.rz-inline-stage--phone{inset:0;width:100%;height:100%;z-index:2}
+.rz-inline-stage--phone{border-radius:0}
+.rz-inline-frame iframe:not([data-ready]){pointer-events:none}
+.rz-inline-frame iframe[data-ready]{pointer-events:auto}

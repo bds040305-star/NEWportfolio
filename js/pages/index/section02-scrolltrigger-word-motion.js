@@ -26,9 +26,12 @@
         const gap = parseFloat(getComputedStyle(track.line).columnGap) || 0;
         const stride = track.first.getBoundingClientRect().width + gap;
         if (stride < 1) return;
-        track.start = -(track.index === 0 ? .16 : .40) * stride;
-        track.travel = width * (track.index === 0 ? 2.1 : 1.65);
-        const count = Math.max(4, Math.ceil((width - track.start + track.travel) / stride) + 1);
+        // The upper strip travels right and the lower strip travels left.
+        // Reserve copies before the viewport so neither direction exposes an empty edge.
+        track.travel = width * (track.index === 0 ? 2.1 : -1.65);
+        track.start = -(track.index === 0 ? .16 : .40) * stride - Math.max(0, track.travel);
+        const leftmost = Math.min(track.start, track.start + track.travel);
+        const count = Math.max(4, Math.ceil((width - leftmost) / stride) + 1);
         while (track.line.children.length < count) {
           const copy = track.first.cloneNode(true);
           copy.setAttribute('aria-hidden', 'true');
@@ -38,19 +41,26 @@
       });
     }
 
-    function moveLines({ progress }) {
-      tracks.forEach(track => track.setX(track.start - track.travel * progress));
+    // A scrubbed tween eases sudden scroll deltas and reverses naturally on scroll up.
+    const motion = { progress: 0 };
+    function moveLines() {
+      tracks.forEach(track => track.setX(track.start + track.travel * motion.progress));
     }
 
     measureTravel();
-    moveLines({ progress: 0 });
-    ScrollTrigger.create({
-      trigger: section,
-      start: 'top bottom',
-      end: 'bottom top',
-      onRefreshInit: measureTravel,
-      onRefresh: moveLines,
-      onUpdate: moveLines
+    moveLines();
+    gsap.to(motion, {
+      progress: 1,
+      ease: 'none',
+      onUpdate: moveLines,
+      scrollTrigger: {
+        trigger: section,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 0.65,
+        onRefreshInit: measureTravel,
+        onRefresh: moveLines
+      }
     });
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
   }

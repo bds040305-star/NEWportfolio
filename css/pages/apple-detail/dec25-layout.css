@@ -110,3 +110,7 @@
 #apple-main .atx-source-canvas [data-node-id="4:50494"]{left:201px!important;top:58px!important}
 #apple-main .atx-source-canvas [data-node-id="4:50440"],#apple-main .atx-source-canvas [data-node-id="4:50441"],#apple-main .atx-source-canvas [data-node-id="4:50461"]{width:max-content!important;white-space:nowrap}
 #apple-main .atx-source-canvas [data-node-id="4:50461"]{left:50%!important;translate:-50% 0}
+/* Hero metadata: shared reading order on every screen. */
+#apple-main .atx-source-canvas [data-node-id="523:19370"]{display:grid!important;width:1716px;grid-template-columns:343px 343px 502px 1fr;gap:0!important}
+#apple-main .atx-source-canvas [data-node-id="523:19370"]>div{width:auto!important;min-width:0}
+#apple-main .atx-source-canvas [data-node-id="523:19376"]{white-space:normal!important}

@@ -118,3 +118,13 @@
 /* Style-guide category labels must keep whole English words on one line. */
 #apple-main #desktop-apple-style-guide :is([data-node-id="4:52157"],[data-node-id="4:52156"],[data-node-id="4:51899"]){width:max-content!important;max-width:none!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;font-size:28px!important;line-height:34px!important}
 #apple-main #desktop-apple-style-guide .atx-heading>.case-heading__lead{max-inline-size:1440px!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word!important}
+
+/* The overlapping swatches have a narrow exposed area; keep labels and HEX tokens intact. */
+#apple-main #desktop-apple-style-guide [data-node-id="4:51925"]>div{width:42px!important;max-width:42px!important;align-items:flex-start!important;white-space:nowrap!important;font-family:"AT Roboto",sans-serif!important}
+#apple-main #desktop-apple-style-guide [data-node-id="4:51925"]>div p{width:auto!important;min-width:0!important;max-width:none!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;letter-spacing:0!important;line-height:9px!important;font-family:"AT Roboto",sans-serif!important}
+#apple-main #desktop-apple-style-guide [data-node-id="4:51925"]>div>p:first-child{font-size:8px!important;font-weight:700!important}
+#apple-main #desktop-apple-style-guide [data-node-id="4:51925"]>div>p:not(:first-child),#apple-main #desktop-apple-style-guide [data-node-id="4:51925"]>div>div p{font-size:7px!important;font-weight:400!important}
+#apple-main #desktop-apple-style-guide [data-node-id="4:51925"]>div>div{width:42px!important;white-space:nowrap!important}
+#apple-main #desktop-apple-style-guide :is([data-node-id="4:51973"],[data-node-id="4:51978"],[data-node-id="4:51983"],[data-node-id="4:51988"],[data-node-id="4:51993"],[data-node-id="4:51998"]){width:max-content!important;min-width:0!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;align-self:flex-end!important}
+#apple-main #desktop-apple-style-guide [data-node-id="4:51968"]{width:48px!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}
+#apple-main #desktop-apple-style-guide :is([data-node-id="4:51963"],[data-node-id="4:51968"]) p{word-break:normal!important;overflow-wrap:normal!important;line-height:10px!important}

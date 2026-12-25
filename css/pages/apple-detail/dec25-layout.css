@@ -114,3 +114,7 @@
 #apple-main .atx-source-canvas [data-node-id="523:19370"]{display:grid!important;width:1716px;grid-template-columns:343px 343px 502px 1fr;gap:0!important}
 #apple-main .atx-source-canvas [data-node-id="523:19370"]>div{width:auto!important;min-width:0}
 #apple-main .atx-source-canvas [data-node-id="523:19376"]{white-space:normal!important}
+
+/* Style-guide category labels must keep whole English words on one line. */
+#apple-main #desktop-apple-style-guide :is([data-node-id="4:52157"],[data-node-id="4:52156"],[data-node-id="4:51899"]){width:max-content!important;max-width:none!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;font-size:28px!important;line-height:34px!important}
+#apple-main #desktop-apple-style-guide .atx-heading>.case-heading__lead{max-inline-size:1440px!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word!important}

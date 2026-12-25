@@ -67,10 +67,10 @@
         streak = lastBanana = 0;
         status.textContent = viewer ? '' : '원숭이가 오는 중…';
         try {
-          pending ||= import('../../robot-monkey/robot-monkey.js?v=studio-reflections')
-            .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true, turntableSeconds: 0, showroom: true }));
+          pending ||= import('../../robot-monkey/robot-monkey.js?v=stationary-manual-20261225')
+            .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true, turntableSeconds: 0, staticManual: true, showroom: true }));
           viewer = await pending;
-          viewer.setView('front').pause(!dialog.open || tab !== 0);
+          viewer.setView('front').pauseTurntable(true).pause(!dialog.open || tab !== 0);
           buttons.forEach(button => { button.disabled = false; });
           status.textContent = '';
         } catch {

@@ -21,7 +21,9 @@ export async function mountRobotMonkey(host, options = {}) {
   const lifetime = new AbortController();
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: options.optimizeGuide ? 'high-performance' : 'low-power' });
   const optimizeGuide = options.optimizeGuide === true;
-  const turntableSpeed = Number.isFinite(options.turntableSeconds) && options.turntableSeconds > 0
+  const staticManual = options.staticManual === true;
+  let manualDirty = true;
+  const turntableSpeed = !staticManual && Number.isFinite(options.turntableSeconds) && options.turntableSeconds > 0
     ? 2 * Math.PI / options.turntableSeconds : 0;
   let turntablePaused = false;
   const limited = optimizeGuide && ((navigator.deviceMemory || 8) <= 4 ||
@@ -41,12 +43,12 @@ export async function mountRobotMonkey(host, options = {}) {
   });
   host.appendChild(renderer.domElement);
   host.style.touchAction = 'pan-y';
-  host.style.cursor = 'grab';
+  host.style.cursor = staticManual ? 'pointer' : 'grab';
   host.tabIndex = 0;
   host.setAttribute('role', 'img');
   const mouseLift = options.mouseLift === true;
   if (turntableSpeed) host.setAttribute('aria-keyshortcuts', 'P');
-  host.setAttribute('aria-label', mouseLift
+  host.setAttribute('aria-label', staticManual ? '반려로봇 원숭이. 얼굴은 바나나 맞기, 손은 먹기, 발은 춤, 몸통은 인사. 키보드 1~4로도 동작' : mouseLift
     ? '반려로봇 원숭이. 마우스로 위로 드래그해 들어 올리기, 얼굴은 바나나 맞기, 손은 먹기, 발은 춤, 몸통은 인사. 키보드 1~4로도 동작'
     : '반려로봇 원숭이. 드래그로 회전, 얼굴은 바나나 맞기, 손은 먹기, 발은 춤, 몸통은 인사. 키보드 1~4로도 동작' + (turntableSpeed ? '. P 키로 자동 회전 전환' : ''));
   const scene = new THREE.Scene();
@@ -242,7 +244,7 @@ export async function mountRobotMonkey(host, options = {}) {
   const picker = createPartPicker(renderer, camera, model, overscan ? host : renderer.domElement);
   const hitPlayer = createBananaHitPlayer(THREE, model, camera, host, gltf.animations.find(clip => clip.name === motionNames.hit), bananaHit);
   let currentAction, actionName = 'idle', expression = 0, manualBlink = null;
-  let autoBlink = true, speaking = false, brightness = 1, faceTimer;
+  let autoBlink = !staticManual, speaking = false, brightness = 1, faceTimer;
   let previousColumn = -1, previousExpression = -1, previousAtlas = null, eatFace = null, blink = 0, talk = 0;
   let guideYaw = 0, guidePitch = 0;
   let yaw = 0, pitch = 0, activePointer = null, lastX = 0, lastY = 0, dragDistance = 0;
@@ -256,6 +258,7 @@ export async function mountRobotMonkey(host, options = {}) {
     const texture = eatingFace ? eatAtlas : atlas;
     const row = eatingFace ? eatFace : expression;
     if (column === previousColumn && row === previousExpression && texture === previousAtlas) return;
+    if (staticManual) manualDirty = true;
     // GLTFLoader's UV/image convention is top-left. This crop keeps every lit source pixel.
     texture.repeat.set(1 / 3, 1);
     texture.offset.set((column - 5 / 6) / 8, (row - 3.25) / 8);
@@ -367,6 +370,7 @@ export async function mountRobotMonkey(host, options = {}) {
     if (!next) throw new RangeError(`Unknown animation: ${name}`);
     if (next === currentAction && next.isRunning()) return api;
     footDanceAction = null;
+    if (staticManual) { manualDirty = true; lastTime = 0; }
     if (actionName === 'hit' || clipName === motionNames.hit) {
       clearFlights();
       hitPlayer.reset();
@@ -469,6 +473,7 @@ export async function mountRobotMonkey(host, options = {}) {
     }
   }
   function resize() {
+    if (staticManual) manualDirty = true;
     const width = host.clientWidth || 600;
     const height = host.clientHeight || 600;
     const padX = overscan ? Math.round(width * .20) : 0;
@@ -506,7 +511,7 @@ export async function mountRobotMonkey(host, options = {}) {
       ? { x: event.clientX, y: event.clientY, yaw, pitch, expression }
       : null;
     activePointer = event.pointerId; lastX = event.clientX; lastY = event.clientY; dragDistance = 0;
-    host.setPointerCapture(event.pointerId); host.style.cursor = 'grabbing';
+    host.setPointerCapture(event.pointerId); host.style.cursor = staticManual ? 'pointer' : 'grabbing';
   }, eventOptions);
   host.addEventListener('pointermove', event => {
     if (activePointer !== event.pointerId) return;
@@ -524,13 +529,13 @@ export async function mountRobotMonkey(host, options = {}) {
     if (held) {
       host.style.setProperty('--monkey-lift-x', `${event.clientX - liftGesture.x}px`);
       host.style.setProperty('--monkey-lift-y', `${Math.min(0, event.clientY - liftGesture.y)}px`);
-    } else {
+    } else if (!staticManual) {
       yaw += dx * .012; pitch = THREE.MathUtils.clamp(pitch + dy * .006, -.7, .7);
     }
   }, eventOptions);
   function release(event) {
     if (activePointer !== event.pointerId) return;
-    activePointer = null; host.style.cursor = 'grab';
+    activePointer = null; host.style.cursor = staticManual ? 'pointer' : 'grab';
     if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
     if (held) {
       held = false;
@@ -563,13 +568,14 @@ export async function mountRobotMonkey(host, options = {}) {
     }
     const part = ({ '1': 'face', '2': 'hand', '3': 'foot', '4': 'body', Enter: 'body', ' ': 'body' })[event.key];
     if (Object.hasOwn(partActions, part)) { event.preventDefault(); if (!event.repeat) activatePart(part); }
-    else if (event.key === 'ArrowLeft') { event.preventDefault(); yaw -= .15; }
-    else if (event.key === 'ArrowRight') { event.preventDefault(); yaw += .15; }
+    else if (!staticManual && event.key === 'ArrowLeft') { event.preventDefault(); yaw -= .15; }
+    else if (!staticManual && event.key === 'ArrowRight') { event.preventDefault(); yaw += .15; }
   }, eventOptions);
   function setView(name) {
     const views = { front: 0, right: -Math.PI / 2, back: Math.PI, left: Math.PI / 2 };
     if (!(name in views)) throw new RangeError('Use front, right, back or left.');
-    yaw = views[name]; pitch = 0;
+    yaw = staticManual ? 0 : views[name]; pitch = 0;
+    if (staticManual) manualDirty = true;
     return api;
   }
   const api = {
@@ -592,7 +598,7 @@ export async function mountRobotMonkey(host, options = {}) {
     setAutoBlink(value) { autoBlink = Boolean(value); if (!autoBlink && manualBlink === null) blink = 0; updateFace(); return api; },
     setTalking(value) { speaking = Boolean(value); return api; },
     setBrightness(value) { brightness = THREE.MathUtils.clamp(Number(value), 0, 2); faceMaterial.emissiveIntensity = 3 * brightness; return api; },
-    pause(value = true) { paused = Boolean(value); lastTime = 0; return api; },
+    pause(value = true) { paused = Boolean(value); lastTime = 0; if (staticManual) manualDirty = true; return api; },
     pauseTurntable(value = true) { turntablePaused = Boolean(value); return api; },
     seek(seconds) {
       for (const action of actions.values()) if (action !== currentAction) action.stop();
@@ -645,7 +651,12 @@ export async function mountRobotMonkey(host, options = {}) {
     const hiddenGuide = optimizeGuide && (host.style.getPropertyValue('--monkey-opacity') === '0' ||
       host.hasAttribute('data-offstage') || document.body.classList.contains('case-overlay-open') ||
       document.body.classList.contains('project-confirm-open'));
-    if (!visible || document.hidden || hiddenGuide) { lastTime = 0; return; }
+    if (!visible || document.hidden || hiddenGuide) { lastTime = 0; if (staticManual) manualDirty = true; return; }
+    // The manual stays in a fixed front pose when no gesture is playing.
+    const stationaryIdle = staticManual && actionName === 'idle' && (reduced.matches || (currentAction?.time ?? 0) >= .25);
+    if (staticManual && paused) { lastTime = 0; return; }
+    if (stationaryIdle && !manualDirty && activePointer === null) { lastTime = 0; return; }
+    if (staticManual) { yaw = pitch = guideYaw = guidePitch = 0; }
     const poseChanging = held || activePointer !== null || actionName !== 'idle' ||
       Math.abs(pivot.rotation.y - yaw - guideYaw) > .001 ||
       Math.abs(pivot.rotation.x - pitch - guidePitch) > .001;
@@ -667,7 +678,7 @@ export async function mountRobotMonkey(host, options = {}) {
     lastTime = Math.max(time, lastTime);
     updateRenderScale();
     const running = !paused && !reduced.matches;
-    const step = running ? dt : 0;
+    const step = running && !stationaryIdle ? dt : 0;
     if (turntableSpeed && !turntablePaused && activePointer === null && step) {
       yaw = (yaw + turntableSpeed * step) % (2 * Math.PI);
     }
@@ -690,7 +701,7 @@ export async function mountRobotMonkey(host, options = {}) {
         }
       }
     }
-    if (running) { elapsed += step; mixer.update(step); }
+    if (running && !stationaryIdle) { elapsed += step; mixer.update(step); }
     if (actionName === 'hit') {
       hitPlayer.update(firstTime, running);
       for (const f of airborne) {
@@ -714,7 +725,8 @@ export async function mountRobotMonkey(host, options = {}) {
     updateFace();
     pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
     if (bookGrip && !held && actionName !== 'eat') poseBookGrip();
-    renderPose(false, poseChanging || running);
+    renderPose(staticManual && manualDirty, poseChanging || (running && !stationaryIdle));
+    if (staticManual) manualDirty = false;
     if (optimizeGuide) {
       pendingFrame = gpu.fenceSync(gpu.SYNC_GPU_COMMANDS_COMPLETE, 0);
       gpu.flush();

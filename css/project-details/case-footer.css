@@ -132,13 +132,13 @@ main[id] .case-footer .case-footer__heading > .case-heading__lead { color: var(-
 
   .case-footer--apple { --cf-action-ink: #493ac8; --cf-action-border: #5865f2; }
   .case-footer--wells { --cf-action-ink: #217536; }
-  .case-footer--wells, .case-footer--lh {
+  .case-footer--wells {
     --cf-action-padding: clamp(14px, 1.55vw, 30px);
     --cf-action-padding-y: 7px;
     --cf-action-gap: clamp(12px, 1.45vw, 28px);
     --cf-action-height: clamp(44px, 3.25vw, 62px);
   }
-  .case-footer--haevichi { --cf-action-height: clamp(44px, 3.333vw, 64px); }
+  .case-footer--haevichi, .case-footer--lh { --cf-action-height: clamp(44px, 3.333vw, 64px); }
   .case-footer--razer {
     --cf-action-ink: #aeff00;
     --cf-action-fill-ink: #171717;
@@ -194,3 +194,30 @@ main[id] .case-footer .case-footer__heading > .case-heading__lead { color: var(-
 /* The final visible page surface is the footer, including iOS overscroll. */
 html:has(#apple-main > .case-footer) { background-color: #fff; }
 body:has(#apple-main > .case-footer) { background: linear-gradient(to top, #fff 128px, #15161a 128px); }
+
+/* LH uses the same full-width editorial footer grid and heading rhythm as Haevichi.
+   The compact Wells footer remains unchanged. */
+.case-footer--lh{--cf-accent:#10558c;--cf-ink:#12243b;--cf-rule:#acc8e4}
+#view-lh .case-footer--lh .case-footer__heading.case-heading--section{
+ --cf-heading-unit:min(1px,.0520833333vw);
+ --cf-heading-title:calc(56 * var(--cf-heading-unit));
+ --cf-heading-label:calc(20 * var(--cf-heading-unit));
+ --cf-heading-lead:calc(16 * var(--cf-heading-unit));
+ --cf-heading-label-gap:calc(24 * var(--cf-heading-unit));
+ --cf-heading-lead-gap:calc(24 * var(--cf-heading-unit));
+ display:flex;flex-direction:column;align-items:stretch;gap:0!important;
+}
+#view-lh .case-footer--lh .case-footer__heading.case-heading--section>:is(.case-heading__eyebrow,.case-heading__title,.case-heading__lead){font-family:Pretendard,sans-serif!important;font-variation-settings:normal!important;margin-block:0!important;white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere}
+#view-lh .case-footer--lh .case-footer__heading.case-heading--section>.case-heading__eyebrow{font-size:var(--cf-heading-label)!important;font-weight:700!important;line-height:1.4!important;margin-block-end:var(--cf-heading-label-gap)!important;letter-spacing:0!important}
+#view-lh .case-footer--lh .case-footer__heading.case-heading--section>.case-heading__title{font-size:var(--cf-heading-title)!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.25px!important;color:#12243b}
+#view-lh .case-footer--lh .case-footer__heading.case-heading--section>.case-heading__lead{font-size:var(--cf-heading-lead)!important;font-weight:400!important;line-height:1.5!important;margin-block-start:var(--cf-heading-lead-gap)!important;letter-spacing:0!important}
+@media(min-width:1051px){
+ #view-lh .case-footer--lh .case-footer__inner{width:min(75%,1440px);min-height:min(56.25vw,1080px);padding:min(5.208vw,100px) 0 max(24px,env(safe-area-inset-bottom));grid-template-rows:minmax(min(16.46vw,316px),auto) minmax(min(11.56vw,222px),auto) minmax(min(6.77vw,130px),auto) 1fr;gap:18px}
+ #view-lh .case-footer--lh .case-footer__heading{align-content:start}
+ #view-lh .case-footer--lh .case-footer__heading>.case-heading__lead{max-inline-size:100%}
+ #view-lh .case-footer--lh .case-footer__scan{align-content:start;gap:20px}
+ #view-lh .case-footer--lh .case-footer__bottom{padding-top:min(2.44vw,47px);border-color:#0056b3}
+}
+@media(max-width:1024px){#view-lh .case-footer--lh .case-footer__heading.case-heading--section{--cf-heading-title:32px;--cf-heading-label:12px;--cf-heading-lead:16px;--cf-heading-label-gap:12px;--cf-heading-lead-gap:16px}}
+@media(max-width:760px){#view-lh .case-footer--lh .case-footer__heading.case-heading--section{--cf-heading-title:28px;--cf-heading-label:12px;--cf-heading-lead:12px;--cf-heading-label-gap:8px;--cf-heading-lead-gap:12px}#view-lh .case-footer--lh .case-footer__heading.case-heading--section>.case-heading__title{line-height:1.285714!important}#view-lh .case-footer--lh .case-footer__heading.case-heading--section>.case-heading__lead{font-weight:300!important;line-height:1.666667!important}}
+@media(max-width:360px){#view-lh .case-footer--lh .case-footer__heading.case-heading--section{--cf-heading-title:24px}}

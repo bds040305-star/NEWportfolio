@@ -28,7 +28,17 @@
   will-change:transform;
 }
 #monkeyBridge .bridge-word-copy { display:block; flex:0 0 auto; }
-#monkeyBridge #monkeyBridgeSticky { overflow:hidden; }
+/* Clip at the actual viewport edge, never the 1440px inner content frame. */
+#monkeyBridge #monkeyBridgeSticky {
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  inline-size:100%!important;
+  max-inline-size:none!important;
+  margin-inline:0!important;
+  padding-inline:0!important;
+  overflow:hidden;
+}
 @media(prefers-reduced-motion:reduce){
   #monkeyBridge #monkeyBridgeSticky .bridge-word { font-size:clamp(24px,4.8vw,92px)!important; }
   #monkeyBridge[data-section02-motion-ready="true"] #monkeyBridgeSticky .bridge-word{transform:translateX(-50%)!important;left:50%!important;display:block!important;}

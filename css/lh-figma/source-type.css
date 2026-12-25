@@ -218,3 +218,13 @@
   color: #405773;
   font: 400 13px/18px "42dot Sans", sans-serif;
 }
+
+
+/* Keep Korean words intact in the LH case study and its mockups. */
+#view-lh, #view-lh :is(p,h1,h2,h3,h4,h5,h6,li,dt,dd,span,a,button,label,strong,small,div) {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  line-break: strict;
+  hyphens: none;
+}
+#view-lh p:not(.lhx\\:whitespace-nowrap) { text-wrap: pretty; }

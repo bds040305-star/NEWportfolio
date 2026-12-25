@@ -80,3 +80,6 @@ body{margin:0;background:#fff}
 #wf-page .wf-mobile-section .wf-hero-phone-screen{background:transparent}
 #wf-page .wf-mobile-section .wf-hero-phone-viewport:not(.is-ready){opacity:0}
 #wf-page .wf-mobile-section .wf-hero-phone-status{background:transparent}
+
+/* Keep the background-to-target-users transition continuous to the frame edge. */
+#desktop-wells-section-1 [data-node-id="389:2673"]{height:auto!important;bottom:0!important;width:100%!important}

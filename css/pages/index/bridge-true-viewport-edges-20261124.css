@@ -14,3 +14,23 @@
 #monkeyBridge:not([data-section02-motion-ready]) .bridge-word{transform:translateX(-50%)}
 #monkeyBridge #monkeyBridgeSticky .bridge-word-left{top:30%}
 #monkeyBridge #monkeyBridgeSticky .bridge-word-right{top:62%}
+
+/* Long scroll-driven typography strips; only transforms change while scrolling. */
+#monkeyBridge[data-section02-motion-ready="true"] #monkeyBridgeSticky .bridge-word {
+  left:0!important;
+  right:auto!important;
+  display:flex!important;
+  align-items:center;
+  gap:clamp(48px,7vw,132px);
+  font-size:clamp(54px,7.3vw,132px)!important;
+  text-align:left!important;
+  white-space:nowrap!important;
+  will-change:transform;
+}
+#monkeyBridge .bridge-word-copy { display:block; flex:0 0 auto; }
+#monkeyBridge #monkeyBridgeSticky { overflow:hidden; }
+@media(prefers-reduced-motion:reduce){
+  #monkeyBridge #monkeyBridgeSticky .bridge-word { font-size:clamp(24px,4.8vw,92px)!important; }
+  #monkeyBridge[data-section02-motion-ready="true"] #monkeyBridgeSticky .bridge-word{transform:translateX(-50%)!important;left:50%!important;display:block!important;}
+  #monkeyBridge .bridge-word-copy[aria-hidden="true"]{display:none!important;}
+}

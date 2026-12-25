@@ -1,74 +1,59 @@
 (function () {
   function init() {
     if (!window.gsap || !window.ScrollTrigger) return;
-    gsap.registerPlugin(ScrollTrigger);
-
     const section = document.getElementById('monkeyBridge');
     const sticky = document.getElementById('monkeyBridgeSticky');
-    const top = sticky?.querySelector('.bridge-word-left');
-    const bottom = sticky?.querySelector('.bridge-word-right');
-    if (!section || !top || !bottom || section.dataset.section02MotionReady === 'true') return;
+    const lines = [sticky?.querySelector('.bridge-word-left'), sticky?.querySelector('.bridge-word-right')];
+    if (!section || lines.some(line => !line) || section.dataset.section02MotionReady === 'true') return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const tracks = lines.map((line, index) => {
+      const phrase = line.textContent.trim();
+      const first = document.createElement('span');
+      first.className = 'bridge-word-copy';
+      first.textContent = phrase;
+      line.replaceChildren(first);
+      return { line, first, phrase, index, start: 0, travel: 0, setX: gsap.quickSetter(line, 'x', 'px') };
+    });
     section.dataset.section02MotionReady = 'true';
+    gsap.set(lines, { xPercent: 0, x: 0 });
 
-    const lines = [top, bottom];
-    const edgeGap = 6;
-    function visibleBounds() {
-      const { left, right } = sticky.getBoundingClientRect();
-      return {
-        left: Math.max(0, left),
-        right: Math.min(document.documentElement.clientWidth, right),
-        center: (left + right) / 2
-      };
-    }
-
-    function fit() {
-      const { left, right } = visibleBounds();
-      lines.forEach(line => {
-        line.style.fontSize = '100px';
-        const width = line.getBoundingClientRect().width;
-        line.style.fontSize = Math.min(100, 100 * (right - left) * .76 / width) + 'px';
+    function measureTravel() {
+      const bounds = sticky.getBoundingClientRect();
+      const width = Math.max(1, Math.min(document.documentElement.clientWidth, bounds.width));
+      tracks.forEach(track => {
+        const gap = parseFloat(getComputedStyle(track.line).columnGap) || 0;
+        const stride = track.first.getBoundingClientRect().width + gap;
+        if (stride < 1) return;
+        track.start = -(track.index === 0 ? .16 : .40) * stride;
+        track.travel = width * (track.index === 0 ? 2.1 : 1.65);
+        const count = Math.max(4, Math.ceil((width - track.start + track.travel) / stride) + 1);
+        while (track.line.children.length < count) {
+          const copy = track.first.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          track.line.append(copy);
+        }
+        while (track.line.children.length > count) track.line.lastElementChild.remove();
       });
     }
 
-    function edgeOffset(line, side) {
-      const bounds = visibleBounds();
-      const halfWidth = line.getBoundingClientRect().width / 2;
-      if (side === 'left') return bounds.left + edgeGap + halfWidth - bounds.center;
-      return bounds.right - edgeGap - halfWidth - bounds.center;
-    }
-
-    gsap.set(lines, { xPercent: -50, x: 0 });
-    const setTopX = gsap.quickSetter(top, 'x', 'px');
-    const setBottomX = gsap.quickSetter(bottom, 'x', 'px');
-    let topLeft, topRight, bottomLeft, bottomRight;
-    function measureTravel() {
-      fit();
-      topLeft = edgeOffset(top, 'left');
-      topRight = edgeOffset(top, 'right');
-      bottomLeft = edgeOffset(bottom, 'left');
-      bottomRight = edgeOffset(bottom, 'right');
-    }
-
     function moveLines({ progress }) {
-      setTopX(gsap.utils.interpolate(topRight, topLeft, progress));
-      setBottomX(gsap.utils.interpolate(bottomLeft, bottomRight, progress));
+      tracks.forEach(track => track.setX(track.start - track.travel * progress));
     }
 
     measureTravel();
+    moveLines({ progress: 0 });
     ScrollTrigger.create({
       trigger: section,
-      start: 'top 80%',
-      end: () => 'bottom ' + sticky.offsetHeight + 'px',
+      start: 'top bottom',
+      end: 'bottom top',
       onRefreshInit: measureTravel,
       onRefresh: moveLines,
       onUpdate: moveLines
     });
-
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init, { once: true });
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
 })();

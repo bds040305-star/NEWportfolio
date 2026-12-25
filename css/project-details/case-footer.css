@@ -131,8 +131,8 @@ main[id] .case-footer .case-footer__heading > .case-heading__lead { color: var(-
   }
 
   .case-footer--apple { --cf-action-ink: #493ac8; --cf-action-border: #5865f2; }
-  .case-footer--wells {
-    --cf-action-ink: #217536;
+  .case-footer--wells { --cf-action-ink: #217536; }
+  .case-footer--wells, .case-footer--lh {
     --cf-action-padding: clamp(14px, 1.55vw, 30px);
     --cf-action-padding-y: 7px;
     --cf-action-gap: clamp(12px, 1.45vw, 28px);

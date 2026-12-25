@@ -94,9 +94,6 @@
 @media(min-width:1024px){
  #view-lh .lh-family-signature .case-heading__title{max-width:100%!important;white-space:normal!important}
  #view-lh .lh-family-signature .case-heading__title br{display:none!important}
- #view-lh .case-footer--lh .case-heading__title{font:700 clamp(30px,2.96875vw,57px)/1.123 "LH Roboto","LH Noto",sans-serif!important}
- #view-lh .case-footer--lh .case-heading__eyebrow{font:700 clamp(14px,1.145833vw,22px)/1.27 "LH Roboto","LH Noto",sans-serif!important}
- #view-lh .case-footer--lh .case-heading__lead{font:500 clamp(12px,.833333vw,16px)/1.5 "LH Roboto","LH Noto",sans-serif!important}
 }
 @media(max-width:760px){
  #view-lh .lh-hero.lhx-mobile-section dl{grid-template-columns:1fr 1fr;gap:16px}

@@ -19,10 +19,7 @@ export async function mountRobotMonkey(host, options = {}) {
   if (!(host instanceof HTMLElement)) throw new TypeError('A character container is required.');
   if (host.robotMonkey) return host.robotMonkey;
   const lifetime = new AbortController();
-  // The scrolling guide composites its last fully rendered frame during active
-  // scrolling. Retain that buffer so browser recomposition cannot clear it.
-  const hybridMode = options.scrollHybrid === true;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: hybridMode, powerPreference: options.optimizeGuide ? 'high-performance' : 'low-power' });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: options.optimizeGuide ? 'high-performance' : 'low-power' });
   const optimizeGuide = options.optimizeGuide === true;
   const staticManual = options.staticManual === true;
   let manualDirty = true;
@@ -476,7 +473,6 @@ export async function mountRobotMonkey(host, options = {}) {
     }
   }
   function resize() {
-    if (hybridMode) hasPainted = false;
     if (staticManual) manualDirty = true;
     const width = host.clientWidth || 600;
     const height = host.clientHeight || 600;
@@ -512,23 +508,11 @@ export async function mountRobotMonkey(host, options = {}) {
   // Only the scrolling guide uses a lighter temporary lighting budget.
   // The full geometry, textures, camera, material profiles and clip timing stay intact.
   const scrollGuide = optimizeGuide && mouseLift && !staticManual;
-  const hybridScroll = scrollGuide && hybridMode;
   const manualDialog = scrollGuide ? document.getElementById('monkey-manual') : null;
-  let scrollingUntil = 0, hasPainted = false, holdingFrame = false;
-  let directGesture = false, resumedAt = -Infinity, resumeX = 0, resumeY = 0;
-  const noteScroll = () => { scrollingUntil = performance.now() + (hybridScroll ? 125 : 220); };
-  if (scrollGuide) window.addEventListener('scroll', noteScroll, { ...eventOptions, passive: true });
-  if (hybridScroll) {
-    // Stop scheduling extra GPU work before the browser begins a wheel/touch or
-    // button-driven scroll, not one expensive frame after it has already begun.
-    window.addEventListener('wheel', event => { if (!event.ctrlKey) noteScroll(); }, { ...eventOptions, passive: true });
-    window.addEventListener('touchmove', noteScroll, { ...eventOptions, passive: true });
-    window.addEventListener('portfolio:nav-target', noteScroll, eventOptions);
-  }
-  if (hybridScroll) {
-    host.dataset.scrollRenderMode = 'live';
-    host.addEventListener('robot-monkey-interact', () => { directGesture = true; }, eventOptions);
-  }
+  let scrollingUntil = 0;
+  if (scrollGuide) window.addEventListener('scroll', () => {
+    scrollingUntil = performance.now() + 220;
+  }, { ...eventOptions, passive: true });
   host.addEventListener('pointerdown', event => {
     if (activePointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
     liftGesture = mouseLift && event.pointerType === 'mouse'
@@ -677,26 +661,6 @@ export async function mountRobotMonkey(host, options = {}) {
       document.body.classList.contains('case-overlay-open') || document.body.classList.contains('project-confirm-open') ||
       document.body.classList.contains('pc-modal-open') || manualDialog?.open);
     if (!visible || document.hidden || hiddenGuide) { lastTime = 0; if (staticManual) manualDirty = true; return; }
-    // Scroll choreography still updates the character's compositor-only position
-    // and scale on each browser frame. Do not skin, shade or submit 328k triangles
-    // while wheel/touch scrolling; the retained canvas stays visible and moves.
-    // Explicit pointer/keyboard gestures retain their authored live animation.
-    if (directGesture && (actionName === 'idle' || actionName === 'walk')) directGesture = false;
-    const holdScrollFrame = hybridScroll && hasPainted && time < scrollingUntil &&
-      activePointer === null && !held && !directGesture;
-    if (holdScrollFrame) {
-      if (!holdingFrame) host.dataset.scrollRenderMode = 'cached';
-      holdingFrame = true;
-      lastTime = 0;
-      return;
-    }
-    if (holdingFrame) {
-      holdingFrame = false;
-      host.dataset.scrollRenderMode = 'live';
-      resumedAt = time;
-      resumeX = pivot.rotation.x;
-      resumeY = pivot.rotation.y;
-    }
     // The manual stays in a fixed front pose when no gesture is playing.
     const stationaryIdle = staticManual && actionName === 'idle' && (reduced.matches || (currentAction?.time ?? 0) >= .25);
     if (staticManual && paused) { lastTime = 0; return; }
@@ -768,20 +732,11 @@ export async function mountRobotMonkey(host, options = {}) {
     } else blink = 0;
     if (!sequencedFace) talk = speaking && !paused && !reduced.matches ? Number(Math.sin(elapsed * 16) > .05) : 0;
     updateFace();
-    let pitchNow = pitch + guidePitch, yawNow = yaw + guideYaw;
-    if (hybridScroll && activePointer === null && !directGesture && time - resumedAt < 175) {
-      const p = Math.max(0, Math.min(1, (time - resumedAt) / 175));
-      const ease = p * p * (3 - 2 * p);
-      pitchNow = resumeX + (pitchNow - resumeX) * ease;
-      const delta = Math.atan2(Math.sin(yawNow - resumeY), Math.cos(yawNow - resumeY));
-      yawNow = resumeY + delta * ease;
-    }
-    pivot.rotation.set(pitchNow, yawNow, 0);
+    pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
     if (bookGrip && !held && actionName !== 'eat') poseBookGrip();
     const scrollMoving = scrollGuide && activePointer === null && time < scrollingUntil;
     const budget = scrollMoving ? 'scroll' : scrollGuide && actionName === 'idle' && !poseChanging ? 'idle' : 'full';
     renderPose(staticManual && manualDirty, poseChanging || (running && !stationaryIdle), budget);
-    hasPainted = true;
     if (staticManual) manualDirty = false;
     if (optimizeGuide) {
       pendingFrame = gpu.fenceSync(gpu.SYNC_GPU_COMMANDS_COMPLETE, 0);

@@ -1,17 +1,15 @@
-import { mountRobotMonkey } from './robot-monkey.js?v=hybrid-scroll-20261225';
+import { mountRobotMonkey } from './robot-monkey.js?v=live-motion-restored-20261225';
 import { followPortfolioScroll } from './monkey-scroll.js?v=restore-mascot';
 
 const host = document.getElementById('dasom-monkey-3d');
 // Diagnostic URL only: compare page scrolling without the WebGL guide.
-const perfMode = new URLSearchParams(location.search).get('perf');
-const skipGuide = perfMode === 'no3d';
+const skipGuide = new URLSearchParams(location.search).get('perf') === 'no3d';
 if (host && !skipGuide) {
   followPortfolioScroll(host);
   window.robotMonkeyReady = mountRobotMonkey(host, {
     zoom: .77,
     mouseLift: true,
     optimizeGuide: true,
-    scrollHybrid: perfMode !== 'live3d',
     overscan: true,
     randomMotions: ['wave', 'eat', 'dance']
   }).then(api => {

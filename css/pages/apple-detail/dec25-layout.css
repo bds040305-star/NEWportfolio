@@ -1,21 +1,20 @@
 /* Current Apple TV case study, Figma 4:48916. The existing intro is untouched. */
-@font-face{font-family:AT Noto;src:url("../../../assets/fonts/lh/noto-sans-kr.ttf") format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:AT Roboto;src:url("../../../assets/fonts/wells/overview/roboto-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:AT 42;src:url("../../../assets/fonts/haevichi/case-study/42dotSans.woff") format("woff");font-weight:100 900;font-display:swap}
 #apple-main.fig-page{position:relative!important;width:100%!important;max-width:none!important;left:auto!important;transform:none!important;margin:0!important;container-type:inline-size}
 #apple-main.fig-page::before{display:none!important;content:none!important}
 #apple-main #apple-hero.atx-cover-anchor{height:auto!important;position:relative!important;display:block!important;inset:auto!important;margin:0!important;padding:0!important;background:#101114}
 #apple-main .atx-source-section{position:relative;width:100%;overflow:hidden;isolation:isolate;display:none;margin:0}
-.atx-source-canvas{position:relative;width:calc(var(--atx-source-w)*1px);height:calc(var(--atx-source-h)*1px);margin-inline:auto;zoom:var(--atx-scale,1);overflow:hidden;font:400 16px/1.5 Pretendard,"AT Noto",sans-serif;color:white}
+.atx-source-canvas{position:relative;width:calc(var(--atx-source-w)*1px);height:calc(var(--atx-source-h)*1px);margin-inline:auto;zoom:var(--atx-scale,1);overflow:hidden;font:400 16px/1.5 Pretendard,"Noto Sans KR",sans-serif;color:white}
 .atx-source-canvas *{box-sizing:border-box}
 .atx-source-canvas :where(p,h1,h2,h3,h4,figure,ol,ul){margin:0;padding:0}
-.atx-source-canvas .atx-font-pretendard{font-family:Pretendard,"AT Noto",sans-serif}
-.atx-source-canvas .atx-font-sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro",Pretendard,"AT Noto",sans-serif}
-.atx-source-canvas .atx-font-roboto{font-family:"AT Roboto","AT Noto",sans-serif}
-.atx-source-canvas .atx-font-42{font-family:"AT 42","AT Noto",sans-serif}
-.atx-source-canvas .atx-font-noto{font-family:"AT Noto",sans-serif}
-.atx-source-canvas .atx-font-inter{font-family:Inter,Pretendard,"AT Noto",sans-serif}
-.atx-source-canvas .atx-font-segoe{font-family:"Segoe UI",Pretendard,"AT Noto",sans-serif}
+.atx-source-canvas .atx-font-pretendard{font-family:Pretendard,"Noto Sans KR",sans-serif}
+.atx-source-canvas .atx-font-sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro",Pretendard,"Noto Sans KR",sans-serif}
+.atx-source-canvas .atx-font-roboto{font-family:"AT Roboto","Noto Sans KR",sans-serif}
+.atx-source-canvas .atx-font-42{font-family:"AT 42","Noto Sans KR",sans-serif}
+.atx-source-canvas .atx-font-noto{font-family:"Noto Sans KR",sans-serif}
+.atx-source-canvas .atx-font-inter{font-family:Inter,Pretendard,"Noto Sans KR",sans-serif}
+.atx-source-canvas .atx-font-segoe{font-family:"Segoe UI",Pretendard,"Noto Sans KR",sans-serif}
 .atx-source-canvas .atx-weight-300{font-weight:300}
 .atx-source-canvas .atx-weight-400{font-weight:400}
 .atx-source-canvas .atx-weight-500{font-weight:500}
@@ -26,13 +25,13 @@
 .atx-composite{position:relative;overflow:hidden}
 .atx-source-position{position:absolute}
 #apple-main .atx-source-canvas .atx-heading{display:flex!important;flex-direction:column!important;gap:24px!important;margin:0!important;padding:0!important}
-#apple-main .atx-source-canvas .atx-heading>.case-heading__eyebrow{font:700 22px/28px "AT Roboto","AT Noto",sans-serif!important;margin:0!important;max-width:none!important}
-#apple-main .atx-source-canvas .atx-heading>.case-heading__title{font:700 57px/64px "AT Roboto","AT Noto",sans-serif!important;letter-spacing:-.25px!important;margin:0!important;max-width:none!important;word-break:keep-all;white-space:normal!important}
-#apple-main .atx-source-canvas .atx-heading>.case-heading__lead{font:500 16px/24px "AT Roboto","AT Noto",sans-serif!important;margin:0!important;max-width:none!important;word-break:keep-all}
+#apple-main .atx-source-canvas .atx-heading>.case-heading__eyebrow{font:700 22px/28px "AT Roboto","Noto Sans KR",sans-serif!important;margin:0!important;max-width:none!important}
+#apple-main .atx-source-canvas .atx-heading>.case-heading__title{font:700 57px/64px "AT Roboto","Noto Sans KR",sans-serif!important;letter-spacing:-.25px!important;margin:0!important;max-width:none!important;word-break:keep-all;white-space:normal!important}
+#apple-main .atx-source-canvas .atx-heading>.case-heading__lead{font:500 16px/24px "AT Roboto","Noto Sans KR",sans-serif!important;margin:0!important;max-width:none!important;word-break:keep-all}
 #apple-main .atx-source-canvas .atx-heading>.case-heading__lead p{font:inherit!important}
 #apple-main .atx-source-canvas .atx-title-line{display:block;font:inherit!important;line-height:inherit!important}
-#apple-main .atx-source-canvas [data-node-id="4:52534"]{font:700 56px/70px "AT 42","AT Noto",sans-serif!important;margin:0!important}
-#apple-main .atx-source-canvas [data-node-id="4:52535"]{font:700 26px/36px "AT 42","AT Noto",sans-serif!important;margin:0!important}
+#apple-main .atx-source-canvas [data-node-id="4:52534"]{font:700 56px/70px "AT 42","Noto Sans KR",sans-serif!important;margin:0!important}
+#apple-main .atx-source-canvas [data-node-id="4:52535"]{font:700 26px/36px "AT 42","Noto Sans KR",sans-serif!important;margin:0!important}
 #apple-main .atx-source-canvas a[href]{cursor:pointer;text-decoration:none}
 #apple-main .atx-source-canvas a[href]:focus-visible,#apple-main .atx-source-canvas button:focus-visible{outline:3px solid #5865f2;outline-offset:3px}
 #apple-main .atx-source-canvas a[href]:hover{text-decoration:underline}

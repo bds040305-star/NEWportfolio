@@ -65,7 +65,7 @@ export async function mountRobotMonkey(host, options = {}) {
   let gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling, bananaHit;
   try {
     [gltf, atlas, mask, eating, greeting, eatAtlas, scratching, dancing, landing, struggling, bananaHit] = await Promise.all([
-      loader.loadAsync(new URL('../../assets/models/robot-monkey/robot-monkey.glb?v=lossless-meshopt-20261223', import.meta.url).href),
+      loader.loadAsync(new URL('../../assets/models/robot-monkey/robot-monkey.glb?v=lossless-repack-20261225', import.meta.url).href),
       textures.loadAsync(new URL('../../assets/images/robot-monkey/face-atlas.png?v=skin-dance-land', import.meta.url).href),
       textures.loadAsync(new URL('../../assets/images/robot-monkey/face-mask.png', import.meta.url).href),
       fetch(new URL('../../assets/data/robot-monkey/eat-banana.json', import.meta.url)).then(response => {

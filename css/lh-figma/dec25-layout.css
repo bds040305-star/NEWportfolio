@@ -1,32 +1,31 @@
 /* LH case study: Figma 728:30848. Source layers use separate assets and shared headings. */
-@font-face{font-family:LH Noto;src:url("../../assets/fonts/lh/noto-sans-kr.ttf") format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:LH Roboto;src:url("../../assets/fonts/wells/overview/roboto-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:LH 42;src:url("../../assets/fonts/lh-figma/source/42dotSans.woff") format("woff");font-weight:100 900;font-display:swap}
 #view-lh .figma-page{width:100%;max-width:none;margin:0 auto}
 #view-lh .lhx-source-section{display:none;position:relative;width:100%;overflow:hidden;isolation:isolate}
 .lhx-source-canvas{position:relative;width:calc(var(--lhx-source-w)*1px);height:calc(var(--lhx-source-h)*1px);margin-inline:auto;zoom:var(--lhx-scale,1);overflow:hidden}
-.lhx-source-canvas,.lhx-native-preview{font:400 16px/1.5 Pretendard,"LH Noto",sans-serif;color:#171717}
+.lhx-source-canvas,.lhx-native-preview{font:400 16px/1.5 Pretendard,"Noto Sans KR",sans-serif;color:#171717}
 :is(.lhx-source-canvas,.lhx-native-preview) *{box-sizing:border-box}
 :is(.lhx-source-canvas,.lhx-native-preview) :where(p,h1,h2,h3,h4,figure,ul,ol){margin:0;padding:0}
-:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-pretendard{font-family:Pretendard,"LH Noto",sans-serif}
-:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-noto{font-family:"LH Noto",sans-serif}
-:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-roboto{font-family:"LH Roboto","LH Noto",sans-serif}
-:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-42{font-family:"LH 42","LH Noto",sans-serif}
-:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-cj{font-family:"CJ ONLYONE NEW title","LH Noto",sans-serif}
-:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-inter{font-family:Inter,Pretendard,"LH Noto",sans-serif}
+:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-pretendard{font-family:Pretendard,"Noto Sans KR",sans-serif}
+:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-noto{font-family:"Noto Sans KR",sans-serif}
+:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-roboto{font-family:"LH Roboto","Noto Sans KR",sans-serif}
+:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-42{font-family:"LH 42","Noto Sans KR",sans-serif}
+:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-cj{font-family:"CJ ONLYONE NEW title","Noto Sans KR",sans-serif}
+:is(.lhx-source-canvas,.lhx-native-preview) .lhx-font-inter{font-family:Inter,Pretendard,"Noto Sans KR",sans-serif}
 :is(.lhx-source-canvas,.lhx-native-preview) .lhx-weight-300{font-weight:300}
 :is(.lhx-source-canvas,.lhx-native-preview) .lhx-weight-400{font-weight:400}
 :is(.lhx-source-canvas,.lhx-native-preview) .lhx-weight-500{font-weight:500}
 :is(.lhx-source-canvas,.lhx-native-preview) .lhx-weight-700{font-weight:700}
 :is(.lhx-source-canvas,.lhx-native-preview) .lhx-weight-800{font-weight:800}
 #view-lh .lhx-source-canvas .lhx-heading{display:flex!important;flex-direction:column!important;gap:24px!important;margin:0!important;padding:0!important}
-#view-lh .lhx-source-canvas .lhx-heading .case-heading__eyebrow{font:700 22px/28px "LH Roboto","LH Noto",sans-serif!important;margin:0!important;max-width:none!important}
-#view-lh .lhx-source-canvas .lhx-heading .case-heading__title{font:700 57px/64px "LH Roboto","LH Noto",sans-serif!important;letter-spacing:-.25px!important;margin:0!important;max-width:none!important;word-break:keep-all;white-space:normal!important}
-#view-lh .lhx-source-canvas .lhx-heading .case-heading__lead{font:500 16px/24px "LH Roboto","LH Noto",sans-serif!important;max-width:none!important;margin:0!important}
+#view-lh .lhx-source-canvas .lhx-heading .case-heading__eyebrow{font:700 22px/28px "LH Roboto","Noto Sans KR",sans-serif!important;margin:0!important;max-width:none!important}
+#view-lh .lhx-source-canvas .lhx-heading .case-heading__title{font:700 57px/64px "LH Roboto","Noto Sans KR",sans-serif!important;letter-spacing:-.25px!important;margin:0!important;max-width:none!important;word-break:keep-all;white-space:normal!important}
+#view-lh .lhx-source-canvas .lhx-heading .case-heading__lead{font:500 16px/24px "LH Roboto","Noto Sans KR",sans-serif!important;max-width:none!important;margin:0!important}
 #view-lh .lhx-source-canvas .lhx-heading .case-heading__lead p{font:inherit!important}
 #view-lh .lhx-source-canvas .lhx-title-line{display:block;font:inherit!important;line-height:inherit!important}
-#view-lh .lhx-source-canvas .case-heading--cover .case-heading__title{font:700 56px/70px "LH 42","LH Noto",sans-serif!important;color:#b4ff8f!important;margin:0!important;max-width:none!important}
-#view-lh .lhx-source-canvas .case-heading--cover .case-heading__lead{font:700 26px/36px "LH 42","LH Noto",sans-serif!important;color:#fff!important;margin:0!important;max-width:none!important}
+#view-lh .lhx-source-canvas .case-heading--cover .case-heading__title{font:700 56px/70px "LH 42","Noto Sans KR",sans-serif!important;color:#b4ff8f!important;margin:0!important;max-width:none!important}
+#view-lh .lhx-source-canvas .case-heading--cover .case-heading__lead{font:700 26px/36px "LH 42","Noto Sans KR",sans-serif!important;color:#fff!important;margin:0!important;max-width:none!important}
 #view-lh .lhx-prototype-link{color:inherit;text-decoration:none;cursor:pointer}
 #view-lh :is(.lhx-source-canvas,.lhx-native-preview) a:focus-visible{outline:3px solid #0056b3;outline-offset:2px}
 #view-lh .lhx-source-canvas a[href]:hover{filter:brightness(.95)}
@@ -52,9 +51,9 @@
  #view-lh .lh-implementation{min-height:calc(min(100vw,1920px)*1039/1920)}
  #view-lh .lh-implementation>.lh-implementation__inner{width:min(75%,1440px);padding-block:clamp(52px,5.21vw,100px) clamp(56px,7.5vw,144px)}
  #view-lh .lh-implementation__gallery{grid-auto-columns:calc((100% - 6 * var(--lh-results-gap))/7)}
- #view-lh .lh-implementation .case-heading__title,#view-lh .lh-family-signature .case-heading__title{font:700 clamp(30px,2.96875vw,57px)/1.123 "LH Roboto","LH Noto",sans-serif!important}
- #view-lh .lh-implementation .case-heading__eyebrow,#view-lh .lh-family-signature .case-heading__eyebrow{font:700 clamp(14px,1.145833vw,22px)/1.27 "LH Roboto","LH Noto",sans-serif!important}
- #view-lh .lh-implementation .case-heading__lead,#view-lh .lh-family-signature .case-heading__lead{font:500 clamp(12px,.833333vw,16px)/1.5 "LH Roboto","LH Noto",sans-serif!important}
+ #view-lh .lh-implementation .case-heading__title,#view-lh .lh-family-signature .case-heading__title{font:700 clamp(30px,2.96875vw,57px)/1.123 "LH Roboto","Noto Sans KR",sans-serif!important}
+ #view-lh .lh-implementation .case-heading__eyebrow,#view-lh .lh-family-signature .case-heading__eyebrow{font:700 clamp(14px,1.145833vw,22px)/1.27 "LH Roboto","Noto Sans KR",sans-serif!important}
+ #view-lh .lh-implementation .case-heading__lead,#view-lh .lh-family-signature .case-heading__lead{font:500 clamp(12px,.833333vw,16px)/1.5 "LH Roboto","Noto Sans KR",sans-serif!important}
  #view-lh .lh-family-signature{background:radial-gradient(ellipse 41% 36% at 85% 78%,#103a65,transparent),#08223d;padding-block:clamp(56px,5.21vw,100px) clamp(76px,8.33vw,160px);min-height:calc(min(100vw,1920px)*1933/1920)}
  #view-lh .lh-family-signature>.lh-wrap{width:min(75%,1440px)}
  #view-lh .lh-family-signature .lh-sign-grid{grid-template-columns: minmax(0,527fr) minmax(0,853fr)}

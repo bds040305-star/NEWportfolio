@@ -1,5 +1,4 @@
 /* Wells case study, Figma 389:2623. Editorial typography is shared across sections. */
-@font-face{font-family:Wells Noto;src:url("../../assets/fonts/lh/noto-sans-kr.ttf") format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:Wells Roboto;src:url("../../assets/fonts/wells/overview/roboto-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Wells 42;src:url("../../assets/fonts/haevichi/case-study/42dotSans.woff") format("woff");font-weight:100 900;font-display:swap}
 @font-face{font-family:Wells Ramabhadra;src:url("../../assets/fonts/wells/hero/ramabhadra-latin.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -8,20 +7,20 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff}
 .wf-source-section{position:relative;width:100%;overflow:hidden;isolation:isolate;display:block;line-height:1.5;--wf-heading-size:57px;--wf-label-size:22px;--wf-lead-size:16px;--wf-heading-gap:24px}
-.wf-source-canvas{position:relative;width:calc(var(--wf-source-w)*1px);height:calc(var(--wf-source-h)*1px);margin-inline:auto;zoom:var(--wf-scale,1);overflow:hidden;font-family:"Wells Noto",sans-serif}
+.wf-source-canvas{position:relative;width:calc(var(--wf-source-w)*1px);height:calc(var(--wf-source-h)*1px);margin-inline:auto;zoom:var(--wf-scale,1);overflow:hidden;font-family:"Noto Sans KR",sans-serif}
 .wf-source-canvas :where(p,h1,h2,h3,h4,figure,ul,ol){margin:0}
-.wf-source-canvas .wf-font-noto{font-family:"Wells Noto",sans-serif}
-.wf-source-canvas .wf-font-roboto{font-family:"Wells Roboto","Wells Noto",sans-serif}
-.wf-source-canvas .wf-font-42{font-family:"Wells 42","Wells Noto",sans-serif}
-.wf-source-canvas .wf-font-inter{font-family:Inter,"Wells Noto",sans-serif}
-.wf-source-canvas .wf-font-pretendard,.wf-source-canvas .wf-font-sf{font-family:"Wells Pretendard","Wells Noto",sans-serif}
+.wf-source-canvas .wf-font-noto{font-family:"Noto Sans KR",sans-serif}
+.wf-source-canvas .wf-font-roboto{font-family:"Wells Roboto","Noto Sans KR",sans-serif}
+.wf-source-canvas .wf-font-42{font-family:"Wells 42","Noto Sans KR",sans-serif}
+.wf-source-canvas .wf-font-inter{font-family:Inter,"Noto Sans KR",sans-serif}
+.wf-source-canvas .wf-font-pretendard,.wf-source-canvas .wf-font-sf{font-family:"Wells Pretendard","Noto Sans KR",sans-serif}
 .wf-source-canvas .wf-font-protest{font-family:"Wells Protest",sans-serif}
 .wf-source-canvas .wf-font-ram{font-family:"Wells Ramabhadra",sans-serif}
 .wf-source-canvas .wf-source-heading{gap:var(--wf-heading-gap)!important;display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important}
-.wf-source-canvas .wf-source-heading .case-heading__eyebrow{font-family:"Wells Roboto","Wells Noto",sans-serif!important;font-size:var(--wf-label-size)!important;line-height:28px!important;font-weight:700!important;margin:0!important}
-.wf-source-canvas .wf-source-heading .case-heading__title{font-family:"Wells Roboto","Wells Noto",sans-serif!important;font-size:var(--wf-heading-size)!important;font-weight:700!important;line-height:64px!important;letter-spacing:-.25px!important;margin:0!important;white-space:normal!important;word-break:keep-all}
+.wf-source-canvas .wf-source-heading .case-heading__eyebrow{font-family:"Wells Roboto","Noto Sans KR",sans-serif!important;font-size:var(--wf-label-size)!important;line-height:28px!important;font-weight:700!important;margin:0!important}
+.wf-source-canvas .wf-source-heading .case-heading__title{font-family:"Wells Roboto","Noto Sans KR",sans-serif!important;font-size:var(--wf-heading-size)!important;font-weight:700!important;line-height:64px!important;letter-spacing:-.25px!important;margin:0!important;white-space:normal!important;word-break:keep-all}
 .wf-source-canvas .wf-source-heading .case-heading__title > .wf-title-line{display:block;font:inherit;line-height:inherit}
-.wf-source-canvas .wf-source-heading .case-heading__lead{font-family:"Wells Roboto","Wells Noto",sans-serif!important;font-size:var(--wf-lead-size)!important;font-weight:500!important;line-height:24px!important;margin:0!important;word-break:keep-all}
+.wf-source-canvas .wf-source-heading .case-heading__lead{font-family:"Wells Roboto","Noto Sans KR",sans-serif!important;font-size:var(--wf-lead-size)!important;font-weight:500!important;line-height:24px!important;margin:0!important;word-break:keep-all}
 .wf-source-canvas .wf-source-heading .case-heading__lead p{font:inherit!important}
 .wf-source-canvas a:focus-visible,.wf-source-canvas button:focus-visible{outline:3px solid #2f8f4e;outline-offset:4px}
 .wf-source-canvas a{cursor:pointer}
@@ -51,9 +50,9 @@ body{margin:0;background:#fff}
 }
 @media(max-width:1023px){
  #wf-page > .wf-source-section{display:none!important}
- #wf-page .wf-mobile-section .case-heading--section :is(.case-heading__title,.wf-section-title){font-family:"Wells Roboto","Wells Noto",sans-serif!important;font-size:32px!important;line-height:40px!important;font-weight:700!important;letter-spacing:-.25px!important}
- #wf-page .wf-mobile-section .case-heading--section .case-heading__eyebrow{font-family:"Wells Roboto","Wells Noto",sans-serif!important;font-size:16px!important;line-height:22px!important;font-weight:700!important}
- #wf-page .wf-mobile-section .case-heading--section .case-heading__lead{font-family:"Wells Roboto","Wells Noto",sans-serif!important;font-size:15px!important;line-height:24px!important;font-weight:500!important}
+ #wf-page .wf-mobile-section .case-heading--section :is(.case-heading__title,.wf-section-title){font-family:"Wells Roboto","Noto Sans KR",sans-serif!important;font-size:32px!important;line-height:40px!important;font-weight:700!important;letter-spacing:-.25px!important}
+ #wf-page .wf-mobile-section .case-heading--section .case-heading__eyebrow{font-family:"Wells Roboto","Noto Sans KR",sans-serif!important;font-size:16px!important;line-height:22px!important;font-weight:700!important}
+ #wf-page .wf-mobile-section .case-heading--section .case-heading__lead{font-family:"Wells Roboto","Noto Sans KR",sans-serif!important;font-size:15px!important;line-height:24px!important;font-weight:500!important}
 }
 @media(max-width:760px){
  #wf-page .wf-mobile-section .case-heading--section :is(.case-heading__title,.wf-section-title){font-size:28px!important;line-height:36px!important}

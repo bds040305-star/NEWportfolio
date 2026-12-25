@@ -6,7 +6,7 @@
   const abort = new AbortController(), signal = abort.signal;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const designMode = new URLSearchParams(location.search).has('haevichi-design');
-  const base = 'https://hellolucy0901.github.io/team-haevichi/';
+  const base = 'https://bds040305-star.github.io/Haevichi/';
   const node = id => page.querySelector('[data-node-id="' + id + '"]');
   const on = (el, type, fn, options) => el.addEventListener(type, fn, { ...options, signal });
   const live = [], selectedRooms = new Set(), disposers = [];
@@ -246,7 +246,7 @@
     const target = parentBounds.width <= 600 && parentBounds.height <= 140 ? text.parentElement : text;
     if (name === 'github' || compact === 'livesite' || compact === '라이브사이트') {
       const el = target; el.dataset.haeAction = 'external';
-      el.dataset.url = name === 'github' ? 'https://github.com/hellolucy0901/team-haevichi' : base;
+      el.dataset.url = name === 'github' ? 'https://github.com/bds040305-star/Haevichi' : base;
       el.setAttribute('role', 'link'); el.tabIndex = 0;
     }
     if (compact === '전체프로젝트로돌아가기' || compact === '다음프로젝트') {

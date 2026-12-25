@@ -106,3 +106,8 @@
  #view-lh .lhx-document-mobile-notes{margin-block:0;gap:10px}
  #view-lh .lhx-document-mobile-notes .lhx-document-label{margin-top:12px}
 }
+@media(min-width:1024px){
+ #view-lh .lh-family-signature .lh-sign-head{width:100%;max-width:none;max-inline-size:none}
+ #view-lh .lh-family-signature .lh-sign-head .case-heading__title{width:100%;max-width:none!important;max-inline-size:none!important;text-wrap:initial!important}
+ #view-lh .lh-family-signature{background:url("../../assets/images/lh-figma/dec25/391600e24a9a55b2.svg") left -28.5vw top -27.5vw / 84vw auto no-repeat,radial-gradient(ellipse 41% 36% at 85% 78%,#103a65,transparent),#08223d}
+}

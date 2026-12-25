@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="4546.8" height="1394.3" viewBox="0 0 4546.8 1394.3" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 3" filter="url(#filter0_d_0_11)">
+<path d="M4479.4 1344.9C4479.4 1014.04 4247.61 696.736 3835.04 462.784C3422.45 228.833 2862.88 97.4 2279.4 97.4C1695.92 97.4 1136.35 228.833 723.765 462.784C311.185 696.736 79.4001 1014.04 79.4 1344.9L2279.4 1344.9H4479.4Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_11" x="0" y="0" width="4546.8" height="1394.3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-6" dy="-24"/>
+<feGaussianBlur stdDeviation="36.7"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_11"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_11" result="shape"/>
+</filter>
+</defs>
+</svg>

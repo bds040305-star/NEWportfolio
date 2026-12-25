@@ -1,4 +1,4 @@
-import { mountRobotMonkey } from './robot-monkey.js?v=live-motion-restored-20261225';
+import { mountRobotMonkey } from './robot-monkey.js?v=optimized-mesh-20261225';
 import { followPortfolioScroll } from './monkey-scroll.js?v=restore-mascot';
 
 const host = document.getElementById('dasom-monkey-3d');

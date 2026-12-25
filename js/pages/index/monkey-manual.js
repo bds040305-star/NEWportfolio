@@ -68,7 +68,7 @@
         status.textContent = viewer ? '' : '원숭이가 오는 중…';
         try {
           pending ||= import('../../robot-monkey/robot-monkey.js?v=studio-reflections')
-            .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true, turntableSeconds: 24, showroom: true }));
+            .then(({ mountRobotMonkey }) => mountRobotMonkey(host, { zoom: .98, optimizeGuide: true, turntableSeconds: 0, showroom: true }));
           viewer = await pending;
           viewer.setView('front').pause(!dialog.open || tab !== 0);
           buttons.forEach(button => { button.disabled = false; });

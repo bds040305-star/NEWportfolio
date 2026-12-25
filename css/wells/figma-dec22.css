@@ -95,7 +95,6 @@
 #wf-page .wf-figma-reflection-list h3 { font-size: 32px; line-height: 42px; font-weight: 500; color: inherit; margin: 0; word-break: keep-all; }
 #wf-page .wf-figma-reflection-list p { display: flex; align-items: center; min-height: 98px; border-left: 2px solid #d5e3ef; padding-left: 44px; margin: 0; font-size: 24px; line-height: 32px; word-break: keep-all; overflow-wrap: anywhere; }
 #wf-page .wf-figma-reflection-list li:nth-child(2) p { border-color: #668673; }
-#wf-page .case-footer--wells .case-footer__heading { max-width: 1068px; }
 #wf-page .case-footer--wells .case-heading__title { text-wrap: initial; }
 
 @media (min-width: 1201px) {

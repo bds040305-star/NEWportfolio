@@ -2,7 +2,9 @@ import { mountRobotMonkey } from './robot-monkey.js?v=scroll-budget-20261225';
 import { followPortfolioScroll } from './monkey-scroll.js?v=restore-mascot';
 
 const host = document.getElementById('dasom-monkey-3d');
-if (host) {
+// Diagnostic URL only: compare page scrolling without the WebGL guide.
+const skipGuide = new URLSearchParams(location.search).get('perf') === 'no3d';
+if (host && !skipGuide) {
   followPortfolioScroll(host);
   window.robotMonkeyReady = mountRobotMonkey(host, {
     zoom: .77,

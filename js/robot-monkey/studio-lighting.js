@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import { createLocalOcclusion } from './studio-local-occlusion.js';
+import { createLocalOcclusion } from './studio-local-occlusion.js?v=scroll-budget-20261225';
 import { RectAreaLightUniformsLib } from './vendor/RectAreaLightUniformsLib.js';
 
 /** r170 studio illumination. No model, animation, LED or camera edits. */
@@ -206,7 +206,7 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blur); blurScene.add(quad);
   const quadCamera = new THREE.Camera();
   const clearColor = new THREE.Color();
-  let contactFrame = -1, lastContactTime = -Infinity, lastShadowTime = -Infinity;
+  let contactFrame = -1, lastContactTime = -Infinity, lastShadowTime = -Infinity, lastBudget = 'full';
   let attachedModel, viewX = NaN, viewY = NaN;
 
   const localOcclusion=createLocalOcclusion(renderer,scene,[ground,contactPlane]);
@@ -356,19 +356,33 @@ export function createStudioLighting(renderer, scene, { showroom = false } = {})
     scene.background = background;
     ground.visible = contactPlane.visible = true;
   }
-  function render(camera, forceContact = false, animated = true) {
+  function render(camera, forceContact = false, animated = true, budget = 'full') {
     const now = performance.now();
     const rotation = attachedModel?.parent.rotation;
     const viewChanged = rotation && (rotation.x !== viewX || rotation.y !== viewY);
-    const changed = forceContact || viewChanged || animated;
-    if (!showroom && (forceContact || viewChanged || (changed && now - lastContactTime > 30) || contactFrame < 0)) {
+    const restore = lastBudget !== budget && budget !== 'scroll';
+    lastBudget = budget;
+    const changed = forceContact || restore || viewChanged || animated;
+    // Render the character itself on every accepted frame. Only the supplementary
+    // soft shadow/occlusion passes use a lower refresh cadence during scrolling
+    // or the subtle idle loop; the original full-quality appearance returns at rest.
+    const scrollBudget = budget === 'scroll';
+    const idleBudget = budget === 'idle';
+    const full = !scrollBudget && !idleBudget;
+    const cadence = scrollBudget ? 80 : idleBudget ? 90 : 30;
+    const force = forceContact || restore;
+    if (!showroom && (force || (full && viewChanged) || (changed && now - lastContactTime >= cadence) || contactFrame < 0)) {
       renderContact(); lastContactTime = now; contactFrame++;
     }
-    if (forceContact || viewChanged || (changed && now - lastShadowTime > 30) || !shadow.map) {
+    if (force || (full && viewChanged) || (changed && now - lastShadowTime >= cadence) || !shadow.map) {
       renderer.shadowMap.needsUpdate = true; lastShadowTime = now;
     }
     if (rotation) { viewX = rotation.x; viewY = rotation.y; }
-    localOcclusion.render(camera,changed);
+    localOcclusion.render(camera,changed,{
+      maxResolution:scrollBudget ? 320 : 512,
+      minInterval:idleBudget ? 90 : 0,
+      immediate:force
+    });
     renderer.render(scene, camera);
   }
   function dispose() {

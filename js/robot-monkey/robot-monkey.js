@@ -2,7 +2,7 @@ import * as THREE from './vendor/three.module.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { DRACOLoader } from './vendor/DRACOLoader.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
-import { createStudioLighting } from './studio-lighting.js?v=lazy-profile-env';
+import { createStudioLighting } from './studio-lighting.js?v=scroll-budget-20261225';
 import { createPartPicker } from './part-picker.js?v=render-overscan';
 import { createBananaHitPlayer } from './banana-hit-player.js?v=parts-v165';
 
@@ -297,8 +297,8 @@ export async function mountRobotMonkey(host, options = {}) {
     if(age<=0||age>=.62)return 0;
     return Math.sin(age*13)*Math.exp(-age*6.3)*(1-THREE.MathUtils.smoothstep(age,.38,.62));
   }
-  function renderPose(force,animate){
-    if(actionName!=='hit'||!neck)return studio.render(renderCamera,force,animate);
+  function renderPose(force,animate,budget='full'){
+    if(actionName!=='hit'||!neck)return studio.render(renderCamera,force,animate,budget);
     const mix=1-THREE.MathUtils.smoothstep(blendAge,0,.13);
     for(const j of joints){
       j.p.copy(j.b.position); j.q.copy(j.b.quaternion);
@@ -310,7 +310,7 @@ export async function mountRobotMonkey(host, options = {}) {
     let tilt=hitPlayer.side*recoil(firstTime);
     for(const f of flights)tilt+=f.player.side*recoil(f.time);
     neck.quaternion.premultiply(roll.setFromAxisAngle(forward,.155*Math.tanh(tilt*1.62)));
-    try{studio.render(renderCamera,force,animate);}
+    try{studio.render(renderCamera,force,animate,budget);}
     finally{
       for(const j of joints){j.b.position.copy(j.p);j.b.quaternion.copy(j.q);}
     }
@@ -505,6 +505,14 @@ export async function mountRobotMonkey(host, options = {}) {
   const visibilityObserver = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; lastTime = 0; });
   visibilityObserver.observe(host);
   const eventOptions = { signal: lifetime.signal };
+  // Only the scrolling guide uses a lighter temporary lighting budget.
+  // The full geometry, textures, camera, material profiles and clip timing stay intact.
+  const scrollGuide = optimizeGuide && mouseLift && !staticManual;
+  const manualDialog = scrollGuide ? document.getElementById('monkey-manual') : null;
+  let scrollingUntil = 0;
+  if (scrollGuide) window.addEventListener('scroll', () => {
+    scrollingUntil = performance.now() + 220;
+  }, { ...eventOptions, passive: true });
   host.addEventListener('pointerdown', event => {
     if (activePointer !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
     liftGesture = mouseLift && event.pointerType === 'mouse'
@@ -648,9 +656,10 @@ export async function mountRobotMonkey(host, options = {}) {
   let pendingFrame = null;
   renderer.setAnimationLoop(time => {
     if (disposed) return;
-    const hiddenGuide = optimizeGuide && (host.style.getPropertyValue('--monkey-opacity') === '0' ||
-      host.hasAttribute('data-offstage') || document.body.classList.contains('case-overlay-open') ||
-      document.body.classList.contains('project-confirm-open'));
+    const hiddenGuide = scrollGuide && (host.style.getPropertyValue('--monkey-opacity') === '0' ||
+      host.hasAttribute('data-offstage') || (host.classList.contains('is-scroll-guide') && !document.body.classList.contains('vertical-ready')) ||
+      document.body.classList.contains('case-overlay-open') || document.body.classList.contains('project-confirm-open') ||
+      document.body.classList.contains('pc-modal-open') || manualDialog?.open);
     if (!visible || document.hidden || hiddenGuide) { lastTime = 0; if (staticManual) manualDirty = true; return; }
     // The manual stays in a fixed front pose when no gesture is playing.
     const stationaryIdle = staticManual && actionName === 'idle' && (reduced.matches || (currentAction?.time ?? 0) >= .25);
@@ -725,7 +734,9 @@ export async function mountRobotMonkey(host, options = {}) {
     updateFace();
     pivot.rotation.set(pitch + guidePitch, yaw + guideYaw, 0);
     if (bookGrip && !held && actionName !== 'eat') poseBookGrip();
-    renderPose(staticManual && manualDirty, poseChanging || (running && !stationaryIdle));
+    const scrollMoving = scrollGuide && activePointer === null && time < scrollingUntil;
+    const budget = scrollMoving ? 'scroll' : scrollGuide && actionName === 'idle' && !poseChanging ? 'idle' : 'full';
+    renderPose(staticManual && manualDirty, poseChanging || (running && !stationaryIdle), budget);
     if (staticManual) manualDirty = false;
     if (optimizeGuide) {
       pendingFrame = gpu.fenceSync(gpu.SYNC_GPU_COMMANDS_COMPLETE, 0);

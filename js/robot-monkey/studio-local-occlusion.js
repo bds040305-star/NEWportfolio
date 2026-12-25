@@ -63,14 +63,16 @@ export function createLocalOcclusion(renderer,scene,excluded) {
         gl_FragColor=vec4(vec3(sum/max(weight,.0001)),1.);
       }`});
   const passScene=new THREE.Scene(),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),sampleMaterial),passCamera=new THREE.Camera();passScene.add(quad);
-  const size=new THREE.Vector2(),clearColor=new THREE.Color();let width=0,height=0,dirty=true,frames=0,enabled=false;
+  const size=new THREE.Vector2(),clearColor=new THREE.Color();let width=0,height=0,dirty=true,frames=0,enabled=false,lastFrameTime=-Infinity;
   function setEnabled(value){enabled=!!value&&supported;uniforms.studioOcclusionEnabled.value=enabled?1:0;dirty=true;}
-  function render(camera,force){
+  function render(camera,force,{maxResolution=512,minInterval=0,immediate=false}={}){
     if(!enabled)return;
     renderer.getDrawingBufferSize(size);uniforms.studioOcclusionScreen.value.copy(size);
-    const factor=Math.min(1,512/Math.max(size.x,size.y)),w=Math.max(1,Math.round(size.x*factor)),h=Math.max(1,Math.round(size.y*factor));
+    const factor=Math.min(1,maxResolution/Math.max(size.x,size.y)),w=Math.max(1,Math.round(size.x*factor)),h=Math.max(1,Math.round(size.y*factor));
     if(width!==w||height!==h){width=w;height=h;for(const t of [normalDepth,ao,temp])t.setSize(w,h);dirty=true;}
     if(!force&&!dirty)return;
+    const now=performance.now();
+    if(!dirty&&!immediate&&now-lastFrameTime<minInterval)return;
     const target=renderer.getRenderTarget(),override=scene.overrideMaterial,background=scene.background;
     const auto=renderer.shadowMap.autoUpdate,needs=renderer.shadowMap.needsUpdate,alpha=renderer.getClearAlpha();renderer.getClearColor(clearColor);
     const visibility=excluded.map(o=>o.visible);
@@ -87,7 +89,7 @@ export function createLocalOcclusion(renderer,scene,excluded) {
       renderer.setRenderTarget(temp);renderer.render(passScene,passCamera);
       blurMaterial.uniforms.image.value=temp.texture;blurMaterial.uniforms.stepUV.value.set(0,1.4/height);
       renderer.setRenderTarget(ao);renderer.render(passScene,passCamera);
-      uniforms.studioOcclusionMap.value=ao.texture;dirty=false;frames++;
+      uniforms.studioOcclusionMap.value=ao.texture;dirty=false;frames++;lastFrameTime=now;
     }finally{
       scene.overrideMaterial=override;scene.background=background;excluded.forEach((o,i)=>o.visible=visibility[i]);
       renderer.setRenderTarget(target);renderer.setClearColor(clearColor,alpha);renderer.shadowMap.autoUpdate=auto;renderer.shadowMap.needsUpdate=needs;

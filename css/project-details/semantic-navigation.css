@@ -1,0 +1,22 @@
+/* Semantic lists; retain the original navigation geometry and interactions. */
+#ds-fixed-nav .ds-brand-heading { display:flex; align-items:center; flex:0 0 auto; margin:0!important; padding:0!important; line-height:0!important; }
+.portfolio-menu-list { list-style:none!important; margin:0!important; padding:0!important; min-inline-size:0; box-sizing:border-box; display:flex; align-items:inherit; justify-content:inherit; gap:inherit; flex-wrap:inherit; flex-direction:inherit; }
+.portfolio-menu-list > li { list-style:none!important; padding:0!important; margin:0!important; min-inline-size:0; }
+#ds-fixed-nav .ds-items > .portfolio-menu-list { width:100%; height:100%; }
+#ds-fixed-nav .ds-items > .portfolio-menu-list > li { display:flex; align-items:center; flex:0 0 auto; }
+#ds-fixed-nav .ds-items > .portfolio-menu-list > li > .ds-link { width:100%; }
+@media(max-width:850px) { #ds-fixed-nav .ds-items > .portfolio-menu-list { height:auto; flex-direction:column; align-items:stretch; } #ds-fixed-nav .ds-items > .portfolio-menu-list > li { width:100%; } }
+.portfolio-book-nav > .portfolio-menu-list { display:grid!important; grid-template-columns:inherit; grid-template-rows:inherit; grid-column:1/-1; grid-row:1/-1; width:100%; height:100%; gap:inherit; background:transparent!important; cursor:default; }
+.portfolio-book-nav > .portfolio-menu-list > li { display:flex; align-items:stretch; }
+.portfolio-book-nav .portfolio-menu-list > li > :is(a,button) { display:block; width:100%; height:100%; border:0; border-radius:4px; background:transparent; cursor:pointer; }
+.portfolio-book-nav .portfolio-menu-list > li > :is(a,button):hover { background:rgba(254,98,25,.10); }
+.portfolio-book-nav .portfolio-menu-list > li > :is(a,button):focus-visible { outline:3px solid var(--portfolio-orange); }
+.case-footer .case-footer__navigation > .portfolio-menu-list { display:grid!important; grid-template-columns:inherit; grid-column:1/-1; width:100%; gap:inherit; }
+.case-footer .case-footer__navigation > .portfolio-menu-list > li { min-inline-size:0; }
+.wf-mypage-links > .portfolio-menu-list { display:contents; }
+.wf-mypage-links > .portfolio-menu-list > li { display:contents; }
+@media(max-width:767px) { .wf-mypage-links > .portfolio-menu-list { display:flex; flex-wrap:inherit; justify-content:inherit; gap:inherit; } .wf-mypage-links > .portfolio-menu-list > li { display:block; } }
+.portfolio-footer-menu { display:flex; flex-wrap:inherit; align-items:inherit; justify-content:inherit; gap:inherit; }
+.portfolio-footer-menu > .portfolio-menu-list { flex-wrap:wrap; }
+
+#ds-fixed-nav .ds-items > .portfolio-menu-list > li:has(> .ds-replay) { display:none!important; }

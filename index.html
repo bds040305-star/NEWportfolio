@@ -68,22 +68,25 @@
 <link rel="stylesheet" id="monkey-manual-style" href="css/pages/index/monkey-manual-style.css?v=asset-separation">
 <link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=studio-black-white">
 <link rel="stylesheet" href="css/project-details/editorial-wrap.css?v=balanced-copy">
+<link rel="stylesheet" href="css/project-details/semantic-navigation.css?v=menu-structure">
 </head>
 <body>
 <a class="portfolio-skip-link" href="#intro">본문 바로가기</a>
 <header id="ds-fixed-nav" aria-label="포트폴리오 메뉴">
  <div class="ds-bar">
-  <a href="#intro" data-ds-dest="intro" class="ds-logo" aria-label="포트폴리오 맨 위로 이동"><img class="ds-robot-logo" src="assets/images/hero-about/b4a2f.webp" width="101" height="77" alt="다솜 원숭이 로고"></a>
+  <h1 class="ds-brand-heading" aria-label="변다솜 포트폴리오"><a href="#intro" data-ds-dest="intro" class="ds-logo" aria-label="포트폴리오 맨 위로 이동"><img class="ds-robot-logo" src="assets/images/hero-about/b4a2f.webp" width="101" height="77" alt="다솜 원숭이 로고"></a></h1>
   <span class="ds-descriptor">UX/UI DESIGNER<br>PORTFOLIO · 2026</span>
   <button type="button" class="ds-toggle" aria-controls="ds-nav-items" aria-expanded="false" aria-label="메뉴 열기"><i></i><i></i></button>
   <nav id="ds-nav-items" class="ds-items" aria-label="페이지 섹션">
-   <a class="ds-link" href="#intro" data-ds-dest="intro">INTRO</a>
-   <a class="ds-link" href="#contents" data-ds-dest="contents" data-book-about>ABOUT ME</a>
-   <a class="ds-link" href="#works" data-ds-dest="works">PROJECTS</a>
-   <a class="ds-link" href="#playground" data-ds-dest="playground">BEAUTY DESIGN</a>
-   <a class="ds-link" href="#contact" data-ds-dest="contact">CONTACT</a>
-   <button type="button" class="ds-replay">REPLAY ↻</button>
-  </nav>
+<ul class="portfolio-menu-list" role="list">
+<li><a class="ds-link" href="#intro" data-ds-dest="intro">INTRO</a></li>
+   <li><a class="ds-link" href="#contents" data-ds-dest="contents" data-book-about>ABOUT ME</a></li>
+   <li><a class="ds-link" href="#works" data-ds-dest="works">PROJECTS</a></li>
+   <li><a class="ds-link" href="#playground" data-ds-dest="playground">BEAUTY DESIGN</a></li>
+   <li><a class="ds-link" href="#contact" data-ds-dest="contact">CONTACT</a></li>
+   <li><button type="button" class="ds-replay">REPLAY ↻</button></li>
+</ul>
+</nav>
  </div>
 </header>
 
@@ -196,10 +199,10 @@
 
       <div class="intro-copy">
         <p class="intro-kicker">WELCOME TO MY CREATIVE SPACE</p>
-        <h1 class="masked-title" aria-label="Dasom">
+        <h2 class="masked-title" aria-label="Dasom">
           <span class="title-blur"><img loading="lazy" decoding="async" src="assets/images/portfolio-media/2e1f661ea172e1515747147d.webp" alt=""></span>
           <span class="title-sharp"><img loading="lazy" decoding="async" src="assets/images/portfolio-media/aa7f0556bfdab7f2746012ba.webp" alt=""></span>
-        </h1>
+        </h2>
         <p class="intro-role portfolio-description">UX/UI DESIGNER</p>
       </div>
     </section>
@@ -341,12 +344,14 @@
         </div>
       </article>
       <nav class="portfolio-book-nav" aria-label="포트폴리오 책 목차">
-        <a href="#intro" data-ds-dest="intro" aria-label="01 Intro"></a>
-        <button type="button" id="book-hotspot" aria-label="02 About Me 페이지 넘기기"></button>
-        <a href="#works" data-ds-dest="works" aria-label="03 Projects"></a>
-        <a href="#playground" data-ds-dest="playground" aria-label="04 Beauty Design"></a>
-        <a href="#contact" data-ds-dest="contact" aria-label="05 Contact"></a>
-      </nav>
+<ul class="portfolio-menu-list" role="list">
+<li><a href="#intro" data-ds-dest="intro" aria-label="01 Intro"></a></li>
+        <li><button type="button" id="book-hotspot" aria-label="02 About Me 페이지 넘기기"></button></li>
+        <li><a href="#works" data-ds-dest="works" aria-label="03 Projects"></a></li>
+        <li><a href="#playground" data-ds-dest="playground" aria-label="04 Beauty Design"></a></li>
+        <li><a href="#contact" data-ds-dest="contact" aria-label="05 Contact"></a></li>
+</ul>
+</nav>
     </div>
     <div class="portfolio-book-controls">
       <button class="portfolio-about-link" id="book-forward" type="button">자세한 자기소개를 확인해 보세요 <span aria-hidden="true">→</span></button>

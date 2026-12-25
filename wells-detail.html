@@ -50,7 +50,8 @@
 <link rel="stylesheet" href="css/project-details/mobile-section-hierarchy.css?v=metrics">
 <link rel="stylesheet" media="(max-width: 760px)" href="css/project-details/mobile-card-hierarchy.css?v=1">
 <link rel="stylesheet" href="css/wells/figma-dec22.css?v=case-sync-dec22">
-<link rel="stylesheet" href="css/wells/figma-dec24-source.css?v=source-389-2623"><link rel="stylesheet" href="css/wells/figma-dec24-layout.css?v=source-389-2623-footer-seam"><script src="js/wells/figma-dec24.js?v=source-389-2623" defer></script></head>
+<link rel="stylesheet" href="css/wells/figma-dec24-source.css?v=source-389-2623"><link rel="stylesheet" href="css/wells/figma-dec24-layout.css?v=source-389-2623-footer-seam"><script src="js/wells/figma-dec24.js?v=source-389-2623" defer></script><link rel="stylesheet" href="css/project-details/semantic-navigation.css?v=menu-structure">
+</head>
 <body>
 <a class="wf-skip-link" href="#wf-page">본문 바로가기</a>
 <main id="wf-page" aria-label="교원 웰스팜 미니 프로젝트" tabindex="-1">
@@ -705,10 +706,12 @@ Your planet." class="wf:h-[96px] wf:relative wf:shrink-0 wf:w-[270px]"><img alt=
         <p>재배 기록과 수확 도감 확인</p>
       </div>
       <nav class="wf-mypage-links" aria-label="마이페이지 기능">
-        <a class="wf-mypage-device" href="#wells-section-9">내 기기 관리하기</a>
-        <a class="wf-mypage-journal" href="#wells-section-12">재배 기록</a>
-        <a class="wf-mypage-harvest" href="#wells-section-10">수확 도감</a>
-      </nav>
+<ul class="portfolio-menu-list" role="list">
+<li><a class="wf-mypage-device" href="#wells-section-9">내 기기 관리하기</a></li>
+        <li><a class="wf-mypage-journal" href="#wells-section-12">재배 기록</a></li>
+        <li><a class="wf-mypage-harvest" href="#wells-section-10">수확 도감</a></li>
+</ul>
+</nav>
     </div>
   </div>
 </div>
@@ -929,15 +932,17 @@ Your planet." class="wf:h-[96px] wf:relative wf:shrink-0 wf:w-[270px]"><img alt=
     </nav>
     <footer class="case-footer__bottom">
       <nav class="case-footer__navigation" aria-label="이전 및 다음 프로젝트">
-      <a class="case-footer__neighbor" href="razer-detail.html?v=mobile-metrics" rel="prev">
+<ul class="portfolio-menu-list" role="list">
+<li><a class="case-footer__neighbor" href="razer-detail.html?v=mobile-metrics" rel="prev">
         <span class="case-footer__neighbor-label">이전 프로젝트 돌아가기</span>
         <strong class="case-footer__neighbor-name"><span class="case-footer__arrow" aria-hidden="true">‹</span><span>RAZER</span></strong>
-      </a>
-      <a class="case-footer__neighbor" href="haevichi-detail.html?v=mobile-card-focus" rel="next">
+      </a></li>
+      <li><a class="case-footer__neighbor" href="haevichi-detail.html?v=mobile-card-focus" rel="next">
         <span class="case-footer__neighbor-label">다음 프로젝트</span>
         <strong class="case-footer__neighbor-name"><span>해비치 호텔앤리조트 제주</span><span class="case-footer__arrow" aria-hidden="true">›</span></strong>
-      </a>
-      </nav>
+      </a></li>
+</ul>
+</nav>
     </footer>
   </div>
 </section>

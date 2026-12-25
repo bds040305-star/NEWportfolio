@@ -1,7 +1,7 @@
 (()=>{
  const header=document.getElementById('ds-fixed-nav');if(!header)return;
  const nav=header.querySelector('.ds-items'),toggle=header.querySelector('.ds-toggle');
- const links=[...document.querySelectorAll('#ds-fixed-nav [data-ds-dest], .portfolio-book-nav [data-ds-dest]')];
+ const links=[...document.querySelectorAll('#ds-fixed-nav [data-ds-dest], .portfolio-book-nav [data-ds-dest], .portfolio-bridge-link[data-ds-dest]')];
  const navLinks=links.filter(a=>a.classList.contains('ds-link'));
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  function close(focus=false){nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','메뉴 열기');if(focus)toggle.focus()}

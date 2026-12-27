@@ -7,6 +7,7 @@ const specs={
 home:['/','메인'],structure:['/','제품 구조',1590],control:['/control/3','스마트 제어'],
 care:['/journal/1','재배 관리'],journal:['/journal/2','성장 일지'],photo:['/journal/3','재배 기록'], 'photo-filled':['/journal/4','사진 기록'],
 harvest:['/journal/8','성장 확인'],history:['/journal/9','수확 이력'],notifications:['/notifications/1','알림 설정'],inbox:['/notifications/3','알림 내역'],'water-guide':['/notifications/6','물 보충 안내'],
+ 'product-compare':['/rental/1','제품 상세 · 비교'],'rental-form':['/rental/2','렌탈 상담 신청'],'rental-complete':['/rental/4','상담 완료 체험'],'grow-plant':['/experience/1','모종 장착'],'grow-water':['/experience/2','물 채우기'],'grow-light':['/experience/3','조명 켜기'],'grow-harvest':['/experience/4','수확하기'],'grow-complete':['/experience/5','수확 완료'],
 my:['/my/1','마이페이지'],fami:['/fami/1','팜이 상담'],signup:['/signup/1','회원가입'],login:['/login/1','로그인'],reset:['/login/6','비밀번호 찾기']};
 let active=null;
 const entries=[];
@@ -63,6 +64,10 @@ function img(selector,key,g=[.17,.045,.66,.925]){
  const image=page.querySelector(selector);if(!image)return;const host=image.parentElement;
  if(getComputedStyle(host).position==='static')host.style.position='relative';
  return install(host,key,image,g);
+}
+for(const host of page.querySelectorAll('[data-wells-case-preview]')){
+ const preview=install(host,host.dataset.wellsCasePreview);
+ if(preview){const fallback=host.querySelector(':scope > a');if(fallback){fallback.hidden=true;fallback.style.display='none';}}
 }
 const desktop={'389:4663':'home','389:2904':'structure','389:3190':'control','389:3278':'care','389:3347':'journal','389:3409':'photo','389:3438':'photo-filled','389:3947':'notifications','389:3990':'inbox','389:3895':'water-guide','389:4033':'my','389:4124':'fami','389:4191':'signup','389:4263':'login','389:4324':'reset'};
 for(const [id,key] of Object.entries(desktop))install(node(id),key);

@@ -111,3 +111,6 @@
 /* Keep the project facts on the authored single lines rather than wrapping inside their fixed frames. */
 #desktop-lh-hero :is([data-node-id="728:30870"],[data-node-id="728:30879"],[data-node-id="1116:13671"]){width:max-content!important;max-width:none!important;white-space:nowrap!important}
 #desktop-lh-hero [data-node-id="728:30873"] li{white-space:nowrap}
+
+/* Muted supporting copy; keep lime emphasis and white heading unchanged. */
+#view-lh .lh-family-signature .lh-family-signature__lead{color:#8da5bb!important;}

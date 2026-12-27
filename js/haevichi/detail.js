@@ -214,7 +214,7 @@
   addLive(q('.hae-hero-preview'), '메인 · 호텔/리조트 · 예약바', '', 1920);
   addLive(q('.hae-hero-phone-screen'), '모바일 예약 완료', 'reservation-complete.html', 390, {}, hasBooking);
   addLive(q('.hae-concierge-screen'), '컨시어지 · 해피 서비스', 'happy-service.html', 1920);
-  addLive(q('.hae-facility-main-screen'), '부대시설 탐색', 'facility.html', 1920);
+  addLive(q('.hae-facility-window--main'), '부대시설 탐색', 'facility.html', 1920, {left:'0',right:'0',top:'calc(47.8 * var(--fwu))',bottom:'0'});
   addLive(q('.hae-facility-detail-screen'), '트윈 풀 실내 상세', 'facility-ss.html', 1920);
   const loginScreens = q('.hae-login__grid')?.querySelectorAll('.hae-login-phone__screen');
   addLive(loginScreens?.[0], '회원 로그인', 'login.html?tab=member', 390);

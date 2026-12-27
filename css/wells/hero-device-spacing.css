@@ -100,3 +100,6 @@
 /* Keep the photo-journal headers underneath the system status row on both devices. */
 #wf-page #desktop-wells-section-12 :is([data-node-id="389:3409"],[data-node-id="389:3438"])>.wf-current-preview{top:44px!important;bottom:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important}
 #wf-page .wf-mobile-section .wf-photo-after .wf-photo-journal-screen{top:9.1%!important;border-top-left-radius:0!important;border-top-right-radius:0!important}
+/* Prevent the authored fallback header showing through under the live mockup's status strip. */
+#wf-page #desktop-wells-section-12 :is([data-node-id="389:3409"],[data-node-id="389:3438"]){background:#fff!important}
+#wf-page #desktop-wells-section-12 :is([data-node-id="389:3409"],[data-node-id="389:3438"])>:not(.wf-current-preview){visibility:hidden!important}

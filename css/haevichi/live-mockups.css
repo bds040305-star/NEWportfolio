@@ -21,11 +21,11 @@
    through to the portfolio instead of scrolling the illustrated screen. */
 #hae-page .hae-live-current[data-live-locked="true"],#hae-page .hae-live-current[data-live-locked="true"] .hae-live-frame{pointer-events:none!important;cursor:default!important}
 
-/* Login card artwork and type share one left-hand alignment anchor. */
-#hae-page .hae-login-copy{align-items:flex-start!important;text-align:left!important;justify-items:start!important}
-#hae-page .hae-login-copy>img{object-position:left center!important;margin:0!important;align-self:flex-start!important}
-#hae-page .hae-login-copy>p,#hae-page .hae-login-copy>h3{align-self:flex-start!important;margin-inline:0!important;text-align:left!important}
-#hae-page .hae-login-copy>p{padding-inline:2.4cqw 4.5cqw}
+/* Login card artwork and type share the center axis of the left-hand area. */
+#hae-page .hae-login-copy{align-items:center!important;text-align:center!important;justify-items:center!important}
+#hae-page .hae-login-copy>img{object-position:center!important;margin:0!important;align-self:center!important}
+#hae-page .hae-login-copy>p,#hae-page .hae-login-copy>h3{align-self:center!important;margin-inline:auto!important;text-align:center!important}
+#hae-page .hae-login-copy>p{padding-inline:4.5cqw}
 
 /* Figma 3:44752: regular TOP type, separate semicircles, no arrow. */
 #hae-page .case-top--haevichi .case-top__face{display:grid;grid-template-rows:48% 48%;gap:4%;border:0!important;background:transparent!important;border-radius:0!important;font:400 13px/1 Inter,Pretendard,sans-serif!important}

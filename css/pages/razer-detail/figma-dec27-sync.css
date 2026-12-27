@@ -1,0 +1,13 @@
+/* Razer 381:74151 — native editorial copy and original Figma mockup. */
+.razer-artboard .rz-product-experience{background:#171717;color:#fff}
+.rz-product-experience .rz-editorial__inner{box-sizing:border-box;min-height:1080px}
+.rz-product-experience .rz-product-experience__figure{margin:56px 0 0;position:relative;display:grid;grid-template-columns:minmax(0,1024fr) minmax(0,332fr);align-items:center;gap:5.833%;min-height:616px}
+.rz-product-experience__figure>img{width:100%;height:auto;display:block}
+.rz-product-experience__guide{position:absolute;top:50%;left:0;width:100%;height:auto;transform:translateY(-50%);pointer-events:none}
+.rz-product-experience__figure>figcaption{min-height:440px;display:flex;align-items:center}
+.rz-product-experience__notes{list-style:none;padding:0;margin:0;display:grid;width:100%;gap:80px}
+.rz-product-experience__notes h3{font-size:24px;line-height:1.4;color:#fff;font-weight:700;margin:0 0 12px;word-break:keep-all;display:flex;align-items:baseline;gap:16px}
+.rz-product-experience__notes h3 span{color:#aeff00;font-size:.85em;font-weight:700}
+.rz-product-experience__notes p{font-size:20px;line-height:1.55;margin:0;color:#c0c0c0;word-break:keep-all}
+@media(max-width:1024px){.rz-product-experience .rz-editorial__inner{min-height:0}.rz-product-experience .rz-product-experience__figure{grid-template-columns:1fr;gap:32px;min-height:0;margin-top:40px}.rz-product-experience__figure>figcaption{min-height:0}.rz-product-experience__guide{display:none}.rz-product-experience__notes{gap:24px}.rz-product-experience__notes h3{font-size:20px;margin-bottom:8px}.rz-product-experience__notes p{font-size:16px}}
+@media(max-width:640px){.rz-product-experience .rz-product-experience__figure{margin-top:32px;gap:24px}.rz-product-experience__notes h3{font-size:18px}.rz-product-experience__notes p{font-size:14px}}

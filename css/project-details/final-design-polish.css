@@ -1,0 +1,101 @@
+/* The common portfolio editorial system. Brand-specific artwork, screens and colours are untouched. */
+@media (min-width:1025px) {
+  #view-lh .lhx-source-canvas .lhx-heading .case-heading__eyebrow:not(h2,h3),
+  #apple-main .atx-source-canvas .atx-heading>.case-heading__eyebrow:not(h2,h3),
+  #wf-page .wf-source-canvas .wf-source-heading .case-heading__eyebrow:not(h2,h3),
+  #razer-view .case-heading--section:not(.case-footer__heading)>.case-heading__eyebrow:not(h2,h3) {
+    font-size:20px!important; font-weight:700!important; line-height:28px!important;
+  }
+  #view-lh .lhx-source-canvas .lhx-heading .case-heading__title,
+  #apple-main .atx-source-canvas .atx-heading>.case-heading__title,
+  #wf-page .wf-source-canvas .wf-source-heading .case-heading__title,
+  #razer-view .case-heading--section:not(.case-footer__heading)>.case-heading__title {
+    font-size:56px!important; line-height:64px!important; font-weight:700!important;
+  }
+  #view-lh .lhx-source-canvas .lhx-heading .case-heading__lead,
+  #apple-main .atx-source-canvas .atx-heading>.case-heading__lead,
+  #wf-page .wf-source-canvas .wf-source-heading .case-heading__lead,
+  #razer-view .case-heading--section:not(.case-footer__heading)>.case-heading__lead {
+    font-size:16px!important; line-height:24px!important; font-weight:400!important;
+  }
+}
+/* Tablet hierarchy follows Haevichi and the common section type grid. */
+@media (min-width:761px) and (max-width:1024px) {
+  main:is(#view-lh,#apple-main,#wf-page,#razer-view,#hae-page) .case-heading--section:not(.case-footer__heading)>.case-heading__eyebrow:not(h2,h3) {
+    font-size:12px!important; line-height:16px!important; font-weight:700!important;
+  }
+  main:is(#view-lh,#apple-main,#wf-page,#razer-view,#hae-page) .case-heading--section:not(.case-footer__heading)>.case-heading__lead {
+    font-size:16px!important; line-height:24px!important; font-weight:400!important;
+  }
+  #wf-page #wells-section-0 .wf-hero-scene { min-height:0; padding:64px 40px 24px; }
+  #wf-page #wells-section-0 .wf-hero-heading { position:relative; inset:auto; width:100%; max-width:none; text-align:center; padding:0; }
+  #wf-page #wells-section-0 .wf-hero-heading>* { text-align:center!important; width:100%; }
+  #wf-page #wells-section-0 .wf-hero-heading .case-heading__lead { max-width:100%; }
+  #wf-page #wells-section-0 .wf-hero-content { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:24px; margin:32px auto 0; max-width:840px; }
+  #wf-page #wells-section-0 .wf-hero-facts { position:relative; inset:auto; max-width:none; width:100%; gap:16px; margin:0; padding:0; }
+  #wf-page #wells-section-0 .wf-hero-facts dt { font-size:16px; line-height:24px; }
+  #wf-page #wells-section-0 .wf-hero-facts dd { font-size:14px; line-height:20px; margin:4px 0 0; }
+  #wf-page #wells-section-0 .wf-hero-art { position:relative; inset:auto; min-width:0; width:100%; height:auto; aspect-ratio:4/5; overflow:visible; }
+  #wf-page #wells-section-0 .wf-hero-phone { top:0; left:39%; width:72%; }
+  #wf-page #wells-section-0 .wf-hero-mascot { top:auto; bottom:5%; left:56%; width:44%; }
+}
+/* Align the mobile project name and subtitle with the other cover titles. Keep facts readable. */
+@media (max-width:760px) {
+  #view-lh .lh-hero__copy>.case-heading--cover,
+  #wf-page .wf-hero-heading { text-align:center!important; }
+  #view-lh .lh-hero__copy>.case-heading--cover>:is(h1,p),
+  #wf-page .wf-hero-heading>:is(h1,p) { text-align:center!important; margin-inline:auto!important; }
+}
+@media (max-width:1024px) {
+  #wf-page #wells-section-0 .wf-hero-heading .case-heading__lead br { display:none; }
+}
+/* Same footer geometry, action order and type scale; Razer retains its own accent and primary button. */
+#razer-view #razer-takeaway .case-footer__heading>.case-heading__eyebrow { font-weight:700!important; }
+#razer-view #razer-takeaway .case-footer__qr,
+#razer-view #razer-takeaway .case-footer__qr img { width:144px!important; height:144px!important; }
+#razer-view #razer-takeaway .case-footer__scan { margin:0!important; gap:8px; }
+#razer-view #razer-takeaway .case-footer__qr img { display:block; object-fit:contain; }
+@media (min-width:1051px) {
+  #razer-view #razer-takeaway .case-footer__inner { width:min(75%,1440px); max-width:none; height:auto; min-height:min(56.25vw,1080px); padding:min(5.208vw,100px) 0 max(24px,env(safe-area-inset-bottom)); grid-template-rows:minmax(min(16.46vw,316px),auto) minmax(min(11.56vw,222px),auto) minmax(min(6.77vw,130px),auto) 1fr; gap:18px; }
+  #razer-view #razer-takeaway .case-footer__inner>:is(.case-footer__heading,.case-footer__scan,.case-footer__resources,.case-footer__bottom) { grid-row:auto; margin-inline:0; }
+  #razer-view #razer-takeaway .case-footer__heading { width:auto; max-width:none; display:flex; flex-direction:column; gap:0!important; }
+  #razer-view #razer-takeaway .case-footer__heading>.case-heading__eyebrow { font-size:calc(20 * var(--u))!important; line-height:1.4!important; margin-block:0 calc(24 * var(--u))!important; }
+  #razer-view #razer-takeaway .case-footer__heading>.case-heading__title { font-size:calc(56 * var(--u))!important; line-height:1.15!important; margin:0!important; }
+  #razer-view #razer-takeaway .case-footer__heading>.case-heading__lead { font-size:calc(16 * var(--u))!important; font-weight:400!important; line-height:1.5!important; color:var(--cf-muted); margin-block:calc(24 * var(--u)) 0!important; }
+  #razer-view #razer-takeaway .case-footer__scan { gap:20px; align-content:start; color:var(--cf-muted); font-size:16px; line-height:1.6; }
+  #razer-view #razer-takeaway .case-footer__actions { gap:clamp(12px,1.25vw,24px); }
+  #razer-view #razer-takeaway .case-footer__button { height:auto; min-height:clamp(44px,3.333vw,64px); font-size:clamp(16px,1.25vw,24px); line-height:1.25; padding:clamp(9px,.88vw,17px) clamp(16px,1.35vw,26px); }
+  #razer-view #razer-takeaway .case-footer__bottom { padding-top:min(2.44vw,47px); align-self:stretch; }
+  #razer-view #razer-takeaway .case-footer__neighbor-label { font-size:12px; line-height:1.35; }
+  #razer-view #razer-takeaway .case-footer__neighbor-name { font-size:16px; line-height:1.4; }
+}
+/* The intro's controls must never be covered by the floating TOP button. */
+html:has(.apple-intro:not([hidden])) .case-top { visibility:hidden!important; pointer-events:none!important; }
+
+/* Apple cover: bring the existing background mark and four metadata columns closer. */
+#apple-main #desktop-apple-hero [data-node-id="4:52531"] { opacity:.25!important; }
+#apple-main .apple-cover__mark { opacity:.56!important; }
+@media (min-width:1025px) {
+  #apple-main #desktop-apple-hero [data-node-id="523:19370"] {
+    width:1440px!important; grid-template-columns:220px 220px 260px minmax(0,1fr)!important; gap:48px!important;
+  }
+}
+
+/* Source links form one centred group, not two unrelated columns. */
+#apple-main #desktop-apple-research [data-node-id="527:3123"] {
+  justify-content:center!important; align-items:center!important; gap:48px!important;
+}
+#apple-main #desktop-apple-research [data-node-id="527:3123"]>a {
+  width:auto!important; min-width:0; white-space:nowrap; text-align:center;
+}
+#apple-main .apple-research__sources {
+  display:flex!important; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px 24px;
+  padding:0; margin-inline:auto; width:100%;
+}
+/* The original phone artwork already contains its status row. Show the live row only when the preview is ready. */
+#wf-page .wf-hero-phone-screen:has(.wf-hero-phone-viewport:not(.is-ready)) .wf-hero-phone-status { visibility:hidden; }
+#apple-main #desktop-apple-research [data-node-id="527:3123"]>a,
+#apple-main #desktop-apple-research [data-node-id="527:3123"]>a>p,
+#apple-main .apple-research__sources a { color:#fff!important; opacity:1!important; }
+#apple-main #desktop-apple-research [data-node-id="527:3123"]>a:is(:hover,:focus-visible),
+#apple-main .apple-research__sources a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:3px; }

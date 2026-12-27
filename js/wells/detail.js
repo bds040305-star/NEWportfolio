@@ -54,9 +54,22 @@ if (heroScreen) {
     style.textContent = 'html, body { scrollbar-width: none; } html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }';
     framedPage.head.append(style);
   };
-  on(heroFrame, 'load', () => { heroScreen.classList.add('is-ready'); polishHeroMockupScrollbar(); });
-  polishHeroMockupScrollbar();
-  if(heroFrame.contentDocument?.readyState === 'complete') heroScreen.classList.add('is-ready');
+  let heroReadyTimer = 0;
+  const checkHeroReady = () => {
+    clearTimeout(heroReadyTimer);
+    let attempts = 0;
+    const check = () => {
+      let doc; try { doc = heroFrame.contentDocument; } catch (_) { return; }
+      if (doc?.querySelector('.wf-shell .wf-view')?.getBoundingClientRect().height > 0) {
+        heroScreen.classList.add('is-ready'); polishHeroMockupScrollbar(); return;
+      }
+      if (++attempts < 50) heroReadyTimer = setTimeout(check, 150);
+    };
+    check();
+  };
+  on(heroFrame, 'load', checkHeroReady);
+  checkHeroReady();
+  on(window, 'pagehide', () => clearTimeout(heroReadyTimer));
   const mobileViewport = 390;
   const fitHeroFrame = () => {
     const scale = heroScreen.clientWidth / mobileViewport;

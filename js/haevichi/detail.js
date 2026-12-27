@@ -120,6 +120,9 @@
     };
     iframe.addEventListener('load', () => {
       if (item.iframe !== iframe) return;
+      // The fallback artwork stays visible if the same-origin demo failed to render.
+      let doc; try { doc = iframe.contentDocument; } catch (_) { fail(); return; }
+      if (!doc?.body || !doc.body.innerText.trim() || doc.URL === 'about:blank') { fail(); return; }
       clearTimeout(item.timer);
       item.host.dataset.liveState = 'ready';
       item.host.style.pointerEvents = 'auto';

@@ -34,3 +34,18 @@
 #hae-page .case-top--haevichi .case-top__face>svg{display:none!important}
 @media(max-width:760px){#hae-page .case-top--haevichi .case-top__face{font-size:10px!important}}
 #hae-page .hae-facility-window--main>.hae-live-current{left:0!important;right:0!important;width:auto!important;bottom:0!important}
+
+/* Guide panels share a center axis; typography stays untouched. */
+#hae-page #haevichi-section-10 .hae-guide__panel:not(.hae-guide__type){text-align:center}
+#hae-page #haevichi-section-10 .hae-guide__panel:not(.hae-guide__type)>.hae-card-title,#hae-page #haevichi-section-10 .hae-guide__panel:not(.hae-guide__type)>.hae-card-description{text-align:center;margin-inline:auto}
+#hae-page #haevichi-section-10 .hae-guide__swatch{align-items:center;text-align:center}
+#hae-page #haevichi-section-10 :is(.hae-guide__states,.hae-guide__navigation){justify-content:center}
+#hae-page #haevichi-section-10 .hae-guide__desktop-nav{justify-content:center}
+#hae-page #haevichi-section-10 .hae-guide__booking{margin-inline:auto}
+#hae-page #haevichi-section-10 .hae-guide__icon-geometry{margin-inline:auto}
+#hae-page #haevichi-section-10 .hae-guide__icon-geometry figcaption{text-align:center}
+#hae-page #haevichi-section-10 .hae-guide__icon-list ul{margin-inline:auto}
+#hae-page #haevichi-section-10 :is(.hae-guide__spacing-list,.hae-guide__radius-list){justify-content:center}
+#hae-page #haevichi-section-10 .hae-guide__spacing-list i{margin-inline:auto}
+#hae-page #haevichi-section-10 .hae-guide__radius-list li{align-items:center;text-align:center}
+#hae-page #haevichi-section-10 .hae-guide__mobile .hae-grid-label{text-align:center}

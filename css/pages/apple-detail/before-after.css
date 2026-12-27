@@ -1,0 +1,185 @@
+/* Figma 760:1920 — sports comparison. Scoped to the new section only. */
+#apple-main .apple-comparison {
+  --ac-u: min(1px, .0520833333cqw);
+  position: relative;
+  width: 100%;
+  padding: calc(100 * var(--ac-u)) 0;
+  background: linear-gradient(180deg, #101114 0%, #19202b 50%, #101114 100%);
+  color: #fff;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  isolation: isolate;
+  word-break: keep-all;
+}
+.apple-comparison *, .apple-comparison *::before, .apple-comparison *::after {
+  box-sizing: border-box;
+}
+#apple-main .apple-comparison__inner {
+  max-width: 1440px;
+  width: 75%;
+  margin-inline: auto;
+}
+#apple-main .apple-comparison .case-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(100%, calc(1200 * var(--ac-u)));
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  gap: 0 !important;
+}
+#apple-main .apple-comparison .case-heading > * { width: 100%; max-width: none; text-align: left; }
+#apple-main .apple-comparison .case-heading__eyebrow {
+  color: #c8c8c8;
+  font: 700 calc(20 * var(--ac-u))/calc(28 * var(--ac-u)) Pretendard, "Noto Sans KR", sans-serif !important;
+  margin: 0 0 calc(24 * var(--ac-u)) !important;
+}
+#apple-main .apple-comparison .case-heading__title {
+  color: #fff;
+  font: 700 calc(56 * var(--ac-u))/calc(64 * var(--ac-u)) Pretendard, "Noto Sans KR", sans-serif !important;
+  letter-spacing: -.25px;
+  margin: 0 !important;
+}
+#apple-main .apple-comparison .case-heading__lead {
+  color: #fff;
+  font: 400 calc(16 * var(--ac-u))/calc(24 * var(--ac-u)) Pretendard, "Noto Sans KR", sans-serif !important;
+  margin: calc(24 * var(--ac-u)) 0 0 !important;
+}
+.apple-comparison__headings {
+  margin-top: calc(58 * var(--ac-u));
+  margin-bottom: calc(26 * var(--ac-u));
+  display: grid;
+  grid-template-columns: minmax(0,1fr) calc(56 * var(--ac-u)) minmax(0,1fr);
+  align-items: center;
+  text-align: center;
+}
+.apple-comparison__headings p {
+  color: #c8cbd1;
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(26 * var(--ac-u));
+  line-height: calc(34 * var(--ac-u));
+}
+.apple-comparison__headings p:last-child { grid-column: 3; color: #fff; }
+.apple-comparison__rows { margin: 0; padding: 0; list-style: none; display: grid; gap: calc(20 * var(--ac-u)); }
+.apple-comparison__row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) calc(56 * var(--ac-u)) minmax(0,1fr);
+  align-items: stretch;
+}
+.apple-comparison__card {
+  display: grid;
+  grid-template-columns: calc(320 * var(--ac-u)) minmax(0,1fr);
+  align-items: center;
+  gap: calc(20 * var(--ac-u));
+  min-width: 0;
+  min-height: calc(206 * var(--ac-u));
+  padding: calc(20 * var(--ac-u)) calc(22 * var(--ac-u)) calc(20 * var(--ac-u)) calc(14 * var(--ac-u));
+  border: 1px solid #30343d;
+  border-radius: calc(20 * var(--ac-u));
+  background: #171a20;
+}
+.apple-comparison__card--after {
+  grid-template-columns: minmax(0,1fr) calc(320 * var(--ac-u));
+  gap: calc(18 * var(--ac-u));
+  padding-inline: calc(24 * var(--ac-u)) calc(14 * var(--ac-u));
+  background: #202939;
+  border-color: #3a485d;
+}
+.apple-comparison__mockup {
+  margin: 0;
+  min-width: 0;
+  height: calc(164 * var(--ac-u));
+  border-radius: calc(8 * var(--ac-u));
+  background: #20232b;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: calc(10 * var(--ac-u)) minmax(0,1fr);
+}
+.apple-comparison__mockup-bar {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--ac-u));
+  padding-inline: calc(8 * var(--ac-u));
+}
+.apple-comparison__mockup-bar span {
+  width: calc(3 * var(--ac-u));
+  height: calc(3 * var(--ac-u));
+  background: #a5a8b0;
+  border-radius: 50%;
+}
+.apple-comparison__mockup img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.apple-comparison__copy { min-width: 0; text-align: left; }
+.apple-comparison__copy > * { margin: 0; overflow-wrap: normal; word-break: keep-all; }
+.apple-comparison__side-label { display: none; }
+.apple-comparison__step {
+  color: #b5bbc6;
+  font-size: calc(17 * var(--ac-u));
+  font-weight: 400;
+  line-height: calc(25 * var(--ac-u));
+  margin-bottom: calc(11 * var(--ac-u)) !important;
+}
+.apple-comparison__card--after .apple-comparison__step { font-weight: 700; color: #abccff; }
+.apple-comparison__card .apple-comparison__title {
+  color: #fff;
+  font-size: calc(25 * var(--ac-u));
+  line-height: calc(41 * var(--ac-u));
+  font-weight: 700;
+  margin-bottom: calc(9 * var(--ac-u)) !important;
+}
+.apple-comparison__description {
+  color: #d3d7df;
+  font-size: calc(17 * var(--ac-u));
+  line-height: calc(22 * var(--ac-u));
+  font-weight: 700;
+}
+.apple-comparison__arrow {
+  display: grid;
+  place-items: center;
+  color: #a1acbc;
+}
+.apple-comparison__arrow svg { width: calc(12 * var(--ac-u)); height: calc(24 * var(--ac-u)); }
+@media (max-width: 1024px) {
+  #apple-main .apple-comparison { --ac-u: 1px; padding: 64px 0; }
+  #apple-main .apple-comparison__inner { width: min(88%, 720px); }
+  #apple-main .apple-comparison .case-heading { width: 100%; text-align: left; }
+  #apple-main .apple-comparison .case-heading__eyebrow { font-size: 12px !important; line-height: 18px !important; margin-bottom: 12px !important; }
+  #apple-main .apple-comparison .case-heading__title { font-size: 32px !important; line-height: 40px !important; }
+  #apple-main .apple-comparison .case-heading__lead { font-size: 16px !important; line-height: 24px !important; margin-top: 16px !important; }
+  .apple-comparison__headings { display: none; }
+  .apple-comparison__rows { margin-top: 32px; gap: 32px; }
+  .apple-comparison__row { grid-template-columns: 1fr; gap: 12px; }
+  .apple-comparison__card, .apple-comparison__card--after {
+    grid-template-columns: minmax(0, 1fr) minmax(0,1fr);
+    padding: 16px;
+    gap: 16px;
+    min-height: 0;
+    border-radius: 16px;
+  }
+  .apple-comparison__card--after .apple-comparison__mockup { grid-column: 1; grid-row: 1; }
+  .apple-comparison__card--after .apple-comparison__copy { grid-column: 2; grid-row: 1; }
+  .apple-comparison__mockup { height: auto; aspect-ratio: 320 / 164; }
+  .apple-comparison__side-label { display: block; font-size: 12px; line-height: 18px; color: #b5bbc6; font-weight: 700; margin-bottom: 8px !important; }
+  .apple-comparison__card--after .apple-comparison__side-label { color: #abccff; }
+  .apple-comparison__step { font-size: 14px; line-height: 20px; margin-bottom: 4px !important; }
+  .apple-comparison__card .apple-comparison__title { font-size: 20px; line-height: 28px; margin-bottom: 8px !important; }
+  .apple-comparison__description { font-size: 14px; line-height: 22px; font-weight: 400; }
+  .apple-comparison__description br { display: none; }
+  .apple-comparison__arrow svg { transform: rotate(90deg); height: 18px; width: 10px; }
+}
+@media (max-width: 560px) {
+  #apple-main .apple-comparison { padding: 48px 0; }
+  #apple-main .apple-comparison__inner { width: calc(100% - 32px); }
+  #apple-main .apple-comparison .case-heading > * { text-align: center; }
+  #apple-main .apple-comparison .case-heading__title { font-size: 28px !important; line-height: 36px !important; }
+  #apple-main .apple-comparison .case-heading__lead { font-size: 14px !important; line-height: 22px !important; }
+  .apple-comparison__card, .apple-comparison__card--after { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+  .apple-comparison__card--after .apple-comparison__mockup { order: -1; }
+  .apple-comparison__copy { text-align: left; }
+}

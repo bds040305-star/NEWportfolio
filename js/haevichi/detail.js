@@ -117,9 +117,9 @@
   const hasBooking = () => !!getSessionState().booking;
   function routeFor(item, manual) {
     if (!item.guard || item.guard()) return item.lastURL || item.url;
-    // No fabricated booking state: completion/form designs stay illustrative
-    // until the corresponding state exists. An explicit click starts the flow.
-    return manual ? new URL('reservation.html?room=ocean&plan=1', base).href : null;
+    // The personal demo exposes an explicitly labelled, non-persistent example
+    // for otherwise state-dependent stages. Do not redirect to a different page.
+    const preview = new URL(item.url); preview.searchParams.set('portfolioPreview','1'); return preview.href;
   }
   function score(item) {
     const r = item.host.getBoundingClientRect();
@@ -134,13 +134,6 @@
       item.host.dataset.liveState = 'awaiting';
       item.host.setAttribute('aria-label', item.label + ' · 클릭하여 예약 시연 시작');
       return;
-    }
-    if (live.filter(x => x.iframe).length >= 2) {
-      const candidates = live.filter(x => x.iframe && x !== item).sort((a,b) => score(a)-score(b));
-      const evict = candidates.find(x => document.activeElement !== x.iframe && score(x) === 0)
-        || (manual ? candidates.find(x => document.activeElement !== x.iframe) : null);
-      if (!evict) return;
-      closeItem(evict);
     }
     const iframe = document.createElement('iframe');
     item.iframe = iframe;
@@ -169,6 +162,7 @@
       else { try { iframe.contentWindow.scrollTo(0,0); } catch (_) {} }
       item.host.dataset.liveState = 'ready';
       item.host.removeAttribute('role');
+      if(document.activeElement===item.host)item.host.blur();
     });
     iframe.addEventListener('error', fail);
     item.timer = setTimeout(fail, 18000);
@@ -261,16 +255,14 @@
     scheduled = true;
     requestAnimationFrame(() => {
       scheduled = false;
-      for (const item of live) {
-        if (!item.iframe) continue;
-        const r = item.host.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > innerHeight + 200 || r.right < 0 || r.left > innerWidth) closeItem(item);
-      }
-      live.filter(x => !x.iframe && score(x) > 0 && x.host.dataset.liveState !== 'fallback')
+      // Preload nearby devices once and preserve each active browsing session.
+      // An off-screen preview never turns back into a capture.
+      live.filter(x => !x.iframe && x.host.dataset.liveState !== 'fallback')
+        .filter(x => {const r=x.host.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>=-800&&r.top<=innerHeight+800&&r.right>=0&&r.left<=innerWidth;})
         .sort((a,b) => score(b)-score(a)).forEach(x => openLive(x));
     });
   }
-  const liveObserver = 'IntersectionObserver' in window ? new IntersectionObserver(refreshLive, {threshold:[0,.1,.5,1]}) : null;
+  const liveObserver = 'IntersectionObserver' in window ? new IntersectionObserver(refreshLive, {rootMargin:'800px 0px',threshold:[0,.1,.5,1]}) : null;
   const liveResize = 'ResizeObserver' in window ? new ResizeObserver(entries => {
     for (const entry of entries) {
       const item = live.find(item => item.host === entry.target);

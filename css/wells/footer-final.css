@@ -1,0 +1,5 @@
+/* Wells takeaway action order and primary styling from the final reference. */
+#wf-page .case-footer--wells .case-footer__scan figcaption {color:#203248;font-weight:400;}
+#wf-page .case-footer--wells .case-footer__button--primary[href] {background:#228b38!important;border-color:#228b38!important;color:#fff!important;}
+#wf-page .case-footer--wells .case-footer__button--primary[href]:is(:hover,:focus-visible) {background:#176936!important;border-color:#176936!important;color:#fff!important;}
+@media(min-width:1025px){#wf-page .case-footer--wells .case-footer__button--primary[href]{min-inline-size:clamp(116px,9vw,164px);}}

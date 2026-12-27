@@ -14,3 +14,6 @@
 .wf-current-preview.is-active .wf-current-close {display:grid;}
 .wf-current-preview .wf-current-external {position:absolute;z-index:5;bottom:13%;left:50%;transform:translateX(-50%);white-space:nowrap;}
 .wf-current-preview .wf-current-launch:focus-visible,.wf-current-preview .wf-current-close:focus-visible {outline:2px solid #168447;outline-offset:-2px;}
+
+/* Keep the complete 844px cultivation sequence inside its tall case-study device. */
+.wf-practice-device .wf-current-shot {object-fit:contain!important;object-position:top center!important;}

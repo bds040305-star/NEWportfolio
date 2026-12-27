@@ -4,11 +4,11 @@ const demo=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?location.origin+
 const assets='assets/images/wells/live-20261227/';
 const node=id=>page.querySelector('[data-node-id="'+id+'"]');
 const specs={
-home:['/','메인'],structure:['/','제품 구조',1590],control:['/control/3','스마트 제어'],
-care:['/journal/1','재배 관리'],journal:['/journal/2','성장 일지'],photo:['/journal/3','재배 기록'], 'photo-filled':['/journal/4','사진 기록'],
+home:['/','메인'],structure:['/','제품 구조'],control:['/control/3','스마트 제어'],
+care:['/notifications/5','오늘의 관리'],journal:['/journal/2','성장 일지'],photo:['/journal/3','재배 기록'], 'photo-filled':['/journal/4','사진 기록'],
 harvest:['/journal/8','성장 확인'],history:['/journal/9','수확 이력'],notifications:['/notifications/1','알림 설정'],inbox:['/notifications/3','알림 내역'],'water-guide':['/notifications/6','물 보충 안내'],
  'product-compare':['/rental/1','제품 상세 · 비교'],'rental-form':['/rental/2','렌탈 상담 신청'],'rental-complete':['/rental/4','상담 완료 체험'],'grow-plant':['/experience/1','모종 장착'],'grow-water':['/experience/2','물 채우기'],'grow-light':['/experience/3','조명 켜기'],'grow-harvest':['/experience/4','수확하기'],'grow-complete':['/experience/5','수확 완료'],
-my:['/my/1','마이페이지'],fami:['/fami/1','팜이 상담'],signup:['/signup/1','회원가입'],login:['/login/1','로그인'],reset:['/login/6','비밀번호 찾기']};
+my:['/my/1','마이페이지'],fami:['/fami/5','팜이 상담 · 물 보충 안내'],signup:['/signup/1','회원가입'],login:['/login/1','로그인'],reset:['/login/6','비밀번호 찾기']};
 let active=null;
 const entries=[];
 // Match the portfolio's latest Figma copy only in its embedded personal-demo previews.
@@ -17,9 +17,14 @@ const previewCopy=[
  ['389:14385','물 채우기','물 빼기'],
  ['389:12249','체험 3일차 · 새잎이 보였어요','재배 3일차 · 새잎이 보였어요'],
  ['531:1969','29 / 200','28 / 200'],
- ['531:1984','29 / 200','28 / 200']
+ ['531:1984','29 / 200','28 / 200'],
+ ['389:12790','청경체 · 물 보충 안내','청경채 · 물 보충 안내']
 ];
-function alignPreviewCopy(d){
+function alignPreviewCopy(d,key){
+ if(key==='care'&&d.querySelector('.wf-canvas[data-view="389:14035"]')&&!d.getElementById('wf-case-care-style')){
+  const sheet=d.createElement('style');sheet.id='wf-case-care-style';
+  sheet.textContent='[data-node-id="389:14053"],[data-node-id="529:2878"],.wf-hotspot[data-action-id="529:2886"],.wf-hotspot[data-action-id="529:3290"]{display:none!important}[data-node-id="389:14046"]{width:280px!important;white-space:nowrap}';d.head.append(sheet);
+ }
  for(const [id,old,label] of previewCopy){
   const n=d.querySelector('[data-node-id="'+id+'"]');
   if(n?.textContent.trim()===old)n.textContent=label;
@@ -29,7 +34,7 @@ function install(host,key,image=null,geometry=null){
  if(!host||!specs[key])return;
  const [route,label,scroll]=specs[key];
  const layer=document.createElement('div');layer.className='wf-current-preview'+(image?' wf-current-image-layer':'');layer.dataset.wellsScreen=key;
- const shot=document.createElement('img');shot.className='wf-current-shot';shot.src=assets+key+'.webp'+(key==='journal'?'?v=20261227-copy2':'');shot.alt='현재 웹 구현 · '+label;shot.loading='eager';shot.decoding='async';
+ const shot=document.createElement('img');shot.className='wf-current-shot';shot.src=assets+key+'.webp?v=20261227-figma-sync';shot.alt='현재 웹 구현 · '+label;shot.loading='eager';shot.decoding='async';
  const launch=document.createElement('button');launch.type='button';launch.className='wf-current-launch';launch.setAttribute('aria-label',label+' 직접 체험');launch.innerHTML='<span>직접 체험 ↗</span>';
  const close=document.createElement('button');close.type='button';close.className='wf-current-close';close.setAttribute('aria-label',label+' 체험 닫기');close.textContent='×';
  layer.append(shot,launch,close);
@@ -51,14 +56,14 @@ function install(host,key,image=null,geometry=null){
  },open(override=this.route){
   if(active===this&&this.frame&&this.openedRoute===override)return;active?.close();this.openedRoute=override;active=this;let frame=document.createElement('iframe');this.frame=frame;frame.title=label+' — 실제 웰스팜 웹 체험';frame.setAttribute('allow','fullscreen');frame.referrerPolicy='strict-origin-when-cross-origin';
   launch.disabled=true;launch.firstChild.textContent='연결 중…';layer.append(frame);this.fit();
-  const url=demo+'#'+override;
+  const url=override==='/'?demo:demo+'#'+override;
   const failure=()=>{if(this.frame!==frame)return;this.close();const link=document.createElement('a');link.className='wf-current-external';link.href=url;link.target='_blank';link.rel='noopener';link.textContent='사이트 직접 열기 ↗';layer.append(link);};
   const verify=()=>{
     if(this.frame!==frame)return;
     let d;try{d=frame.contentDocument;}catch(_){}
     if(d?.querySelector('.wf-design > div')?.getBoundingClientRect().height>0){
       const style=d.createElement('style');style.textContent='html, body { scrollbar-width:none; } html::-webkit-scrollbar, body::-webkit-scrollbar {display:none;}';d.head.append(style);
-      alignPreviewCopy(d);this.copyObserver?.disconnect();this.copyObserver=new MutationObserver(()=>alignPreviewCopy(d));this.copyObserver.observe(d.body,{childList:true,characterData:true,subtree:true});
+      alignPreviewCopy(d,key);this.copyObserver?.disconnect();this.copyObserver=new MutationObserver(()=>alignPreviewCopy(d,key));this.copyObserver.observe(d.body,{childList:true,characterData:true,subtree:true});
       if(this.scroll&&override===this.route){frame.contentWindow.scrollTo(0,this.scroll);requestAnimationFrame(()=>frame.contentWindow?.scrollTo(0,this.scroll));}
       d.addEventListener('keydown',e=>{if(e.key==='Escape'){this.blocked=true;this.close();}});
       layer.classList.add('is-active');clearTimeout(this.timeout);return;

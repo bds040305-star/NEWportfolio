@@ -1,0 +1,81 @@
+/* Background: the three columns share a consistent baseline and the offset
+   paper shadows all fall to the lower right. Preserve the original collage. */
+@media (min-width:1024px) {
+  #desktop-wells-section-1 [data-node-id="389:2687"] { left:358px!important; }
+  #desktop-wells-section-1 :is([data-node-id="389:2642"],[data-node-id="389:2635"],[data-node-id="389:2657"]) {
+    width:424px!important; height:188px!important; justify-content:center;
+  }
+  #desktop-wells-section-1 [data-node-id="389:2642"] { left:272px!important; top:408px!important; }
+  #desktop-wells-section-1 [data-node-id="389:2635"] { left:272px!important; top:636px!important; }
+  #desktop-wells-section-1 [data-node-id="389:2657"] { left:1220px!important; top:636px!important; }
+  #desktop-wells-section-1 :is([data-node-id="389:2643"],[data-node-id="389:2636"],[data-node-id="389:2658"]) {
+    width:100%!important; justify-content:space-between; align-items:center;
+  }
+  #desktop-wells-section-1 [data-node-id="389:2651"] {
+    left:1316px!important; top:408px!important; height:188px!important; width:232px!important;
+    padding-block:16px!important; justify-content:center;
+  }
+  #desktop-wells-section-1 [data-node-id="389:2665"] {
+    left:742px!important; top:408px!important; width:432px!important; height:416px!important;
+  }
+  #desktop-wells-section-1 [data-node-id="389:2670"] { left:786px!important; top:423px!important; }
+  #desktop-wells-section-1 :is([data-node-id="389:2630"],[data-node-id="389:2631"],[data-node-id="389:2629"]) {
+    width:442px!important; height:208px!important;
+  }
+  #desktop-wells-section-1 [data-node-id="389:2630"] { left:278px!important; top:414px!important; }
+  #desktop-wells-section-1 [data-node-id="389:2631"] { left:278px!important; top:642px!important; }
+  #desktop-wells-section-1 [data-node-id="389:2629"] { left:1226px!important; top:642px!important; }
+  #desktop-wells-section-1 :is([data-node-id="389:2630"],[data-node-id="389:2631"],[data-node-id="389:2629"])>div>div {
+    width:424px!important; height:188px!important;
+  }
+  #desktop-wells-section-1 [data-node-id="389:2632"] {
+    left:1322px!important; top:414px!important; width:242px!important; height:208px!important;
+  }
+  #desktop-wells-section-1 [data-node-id="389:2632"]>div>div { width:232px!important; height:188px!important; }
+  #desktop-wells-section-1 [data-node-id="389:2625"] {
+    left:748px!important; top:414px!important; width:452px!important; height:436px!important;
+  }
+  #desktop-wells-section-1 [data-node-id="389:2625"]>div>div { width:432px!important; height:416px!important; }
+  #desktop-wells-section-1 [data-node-id="389:2679"] {
+    top:884px!important; height:192px!important; width:1430px!important;
+  }
+  #desktop-wells-section-1 [data-node-id="389:2680"] {
+    left:0!important; width:100%; top:28px!important; text-align:center;
+  }
+  #desktop-wells-section-1 :is([data-node-id="389:2681"],[data-node-id="389:2682"],[data-node-id="389:2683"],[data-node-id="389:2684"],[data-node-id="389:2685"],[data-node-id="389:2686"]) {
+    width:444px!important; text-align:center; white-space:normal!important;
+  }
+  #desktop-wells-section-1 :is([data-node-id="389:2681"],[data-node-id="389:2682"]) { left:25px!important; }
+  #desktop-wells-section-1 :is([data-node-id="389:2683"],[data-node-id="389:2684"]) { left:493px!important; }
+  #desktop-wells-section-1 :is([data-node-id="389:2685"],[data-node-id="389:2686"]) { left:961px!important; }
+  #desktop-wells-section-1 :is([data-node-id="389:2681"],[data-node-id="389:2683"],[data-node-id="389:2685"]) { top:85px!important; line-height:28px; }
+  #desktop-wells-section-1 :is([data-node-id="389:2682"],[data-node-id="389:2684"],[data-node-id="389:2686"]) { top:126px!important; }
+  /* A scaled artboard can leave a sub-pixel seam: overlap on the matching dark surface. */
+  #desktop-wells-section-1 [data-node-id="389:2673"] { bottom:-2px!important; }
+  #desktop-wells-section-2 { margin-top:-2px!important; background:#1e2226!important; }
+
+  /* Give the existing journey map a full breathing area. No chart or copy changes. */
+  #desktop-wells-section-5 { --wf-source-h:1280!important; }
+  #desktop-wells-section-5 [data-node-id="389:2849"] { top:132px!important; }
+  #desktop-wells-section-5 [data-node-id="607:90"] { top:448px!important; }
+  #wf-page #desktop-wells-section-5 .wf-dual-paths { top:1090px!important; }
+}
+/* Native responsive layout: two readable columns on tablets, one on phones. */
+@media (min-width:768px) and (max-width:1023px) {
+  #wf-page #wells-section-1 .wf-background-cards {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"product product" "growing care" "home harvest";
+    align-items:stretch; gap:24px; margin:40px 0;
+  }
+  #wf-page #wells-section-1 .wf-background-card { width:100%; margin:0; min-height:132px; padding:16px; }
+  #wf-page #wells-section-1 .wf-background-product { width:min(100%,420px); justify-self:center; padding:24px; }
+  #wf-page #wells-section-1 .wf-background-photo { width:min(100%,250px); }
+  #wf-page #wells-section-1 .wf-background-evidence { padding:24px; }
+  #wf-page #wells-section-1 .wf-background-evidence ul { gap:20px; }
+}
+@media (max-width:1023px) {
+  #wf-page #wells-section-1 .wf-background-care::before { transform:translate(.44cqw,.55cqw) rotate(2.65deg); }
+  #wf-page #wells-section-2 { margin-top:-2px!important; }
+  #wf-page #wells-section-5 .wf-journey { padding-block:64px!important; }
+  #wf-page #wells-section-5 .wf-journey-content { margin-top:32px!important; }
+}

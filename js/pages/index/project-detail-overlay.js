@@ -13,6 +13,7 @@
 
   const APPLE_CASE_STANDALONE = "apple-detail.html?v=mobile-card-focus";
   const WELLS_CASE_STANDALONE = "wells-detail.html?v=case-sync-dec24-389";
+  const freshCaseUrl = path => { const url=new URL(path,document.baseURI); url.searchParams.set("v",String(Date.now())); return url.href; };
   let opener;
   function setBackgroundInert(inert) {
     pageRegions().forEach(region => { region.inert = inert; });
@@ -33,7 +34,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('razer-detail.html?v=figma-fix-241947',document.baseURI).href;
+      frame.src=freshCaseUrl('razer-detail.html');
       return;
     }
     if(key==='haevichi'){
@@ -45,7 +46,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('haevichi-detail.html?v=case-twin-photo-dec24',document.baseURI).href;
+      frame.src=freshCaseUrl('haevichi-detail.html');
       return;
     }
     if(key==='lh'){
@@ -57,7 +58,7 @@
       closeBtn.style.display='';
       frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
       frame.removeAttribute('srcdoc');
-      frame.src=new URL('lh.html?v=case-sync-dec25-728',document.baseURI).href;
+      frame.src=freshCaseUrl('lh.html');
       return;
     }
     if(key==='wells'){
@@ -68,7 +69,7 @@
       document.body.classList.add('case-overlay-open');
       document.getElementById('caseStudyClose').style.display='';
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
-      frame.removeAttribute('srcdoc');frame.src=new URL(WELLS_CASE_STANDALONE,document.baseURI).href;
+      frame.removeAttribute('srcdoc');frame.src=freshCaseUrl(WELLS_CASE_STANDALONE);
       return;
     }
     if(!['haevichi','lh','apple'].includes(key)){
@@ -89,7 +90,7 @@
       if(key==='apple'){
         document.getElementById('caseStudyClose').style.display='';
         frame.onload=()=>{ overlay.classList.add('is-loaded'); try{frame.contentWindow.scrollTo(0,0)}catch(err){} };
-        frame.removeAttribute('srcdoc');frame.src=new URL(APPLE_CASE_STANDALONE,document.baseURI).href;
+        frame.removeAttribute('srcdoc');frame.src=freshCaseUrl(APPLE_CASE_STANDALONE);
         return;
       }
     }catch(err){

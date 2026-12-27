@@ -74,7 +74,25 @@
 /* The structure speech bubble and mascot live to the right of the phone,
    never behind its live screen. Keep the tail pointing toward Fami. */
 @media(min-width:1024px){
- #desktop-wells-section-9 [data-node-id="389:3259"]{left:1448px!important;z-index:3;}
- #desktop-wells-section-9 [data-node-id="389:3264"]{left:1448px!important;width:347px;text-align:center;z-index:4;}
- #desktop-wells-section-9 [data-node-id="389:2897"]{left:1570px!important;z-index:3;}
+ #desktop-wells-section-9 [data-node-id="389:3259"]{left:1490px!important;z-index:5;}
+ #desktop-wells-section-9 [data-node-id="389:3264"]{left:1490px!important;width:347px;text-align:center;z-index:6;}
+ #desktop-wells-section-9 [data-node-id="389:2897"]{left:1600px!important;z-index:5;}
 }
+
+/* Neutral status strip uses the live app background, while the bezel and camera stay original. */
+#wf-page .wf-source-canvas.wf-status-standardized [data-name="Status bar"]{visibility:hidden!important}
+#wf-page .wf-source-canvas.wf-status-standardized [data-node-id="389:4032"]::before,
+#wf-page .wf-source-canvas.wf-status-standardized [data-node-id="389:4032"]::after{content:none!important}
+#wf-page .wf-status-cap{position:absolute;z-index:30;pointer-events:none;overflow:visible;isolation:isolate;container-type:inline-size;}
+#wf-page .wf-status-cap>img{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;filter:url(#wf-status-tint);clip-path:inset(0 0 var(--wf-status-clip,91%) 0);pointer-events:none!important}
+#wf-page .wf-status-cap__row{position:absolute;left:25%;right:25%;top:6.5%;transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;color:#111;font:700 2.45cqw/1 Arial,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#wf-page .wf-status-cap__row svg{width:17.5%;height:auto;display:block}
+#wf-page #desktop-wells-notification-settings :is([data-node-id="389:3895"],[data-node-id="389:3947"],[data-node-id="389:3990"]){border-top-left-radius:0!important;border-top-right-radius:0!important}
+#wf-page #desktop-wells-notification-settings :is([data-node-id="389:3895"],[data-node-id="389:3947"],[data-node-id="389:3990"])>.wf-current-preview{border-top-left-radius:0!important;border-top-right-radius:0!important}
+
+#wf-page .wf-status-cap[data-status-tone="white"]>img{filter:none!important}
+#wf-page .wf-status-cap[data-status-tone="login"]>img{filter:url(#wf-status-login)!important}
+#wf-page .wf-source-canvas.wf-status-standardized :is([data-node-id="389:3190"],[data-node-id="389:3278"],[data-node-id="389:3347"],[data-node-id="389:3409"],[data-node-id="389:3438"],[data-node-id="389:4124"],[data-node-id="389:4191"],[data-node-id="389:4263"],[data-node-id="389:4324"]){border-top-left-radius:0!important;border-top-right-radius:0!important}
+#wf-page .wf-source-canvas.wf-status-standardized :is([data-node-id="389:3190"],[data-node-id="389:3278"],[data-node-id="389:3347"],[data-node-id="389:3409"],[data-node-id="389:3438"],[data-node-id="389:4124"],[data-node-id="389:4191"],[data-node-id="389:4263"],[data-node-id="389:4324"])>.wf-current-preview{border-top-left-radius:0!important;border-top-right-radius:0!important}
+#wf-page .wf-hero-phone-status{padding-inline:12%;justify-content:space-between;background:linear-gradient(105deg,#d9eee2,#f1f5f2)!important}
+#wf-page .wf-hero-phone-status>svg{width:17%;height:auto}

@@ -14,7 +14,7 @@ function install(host,key,image=null,geometry=null){
  if(!host||!specs[key])return;
  const [route,label,scroll]=specs[key];
  const layer=document.createElement('div');layer.className='wf-current-preview'+(image?' wf-current-image-layer':'');layer.dataset.wellsScreen=key;
- const shot=document.createElement('img');shot.className='wf-current-shot';shot.src=assets+key+'.webp';shot.alt='현재 웹 구현 · '+label;shot.loading='lazy';shot.decoding='async';
+ const shot=document.createElement('img');shot.className='wf-current-shot';shot.src=assets+key+'.webp';shot.alt='현재 웹 구현 · '+label;shot.loading='eager';shot.decoding='async';
  const launch=document.createElement('button');launch.type='button';launch.className='wf-current-launch';launch.setAttribute('aria-label',label+' 직접 체험');launch.innerHTML='<span>직접 체험 ↗</span>';
  const close=document.createElement('button');close.type='button';close.className='wf-current-close';close.setAttribute('aria-label',label+' 체험 닫기');close.textContent='×';
  layer.append(shot,launch,close);

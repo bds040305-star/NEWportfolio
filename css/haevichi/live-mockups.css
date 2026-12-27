@@ -49,3 +49,8 @@
 #hae-page #haevichi-section-10 .hae-guide__spacing-list i{margin-inline:auto}
 #hae-page #haevichi-section-10 .hae-guide__radius-list li{align-items:center;text-align:center}
 #hae-page #haevichi-section-10 .hae-guide__mobile .hae-grid-label{text-align:center}
+
+/* Haevichi's blue symbol, as shown inside the lower semicircle of the Figma TOP control. */
+#hae-page .case-top--haevichi .case-top__face::after{
+ background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 76' fill='none' stroke='%230b65a8' stroke-width='4.4' stroke-linecap='butt'%3E%3Cpath d='M18 2v72M90 2v72M2 21l104 30M2 36l104 15M2 51h104'/%3E%3C/svg%3E") center/34% auto no-repeat!important;
+}

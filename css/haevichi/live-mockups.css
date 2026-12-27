@@ -16,3 +16,21 @@
 #hae-page .hae-live-phone-preview:has(.hae-live-current[data-live-state="ready"]) .hae-live-phone-status{display:flex}
 #hae-page .hae-live-phone-status i{position:absolute;left:50%;top:50%;transform:translate(-50%,-45%);width:20%;height:53%;border-radius:999px;background:#060606}
 #hae-page .hae-live-phone-status svg{width:16%;height:auto;display:block}
+
+/* Explanatory screens with numbered notes remain fixed; wheel and taps pass
+   through to the portfolio instead of scrolling the illustrated screen. */
+#hae-page .hae-live-current[data-live-locked="true"],#hae-page .hae-live-current[data-live-locked="true"] .hae-live-frame{pointer-events:none!important;cursor:default!important}
+
+/* Login card artwork and type share one left-hand alignment anchor. */
+#hae-page .hae-login-copy{align-items:flex-start!important;text-align:left!important;justify-items:start!important}
+#hae-page .hae-login-copy>img{object-position:left center!important;margin:0!important;align-self:flex-start!important}
+#hae-page .hae-login-copy>p,#hae-page .hae-login-copy>h3{align-self:flex-start!important;margin-inline:0!important;text-align:left!important}
+#hae-page .hae-login-copy>p{padding-inline:2.4cqw 4.5cqw}
+
+/* Figma 3:44752: regular TOP type, separate semicircles, no arrow. */
+#hae-page .case-top--haevichi .case-top__face{display:grid;grid-template-rows:48% 48%;gap:4%;border:0!important;background:transparent!important;border-radius:0!important;font:400 13px/1 Inter,Pretendard,sans-serif!important}
+#hae-page .case-top--haevichi .case-top__face>span{display:grid;place-items:center;width:100%;height:100%;background:#1a5fa1;color:white;border-radius:100% 100% 0 0 / 200% 200% 0 0}
+#hae-page .case-top--haevichi .case-top__face::after{content:"";width:100%;height:100%;box-sizing:border-box;border:1px solid #1a5fa1;border-radius:0 0 100% 100% / 0 0 200% 200%;background:transparent}
+#hae-page .case-top--haevichi .case-top__face>svg{display:none!important}
+@media(max-width:760px){#hae-page .case-top--haevichi .case-top__face{font-size:10px!important}}
+#hae-page .hae-facility-window--main>.hae-live-current{left:0!important;right:0!important;width:auto!important;bottom:0!important}

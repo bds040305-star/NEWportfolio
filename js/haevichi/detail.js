@@ -101,12 +101,12 @@
   }
   function closeItem(item) {
     clearTimeout(item.timer);
-    remember(item);
+    if (!item.locked) remember(item);
     item.iframe?.remove();
     item.iframe = null;
     item.host.dataset.liveState = 'idle';
-    item.host.tabIndex = 0;
-    item.host.setAttribute('role','button');
+    item.host.tabIndex = item.locked ? -1 : 0;
+    if (!item.locked) item.host.setAttribute('role','button');
     if (active === item) active = null;
   }
   function closeLive() { live.forEach(closeItem); active = null; }
@@ -150,6 +150,7 @@
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
     iframe.loading = 'eager';
+    if(item.locked){iframe.tabIndex=-1;iframe.setAttribute('inert','');iframe.setAttribute('scrolling','no');iframe.setAttribute('aria-hidden','true');}
     item.host.dataset.liveState = 'pending';
     item.host.tabIndex = -1;
     item.host.setAttribute('aria-label', item.label + ' · 실제 사이트');
@@ -164,7 +165,8 @@
       if (!doc?.body || !doc.body.innerText.trim() || doc.URL === 'about:blank' ||
           !doc.URL.startsWith(base)) { fail(); return; }
       clearTimeout(item.timer);
-      remember(item);
+      if (!item.locked) remember(item);
+      else { try { iframe.contentWindow.scrollTo(0,0); } catch (_) {} }
       item.host.dataset.liveState = 'ready';
       item.host.removeAttribute('role');
     });
@@ -174,22 +176,22 @@
     item.host.append(iframe);
     sizeLive(item);
   }
-  function addLive(target, label, path, width, region = {}, guard = null) {
+  function addLive(target, label, path, width, region = {}, guard = null, locked = false) {
     if (!target || designMode) return;
     const host = document.createElement('div');
     host.className = 'hae-live hae-live-current';
     host.dataset.liveState = 'idle';
     host.dataset.liveLabel = label;
     host.dataset.nativeWidth = String(width);
-    host.tabIndex = 0;
-    host.setAttribute('role','button');
-    host.setAttribute('aria-label', label + ' · 실제 사이트 시연 열기');
+    host.tabIndex = locked ? -1 : 0;
+    if (locked) { host.dataset.liveLocked = 'true'; host.setAttribute('aria-hidden','true'); }
+    else { host.setAttribute('role','button'); host.setAttribute('aria-label', label + ' · 실제 사이트 시연 열기'); }
     Object.assign(host.style, region);
     target.append(host);
-    const item = { host, label, width, url: new URL(path, base).href, iframe: null, guard };
+    const item = { host, label, width, url: new URL(path, base).href, iframe: null, guard, locked };
     live.push(item);
-    on(host, 'click', e => { if (e.target === host && !item.iframe) { e.stopPropagation(); openLive(item, true); } });
-    on(host, 'keydown', e => { if (e.target === host && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLive(item, true); } });
+    on(host, 'click', e => { if (!locked && e.target === host && !item.iframe) { e.stopPropagation(); openLive(item, true); } });
+    on(host, 'keydown', e => { if (!locked && e.target === host && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLive(item, true); } });
     return item;
   }
   function addImageLive(img, regions) {
@@ -213,12 +215,12 @@
   const q = sel => document.querySelector(sel);
   addLive(q('.hae-hero-preview'), '메인 · 호텔/리조트 · 예약바', '', 1920);
   addLive(q('.hae-hero-phone-screen'), '모바일 예약 완료', 'reservation-complete.html', 390, {}, hasBooking);
-  addLive(q('.hae-concierge-screen'), '컨시어지 · 해피 서비스', 'happy-service.html', 1920);
-  addLive(q('.hae-facility-window--main'), '부대시설 탐색', 'facility.html', 1920, {left:'0',right:'0',top:'calc(47.8 * var(--fwu))',bottom:'0'});
-  addLive(q('.hae-facility-detail-screen'), '트윈 풀 실내 상세', 'facility-ss.html', 1920);
+  // The comparison's numbered leaders are tied to the authored static screen.
+  addLive(q('.hae-facility-window--main'), '부대시설 탐색', 'facility.html', 1920, {left:'0',right:'0',top:'calc(47.8 * var(--fwu))',bottom:'0'}, null, true);
+  addLive(q('.hae-facility-detail-screen'), '트윈 풀 실내 상세', 'facility-ss.html', 1920, {}, null, true);
   const loginScreens = q('.hae-login__grid')?.querySelectorAll('.hae-login-phone__screen');
-  addLive(loginScreens?.[0], '회원 로그인', 'login.html?tab=member', 390);
-  addLive(loginScreens?.[1], '비회원 예약 조회', 'login.html?tab=guest', 390);
+  addLive(loginScreens?.[0], '회원 로그인', 'login.html?tab=member', 390, {}, null, true);
+  addLive(loginScreens?.[1], '비회원 예약 조회', 'login.html?tab=guest', 390, {}, null, true);
   const phonePreviews = [...page.querySelectorAll('.hae-mobile-preview__grid figure img')];
   ['','room-detail.html?room=superior','facility-ss.html'].forEach((path,i) => {
     addImageLive(phonePreviews[i], [[['모바일 메인','모바일 객실 상세','모바일 트윈 풀 상세'][i], path, 390, [61,48,226,459],[350,524]]]);
@@ -236,21 +238,7 @@
       }
     }
   });
-  const stepImage = (n,kind) => q('.hae-reservation__step--'+n+' .hae-reservation__'+kind);
-  addImageLive(stepImage(1,'desktop'), [
-    ['객실 상세','room-detail.html?room=superior',1920,[115,74,653,409],[908,641],null,'polygon(0 0,100% 0,100% 25%,85% 25%,85% 100%,0 100%)'],
-    ['모바일 객실 상세','room-detail.html?room=superior',390,[685,212,202,412],[908,641]]
-  ]);
-  addImageLive(stepImage(2,'desktop'), [['객실 선택 및 비교','reservation.html',1920,[115,64,653,411],[894,561]]]);
-  addImageLive(stepImage(2,'mobile'), [['모바일 객실 비교','reservation.html',390,[21,44,211,429],[252,489]]]);
-  addImageLive(stepImage(3,'desktop'), [
-    ['예약 항목 선택','reservation.html?room=superior&plan=1',1920,[115,64,653,412],[943,561],null,'polygon(0 0,100% 0,100% 8%,90% 8%,90% 100%,0 100%)'],
-    ['모바일 예약 항목 선택','reservation.html?room=superior&plan=1',390,[730,125,193,412],[943,561]]
-  ]);
-  addImageLive(stepImage(4,'desktop'), [['예약자 정보 입력','reservation-guest.html',1920,[115,60,653,424],[894,561],hasPlan]]);
-  addImageLive(stepImage(4,'mobile'), [['모바일 예약자 정보 입력','reservation-guest.html',390,[21,44,211,429],[252,489],hasPlan]]);
-  addImageLive(stepImage(5,'desktop'), [['예약 완료','reservation-complete.html',1920,[115,64,653,412],[894,561],hasBooking]]);
-  addImageLive(stepImage(5,'mobile'), [['모바일 예약 완료','reservation-complete.html',390,[18,108,179,364],[302,487],hasBooking]]);
+  // Reservation sequence is explanatory: keep each authored stage fixed.
 
   let scheduled = false;
   function refreshLive() {

@@ -70,3 +70,11 @@
    viewport automatically releases it. Never cover the native fixed dock. */
 #desktop-wells-section-0 .wf-current-close,#wells-section-0 .wf-current-close,
 #desktop-wells-section-9 [data-node-id="389:2904"] .wf-current-close{display:none!important;}
+
+/* The structure speech bubble and mascot live to the right of the phone,
+   never behind its live screen. Keep the tail pointing toward Fami. */
+@media(min-width:1024px){
+ #desktop-wells-section-9 [data-node-id="389:3259"]{left:1448px!important;z-index:3;}
+ #desktop-wells-section-9 [data-node-id="389:3264"]{left:1448px!important;width:347px;text-align:center;z-index:4;}
+ #desktop-wells-section-9 [data-node-id="389:2897"]{left:1570px!important;z-index:3;}
+}

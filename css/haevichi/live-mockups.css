@@ -10,3 +10,9 @@
 #hae-page .hae-live-current:focus-visible { outline: 2px solid #1a5fa1; outline-offset: 2px; }
 #hae-page .hae-live-current[data-live-state="ready"] { pointer-events:auto; cursor:auto; }
 #hae-page .hae-live-current[data-live-state="ready"] .hae-live-frame { opacity:1; pointer-events:auto; }
+
+/* Preserve the physical phone bezel; the live page begins below a neutral status bar. */
+#hae-page .hae-live-phone-status{display:none;position:absolute;z-index:11;left:17.428571%;top:3.625954%;width:64.571429%;height:5.534351%;border-radius:18% 18% 0 0 / 100% 100% 0 0;background:white;color:#171717;align-items:center;justify-content:space-between;padding:0 9%;box-sizing:border-box;font:600 clamp(6px,.76vw,11px)/1 Arial,sans-serif;pointer-events:none}
+#hae-page .hae-live-phone-preview:has(.hae-live-current[data-live-state="ready"]) .hae-live-phone-status{display:flex}
+#hae-page .hae-live-phone-status i{position:absolute;left:50%;top:50%;transform:translate(-50%,-45%);width:20%;height:53%;border-radius:999px;background:#060606}
+#hae-page .hae-live-phone-status svg{width:16%;height:auto;display:block}

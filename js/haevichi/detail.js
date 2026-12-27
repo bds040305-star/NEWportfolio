@@ -222,6 +222,19 @@
   const phonePreviews = [...page.querySelectorAll('.hae-mobile-preview__grid figure img')];
   ['','room-detail.html?room=superior','facility-ss.html'].forEach((path,i) => {
     addImageLive(phonePreviews[i], [[['모바일 메인','모바일 객실 상세','모바일 트윈 풀 상세'][i], path, 390, [61,48,226,459],[350,524]]]);
+    const wrap = phonePreviews[i]?.parentElement;
+    if (wrap?.classList.contains('hae-live-image')) {
+      wrap.classList.add('hae-live-phone-preview');
+      const host = wrap.querySelector('.hae-live-current');
+      if (host) {
+        host.style.borderRadius = '0 0 8% 8%';
+        const status = document.createElement('div');
+        status.className = 'hae-live-phone-status';
+        status.setAttribute('aria-hidden', 'true');
+        status.innerHTML = '<span>9:41</span><i></i><svg viewBox="0 0 42 12" fill="currentColor" aria-hidden="true"><path d="M0 8h2v4H0zm4-2h2v6H4zm4-3h2v9H8zm4-3h2v12h-2z"/><path d="M18 4a9 9 0 0 1 12 0l-2 2a6 6 0 0 0-8 0zm3 3a5 5 0 0 1 6 0l-3 3z"/><rect x="31" y="2" width="10" height="8" rx="2" fill="none" stroke="currentColor"/><rect x="33" y="4" width="6" height="4" rx="1"/></svg>';
+        wrap.append(status);
+      }
+    }
   });
   const stepImage = (n,kind) => q('.hae-reservation__step--'+n+' .hae-reservation__'+kind);
   addImageLive(stepImage(1,'desktop'), [

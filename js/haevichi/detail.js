@@ -6,7 +6,7 @@
   const abort = new AbortController(), signal = abort.signal;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const designMode = new URLSearchParams(location.search).has('haevichi-design');
-  const base = 'https://bds040305-star.github.io/Haevichi/';
+  const base = new URL('../Haevichi/', location.href).href;
   const node = id => page.querySelector('[data-node-id="' + id + '"]');
   const on = (el, type, fn, options) => el.addEventListener(type, fn, { ...options, signal });
   const live = [], selectedRooms = new Set(), disposers = [];
@@ -81,8 +81,9 @@
     const el = document.createElement('button'); el.type = 'button'; el.textContent = label;
     el.dataset.haeAction = action; el.className = cls || ''; return el;
   }
-  // Automatically load the real website inside each visible mockup, without
-  // confirmation, focus stealing, external windows or overlay toolbars.
+  // Mount the live personal demo in the real screen area. Keep the original
+  // mockup art visible until the document has rendered and retain at most two
+  // active frames, so the long portfolio does not load every site at once.
   function sizeLive(item) {
     const ratio = item.host.clientWidth / item.width;
     if (!item.iframe || !ratio || !item.host.clientHeight) return;
@@ -92,93 +93,179 @@
       transform: 'scale(' + ratio + ')'
     });
   }
-  function closeLive() {
-    for (const item of live) {
-      clearTimeout(item.timer);
-      item.iframe?.remove();
-      item.iframe = null;
-    }
-    active = null;
+  function remember(item) {
+    try {
+      const url = item.iframe?.contentWindow.location.href;
+      if (url && url.startsWith(base)) item.lastURL = url;
+    } catch (_) {}
   }
-  function openLive(item) {
+  function closeItem(item) {
+    clearTimeout(item.timer);
+    remember(item);
+    item.iframe?.remove();
+    item.iframe = null;
+    item.host.dataset.liveState = 'idle';
+    item.host.tabIndex = 0;
+    item.host.setAttribute('role','button');
+    if (active === item) active = null;
+  }
+  function closeLive() { live.forEach(closeItem); active = null; }
+  function getSessionState() {
+    try { return JSON.parse(sessionStorage.getItem('haevichi-demo-v1') || 'null') || {}; } catch (_) { return {}; }
+  }
+  const hasPlan = () => { const s = getSessionState(); return !!(s.room && s.plan && s.bookingMode); };
+  const hasBooking = () => !!getSessionState().booking;
+  function routeFor(item, manual) {
+    if (!item.guard || item.guard()) return item.lastURL || item.url;
+    // No fabricated booking state: completion/form designs stay illustrative
+    // until the corresponding state exists. An explicit click starts the flow.
+    return manual ? new URL('reservation.html?room=ocean&plan=1', base).href : null;
+  }
+  function score(item) {
+    const r = item.host.getBoundingClientRect();
+    const visibleW = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
+    const visibleH = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    return visibleW * visibleH;
+  }
+  function openLive(item, manual = false) {
     if (!item || item.iframe || !item.host.clientWidth || !item.host.clientHeight) return;
+    const url = routeFor(item, manual);
+    if (!url) {
+      item.host.dataset.liveState = 'awaiting';
+      item.host.setAttribute('aria-label', item.label + ' · 클릭하여 예약 시연 시작');
+      return;
+    }
+    if (live.filter(x => x.iframe).length >= 2) {
+      const candidates = live.filter(x => x.iframe && x !== item).sort((a,b) => score(a)-score(b));
+      const evict = candidates.find(x => document.activeElement !== x.iframe && score(x) === 0)
+        || (manual ? candidates.find(x => document.activeElement !== x.iframe) : null);
+      if (!evict) return;
+      closeItem(evict);
+    }
     const iframe = document.createElement('iframe');
     item.iframe = iframe;
+    active = item;
     iframe.className = 'hae-live-frame';
     iframe.title = item.label + ' — 실제 퍼블리싱 사이트';
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms');
     iframe.loading = 'eager';
     item.host.dataset.liveState = 'pending';
+    item.host.tabIndex = -1;
+    item.host.setAttribute('aria-label', item.label + ' · 실제 사이트');
     const fail = () => {
       if (item.iframe !== iframe) return;
-      clearTimeout(item.timer);
-      iframe.remove();
-      item.iframe = null;
+      closeItem(item);
       item.host.dataset.liveState = 'fallback';
-      item.host.style.pointerEvents = 'none';
     };
     iframe.addEventListener('load', () => {
       if (item.iframe !== iframe) return;
-      // The fallback artwork stays visible if the same-origin demo failed to render.
       let doc; try { doc = iframe.contentDocument; } catch (_) { fail(); return; }
-      if (!doc?.body || !doc.body.innerText.trim() || doc.URL === 'about:blank') { fail(); return; }
+      if (!doc?.body || !doc.body.innerText.trim() || doc.URL === 'about:blank' ||
+          !doc.URL.startsWith(base)) { fail(); return; }
       clearTimeout(item.timer);
+      remember(item);
       item.host.dataset.liveState = 'ready';
-      item.host.style.pointerEvents = 'auto';
-    }, { once: true });
-    iframe.addEventListener('error', fail, { once: true });
+      item.host.removeAttribute('role');
+    });
+    iframe.addEventListener('error', fail);
     item.timer = setTimeout(fail, 18000);
-    iframe.src = item.url;
+    iframe.src = url;
     item.host.append(iframe);
     sizeLive(item);
   }
-  function addLive(target, label, path, width, region) {
+  function addLive(target, label, path, width, region = {}, guard = null) {
     if (!target || designMode) return;
     const host = document.createElement('div');
-    host.className = 'hae-live';
+    host.className = 'hae-live hae-live-current';
     host.dataset.liveState = 'idle';
     host.dataset.liveLabel = label;
     host.dataset.nativeWidth = String(width);
-    host.style.pointerEvents = 'none';
-    if (region) Object.assign(host.style, region);
+    host.tabIndex = 0;
+    host.setAttribute('role','button');
+    host.setAttribute('aria-label', label + ' · 실제 사이트 시연 열기');
+    Object.assign(host.style, region);
     target.append(host);
-    live.push({ host, label, width, url: base + path, iframe: null });
+    const item = { host, label, width, url: new URL(path, base).href, iframe: null, guard };
+    live.push(item);
+    on(host, 'click', e => { if (e.target === host && !item.iframe) { e.stopPropagation(); openLive(item, true); } });
+    on(host, 'keydown', e => { if (e.target === host && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLive(item, true); } });
+    return item;
   }
-  addLive(document.querySelector('.hae-hero-preview'), '메인 · 호텔/리조트 · 예약바', '', 1920);
-  addLive(node('113:9728'), '웨딩', 'wedding_business.html#wedding', 1920);
-  addLive(node('113:9782'), '멤버십', 'membership.html', 1920);
-  // Facility case-study windows show their exact authored screen composition.
-  // Twin Pool detail remains the original, static Figma photograph.
-  addLive(node('113:10411')?.querySelector('[data-name="image 313"]'), '다이닝 태블릿', 'dining.html', 1920);
-  addLive(node('113:13915'), '스페셜 오퍼', 'offers.html', 1920);
-  addLive(node('113:9833'), '모바일 메인 · 예약바', '', 390,
-    { left: '62px', top: '19px', right: 'auto', bottom: 'auto', width: '225px', height: '489px', borderRadius: '30px' });
-  // The same phone shell occurs three times; reuse its measured first-screen
-  // inset for the third phone without stretching or replacing the shell.
-  addLive(node('113:10045'), '모바일 Facility 상세', 'facility-ss.html#Twin%20Pool', 390,
-    { left: '62px', top: '19px', right: 'auto', bottom: 'auto', width: '225px', height: '489px', borderRadius: '30px' });
-
-  const liveObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const item = live.find(item => item.host === entry.target);
-      openLive(item);
-      if (item?.iframe) liveObserver.unobserve(entry.target);
+  function addImageLive(img, regions) {
+    if (!img || designMode) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'hae-live-image' + (img.className ? ' ' + img.className : '');
+    const [imageW,imageH] = regions[0][4];
+    wrap.style.aspectRatio = imageW + ' / ' + imageH;
+    if (img.className) img.className = '';
+    img.parentElement.insertBefore(wrap,img);
+    wrap.append(img);
+    for (const [label,path,width,rect,dimensions,guard,clipPath] of regions) {
+      const [x,y,w,h] = rect, [iw,ih] = dimensions;
+      addLive(wrap,label,path,width,{
+        left: (x/iw*100)+'%', top:(y/ih*100)+'%', width:(w/iw*100)+'%', height:(h/ih*100)+'%',
+        right:'auto', bottom:'auto', borderRadius:width===390?'8%':'0',
+        ...(clipPath?{clipPath}:{}), zIndex: width===390?'10':'8'
+      },guard);
     }
-  }, { rootMargin: '80px' }) : null;
+  }
+  const q = sel => document.querySelector(sel);
+  addLive(q('.hae-hero-preview'), '메인 · 호텔/리조트 · 예약바', '', 1920);
+  addLive(q('.hae-hero-phone-screen'), '모바일 예약 완료', 'reservation-complete.html', 390, {}, hasBooking);
+  addLive(q('.hae-concierge-screen'), '컨시어지 · 해피 서비스', 'happy-service.html', 1920);
+  addLive(q('.hae-facility-main-screen'), '부대시설 탐색', 'facility.html', 1920);
+  addLive(q('.hae-facility-detail-screen'), '트윈 풀 실내 상세', 'facility-ss.html', 1920);
+  const loginScreens = q('.hae-login__grid')?.querySelectorAll('.hae-login-phone__screen');
+  addLive(loginScreens?.[0], '회원 로그인', 'login.html?tab=member', 390);
+  addLive(loginScreens?.[1], '비회원 예약 조회', 'login.html?tab=guest', 390);
+  const phonePreviews = [...page.querySelectorAll('.hae-mobile-preview__grid figure img')];
+  ['','room-detail.html?room=superior','facility-ss.html'].forEach((path,i) => {
+    addImageLive(phonePreviews[i], [[['모바일 메인','모바일 객실 상세','모바일 트윈 풀 상세'][i], path, 390, [61,48,226,459],[350,524]]]);
+  });
+  const stepImage = (n,kind) => q('.hae-reservation__step--'+n+' .hae-reservation__'+kind);
+  addImageLive(stepImage(1,'desktop'), [
+    ['객실 상세','room-detail.html?room=superior',1920,[115,74,653,409],[908,641],null,'polygon(0 0,100% 0,100% 25%,85% 25%,85% 100%,0 100%)'],
+    ['모바일 객실 상세','room-detail.html?room=superior',390,[685,212,202,412],[908,641]]
+  ]);
+  addImageLive(stepImage(2,'desktop'), [['객실 선택 및 비교','reservation.html',1920,[115,64,653,411],[894,561]]]);
+  addImageLive(stepImage(2,'mobile'), [['모바일 객실 비교','reservation.html',390,[21,44,211,429],[252,489]]]);
+  addImageLive(stepImage(3,'desktop'), [
+    ['예약 항목 선택','reservation.html?room=superior&plan=1',1920,[115,64,653,412],[943,561],null,'polygon(0 0,100% 0,100% 8%,90% 8%,90% 100%,0 100%)'],
+    ['모바일 예약 항목 선택','reservation.html?room=superior&plan=1',390,[730,125,193,412],[943,561]]
+  ]);
+  addImageLive(stepImage(4,'desktop'), [['예약자 정보 입력','reservation-guest.html',1920,[115,60,653,424],[894,561],hasPlan]]);
+  addImageLive(stepImage(4,'mobile'), [['모바일 예약자 정보 입력','reservation-guest.html',390,[21,44,211,429],[252,489],hasPlan]]);
+  addImageLive(stepImage(5,'desktop'), [['예약 완료','reservation-complete.html',1920,[115,64,653,412],[894,561],hasBooking]]);
+  addImageLive(stepImage(5,'mobile'), [['모바일 예약 완료','reservation-complete.html',390,[18,108,179,364],[302,487],hasBooking]]);
+
+  let scheduled = false;
+  function refreshLive() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      for (const item of live) {
+        if (!item.iframe) continue;
+        const r = item.host.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > innerHeight + 200 || r.right < 0 || r.left > innerWidth) closeItem(item);
+      }
+      live.filter(x => !x.iframe && score(x) > 0 && x.host.dataset.liveState !== 'fallback')
+        .sort((a,b) => score(b)-score(a)).forEach(x => openLive(x));
+    });
+  }
+  const liveObserver = 'IntersectionObserver' in window ? new IntersectionObserver(refreshLive, {threshold:[0,.1,.5,1]}) : null;
   const liveResize = 'ResizeObserver' in window ? new ResizeObserver(entries => {
     for (const entry of entries) {
       const item = live.find(item => item.host === entry.target);
       if (item) sizeLive(item);
     }
   }) : null;
-  live.forEach(item => {
-    if (liveObserver) liveObserver.observe(item.host);
-    else openLive(item);
-    liveResize?.observe(item.host);
-  });
-  on(window, 'resize', () => live.forEach(sizeLive), { passive:true });
+  live.forEach(item => { liveObserver?.observe(item.host); liveResize?.observe(item.host); });
+  on(window, 'resize', () => { live.forEach(sizeLive); refreshLive(); }, { passive:true });
+  on(window, 'scroll', refreshLive, {passive:true});
+  on(window, 'storage', refreshLive);
+  refreshLive();
   disposers.push(() => { liveObserver?.disconnect(); liveResize?.disconnect(); });
 
   function mockupButton(text) {

@@ -1,0 +1,12 @@
+/* Screen cutouts are mounted inside the existing mockup geometry. Original
+   static illustrations remain visible while the live document loads. */
+#hae-page .hae-live-image { position:relative; width:100%; min-width:0; line-height:0; align-self: end; }
+#hae-page .hae-live-image > img { display:block; width:100%; height:auto; }
+#hae-page .hae-live-current { pointer-events:auto; }
+#hae-page .hae-live-current[data-live-state="idle"],
+#hae-page .hae-live-current[data-live-state="fallback"],
+#hae-page .hae-live-current[data-live-state="awaiting"] { cursor:pointer; }
+#hae-page .hae-live-current[data-live-state="pending"] { pointer-events:none; }
+#hae-page .hae-live-current:focus-visible { outline: 2px solid #1a5fa1; outline-offset: 2px; }
+#hae-page .hae-live-current[data-live-state="ready"] { pointer-events:auto; cursor:auto; }
+#hae-page .hae-live-current[data-live-state="ready"] .hae-live-frame { opacity:1; pointer-events:auto; }

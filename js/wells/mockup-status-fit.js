@@ -8,7 +8,7 @@ const icon='<svg viewBox="0 0 50 10" fill="currentColor" aria-hidden="true"><pat
 const hero=page.querySelector('.wf-hero-phone-status');if(hero&&!hero.querySelector('svg'))hero.insertAdjacentHTML('beforeend',icon);
 const items=[];
 for(const img of page.querySelectorAll('.wf-source-canvas img[src*="cddf76cc904f32bf.webp"]')){
- const canvas=img.closest('.wf-source-canvas');if(!canvas||canvas.parentElement.id==='desktop-wells-section-0')continue; // reference cover already correct
+ const canvas=img.closest('.wf-source-canvas');if(!canvas||['desktop-wells-section-0','desktop-wells-section-10'].includes(canvas.parentElement.id))continue; // reference cover and angled harvest collage keep authored artwork
  const cap=document.createElement('div');cap.className='wf-status-cap';cap.setAttribute('aria-hidden','true');
  const clone=document.createElement('img');clone.src=img.getAttribute('src');clone.alt='';
  const row=document.createElement('div');row.className='wf-status-cap__row';row.innerHTML='<span>9:41</span>'+icon;

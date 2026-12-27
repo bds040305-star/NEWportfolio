@@ -96,3 +96,7 @@
 #wf-page .wf-source-canvas.wf-status-standardized :is([data-node-id="389:3190"],[data-node-id="389:3278"],[data-node-id="389:3347"],[data-node-id="389:3409"],[data-node-id="389:3438"],[data-node-id="389:4124"],[data-node-id="389:4191"],[data-node-id="389:4263"],[data-node-id="389:4324"])>.wf-current-preview{border-top-left-radius:0!important;border-top-right-radius:0!important}
 #wf-page .wf-hero-phone-status{padding-inline:12%;justify-content:space-between;background:linear-gradient(105deg,#d9eee2,#f1f5f2)!important}
 #wf-page .wf-hero-phone-status>svg{width:20.0%;height:auto}
+
+/* Keep the photo-journal headers underneath the system status row on both devices. */
+#wf-page #desktop-wells-section-12 :is([data-node-id="389:3409"],[data-node-id="389:3438"])>.wf-current-preview{top:44px!important;bottom:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important}
+#wf-page .wf-mobile-section .wf-photo-after .wf-photo-journal-screen{top:9.1%!important;border-top-left-radius:0!important;border-top-right-radius:0!important}

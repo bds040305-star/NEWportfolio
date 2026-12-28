@@ -1,5 +1,4 @@
-/* Smartphone-only corrections. Desktop and tablet spreads keep their original layout. */
-#contents .book-mobile-pagination { display: none; }
+/* Native project-card touch scrolling on phones. Book layout is untouched. */
 @media (max-width: 760px) {
   /* The earlier full-bleed rule uses two IDs + !important; override it explicitly. */
   body #works #projectMarqueeViewport {
@@ -24,68 +23,4 @@
     -webkit-user-drag: none;
   }
 
-  /* Preserve the actual PC book spread: both original leaves keep the
-     same geometry, background artwork, type hierarchy and portrait crop.
-     The mobile window shows one full-width leaf of the enlarged spread. */
-  #contents > .portfolio-book {
-    touch-action: pan-y pinch-zoom;
-  }
-  #contents > .portfolio-book:is([data-state="about"], [data-state="experience"]) {
-    width: min(100%, 520px) !important;
-    max-width: 100% !important;
-    height: auto !important;
-    aspect-ratio: auto !important;
-    overflow: hidden;
-    justify-self: center;
-  }
-  #contents > .portfolio-book[data-state="about"] > .book-about-live:not(.book-experience),
-  #contents > .portfolio-book[data-state="experience"] > .book-experience {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    width: 200% !important;
-    max-width: none !important;
-    gap: 0 !important;
-    container-type: inline-size;
-    transform: translate3d(0, 0, 0);
-    transition: transform 340ms cubic-bezier(.22, .7, .25, 1);
-  }
-  #contents > .portfolio-book[data-mobile-leaf="1"][data-state="about"] > .book-about-live:not(.book-experience),
-  #contents > .portfolio-book[data-mobile-leaf="1"][data-state="experience"] > .book-experience {
-    transform: translate3d(-50%, 0, 0);
-  }
-  #contents .book-mobile-pagination:not([hidden]) {
-    display: flex;
-    width: 100%;
-    min-height: 48px;
-    margin-bottom: 12px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-inline: 4px;
-    box-sizing: border-box;
-  }
-  #contents .book-mobile-page-label {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .02em;
-    color: #26221f;
-    text-align: center;
-  }
-  #contents .book-mobile-arrow {
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
-    border: 1px solid #c5b8ac;
-    border-radius: 50%;
-    background: #faf8f4;
-    color: #26221f;
-    font-size: 20px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  #contents .book-mobile-arrow:disabled { opacity: .35; cursor: default; }
-  #contents .book-mobile-arrow:focus-visible { outline: 2px solid #df520b; outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) {
-    #contents > .portfolio-book > .book-about-live { transition: none !important; }
-  }
 }

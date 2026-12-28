@@ -1,0 +1,171 @@
+/* Portfolio case-study typography: phone layouts only.
+   The editorial copy is independent of the original UI mockups and design specimens. */
+@media (max-width: 760px) {
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page) {
+    --case-phone-cover: 32px;
+    --case-phone-title: 24px;
+    --case-phone-key: 20px;
+    --case-phone-card: 16px;
+    --case-phone-body: 14px;
+    --case-phone-label: 12px;
+    --case-phone-caption: 12px;
+    --case-mobile-title: var(--case-phone-title);
+  }
+  /* Cover: title, subtitle, metadata — not three competing headlines. */
+  main:is(#view-lh,#apple-main,#wf-page,#hae-page) .case-heading--cover > h1.case-heading__title {
+    font-size: var(--case-phone-cover) !important;
+    font-weight: 700 !important;
+    line-height: 40px !important;
+    letter-spacing: -.02em;
+    font-family: "Noto Sans KR", sans-serif !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  main:is(#view-lh,#apple-main,#wf-page,#hae-page) .case-heading--cover > .case-heading__lead {
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 24px !important;
+    font-family: "Noto Sans KR", sans-serif !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page) :is(.lh-hero__copy > dl,.apple-cover__details,.rz-hero-meta,.wf-hero-facts,.hae-portfolio-hero__meta) dt {
+    font: 700 12px/16px "Noto Sans KR", sans-serif !important;
+    letter-spacing: .025em;
+    margin-block-end: 4px;
+  }
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page) :is(.lh-hero__copy > dl,.apple-cover__details,.rz-hero-meta,.wf-hero-facts,.hae-portfolio-hero__meta) :is(dd,dd li) {
+    font: 400 14px/20px "Noto Sans KR", sans-serif !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* Same editorial scale regardless of the project's implementation. */
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page)[id] .case-heading:is(.case-heading--section,.case-heading--mobile-section) > :is(.case-heading__eyebrow,.case-heading__title,.case-heading__lead),
+  #razer-view .rz-editorial__head > :is(.rz-section-kicker,.rz-section-title,.rz-section-summary) {
+    font-family: "Noto Sans KR", sans-serif !important;
+    font-variation-settings: normal !important;
+    letter-spacing: normal !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page)[id] .case-heading:is(.case-heading--section,.case-heading--mobile-section) > .case-heading__eyebrow:not(h2,h3),
+  #razer-view .rz-editorial__head > .rz-section-kicker {
+    font-size: var(--case-phone-label) !important;
+    font-weight: 700 !important;
+    line-height: 16px !important;
+  }
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page)[id] .case-heading:is(.case-heading--section,.case-heading--mobile-section) > :is(.case-heading__title,:is(h2,h3).case-heading__eyebrow),
+  #razer-view .rz-editorial__head > .rz-section-title {
+    font-size: var(--case-phone-title) !important;
+    font-weight: 700 !important;
+    line-height: 32px !important;
+  }
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page)[id] .case-heading:is(.case-heading--section,.case-heading--mobile-section) > .case-heading__lead,
+  #razer-view .rz-editorial__head > .rz-section-summary {
+    font-size: var(--case-phone-body) !important;
+    font-weight: 400 !important;
+    line-height: 24px !important;
+  }
+  /* The older Haevichi and footer styles have their own size variables. */
+  #hae-page .case-heading.case-heading--section:has(>.case-heading__title) {
+    --hae-heading-title: 24px;
+    --hae-heading-lead: 14px;
+    --hae-heading-label: 12px;
+  }
+  #hae-page .case-heading.case-heading--section:has(>.case-heading__title) > .case-heading__title {
+    font-size: 24px !important; line-height: 32px !important;
+  }
+  #hae-page .case-heading.case-heading--section:has(>.case-heading__title) > .case-heading__lead {
+    font-size: 14px !important; font-weight: 400 !important; line-height: 24px !important;
+  }
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page) .case-footer .case-footer__heading.case-heading--section {
+    --cf-heading-title: 24px;
+    --cf-heading-lead: 14px;
+    --cf-heading-label: 12px;
+  }
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page) .case-footer .case-footer__heading.case-heading--section > .case-heading__title {
+    font-size: 24px !important; line-height: 32px !important;
+  }
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page) .case-footer .case-footer__heading.case-heading--section > .case-heading__lead {
+    font-size: 14px !important; font-weight: 400 !important; line-height: 24px !important;
+  }
+  /* Existing semantic editorial cards inherit the phone grid; don't enlarge the UI
+     screenshots, source canvases, design tokens, interactive demos or embedded frames. */
+  :is(#view-lh,#apple-main,#wf-page,#hae-page) {
+    --card-key-size: 16px;
+    --card-key-leading: 24px;
+    --card-informed-size: 14px;
+    --card-informed-leading: 20px;
+  }
+  #view-lh .lh-design-decisions__answer, #apple-main .apple-persona__profile {
+    --card-key-size: 20px;
+    --card-key-leading: 28px;
+  }
+  #view-lh :is(.lhx-mobile-section,#family-signature-demo,#lh-implementation-results) :is(h3,h4):not(.case-heading__title,.case-heading__eyebrow,.portfolio-sr-only),
+  #apple-main :is(.atx-mobile-section,#apple-before-after) :is(h3,h4):not(.case-heading__title,.case-heading__eyebrow,.portfolio-sr-only),
+  #wf-page .wf-mobile-section :is(h3,h4):not(.case-heading__title,.case-heading__eyebrow,.wf-visually-hidden),
+  #hae-page :is(.hae-reference,.hae-case-journey,.hae-background,.hae-target,.hae-opportunity,.hae-architecture,.hae-guide,.hae-facility-note,.hae-login-copy) :is(h3,h4):not(.case-heading__title,.case-heading__eyebrow,.portfolio-sr-only):not(:is(.hae-concierge-screen__body,.hae-facility-detail-screen,.hae-facility-gallery-copy,.hae-twin-title,.hae-login-phone__screen,.hae-cover-stage,.hae-guide__specimen) *),
+  #razer-view .rz-editorial :is(h3,h4):not(.rz-section-title,.case-heading__title,.case-heading__eyebrow):not(:is(.rz-my-page__screen,.rz-my-preview,.rz-style__sample) *) {
+    font-size: var(--case-phone-card) !important;
+    font-weight: 700 !important;
+    line-height: 24px !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  #view-lh .lh-design-decisions__answer > h3,
+  #apple-main :is(.apple-persona__profile,.apple-comparison__copy,.apple-outcome__validation) > h3,
+  #wf-page :is(.wf-figma-persona,.wf-reflection-note-copy) > h3,
+  #hae-page :is(.hae-persona-identity,.hae-opportunity__goal) > h3,
+  #razer-view :is(.rz-persona-card,.rz-reflection-latest) h3:not(.rz-section-title) {
+    font-size: var(--case-phone-key) !important;
+    line-height: 28px !important;
+  }
+  #view-lh :is(.lhx-mobile-section,#family-signature-demo) :is(h3,h4) + p:not(.case-heading__lead),
+  #apple-main :is(.atx-mobile-section,#apple-before-after) :is(h3,h4) + p:not(.case-heading__lead),
+  #wf-page .wf-mobile-section :is(h3,h4) + p:not(.case-heading__lead),
+  #hae-page :is(.hae-reference,.hae-case-journey,.hae-background,.hae-target,.hae-opportunity,.hae-architecture,.hae-facility-note,.hae-login-copy) :is(h3,h4) + p:not(.case-heading__lead):not(:is(.hae-concierge-screen__body,.hae-facility-detail-screen,.hae-facility-gallery-copy,.hae-twin-title,.hae-login-phone__screen) *),
+  #razer-view .rz-editorial :is(h3,h4) + p:not(.rz-section-summary):not(:is(.rz-my-page__screen,.rz-my-preview,.rz-style__sample) *) {
+    font-size: var(--case-phone-body) !important;
+    font-weight: 400 !important;
+    line-height: 20px !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* Secondary notes and source labels stay visibly quieter. */
+  #view-lh .lh-family-signature__notice,
+  #apple-main .apple-research__sources,
+  #razer-view .rz-research__source,
+  #wf-page .wf-background-note,
+  #hae-page .hae-reference__comparison > figcaption,
+  main:is(#view-lh,#apple-main,#razer-view,#wf-page,#hae-page) .case-footer__scan > figcaption {
+    font-size: var(--case-phone-caption) !important;
+    font-weight: 400 !important;
+    line-height: 20px !important;
+    word-break: keep-all;
+  }
+  #wf-page .wf-dual-paths h3 { font-size: 16px !important; line-height: 24px !important; }
+  #wf-page .wf-dual-paths p { font-size: 14px !important; line-height: 20px !important; }
+  /* Keep the real case title readable on narrow phones, preserving the Razer
+     decorative wordmark rather than changing its original artwork. */
+  #razer-view .rz-hero-meta :is(dd,li) { font-weight: 400 !important; }
+  #razer-view #razer-hero { display: flex; flex-direction: column; }
+  #razer-view #razer-hero .rz-hero-stage { order: 0; height: 1036px; }
+  #razer-view #razer-hero [data-node-id="381:74003"] { display: none !important; }
+  #razer-view #razer-hero #razer-hero-title {
+    order: 1; position: static !important; display: grid !important;
+    clip: auto !important; clip-path: none !important;
+    width: calc(1920px * var(--razer-zoom, 1)); height: auto !important;
+    zoom: calc(1 / var(--razer-zoom, 1));
+    overflow: visible !important; white-space: normal !important;
+    margin: 0 !important; padding: 0 20px 12px !important;
+    box-sizing: border-box; text-align: center;
+    font: 700 32px/40px "Noto Sans KR", sans-serif !important;
+    color: #aeff00; gap: 8px;
+  }
+  #razer-view #razer-hero #razer-hero-title > span:last-child {
+    color: #fff; font: 400 16px/24px "Noto Sans KR", sans-serif;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  #razer-view #razer-hero .rz-hero-meta { order: 2; }
+
+}

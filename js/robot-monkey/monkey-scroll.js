@@ -15,9 +15,9 @@ export function followPortfolioScroll(host) {
   const bridge = document.getElementById('monkeyBridge');
   const works = document.getElementById('works');
   const projectTitle = document.getElementById('works-title');
-  const playgroundTile = document.querySelector('#playground-monkey-box img');
+  const beautySection = document.getElementById('playground');
   const originalParent = host.parentElement;
-  if (!skillsTitle || !projectTitle) return;
+  if (!skillsTitle || !projectTitle || !beautySection) return;
   const updateDialogue = createMonkeyDialogue(host);
 
   // Measure the title text, not the full heading box, when docking beside it.
@@ -128,21 +128,17 @@ export function followPortfolioScroll(host) {
     const vw = window.innerWidth;
     const bounds = book.getBoundingClientRect();
     const title = titleTextBounds(projectTitle);
-    const tile = playgroundTile.getBoundingClientRect();
     const canvasWidth = host.clientWidth || (mobile ? vw : Math.min(vw * .58, 810));
     const canvasHeight = host.clientHeight || (mobile ? vh * .65 : Math.min(vh * .83, 790));
-    const tileScale = .94 * Math.min(tile.width / canvasWidth, tile.height / canvasHeight);
     const titleGap = mobile ? 5 : 12;
     const titleScale = Math.min(mobile ? .12 : .14, Math.max(.04, (vw - title.right - titleGap * 2) / canvasWidth));
     const titleX = (title.right + titleGap + canvasWidth * titleScale * .5) / vw;
     const titleY = (title.top + title.height * .57) / vh;
-    const tileX = (tile.left + tile.width * .5) / vw;
-    const tileY = (tile.top + tile.height * .5) / vh;
-    const tileTop = tile.top + y;
     const titleDock = worksStart - vh * .18;
-    const leaveTitle = Math.max(titleDock + vh * .18, tileTop - vh * .92);
-    const enterTile = Math.max(leaveTitle + vh * .20, tileTop + tile.height * .5 - vh * .55);
-    const leaveTile = tileTop + tile.height;
+    const beautyTop = top(beautySection);
+    // Finish the mascot's guide at the project section, before beauty artwork appears.
+    const leaveTitle = Math.max(titleDock + vh * .18, beautyTop - vh * 1.30);
+    const offstage = Math.max(leaveTitle + vh * .22, beautyTop - vh);
     const titleHold = [leaveTitle, titleX, titleY, titleScale, 1];
     // Each pose specifies scroll position, viewport coordinates, scale, and opacity.
     const poses = [
@@ -156,8 +152,7 @@ export function followPortfolioScroll(host) {
       [worksStart - vh * .50, mobile ? .76 : .79, .33, .39, 1],
       [titleDock, titleX, titleY, titleScale, 1],
       titleHold,
-      [enterTile, tileX, tileY, tileScale, 1],
-      [leaveTile, tileX, tileY, tileScale, 1]
+      [offstage, titleX, titleY, titleScale, 0]
     ];
 
     // Short sections can put nearby landmarks at the same scroll position.
@@ -165,10 +160,9 @@ export function followPortfolioScroll(host) {
       poses[i][0] = Math.max(poses[i][0], poses[i - 1][0] + 1);
     }
     const last = poses.at(-1);
-    const inPlayground = y >= enterTile && y < last[0];
-    host.toggleAttribute('data-in-playground', inPlayground);
     host.toggleAttribute('data-offstage', y >= last[0]);
     if (y >= last[0]) {
+      host.inert = true;
       book.removeAttribute('data-monkey-behind');
       updateDialogue(null);
       clearTimeout(stopTimer);
@@ -184,9 +178,7 @@ export function followPortfolioScroll(host) {
     const eased = t * t * (3 - 2 * t);
     const interpolate = index => from[index] + (to[index] - from[index]) * eased;
     let x = interpolate(1);
-    // Bring the model back from the top edge as the first tile enters view.
-    const sourceY = from === titleHold ? Math.max(from[2], -.12) : from[2];
-    let screenY = (sourceY + (to[2] - sourceY) * eased) * vh;
+    let screenY = interpolate(2) * vh;
     let scale = interpolate(3);
     let opacity = interpolate(4);
     const turnStart = poses[4][0];
@@ -469,7 +461,7 @@ export function followPortfolioScroll(host) {
   }
 
   const layout = new ResizeObserver(schedule);
-  [hero, contents, book, experienceLanding, keywords, bridge, works, projectTitle, playgroundTile].forEach(section => layout.observe(section));
+  [hero, contents, book, experienceLanding, keywords, bridge, works, projectTitle, beautySection].forEach(section => layout.observe(section));
   new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   const titleHeader = projectTitle.closest('.project-marquee-head');
   titleHeader.addEventListener('transitionend', schedule);

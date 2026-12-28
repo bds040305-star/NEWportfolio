@@ -65,8 +65,6 @@
 <link rel="stylesheet" href="css/project-details/accessibility.css?v=dialog-focus">
 <link rel="stylesheet" id="razer-card-corner-fix" href="css/pages/index/razer-card-corner-fix.css?v=asset-separation">
 <link rel="stylesheet" href="css/project-details/home-heading-rhythm.css?v=light01">
-<link rel="stylesheet" id="monkey-manual-style" href="css/pages/index/monkey-manual-style.css?v=asset-separation">
-<link rel="stylesheet" href="css/pages/index/monkey-editions.css?v=studio-black-white">
 <link rel="stylesheet" href="css/project-details/editorial-wrap.css?v=balanced-copy">
 <link rel="stylesheet" href="css/project-details/semantic-navigation.css?v=menu-structure">
 </head>
@@ -473,10 +471,6 @@
       <h2 class="portfolio-display portfolio-section-title" id="playground-title" data-case-type-size="72">BEAUTY DESIGN</h2>
       <p class="portfolio-beauty-lead">뷰티 상세페이지 리디자인 · 제품 연출 · 광고 배너</p>
       <ul class="portfolio-playground-grid">
-        <li id="playground-monkey-box">
-          <img src="assets/images/portfolio-media/transparent-placeholder.svg" width="190" height="190" alt="" aria-hidden="true">
-          <button type="button" id="monkey-manual-open" aria-label="옹심이 사용설명서 열기" aria-haspopup="dialog" aria-controls="monkey-manual"></button>
-        </li>
         <li><a class="portfolio-playground-card" data-playground-preview data-preview-title="더샘 키스홀릭 립스틱 매트 RD07" href="playground/the-saem.html?v=rd07-production-date&amp;wrap=balanced&amp;mobile=type-grid" aria-label="더샘 키스홀릭 립스틱 매트 RD07 트리플 레드 상세페이지 보기"><img src="assets/images/playground/the-saem/cover.webp" width="190" height="190" alt="" loading="lazy" decoding="async"></a></li>
         <li><a class="portfolio-playground-card" data-playground-preview href="playground/about-tone.html?v=production-credits&amp;wrap=balanced&amp;mobile=type-grid" aria-label="어바웃톤 블러 파우더 팩트 상세페이지 보기"><img src="assets/images/playground/about-tone/cover.webp" width="190" height="190" alt="" loading="lazy" decoding="async"></a></li>
         <li><a class="portfolio-playground-card" data-playground-preview data-preview-title="바이레도 루즈 카오티크" href="playground/byredo.html?v=work-credits&amp;wrap=balanced&amp;mobile=type-grid" aria-label="바이레도 루즈 카오티크 제품 콘셉트 컷 보기"><img src="assets/images/playground/byredo/cover.webp?v=surface-retouch" width="190" height="190" alt="" loading="lazy" decoding="async"></a></li>
@@ -510,47 +504,6 @@
   <script src="js/pages/index/script-02.js?v=20261228-no-legacy-modal"></script>
 
 
-  <dialog id="monkey-manual" aria-labelledby="monkey-manual-title">
-    <div class="monkey-manual__header">
-      <h2 id="monkey-manual-title" class="edition-visually-hidden">원숭이 사용설명서</h2>
-    <div class="edition-tabs" role="tablist" aria-label="원숭이 팝업 메뉴">
-      <button type="button" id="monkey-play-tab" role="tab" aria-selected="true" aria-controls="monkey-play-panel">사용설명서</button>
-      <button type="button" id="monkey-edition-tab" role="tab" aria-selected="false" aria-controls="monkey-edition-gallery" tabindex="-1">에디션</button>
-    </div>
-      <form method="dialog"><button class="monkey-manual__close" type="submit" autofocus aria-label="사용설명서 닫기">×</button></form>
-    </div>
-
-    <div id="monkey-play-panel" role="tabpanel" aria-labelledby="monkey-play-tab">
-    <div class="monkey-manual__stage">
-      <div id="monkey-manual-model"></div>
-      <img class="monkey-manual__placeholder" src="assets/images/header-robot-logo.svg" alt="" width="101" height="77">
-      <p class="monkey-manual__status" role="status"></p>
-    </div>
-    <div class="monkey-manual__guide">
-      <p id="monkey-manual-intro">내 몸을 콕 눌러봐!</p>
-      <ul>
-        <li><button type="button" data-manual-part="foot" disabled><span>발</span> · 춤추기</button></li>
-        <li><button type="button" data-manual-part="hand" disabled><span>손</span> · 바나나 냠냠</button></li>
-        <li><button type="button" data-manual-part="body" disabled><span>몸통</span> · 인사하기</button></li>
-        <li><button type="button" data-manual-part="face" disabled><span>얼굴</span> · 바나나 던지기</button></li>
-      </ul>
-    </div>
-    </div>
-    <section id="monkey-edition-gallery" role="tabpanel" aria-labelledby="monkey-edition-tab" hidden>
-      <img src="assets/images/portfolio-media/transparent-placeholder.svg" id="monkey-edition-poster" class="edition-poster" width="1000" height="1000" alt="" decoding="async">
-      <ul class="edition-options" aria-label="에디션 선택">
-        <li><button type="button" data-monkey-edition="0" aria-pressed="true" aria-label="오리지널 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/standard.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="1" aria-pressed="false" aria-label="봄 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/spring.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="2" aria-pressed="false" aria-label="여름 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/summer.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="3" aria-pressed="false" aria-label="가을 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/autumn.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="4" aria-pressed="false" aria-label="겨울 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/winter.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="5" aria-pressed="false" aria-label="크리스마스 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/christmas.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-        <li><button type="button" data-monkey-edition="6" aria-pressed="false" aria-label="순금 에디션 보기"><img src="assets/images/portfolio-media/transparent-placeholder.svg" data-edition-src="assets/images/ongsimi-editions/gold.webp" width="1000" height="1000" alt="" decoding="async"></button></li>
-      </ul>
-      <p class="edition-visually-hidden" aria-live="polite" id="monkey-edition-announcement"></p>
-    </section>
-  </dialog>
-  <script src="js/pages/index/monkey-manual.js?v=optimized-mesh-20261225" defer></script>
 <div id="caseStudyOverlay" inert role="dialog" aria-modal="true" aria-label="프로젝트 상세 페이지" aria-hidden="true">
   <button id="caseStudyClose" type="button" aria-label="프로젝트 목록으로 돌아가기">← PROJECTS</button>
   <div id="caseStudyLoading" role="status" aria-atomic="true"><span aria-hidden="true"></span><p>PROJECT LOADING</p></div>
@@ -684,7 +637,7 @@
 
 <link rel="stylesheet" href="css/pages/index/style-48.css?v=book-dance">
 
-<script type="module" src="js/robot-monkey/portfolio-monkey.js?v=optimized-mesh-20261225"></script>
+<script type="module" src="js/robot-monkey/portfolio-monkey.js?v=beauty-no-manual-20261228"></script>
 <link rel="stylesheet" id="dasom-monkey-drag-cue-style" href="css/pages/index/dasom-monkey-drag-cue-style.css">
 <link rel="stylesheet" id="dasom-monkey-ux-refinement-2026" href="css/pages/index/dasom-monkey-ux-refinement-2026.css">
 

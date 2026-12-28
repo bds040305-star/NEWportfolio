@@ -1,0 +1,10 @@
+/* Short mobile-only editorial copy. Desktop text and artwork stay unchanged. */
+.beauty-mobile-row, .beauty-phone-copy { display: none !important; }
+@media (max-width: 760px) {
+  .beauty-wide-only, .beauty-wide-copy { display: none !important; }
+  .beauty-mobile-row { display: grid !important; }
+  .beauty-phone-copy { display: inline !important; }
+  .at-project__intro .beauty-mobile-row,
+  .saem-intro .beauty-mobile-row,
+  .sidmool-intro .beauty-mobile-row { padding-block: 8px !important; }
+}

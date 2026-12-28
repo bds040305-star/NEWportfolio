@@ -10,6 +10,7 @@ harvest:['/journal/8','성장 확인'],history:['/journal/9','수확 이력'],no
  'product-compare':['/rental/1','제품 상세 · 비교'],'rental-form':['/rental/2','렌탈 상담 신청'],'rental-complete':['/rental/4','상담 완료 체험'],'grow-plant':['/experience/1','모종 장착'],'grow-water':['/experience/2','물 채우기'],'grow-light':['/experience/3','조명 켜기'],'grow-harvest':['/experience/4','수확하기'],'grow-complete':['/experience/5','수확 완료'],
 my:['/my/1','마이페이지'],fami:['/fami/5','팜이 상담 · 물 보충 안내'],signup:['/signup/1','회원가입'],login:['/login/1','로그인'],reset:['/login/6','비밀번호 찾기']};
 let active=null;
+const originalArt=matchMedia('(max-width: 767px)');
 const entries=[];
 // Match the portfolio's latest Figma copy only in its embedded personal-demo previews.
 // Restrict edits to the specific authored labels; standalone demo and input behavior stay intact.
@@ -54,6 +55,7 @@ function install(host,key,image=null,geometry=null){
   clearTimeout(this.timeout);this.copyObserver?.disconnect();this.copyObserver=null;this.frame?.remove();this.frame=null;layer.classList.remove('is-active');layer.querySelector('.wf-current-external')?.remove();
   launch.disabled=false;launch.firstChild.textContent='직접 체험 ↗';if(active===this)active=null;
  },open(override=this.route){
+  if(originalArt.matches)return;
   if(active===this&&this.frame&&this.openedRoute===override)return;active?.close();this.openedRoute=override;active=this;let frame=document.createElement('iframe');this.frame=frame;frame.title=label+' — 실제 웰스팜 웹 체험';frame.setAttribute('allow','fullscreen');frame.referrerPolicy='strict-origin-when-cross-origin';
   launch.disabled=true;launch.firstChild.textContent='연결 중…';layer.append(frame);this.fit();
   const url=override==='/'?demo:demo+'#'+override;
@@ -102,11 +104,11 @@ img('.wf-harvest-growth .wf-harvest-phone-status img','harvest',[.313,.160,.400,
 img('.wf-daily-care-phone','care');
 img('.wf-daily-journal-phone img','journal');
 const steps=page.querySelectorAll('.wf-notifications-step img');steps.forEach((image,i)=>{if(i<3){const host=image.parentElement;if(getComputedStyle(host).position==='static')host.style.position='relative';install(host,['notifications','inbox','water-guide'][i],image,[.17,.055,.66,.91]);}});
-img('.wf-mypage-phone-status picture img','my',()=>innerWidth>767?[.33,.035,.34,.94]:[.17,.04,.66,.94]);
+img('.wf-mypage-phone-status picture img','my',[.33,.035,.34,.94]);
 img('.wf-account-stage:nth-child(1) img','signup');
 img('.wf-account-stage:nth-child(3) img','reset');
 // Link helper cards to an actual current smart-control screen, rather than outdated aliases.
-function enterControl(el,path){el?.addEventListener('click',e=>{if(!controls||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();controls.layer.scrollIntoView({behavior:'smooth',block:'center'});controls.open(path);});}
+function enterControl(el,path){el?.addEventListener('click',e=>{if(originalArt.matches||!controls||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();controls.layer.scrollIntoView({behavior:'smooth',block:'center'});controls.open(path);});}
 enterControl(node('113:10448'),'/control/3');
 for(const [id,path] of [['113:9632','/control/2'],['113:9638','/control/6']])enterControl(node(id),path);
 for(const link of page.querySelectorAll('a[href*="Wells-Mini-Farm/#/"]')){
@@ -116,6 +118,7 @@ for(const link of page.querySelectorAll('a[href*="Wells-Mini-Farm/#/"]')){
 let pending=0;
 function selectVisible(){
  pending=0;
+ if(originalArt.matches){active?.close();return;}
  const h=innerHeight;
  const visible=entries.map(item=>{const r=item.layer.getBoundingClientRect();const overlap=Math.max(0,Math.min(h,r.bottom)-Math.max(0,r.top));if(overlap<Math.min(70,r.height*.18))item.blocked=false;return {item,r,overlap,ratio:r.height?overlap/r.height:0};}).filter(x=>x.r.width>0&&x.r.height>0&&x.overlap>=Math.min(160,x.r.height*.55)&&!x.item.blocked);
  const current=visible.find(x=>x.item===active);
@@ -127,5 +130,6 @@ function selectVisible(){
 function queue(){clearTimeout(pending);pending=setTimeout(selectVisible,220);}
 window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);window.addEventListener('load',queue,{once:true});queue();
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){active.blocked=true;active.close();}});
+originalArt.addEventListener('change',queue);
 window.addEventListener('pagehide',()=>active?.close());
 })();

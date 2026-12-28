@@ -234,3 +234,26 @@
     font-size: 40px !important; line-height: 48px !important;
   }
 }
+
+/* Phone-only: protect the authored desktop mockup artwork from nested
+   responsive web apps, without altering device frames or their crops. */
+@media (max-width: 760px) {
+  #razer-view .rz-inline-frame,
+  #view-lh :is(.lh-live-viewport,.lh-live-retry),
+  #hae-page :is(.hae-live-current,.hae-live-phone-status) {
+    display:none!important;
+  }
+  #razer-view .razer-video-poster {opacity:1!important;visibility:visible!important;}
+}
+@media (max-width: 767px) {
+  #wf-page .wf-current-preview :is(iframe,.wf-current-launch,.wf-current-close,.wf-current-external) {
+    display:none!important;
+  }
+  #wf-page .wf-current-preview .wf-current-shot {visibility:visible!important;opacity:1!important;}
+  #wf-page .wf-current-preview {pointer-events:none!important;}
+  #wf-page .wf-mypage-phone-status {width:100%;max-width:none;min-width:0;}
+  #wf-page .wf-mypage-phone-status picture {width:100%;max-width:none;}
+  #wf-page .wf-mypage-phone-status picture img {width:100%;height:auto;object-fit:contain;}
+  #wf-page .wf-mypage-phone-status .wf-phone-overlay-desktop {display:block!important;}
+  #wf-page .wf-mypage-phone-status .wf-phone-overlay-mobile {display:none!important;}
+}

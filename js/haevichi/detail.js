@@ -13,6 +13,7 @@
   let active = null, motion = null, resizeFrame = 0;
   const legacyCanvas = page.querySelector('.hae-legacy-canvas');
   const compactLayout = matchMedia('(max-width: 1024px)');
+  const originalArt = matchMedia('(max-width: 760px)');
   const roomSection = document.getElementById('haevichi-section-12');
   const fluidSections = Array.from(legacyCanvas.querySelectorAll(
     ':scope > :is(#haevichi-section-13, #haevichi-section-14, #haevichi-section-15, #haevichi-section-16, #haevichi-section-17, #haevichi-section-18, #haevichi-final-design)'
@@ -128,7 +129,7 @@
     return visibleW * visibleH;
   }
   function openLive(item, manual = false) {
-    if (!item || item.iframe || !item.host.clientWidth || !item.host.clientHeight) return;
+    if (originalArt.matches || !item || item.iframe || !item.host.clientWidth || !item.host.clientHeight) return;
     const url = routeFor(item, manual);
     if (!url) {
       item.host.dataset.liveState = 'awaiting';
@@ -171,7 +172,7 @@
     sizeLive(item);
   }
   function addLive(target, label, path, width, region = {}, guard = null, locked = false) {
-    if (!target || designMode) return;
+    if (originalArt.matches || !target || designMode) return;
     const host = document.createElement('div');
     host.className = 'hae-live hae-live-current';
     host.dataset.liveState = 'idle';
@@ -189,7 +190,7 @@
     return item;
   }
   function addImageLive(img, regions) {
-    if (!img || designMode) return;
+    if (originalArt.matches || !img || designMode) return;
     const wrap = document.createElement('div');
     wrap.className = 'hae-live-image' + (img.className ? ' ' + img.className : '');
     const [imageW,imageH] = regions[0][4];
@@ -251,6 +252,7 @@
 
   let scheduled = false;
   function refreshLive() {
+    if (originalArt.matches) { if(active) closeLive(); return; }
     if (scheduled) return;
     scheduled = true;
     requestAnimationFrame(() => {

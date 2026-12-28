@@ -4,6 +4,7 @@
   if (!root || root.dataset.lhEnhanced === 'true') return;
   root.dataset.lhEnhanced = 'true';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const originalArt = matchMedia('(max-width: 760px)');
   const motion = window.gsap;
 
   const strategy = root.querySelector('#lh-design-strategy');
@@ -122,7 +123,7 @@
     viewport.dataset.screenScale = String(scale);
   }
   function mountScreen(glass, route, statusHeight) {
-    if (glass.dataset.livePage) return;
+    if (originalArt.matches || glass.dataset.livePage) return;
     if (getComputedStyle(glass).position === 'static') glass.style.position = 'relative';
     glass.classList.add('lh-live-mockup');
     glass.dataset.livePage = route[0];
@@ -168,7 +169,7 @@
       glass.dataset.liveState = 'unavailable';
     });
     const load = () => {
-      if (frame.hasAttribute('src')) return;
+      if (originalArt.matches || frame.hasAttribute('src')) return;
       viewport.dataset.state = 'loading';
       glass.dataset.liveState = 'loading';
       frame.src = url;

@@ -1,4 +1,5 @@
 /* Smartphone-only corrections. Desktop and tablet spreads keep their original layout. */
+#contents .book-mobile-pagination { display: none; }
 @media (max-width: 760px) {
   /* The earlier full-bleed rule uses two IDs + !important; override it explicitly. */
   body #works #projectMarqueeViewport {
@@ -23,7 +24,7 @@
     -webkit-user-drag: none;
   }
 
-  /* Read the two book leaves independently, top to bottom, at phone width. */
+  /* Display the current book leaf at full phone width. */
   #contents > .portfolio-book:is([data-state="about"], [data-state="experience"]) {
     width: min(100%, 520px) !important;
     max-width: 100% !important;
@@ -138,4 +139,68 @@
   #contents .experience-album-single img { aspect-ratio: 16 / 9; }
   #contents .experience-album-caption::before { display: none; }
   #contents .book-experience-copy .experience-album-year { font-size: 12px; }
+
+  /* Keep the book in place; only the selected leaf is visible on a phone. */
+  #contents > .portfolio-book {
+    touch-action: pan-y;
+  }
+  #contents .book-mobile-pagination:not([hidden]) {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-inline: 4px;
+    box-sizing: border-box;
+  }
+  #contents .book-mobile-page-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: #26221f;
+    text-align: center;
+  }
+  #contents .book-mobile-arrow {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border: 1px solid #c5b8ac;
+    border-radius: 50%;
+    background: #faf8f4;
+    color: #26221f;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #contents .book-mobile-arrow:disabled { opacity: .35; cursor: default; }
+  #contents .book-mobile-arrow:focus-visible { outline: 2px solid #df520b; outline-offset: 2px; }
+  #contents > .portfolio-book[data-mobile-leaf="0"] .book-about-live > .book-about-right,
+  #contents > .portfolio-book[data-mobile-leaf="1"] .book-about-live > .book-about-left {
+    display: none !important;
+  }
+  #contents .portfolio-book[data-state="about"] > .book-about-live:not(.book-experience) > .book-about-right {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 24px 16px;
+  }
+  #contents .portfolio-book[data-state="about"] .book-about-history { gap: 16px; }
+  #contents .portfolio-book[data-state="about"] .book-about-history h3,
+  #contents .portfolio-book[data-state="about"] .book-about-tools h3 { font-size: 16px; }
+  #contents .portfolio-book[data-state="about"] .book-about-history li { font-size: 13px; padding-left: 1em; }
+  #contents .portfolio-book[data-state="about"] .book-about-history li::before { left: 0; width: .45em; height: .45em; }
+  #contents .portfolio-book[data-state="about"] .book-about-tools {
+    border-top: 0;
+    border-left: 1px solid var(--book-orange);
+    padding: 0 0 0 8px;
+  }
+  #contents .portfolio-book[data-state="about"] .book-about-tools h4 {
+    font-size: 12px;
+    padding-right: .85em;
+    clip-path: none;
+    white-space: normal;
+  }
+  #contents .portfolio-book[data-state="about"] .book-about-tools ul { padding: 6px; }
+  #contents .portfolio-book[data-state="about"] .book-about-tools li { font-size: 12px; gap: .25em; }
 }

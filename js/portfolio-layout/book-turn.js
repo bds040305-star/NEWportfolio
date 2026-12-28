@@ -19,6 +19,87 @@
   const turnDuration = 1100;
   const landingDuration = 180;
 
+  // On phones, the open book displays one leaf at a time.
+  const mobile = matchMedia('(max-width: 760px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const pager = book.querySelector('.book-mobile-pagination');
+  const mobilePrev = pager?.querySelector('[data-book-leaf-step="-1"]');
+  const mobileNext = pager?.querySelector('[data-book-leaf-step="1"]');
+  const mobileLabel = pager?.querySelector('.book-mobile-page-label');
+  let leaf = 0;
+  let touchStart = null;
+  let suppressClickUntil = 0;
+  let leafAnimation = null;
+  function visibleLeaf() {
+    const spread = current === 'experience' ? book.querySelector('.book-experience') :
+      book.querySelector('.book-about-live:not(.book-experience)');
+    return spread?.querySelector(leaf === 0 ? '.book-about-left' : '.book-about-right');
+  }
+  function refreshLeaf(direction = 0) {
+    leafAnimation?.cancel();
+    leafAnimation = null;
+    if (!mobile.matches || current === 'contents') {
+      delete book.dataset.mobileLeaf;
+      if (pager) pager.hidden = true;
+      return;
+    }
+    book.dataset.mobileLeaf = String(leaf);
+    if (!pager) return;
+    pager.hidden = false;
+    mobileLabel.textContent = (current === 'about' ? 'ABOUT ME' : 'EXPERIENCE') + '  ' + (leaf + 1) + ' / 2';
+    mobilePrev.disabled = false;
+    mobilePrev.setAttribute('aria-label', leaf === 0 ? (current === 'about' ? '목차로 돌아가기' : 'About Me로 돌아가기') : '이전 페이지');
+    mobileNext.disabled = current === 'experience' && leaf === 1;
+    mobileNext.setAttribute('aria-label', current === 'about' && leaf === 1 ? '경험 이야기 보기' : '다음 페이지');
+    const page = visibleLeaf();
+    if (direction && page?.animate && !reduced.matches) {
+      leafAnimation = page.animate(
+        [{opacity: .4, transform: 'perspective(850px) rotateY(' + (-direction * 13) + 'deg) translateX(' + (direction * 14) + 'px)'}, {opacity: 1, transform: 'none'}],
+        {duration: 320, easing: 'cubic-bezier(.22,.7,.25,1)'}
+      );
+    }
+  }
+  function stepLeaf(direction) {
+    if (!mobile.matches || turning) return;
+    if (current === 'contents') {
+      if (direction > 0) turn('about');
+      return;
+    }
+    const nextLeaf = leaf + direction;
+    if (nextLeaf >= 0 && nextLeaf <= 1) {
+      leaf = nextLeaf;
+      refreshLeaf(direction);
+    } else if (direction > 0 && current === 'about') {
+      turn('experience');
+    } else if (direction < 0) {
+      turn(current === 'experience' ? 'about' : 'contents');
+    }
+  }
+  mobilePrev?.addEventListener('click', () => stepLeaf(-1));
+  mobileNext?.addEventListener('click', () => stepLeaf(1));
+  mobile.addEventListener('change', () => refreshLeaf());
+  book.addEventListener('touchstart', event => {
+    if (!mobile.matches || event.touches.length !== 1 || event.target.closest('.book-mobile-pagination')) return;
+    const point = event.touches[0];
+    touchStart = {x: point.clientX, y: point.clientY};
+  }, {passive: true});
+  book.addEventListener('touchcancel', () => { touchStart = null; }, {passive: true});
+  book.addEventListener('touchend', event => {
+    if (!touchStart || !event.changedTouches.length) return;
+    const point = event.changedTouches[0], dx = point.clientX - touchStart.x, dy = point.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    suppressClickUntil = Date.now() + 400;
+    stepLeaf(dx < 0 ? 1 : -1);
+  }, {passive: true});
+  book.addEventListener('click', event => {
+    if (event.detail && Date.now() < suppressClickUntil) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+
+
   function resize() {
     const dpr = Math.min(1.25, window.devicePixelRatio || 1);
     cv.width = Math.round(book.clientWidth * dpr);
@@ -101,6 +182,8 @@ const shade=ctx.createLinearGradient(lo,0,hi,0);shade.addColorStop(0,'rgba(57,44
       showPage(left, image);
       showPage(right, image);
       book.dataset.state = to;
+      leaf = transition.from === 'experience' && to === 'about' ? 1 : 0;
+      refreshLeaf(to === 'contents' ? 0 : transition.from === 'experience' ? -1 : 1);
       hotspot.hidden = forward.hidden = to !== 'contents';
       if (experience) experience.hidden = to !== 'about';
       back.hidden = to === 'contents';
@@ -125,7 +208,7 @@ const shade=ctx.createLinearGradient(lo,0,hi,0);shade.addColorStop(0,'rgba(57,44
       }
       if (restoreFocus) (to === 'contents' ? forward : back).focus({preventScroll:true});
     }
-    if (matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches) {
+    if (reduced.matches || (mobile.matches && current !== 'contents')) {
       finish();
       return;
     }
@@ -146,12 +229,13 @@ const shade=ctx.createLinearGradient(lo,0,hi,0);shade.addColorStop(0,'rgba(57,44
         requestAnimationFrame(frame);
       } else {
         drawTurn(1, dir, showPrint);
-        finish(true);
+        finish(!mobile.matches);
       }
     }
     requestAnimationFrame(frame);
   }
   if (ctx) new ResizeObserver(resize).observe(book);
+  refreshLeaf();
   book.addEventListener('book-open-about', () => {
     if (turning) openAboutWhenSettled = true;
     else turn('about');

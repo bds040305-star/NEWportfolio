@@ -72,48 +72,108 @@
     return sheet;
   }
 
+  // Use the desktop book's curved-strip technique on one right-hand leaf.
+  // The canvas extends beyond the left binding, so the paper is not boxed in.
+  function drawMobileFold(progress, source, sourceLeaf) {
+    const W=cv.clientWidth,H=cv.clientHeight,w=book.clientWidth,h=book.clientHeight;
+    if (!ctx || !W || !H || !w || !h) return;
+    ctx.clearRect(0,0,W,H);
+    const originX=W-w, originY=(H-h)/2;
+    const theta=-Math.PI*progress, cosine=Math.cos(theta), wave=Math.sin(Math.PI*progress);
+    const curvature=wave*w*.16,n=36;
+    const X=u=>originX+w*u*cosine+curvature*Math.sin(Math.PI*u)*(.78+.22*Math.abs(cosine));
+    const Y=u=>originY-wave*h*.052*Math.sin(Math.PI*u);
+    const paperPath=()=>{
+      ctx.beginPath();ctx.moveTo(X(0),Y(0));
+      for(let i=1;i<=n;i++)ctx.lineTo(X(i/n),Y(i/n));
+      for(let i=n;i>=0;i--)ctx.lineTo(X(i/n),Y(i/n)+h);
+      ctx.closePath();
+    };
+    // Soft contact shadow stays on the newly revealed right-hand page.
+    ctx.save();
+    const cast=ctx.createLinearGradient(originX,0,originX+Math.max(12,w*.44*wave),0);
+    cast.addColorStop(0,'rgba(49,35,22,'+(.23*wave)+')');
+    cast.addColorStop(1,'rgba(49,35,22,0)');
+    ctx.fillStyle=cast;ctx.fillRect(originX,originY,w,h);ctx.restore();
+
+    const points=Array.from({length:n+1},(_,i)=>X(i/n));
+    const lo=Math.min(...points),hi=Math.max(...points);
+    if(hi-lo<1)return;
+    ctx.save();paperPath();ctx.clip();
+    const paper=ctx.createLinearGradient(lo,0,hi,0);
+    paper.addColorStop(0,'#d7cec4');paper.addColorStop(.20,'#faf7f1');
+    paper.addColorStop(.67,'#fdfbf7');paper.addColorStop(1,'#e4dcd3');
+    ctx.fillStyle=paper;ctx.fillRect(lo-2,originY-h*.08,hi-lo+4,h*1.16);
+    const printed=progress<.5 && source?.complete && source.naturalWidth && source.naturalHeight;
+    if(printed){
+      const imageW=source.naturalWidth/2,baseX=sourceLeaf*imageW;
+      for(let i=0;i<n;i++){
+        const u0=i/n,u1=(i+1)/n,x0=X(u0),x1=X(u1),y0=Y(u0),y1=Y(u1);
+        const sw=imageW*(u1-u0),sx=baseX+u0*imageW;
+        if(x1-x0<.06)continue;
+        ctx.save();ctx.translate(x0,y0);
+        ctx.transform((x1-x0)/sw,(y1-y0)/sw,0,1,0,0);
+        ctx.drawImage(source,sx,0,sw,source.naturalHeight,0,0,sw+.8,h);
+        ctx.restore();
+      }
+    }
+    const shade=ctx.createLinearGradient(lo,0,hi,0);
+    shade.addColorStop(0,'rgba(46,32,20,'+(.16*wave)+')');
+    shade.addColorStop(.31,'rgba(255,253,248,'+(.13*wave)+')');
+    shade.addColorStop(.66,'rgba(255,253,248,'+(.06*wave)+')');
+    shade.addColorStop(1,'rgba(46,32,20,'+(.22*wave)+')');
+    ctx.fillStyle=shade;ctx.fillRect(lo-2,originY-h*.08,hi-lo+4,h*1.16);
+    ctx.restore();
+    ctx.beginPath();ctx.moveTo(X(1),Y(1));ctx.lineTo(X(1),Y(1)+h);
+    ctx.strokeStyle='rgba(88,65,44,'+(.18+.24*wave)+')';
+    ctx.lineWidth=Math.max(.7,1.6*wave);ctx.stroke();
+  }
+
   async function mobileTurn(to, leaf = 0) {
     if (turning || (current === to && leaf === mobileLeaf)) return;
     turning = true;
-    const previous = current;
+    const previous = current,previousLeaf=mobileLeaf;
     const transition = {from: previous, to};
     const backward = to === 'contents' || (previous === 'experience' && to === 'about') ||
-      (previous === to && leaf < mobileLeaf);
-    const motion = !reduced.matches && typeof book.animate === 'function';
-    const outgoing = motion ? snapshotMobilePage() : null;
-    if (previous !== to) book.dispatchEvent(new CustomEvent('book-turn-start', {detail: transition}));
-    if (outgoing) book.append(outgoing);
-    // Reveal the next real sheet beneath the turning paper; the book itself stays still.
-    current = to; mobileLeaf = leaf;
-    const image = to === 'contents' ? imgC : imgA;
-    showPage(left,image); showPage(right,image);
-    book.dataset.state = to;
+      (previous === to && leaf < previousLeaf);
+    const motion = !reduced.matches && !!ctx;
+    const printedState=backward?to:previous;
+    const source=printedState==='contents'?imgC:printedState==='about'?imgA:null;
+    const sourceLeaf=printedState==='contents'?1:backward?leaf:previousLeaf;
+    if(motion && source && !source.complete){try{await source.decode();}catch{}}
+    const outgoing=motion && backward?snapshotMobilePage():null;
+    if(previous!==to)book.dispatchEvent(new CustomEvent('book-turn-start',{detail:transition}));
+    if(outgoing)book.append(outgoing);
+    current=to;mobileLeaf=leaf;
+    const image=to==='contents'?imgC:imgA;
+    showPage(left,image);showPage(right,image);
+    book.dataset.state=to;
     syncMobileBook();
-    let incoming;
-    if (outgoing) {
-      if (backward) { incoming=snapshotMobilePage(); book.append(incoming); }
-      const moving=backward ? incoming : outgoing;
-      moving.classList.add('is-flipping');
-      const frames=[
-        {offset:0,transform:'perspective(1200px) rotateY(0deg) skewY(0deg)',borderRadius:'0',boxShadow:'0 0 0 rgba(33,22,12,0)',filter:'brightness(1)'},
-        {offset:.19,transform:'perspective(1200px) rotateY(-9deg) skewY(-.4deg)',borderRadius:'0 4% 2% 0',boxShadow:'4px 2px 12px rgba(33,22,12,.12)',filter:'brightness(1.015)'},
-        {offset:.48,transform:'perspective(1200px) rotateY(-34deg) skewY(-1.1deg)',borderRadius:'0 9% 4% 0',boxShadow:'10px 4px 22px rgba(33,22,12,.21)',filter:'brightness(.99)'},
-        {offset:.78,transform:'perspective(1200px) rotateY(-66deg) skewY(-.35deg)',borderRadius:'0 6% 2% 0',boxShadow:'6px 2px 14px rgba(33,22,12,.16)',filter:'brightness(.93)'},
-        {offset:1,transform:'perspective(1200px) rotateY(-90deg) skewY(0deg)',borderRadius:'0',boxShadow:'0 0 0 rgba(33,22,12,0)',filter:'brightness(.96)'}
-      ];
-      try{
-        const animation=moving.animate(frames,{duration:900,easing:'cubic-bezier(.22,.65,.28,1)',direction:backward?'reverse':'normal',fill:'both'});
-        await animation.finished;
-      }catch{}
-      outgoing.remove();
-      incoming?.remove();
+    if(motion){
+      book.classList.add('mobile-page-curling');
+      cv.classList.add('active');
+      resize();
+      try {
+        await new Promise(resolve=>{
+          let start;
+          function frame(now){
+            start??=now;
+            const t=Math.min(1,(now-start)/1080);
+            const eased=.5-.5*Math.cos(Math.PI*t);
+            try{drawMobileFold(backward?1-eased:eased,source,sourceLeaf);}catch{resolve();return;}
+            if(t<1)requestAnimationFrame(frame);else resolve();
+          }
+          requestAnimationFrame(frame);
+        });
+      }finally{
+        cv.classList.remove('active');
+        book.classList.remove('mobile-page-curling');
+        outgoing?.remove();
+      }
     }
-    turning = false;
-    if (previous !== to) book.dispatchEvent(new CustomEvent('book-turn-finish', {detail: transition}));
-    if (openAboutWhenSettled) {
-      openAboutWhenSettled = false;
-      mobileTurn('about',0);
-    }
+    turning=false;
+    if(previous!==to)book.dispatchEvent(new CustomEvent('book-turn-finish',{detail:transition}));
+    if(openAboutWhenSettled){openAboutWhenSettled=false;mobileTurn('about',0);}
   }
 
   function mobileStep(direction) {
@@ -151,8 +211,9 @@
 
   function resize() {
     const dpr = Math.min(1.25, window.devicePixelRatio || 1);
-    cv.width = Math.round(book.clientWidth * dpr);
-    cv.height = Math.round(book.clientHeight * dpr);
+    const folding=book.classList.contains('mobile-page-curling');
+    cv.width = Math.round((folding ? cv.clientWidth : book.clientWidth) * dpr);
+    cv.height = Math.round((folding ? cv.clientHeight : book.clientHeight) * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 

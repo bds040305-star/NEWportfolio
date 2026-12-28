@@ -143,4 +143,23 @@
   html:has(.pc-top.is-at-footer), body:has(.pc-top.is-at-footer) {background:#000!important;}
   body.vertical-ready {margin-bottom:0!important;padding-bottom:0!important;}
   #contact {background:#000!important;margin-bottom:0!important;padding-bottom:0!important;}
+
+  /* The curling page can move past the left spine. The stationary spread remains
+     clipped leaf-by-leaf to avoid showing the unused right-hand leaf. */
+  #contents > .portfolio-book.mobile-page-curling {
+    overflow:visible!important;
+  }
+  #contents > .portfolio-book.mobile-page-curling[data-mobile-leaf="0"] > .book-about-live {
+    clip-path:inset(0 50% 0 0);
+  }
+  #contents > .portfolio-book.mobile-page-curling[data-mobile-leaf="1"] > .book-about-live {
+    clip-path:inset(0 0 0 50%);
+  }
+  #contents > .portfolio-book.mobile-page-curling > canvas.active {
+    position:absolute!important;
+    left:-100%!important;right:auto!important;
+    top:-10%!important;bottom:auto!important;
+    width:200%!important;height:120%!important;
+    z-index:12!important;display:block!important;overflow:visible!important;pointer-events:none;
+  }
 }

@@ -11,9 +11,23 @@
   const embedded = window.parent !== window;
   if (embedded) header.hidden = true;
 
+  let startupTimeout;
+  function playIntro() {
+    video.muted = true;
+    video.play().catch(error => {
+      if (error.name === 'NotAllowedError') {
+        clearTimeout(startupTimeout);
+        toggle.focus({ preventScroll: true });
+      } else if (error.name !== 'AbortError') {
+        showCover();
+      }
+    });
+  }
+
   function showCover() {
     if (intro.hidden || intro.classList.contains('apple-intro--closing')) return;
     intro.classList.add('apple-intro--closing');
+    clearTimeout(startupTimeout);
     video.pause();
     page.inert = false;
     header.inert = false;
@@ -28,7 +42,7 @@
     if (event.key === 'Escape') showCover();
   });
   toggle.addEventListener('click', () => {
-    if (video.paused) video.play().catch(showCover);
+    if (video.paused) playIntro();
     else video.pause();
   });
   video.addEventListener('play', () => { toggle.textContent = '일시정지'; });
@@ -36,25 +50,36 @@
   video.addEventListener('ended', showCover);
   video.addEventListener('error', showCover);
 
-  if (!reducedMotion.matches && !window.location.hash && !video.error) {
+  if (!window.location.hash && !video.error) {
     page.inert = true;
     header.inert = true;
     document.documentElement.classList.add('apple-intro-playing');
     intro.hidden = false;
     skip.focus({ preventScroll: true });
 
-    const startupTimeout = window.setTimeout(showCover, 7000);
+    if (reducedMotion.matches) toggle.focus({ preventScroll: true });
     video.addEventListener('playing', () => window.clearTimeout(startupTimeout), { once: true });
   }
 
   if (embedded) {
     window.parent.postMessage({ type: 'apple-case-ready' }, window.location.origin);
   }
-  if (!intro.hidden) {
-    requestAnimationFrame(() => {
-      if (!intro.hidden && !intro.classList.contains('apple-intro--closing')) {
-        video.play().catch(showCover);
+  if (!intro.hidden && !reducedMotion.matches) {
+    // Start after the parent overlay has faded in and the cover has painted.
+    const start = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!intro.hidden && !intro.classList.contains('apple-intro--closing') && !video.played.length) {
+        startupTimeout = window.setTimeout(showCover, 10000);
+        playIntro();
       }
-    });
+    }));
+    if (embedded) {
+      const fallback = window.setTimeout(start, 1800);
+      window.addEventListener('load', () => {
+        window.clearTimeout(fallback);
+        window.setTimeout(start, 320);
+      }, { once: true });
+    } else {
+      start();
+    }
   }
 })();

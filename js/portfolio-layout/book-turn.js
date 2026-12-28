@@ -57,6 +57,21 @@
       (current === 'about' ? 'About Me' : 'Experience') + ' ' + (mobileLeaf + 1) + '/2 페이지';
   }
 
+  function snapshotMobilePage() {
+    const sheet=document.createElement('div');
+    sheet.className='mobile-book-turn-sheet';
+    sheet.setAttribute('aria-hidden','true');
+    sheet.inert=true;
+    const copy=book.cloneNode(true);
+    copy.classList.add('mobile-book-turn-copy');
+    copy.removeAttribute('data-monkey-behind');
+    copy.removeAttribute('id');
+    copy.querySelectorAll('canvas,.portfolio-book-nav,.mobile-book-turn-sheet').forEach(el=>el.remove());
+    copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    sheet.append(copy);
+    return sheet;
+  }
+
   async function mobileTurn(to, leaf = 0) {
     if (turning || (current === to && leaf === mobileLeaf)) return;
     turning = true;
@@ -64,23 +79,34 @@
     const transition = {from: previous, to};
     const backward = to === 'contents' || (previous === 'experience' && to === 'about') ||
       (previous === to && leaf < mobileLeaf);
-    const angle = backward ? 72 : -72;
+    const motion = !reduced.matches && typeof book.animate === 'function';
+    const outgoing = motion ? snapshotMobilePage() : null;
     if (previous !== to) book.dispatchEvent(new CustomEvent('book-turn-start', {detail: transition}));
-    if (!reduced.matches && book.animate) {
-      const flip = book.animate([{transform:'perspective(900px) rotateY(0)'}, {transform:'perspective(900px) rotateY(' + angle + 'deg)'}],
-        {duration:220, easing:'ease-in', fill:'forwards'});
-      try { await flip.finished; } catch {}
-      flip.cancel();
-    }
+    if (outgoing) book.append(outgoing);
+    // Reveal the next real sheet beneath the turning paper; the book itself stays still.
     current = to; mobileLeaf = leaf;
     const image = to === 'contents' ? imgC : imgA;
     showPage(left,image); showPage(right,image);
     book.dataset.state = to;
     syncMobileBook();
-    if (!reduced.matches && book.animate) {
-      const landing = book.animate([{transform:'perspective(900px) rotateY(' + (-angle * .20) + 'deg)'}, {transform:'perspective(900px) rotateY(0)'}],
-        {duration:200, easing:'ease-out'});
-      try { await landing.finished; } catch {}
+    let incoming;
+    if (outgoing) {
+      if (backward) { incoming=snapshotMobilePage(); book.append(incoming); }
+      const moving=backward ? incoming : outgoing;
+      moving.classList.add('is-flipping');
+      const frames=[
+        {offset:0,transform:'perspective(1200px) rotateY(0deg) skewY(0deg)',borderRadius:'0',boxShadow:'0 0 0 rgba(33,22,12,0)',filter:'brightness(1)'},
+        {offset:.19,transform:'perspective(1200px) rotateY(-9deg) skewY(-.4deg)',borderRadius:'0 4% 2% 0',boxShadow:'4px 2px 12px rgba(33,22,12,.12)',filter:'brightness(1.015)'},
+        {offset:.48,transform:'perspective(1200px) rotateY(-34deg) skewY(-1.1deg)',borderRadius:'0 9% 4% 0',boxShadow:'10px 4px 22px rgba(33,22,12,.21)',filter:'brightness(.99)'},
+        {offset:.78,transform:'perspective(1200px) rotateY(-66deg) skewY(-.35deg)',borderRadius:'0 6% 2% 0',boxShadow:'6px 2px 14px rgba(33,22,12,.16)',filter:'brightness(.93)'},
+        {offset:1,transform:'perspective(1200px) rotateY(-90deg) skewY(0deg)',borderRadius:'0',boxShadow:'0 0 0 rgba(33,22,12,0)',filter:'brightness(.96)'}
+      ];
+      try{
+        const animation=moving.animate(frames,{duration:900,easing:'cubic-bezier(.22,.65,.28,1)',direction:backward?'reverse':'normal',fill:'both'});
+        await animation.finished;
+      }catch{}
+      outgoing.remove();
+      incoming?.remove();
     }
     turning = false;
     if (previous !== to) book.dispatchEvent(new CustomEvent('book-turn-finish', {detail: transition}));

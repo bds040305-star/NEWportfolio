@@ -109,4 +109,38 @@
   #contact .pc-footer-actions {width:100%;max-width:none;}
   #contact .pc-copyright {margin:0!important;font-size:10px;line-height:1.5;}
   .pc-top.is-at-footer {bottom:146px;}
+
+  /* A separate printed paper leaf flips over the next page. */
+  #contents > .portfolio-book > .mobile-book-turn-sheet {
+    position:absolute;inset:0;width:100%;height:100%;z-index:5;
+    pointer-events:none;overflow:hidden;transform-origin:left center;
+    backface-visibility:hidden;background:#f6f4f2;will-change:transform;
+    isolation:isolate;
+  }
+  #contents > .portfolio-book > .mobile-book-turn-sheet.is-flipping::after {
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:linear-gradient(90deg,rgba(48,36,28,.07) 0%,transparent 32%,rgba(255,255,255,.13) 73%,rgba(50,37,27,.09) 100%);
+  }
+  #contents .mobile-book-turn-copy {
+    position:relative!important;width:100%!important;max-width:none!important;
+    height:100%!important;aspect-ratio:1/1!important;overflow:hidden;
+    transform:none!important;margin:0!important;
+  }
+  #contents .mobile-book-turn-copy > .portfolio-book-half:first-child {display:none;}
+  #contents .mobile-book-turn-copy > .portfolio-book-half:nth-child(2) {
+    left:0;width:100%;height:100%;background-position:right center;background-size:200% 100%;
+  }
+  #contents .mobile-book-turn-copy[data-state="about"] > .book-about-live:not(.book-experience),
+  #contents .mobile-book-turn-copy[data-state="experience"] > .book-experience {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:200%!important;max-width:none!important;gap:0!important;container-type:inline-size;
+    transform:translateX(0);
+  }
+  #contents .mobile-book-turn-copy[data-mobile-leaf="1"][data-state="about"] > .book-about-live:not(.book-experience),
+  #contents .mobile-book-turn-copy[data-mobile-leaf="1"][data-state="experience"] > .book-experience {transform:translateX(-50%);}
+  /* Safari should show the footer's black, not the site's ivory backdrop,
+     behind the bottom toolbar while the footer is visible. */
+  html:has(.pc-top.is-at-footer), body:has(.pc-top.is-at-footer) {background:#000!important;}
+  body.vertical-ready {margin-bottom:0!important;padding-bottom:0!important;}
+  #contact {background:#000!important;margin-bottom:0!important;padding-bottom:0!important;}
 }

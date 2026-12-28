@@ -656,6 +656,20 @@ export async function mountRobotMonkey(host, options = {}) {
   const gpu = renderer.getContext();
   let pendingFrame = null;
   let lastDraw = 0, yieldUntil = 0;
+  // Ignore isolated shader compilation spikes and avoid switching on every frame.
+  let pressure = 0, recovering = 0, protectScroll = false;
+  function recordDrawInterval(ms) {
+    if (!protectScroll) {
+      pressure = Math.max(0, pressure + (ms >= 350 ? 2 : ms >= 95 ? 1 : -1));
+      if (pressure >= 4) protectScroll = true;
+    } else {
+      recovering = ms < 70 ? recovering + 1 : 0;
+      if (recovering >= 30) {
+        protectScroll = false;
+        recovering = pressure = 0;
+      }
+    }
+  }
   const canYield = () => scrollGuide && activePointer === null && !held && !flights.size;
   renderer.setAnimationLoop(time => {
     if (disposed) return;
@@ -683,6 +697,7 @@ export async function mountRobotMonkey(host, options = {}) {
       if (canYield() && lastDraw) {
         const now = performance.now();
         const cost = now - lastDraw;
+        recordDrawInterval(cost);
         if (cost > 80) yieldUntil = now + Math.min(66, cost * .25);
       }
       gpu.deleteSync(pendingFrame);
@@ -747,7 +762,13 @@ export async function mountRobotMonkey(host, options = {}) {
     const budget = scrollMoving ? 'scroll' : scrollGuide && actionName === 'idle' && !poseChanging ? 'idle' : 'full';
     // Keep advancing the original mixer, expressions and scroll path above.
     // Reuse the composited canvas only during GPU recovery, never on drag.
-    if (canYield() && performance.now() < yieldUntil) return;
+    if (canYield()) {
+      const now = performance.now();
+      if (now < yieldUntil) return;
+      // CSS moves the existing canvas. Keep the mixer running and repaint
+      // immediately after scrolling settles, even if the last draw was slow.
+      if (protectScroll && lastDraw && now < scrollingUntil) return;
+    }
     updateRenderScale();
     lastDraw = performance.now();
     renderPose(staticManual && manualDirty, poseChanging || (running && !stationaryIdle), budget);

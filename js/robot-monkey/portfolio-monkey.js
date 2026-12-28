@@ -1,4 +1,4 @@
-import { mountRobotMonkey } from './robot-monkey.js?v=frame-recovery-1';
+import { mountRobotMonkey } from './robot-monkey.js?v=guide-web-1';
 import { followPortfolioScroll } from './monkey-scroll.js?v=beauty-no-manual-20261228';
 
 const host = document.getElementById('dasom-monkey-3d');

@@ -11,8 +11,8 @@
   const keys=["lh","apple","razer","wells","haevichi"];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
-  const APPLE_CASE_STANDALONE = "apple-detail.html?v=mobile-card-focus";
-  const WELLS_CASE_STANDALONE = "wells-detail.html?v=case-sync-dec24-389";
+  const APPLE_CASE_STANDALONE = "apple-detail.html";
+  const WELLS_CASE_STANDALONE = "wells-detail.html";
   const freshCaseUrl = path => { const url=new URL(path,document.baseURI); url.searchParams.set("v",String(Date.now())); return url.href; };
   let opener;
   function setBackgroundInert(inert) {
@@ -72,15 +72,7 @@
       frame.removeAttribute('srcdoc');frame.src=freshCaseUrl(WELLS_CASE_STANDALONE);
       return;
     }
-    if(!['haevichi','lh','apple'].includes(key)){
-      const oldModal=document.querySelector('.soi-project-modal');
-      if(oldModal){
-        const title=oldModal.querySelector('.soi-modal-title');
-        if(title) title.textContent='WELLS FARM';
-        oldModal.classList.add('open');oldModal.setAttribute('aria-hidden','false');
-      }
-      return;
-    }
+    if(key !== 'apple') return;
     overlay.classList.remove('is-loaded');
     overlay.style.display='block';
     requestAnimationFrame(()=>overlay.classList.add('is-open'));

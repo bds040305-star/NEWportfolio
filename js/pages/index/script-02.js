@@ -88,7 +88,6 @@ function resetIntro() {
   gsap.set('.soi-vignette', {backgroundColor:'rgba(39,22,12,0)'});
   $('.soi-projects')?.classList.remove('is-live');
   $('.studio')?.classList.remove('soi-active');
-  $('.soi-project-modal')?.classList.remove('open');
 }
 
 
@@ -430,19 +429,11 @@ const io=new IntersectionObserver((entries)=>{
 },{threshold:.18,rootMargin:'0px 0px -8% 0px'});
 revealTargets.forEach(el=>io.observe(el));
 
-// Project cards open the same project modal, but the cards themselves are now vertically stacked.
+// Project card hover effects; navigation is owned by project-detail-overlay.js.
 verticalCards.forEach(card=>{
   card.addEventListener('pointerenter',()=>gsap.to(card,{y:-8,scale:1.01,duration:.28,ease:'power2.out',overwrite:'auto'}));
   card.addEventListener('pointerleave',()=>gsap.to(card,{y:0,scale:1,duration:.3,ease:'power2.out',overwrite:'auto'}));
-  card.addEventListener('click',()=>{
-    const modal=$('.soi-project-modal');
-    $('.soi-modal-title').textContent=card.dataset.project;
-    $('.soi-modal-open').href=card.dataset.url||'#';
-    modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
-  });
 });
-$('.soi-modal-close').addEventListener('click',()=>{const m=$('.soi-project-modal');m.classList.remove('open');m.setAttribute('aria-hidden','true')});
-$('.soi-project-modal').addEventListener('click',(e)=>{if(e.target.classList.contains('soi-project-modal'))$('.soi-modal-close').click()});
 
 // Disabled pointer-following parallax; the character stays in its layout position.
 

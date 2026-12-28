@@ -1,0 +1,111 @@
+/* The complete case-study copy remains available on wider layouts. */
+#apple-main .apple-phone-copy { display: none; }
+@media (max-width: 760px) {
+  #apple-main[id] {
+    --case-phone-title: 20px;
+    --case-phone-body: 12px;
+    --case-phone-cover: 28px;
+  }
+  #apple-main[id] .case-footer--apple .case-footer__heading.case-heading--section {
+    --cf-heading-title: 20px;
+    --cf-heading-lead: 12px;
+  }
+  #apple-main[id] .atx-mobile-section .case-heading.case-heading--section > .case-heading__title {
+    font-size: 20px !important; line-height: 28px !important;
+  }
+  #apple-main[id] .atx-mobile-section .case-heading.case-heading--section > .case-heading__lead {
+    font-size: 12px !important; line-height: 20px !important; font-weight: 400 !important;
+  }
+  #apple-main .apple-wide-copy { display: none !important; }
+  #apple-main .apple-phone-copy { display: inline; }
+  #apple-main #apple-mobile-hero .case-heading--cover > h1.case-heading__title {
+    font-size: 28px !important;
+    line-height: 36px !important;
+  }
+  #apple-main #apple-mobile-hero .case-heading--cover > .case-heading__lead {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: 400 !important;
+  }
+  #apple-main #apple-mobile-hero .apple-cover__details {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr) minmax(0, .9fr);
+    width: min(100%, 360px);
+    gap: 16px 8px;
+    text-align: center;
+    justify-items: center;
+    align-items: start;
+  }
+  #apple-main #apple-mobile-hero .apple-cover__details > div {
+    width: 100%;
+    min-width: 0;
+    grid-column: auto;
+  }
+  #apple-main #apple-mobile-hero .apple-cover__details > div:last-child {
+    grid-column: 1 / -1;
+  }
+  #apple-main #apple-mobile-hero .apple-cover__details dt {
+    font-size: 12px !important;
+    line-height: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+  }
+  #apple-main #apple-mobile-hero .apple-cover__details dd {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 20px !important;
+    margin: 4px 0 0;
+    white-space: normal;
+  }
+  #apple-main .apple-phone-role { display: block; width: 100%; }
+  #apple-main .apple-phone-role ul { list-style: none; margin: 4px 0 0; padding: 0; }
+  #apple-main #apple-mobile-hero .apple-phone-role li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 8px;
+    align-items: start;
+    padding-block: 4px;
+    border-bottom: 1px solid #ffffff13;
+    font-size: 12px !important;
+    line-height: 20px !important;
+    text-align: left;
+    word-break: keep-all;
+  }
+  #apple-main .apple-phone-role li strong {
+    color: #b8baff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: right;
+  }
+  #apple-main .apple-phone-role small {
+    display: block;
+    margin-block-start: 8px;
+    color: #bac3d5;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+  #apple-main .apple-overview.atx-mobile-section { padding-block: 40px !important; }
+  #apple-main[id] .case-heading.case-heading--section > .case-heading__title,
+  #apple-main[id] .case-heading.case-heading--mobile-section > .case-heading__title,
+  #apple-main[id] .case-footer--apple .case-footer__heading.case-heading--section > .case-heading__title {
+    font-size: 20px !important;
+    line-height: 28px !important;
+  }
+  #apple-main[id] .case-heading.case-heading--section > .case-heading__lead,
+  #apple-main[id] .case-heading.case-heading--mobile-section > .case-heading__lead,
+  #apple-main[id] .case-footer--apple .case-footer__heading.case-heading--section > .case-heading__lead {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 20px !important;
+    margin-block-start: 8px !important;
+  }
+  #apple-main .case-heading__eyebrow { font-size: 12px !important; line-height: 16px !important; }
+  #apple-main .atx-mobile-section { --card-informed-size: 12px; --card-informed-leading: 20px; }
+  #apple-main .atx-mobile-section :is(h3,h4) + p:not(.case-heading__lead) {
+    font-size: 12px !important;
+    line-height: 20px !important;
+  }
+}

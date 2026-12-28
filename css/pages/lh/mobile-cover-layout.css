@@ -1,0 +1,46 @@
+/* Reorder the same cover artwork and copy on phones; the tablet/desktop
+   document and two-column composition remain intact. */
+@media (max-width: 760px) {
+  #view-lh #lh-hero > .lh-hero__inner {
+    align-items: start;
+    row-gap: 24px;
+    padding-block-end: 40px;
+  }
+  #view-lh #lh-hero .lh-hero__inner::before {
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+  }
+  #view-lh #lh-hero .lh-hero__copy,
+  #view-lh #lh-hero .lh-hero__copy > .case-heading--cover {
+    display: contents;
+  }
+  #view-lh #lh-hero .case-heading__title {
+    grid-row: 1;
+    min-width: 0;
+    text-align: center;
+    position: relative;
+  }
+  #view-lh #lh-hero .lh-hero__art {
+    grid-row: 2;
+    width: min(100%, 400px);
+    justify-self: center;
+    margin: 0 auto;
+  }
+  #view-lh #lh-hero .case-heading__lead {
+    grid-row: 3;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 auto !important;
+    text-align: center;
+    color: #fff;
+    position: relative;
+  }
+  #view-lh #lh-hero .lh-hero__copy dl {
+    grid-row: 4;
+    position: relative;
+    margin-block: 0;
+  }
+  #view-lh #lh-hero .lh-hero__lead-phrase {
+    white-space: normal;
+  }
+}

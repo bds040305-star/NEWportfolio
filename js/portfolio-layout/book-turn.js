@@ -125,7 +125,7 @@ const shade=ctx.createLinearGradient(lo,0,hi,0);shade.addColorStop(0,'rgba(57,44
       }
       if (restoreFocus) (to === 'contents' ? forward : back).focus({preventScroll:true});
     }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches) {
       finish();
       return;
     }

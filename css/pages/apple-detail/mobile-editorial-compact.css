@@ -1,21 +1,6 @@
 /* The complete case-study copy remains available on wider layouts. */
 #apple-main .apple-phone-copy { display: none; }
 @media (max-width: 760px) {
-  #apple-main[id] {
-    --case-phone-title: 20px;
-    --case-phone-body: 12px;
-    --case-phone-cover: 28px;
-  }
-  #apple-main[id] .case-footer--apple .case-footer__heading.case-heading--section {
-    --cf-heading-title: 20px;
-    --cf-heading-lead: 12px;
-  }
-  #apple-main[id] .atx-mobile-section .case-heading.case-heading--section > .case-heading__title {
-    font-size: 20px !important; line-height: 28px !important;
-  }
-  #apple-main[id] .atx-mobile-section .case-heading.case-heading--section > .case-heading__lead {
-    font-size: 12px !important; line-height: 20px !important; font-weight: 400 !important;
-  }
   #apple-main .apple-wide-copy { display: none !important; }
   #apple-main .apple-phone-copy { display: inline; }
   #apple-main #apple-mobile-hero .case-heading--cover > h1.case-heading__title {

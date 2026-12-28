@@ -29,15 +29,17 @@
   let leaf = 0;
   let touchStart = null;
   let suppressClickUntil = 0;
-  let leafAnimation = null;
-  function visibleLeaf() {
-    const spread = current === 'experience' ? book.querySelector('.book-experience') :
-      book.querySelector('.book-about-live:not(.book-experience)');
-    return spread?.querySelector(leaf === 0 ? '.book-about-left' : '.book-about-right');
-  }
   function refreshLeaf(direction = 0) {
-    leafAnimation?.cancel();
-    leafAnimation = null;
+    // A clipped two-leaf spread is still laid out exactly as on desktop.
+    // Make off-screen links unfocusable on a phone without changing layout.
+    const allPages = [...book.querySelectorAll('.book-about-page')];
+    allPages.forEach(page => { page.inert = false; });
+    if (mobile.matches && current !== 'contents') {
+      const spread = current === 'experience' ? book.querySelector('.book-experience') :
+        book.querySelector('.book-about-live:not(.book-experience)');
+      const other = spread?.querySelector(leaf === 0 ? '.book-about-right' : '.book-about-left');
+      if (other) other.inert = true;
+    }
     if (!mobile.matches || current === 'contents') {
       delete book.dataset.mobileLeaf;
       if (pager) pager.hidden = true;
@@ -51,13 +53,6 @@
     mobilePrev.setAttribute('aria-label', leaf === 0 ? (current === 'about' ? '목차로 돌아가기' : 'About Me로 돌아가기') : '이전 페이지');
     mobileNext.disabled = current === 'experience' && leaf === 1;
     mobileNext.setAttribute('aria-label', current === 'about' && leaf === 1 ? '경험 이야기 보기' : '다음 페이지');
-    const page = visibleLeaf();
-    if (direction && page?.animate && !reduced.matches) {
-      leafAnimation = page.animate(
-        [{opacity: .4, transform: 'perspective(850px) rotateY(' + (-direction * 13) + 'deg) translateX(' + (direction * 14) + 'px)'}, {opacity: 1, transform: 'none'}],
-        {duration: 320, easing: 'cubic-bezier(.22,.7,.25,1)'}
-      );
-    }
   }
   function stepLeaf(direction) {
     if (!mobile.matches || turning) return;

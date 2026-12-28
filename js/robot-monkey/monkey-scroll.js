@@ -131,39 +131,42 @@ export function followPortfolioScroll(host) {
     const canvasWidth = host.clientWidth || (mobile ? vw : Math.min(vw * .58, 810));
     const canvasHeight = host.clientHeight || (mobile ? vh * .65 : Math.min(vh * .83, 790));
 
-    // On phones, keep the mascot peeking above the book only. It is fully
-    // offstage once the book's top scrolls under the header, never following
-    // the reader into the tools, projects or beauty sections.
-    if (mobile && y >= contentsApproach) {
-      const model = host.robotMonkey;
-      const navBottom = Math.max(0, fixedNav?.getBoundingClientRect().bottom ?? 0);
-      const room = Math.max(0, bounds.top - navBottom - 9);
-      const handLine = model?.getBookGripLine() ?? .66;
-      const scale = Math.min(.48, room / Math.max(1,canvasHeight*handLine+canvasWidth*.055));
-      const show = bounds.top < vh*.91 && bounds.top > navBottom+25 &&
-        scale > .16 && document.body.classList.contains('vertical-ready');
+    // On phones the mascot stays in the same book-top position on every
+    // leaf, using the original cover-grip pose. It never travels below.
+    if (mobile) {
+      const model=host.robotMonkey;
+      const navBottom=Math.max(0,fixedNav?.getBoundingClientRect().bottom??0);
+      const room=Math.max(0,bounds.top-navBottom-12);
+      if (bounds.top>navBottom+25 && bounds.top<vh*.96) model?.setBookGrip(true);
+      const handLine=model?.getBookGripLine()??.66;
+      const coverScale=Math.min(.48,room/Math.max(1,canvasHeight*handLine+canvasWidth*.085));
+      const show=bounds.top>navBottom+25 && bounds.top<vh*.96 &&
+        coverScale>.18 && document.body.classList.contains('vertical-ready');
       host.toggleAttribute('data-offstage',!show);
       host.toggleAttribute('data-cover-grip',show);
       host.removeAttribute('data-first-book-peek');
-      book.removeAttribute('data-monkey-behind');
-      host.inert = !show;
+      host.removeAttribute('data-lifted');
+      book.toggleAttribute('data-monkey-behind',show);
+      host.inert=true;
       updateDialogue(null);
-      clearTimeout(stopTimer); stopTimer=undefined;
-      if (!show) {
+      clearTimeout(stopTimer);stopTimer=undefined;
+      if(!show){
         host.style.setProperty('--monkey-opacity',0);
         model?.setBookGrip(false);
         model?.setGuideMotion();
         return;
       }
-      const width=canvasWidth*scale,height=canvasHeight*scale;
-      const centerX=bounds.left+bounds.width*.55;
-      const centerY=bounds.top+height*(.5-handLine)-Math.min(20,width*.055);
-      const cut=Math.max(0,Math.min(100,(centerY-height*.5+height-bounds.top)/Math.max(1,height)*100));
-      host.style.setProperty('--cover-grip-clip', 'inset(0 0 '+cut+'% 0)');
-      host.style.setProperty('--monkey-x', (centerX/vw*100)+'vw');
-      host.style.setProperty('--monkey-y', centerY+'px');
-      host.style.setProperty('--monkey-scale', scale);
-      host.style.setProperty('--monkey-opacity', Math.min(1,(scale-.16)/.12));
+      const width=canvasWidth*coverScale,height=canvasHeight*coverScale;
+      const centerX=bounds.left+bounds.width*.25;
+      const centerY=bounds.top+height*(.5-handLine)-Math.min(38,width*.085);
+      const upper=centerY-height*.5;
+      const cut=Math.max(0,Math.min(100,(upper+height-bounds.top)/Math.max(1,height)*100));
+      const spineCut=Math.max(0,Math.min(100,(centerX+width*.5-(bounds.left+bounds.width*.50))/Math.max(1,width)*100));
+      host.style.setProperty('--cover-grip-clip','inset(0 '+spineCut+'% '+cut+'% 0)');
+      host.style.setProperty('--monkey-x',(centerX/vw*100)+'vw');
+      host.style.setProperty('--monkey-y',centerY+'px');
+      host.style.setProperty('--monkey-scale',coverScale);
+      host.style.setProperty('--monkey-opacity',Math.min(1,(coverScale-.18)/.12));
       model?.setBookGrip(true);
       model?.setGuideMotion();
       return;
@@ -461,11 +464,11 @@ export function followPortfolioScroll(host) {
   }
 
   function schedule() {
-    if (!reducedMotion.matches && !frame) frame = requestAnimationFrame(update);
+    if ((!reducedMotion.matches || smallScreen.matches) && !frame) frame = requestAnimationFrame(update);
   }
 
   function setMotionPreference() {
-    const follow = !reducedMotion.matches;
+    const follow = !reducedMotion.matches || smallScreen.matches;
     if (follow) {
       document.body.append(host);
     } else {
@@ -507,5 +510,6 @@ export function followPortfolioScroll(host) {
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   reducedMotion.addEventListener('change', setMotionPreference);
+  smallScreen.addEventListener('change', setMotionPreference);
   setMotionPreference();
 }

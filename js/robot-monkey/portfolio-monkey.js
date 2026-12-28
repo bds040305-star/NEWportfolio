@@ -1,5 +1,5 @@
 import { mountRobotMonkey } from './robot-monkey.js?v=adaptive-scroll-1';
-import { followPortfolioScroll } from './monkey-scroll.js?v=20261228-upper-only';
+import { followPortfolioScroll } from './monkey-scroll.js?v=20261228-static-peek';
 
 const host = document.getElementById('dasom-monkey-3d');
 // Diagnostic URL only: compare page scrolling without the WebGL guide.

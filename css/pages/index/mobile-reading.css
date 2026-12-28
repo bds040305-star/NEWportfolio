@@ -83,4 +83,30 @@
   }
   #contents .experience-monkey-landing,
   #keywords .skills-monkey-rest {display:none!important;}
+
+  /* The original half-hidden peek is the only mobile mascot scene. */
+  .monkey-guide-dialogue {display:none!important;}
+  #dasom-monkey-3d.is-scroll-guide[data-cover-grip] {
+    clip-path:var(--cover-grip-clip)!important;
+    pointer-events:none!important;
+    translate:none!important;
+    z-index:45!important;
+  }
+  #contents > .portfolio-book[data-monkey-behind] {z-index:46!important;}
+  /* With no mascot travel, remove the whole orange transition on phones. */
+  body #monkeyBridge.monkey-bridge {display:none!important;height:0!important;min-height:0!important;}
+
+  /* Compact mobile contact footer: the animated DASOM band remains. */
+  #contact .pc-footer > .pc-logo {display:none!important;}
+  #contact .pc-footer {
+    grid-template-columns:minmax(0,1fr)!important;
+    min-height:0!important;
+    height:auto!important;
+    align-content:start;
+    gap:16px!important;
+    padding:24px 24px 20px!important;
+  }
+  #contact .pc-footer-actions {width:100%;max-width:none;}
+  #contact .pc-copyright {margin:0!important;font-size:10px;line-height:1.5;}
+  .pc-top.is-at-footer {bottom:146px;}
 }

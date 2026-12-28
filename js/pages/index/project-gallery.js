@@ -5,19 +5,38 @@
   if (!viewport || !track || !controls) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let activeDemo;
+  let activeDemo, pendingDemo, hoverTimer;
+  function cancelHover() {
+    clearTimeout(hoverTimer);
+    pendingDemo = null;
+  }
+  const covered = () => document.hidden || document.body.classList.contains('case-overlay-open') ||
+    document.body.classList.contains('project-confirm-open') || document.querySelector('.at-preview[open]');
   function stopDemo() {
+    cancelHover();
     if (!activeDemo) return;
     activeDemo.pause();
     activeDemo.classList.remove('is-visible');
     activeDemo = null;
   }
+  new MutationObserver(() => {
+    if ((activeDemo || pendingDemo) && covered()) stopDemo();
+  }).observe(document.body, {attributes:true, attributeFilter:['class']});
+  document.querySelector('.at-preview')?.addEventListener('toggle', () => {
+    if (covered()) stopDemo();
+  });
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting && (entry.target === activeDemo || entry.target === pendingDemo)) stopDemo();
+    }
+  });
   track.querySelectorAll('.v-project-card').forEach(card => {
     const demo = card.querySelector('.project-card-demo');
     if (!demo) return;
+    visibility.observe(demo);
 
     function playDemo() {
-      if (!demo.dataset.src || demo.dataset.demoPending === 'true') return;
+      if (covered() || !demo.dataset.src || demo.dataset.demoPending === 'true') return;
       if (reducedMotion.matches || document.documentElement.hasAttribute('data-motion-paused') || viewport.classList.contains('is-mouse-dragging') || activeDemo === demo) return;
       stopDemo();
       activeDemo = demo;
@@ -28,6 +47,7 @@
       });
     }
     function leaveDemo() {
+      if (pendingDemo === demo) cancelHover();
       if (activeDemo === demo) stopDemo();
     }
 
@@ -35,7 +55,13 @@
       if (activeDemo === demo) demo.classList.add('is-visible');
     });
     card.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') playDemo();
+      if (event.pointerType === 'touch' || activeDemo === demo) return;
+      cancelHover();
+      pendingDemo = demo;
+      hoverTimer = setTimeout(() => {
+        cancelHover();
+        if (card.matches(':hover')) playDemo();
+      }, 150);
     });
     card.addEventListener('pointerleave', leaveDemo);
     card.addEventListener('focus', () => {

@@ -509,6 +509,7 @@ export async function mountRobotMonkey(host, options = {}) {
   // The full geometry, textures, camera, material profiles and clip timing stay intact.
   const scrollGuide = optimizeGuide && mouseLift && !staticManual;
   const manualDialog = scrollGuide ? document.getElementById('monkey-manual') : null;
+  const beautyDialog = scrollGuide ? document.querySelector('.at-preview') : null;
   let scrollingUntil = 0;
   if (scrollGuide) window.addEventListener('scroll', () => {
     scrollingUntil = performance.now() + 220;
@@ -654,13 +655,15 @@ export async function mountRobotMonkey(host, options = {}) {
   // without waiting synchronously; preserve the authored render settings.
   const gpu = renderer.getContext();
   let pendingFrame = null;
+  let lastDraw = 0, yieldUntil = 0;
+  const canYield = () => scrollGuide && activePointer === null && !held && !flights.size;
   renderer.setAnimationLoop(time => {
     if (disposed) return;
     const hiddenGuide = scrollGuide && (host.style.getPropertyValue('--monkey-opacity') === '0' ||
       host.hasAttribute('data-offstage') || (host.classList.contains('is-scroll-guide') && !document.body.classList.contains('vertical-ready')) ||
       document.body.classList.contains('case-overlay-open') || document.body.classList.contains('project-confirm-open') ||
-      document.body.classList.contains('pc-modal-open') || manualDialog?.open);
-    if (!visible || document.hidden || hiddenGuide) { lastTime = 0; if (staticManual) manualDirty = true; return; }
+      document.body.classList.contains('pc-modal-open') || manualDialog?.open || beautyDialog?.open);
+    if (!visible || document.hidden || hiddenGuide) { lastDraw = yieldUntil = lastTime = 0; if (staticManual) manualDirty = true; return; }
     // The manual stays in a fixed front pose when no gesture is playing.
     const stationaryIdle = staticManual && actionName === 'idle' && (reduced.matches || (currentAction?.time ?? 0) >= .25);
     if (staticManual && paused) { lastTime = 0; return; }
@@ -675,6 +678,13 @@ export async function mountRobotMonkey(host, options = {}) {
     }
     if (pendingFrame) {
       if (optimizeGuide && gpu.clientWaitSync(pendingFrame, 0, 0) === gpu.TIMEOUT_EXPIRED) return;
+      // Give input and CSS transforms a turn after a slow WebGL submission.
+      // Use wall time: rAF timestamps can predate completion by several frames.
+      if (canYield() && lastDraw) {
+        const now = performance.now();
+        const cost = now - lastDraw;
+        if (cost > 80) yieldUntil = now + Math.min(66, cost * .25);
+      }
       gpu.deleteSync(pendingFrame);
       pendingFrame = null;
     }
@@ -685,7 +695,6 @@ export async function mountRobotMonkey(host, options = {}) {
     }
     const dt = lastTime ? Math.min(Math.max(0, time - lastTime) / 1000, actionName === 'hit' ? .15 : optimizeGuide ? .12 : .05) : 0;
     lastTime = Math.max(time, lastTime);
-    updateRenderScale();
     const running = !paused && !reduced.matches;
     const step = running && !stationaryIdle ? dt : 0;
     if (turntableSpeed && !turntablePaused && activePointer === null && step) {
@@ -736,6 +745,11 @@ export async function mountRobotMonkey(host, options = {}) {
     if (bookGrip && !held && actionName !== 'eat') poseBookGrip();
     const scrollMoving = scrollGuide && activePointer === null && time < scrollingUntil;
     const budget = scrollMoving ? 'scroll' : scrollGuide && actionName === 'idle' && !poseChanging ? 'idle' : 'full';
+    // Keep advancing the original mixer, expressions and scroll path above.
+    // Reuse the composited canvas only during GPU recovery, never on drag.
+    if (canYield() && performance.now() < yieldUntil) return;
+    updateRenderScale();
+    lastDraw = performance.now();
     renderPose(staticManual && manualDirty, poseChanging || (running && !stationaryIdle), budget);
     if (staticManual) manualDirty = false;
     if (optimizeGuide) {

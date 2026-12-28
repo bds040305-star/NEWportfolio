@@ -23,4 +23,64 @@
     -webkit-user-drag: none;
   }
 
+
+  /* A right-hand leaf, with the binding permanently on the left. */
+  #contents > .portfolio-book {
+    width: min(100%, 520px) !important;
+    max-width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    overflow: hidden;
+    transform-origin: left center;
+    touch-action: pan-y pinch-zoom;
+    justify-self: center;
+  }
+  #contents > .portfolio-book > .portfolio-book-half:first-child {
+    display: none;
+  }
+  #contents > .portfolio-book > .portfolio-book-half:nth-child(2) {
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-position: right center;
+    background-size: 200% 100%;
+  }
+  /* Match the original menu hotspots to the enlarged right half. */
+  #contents > .portfolio-book > .portfolio-book-nav {
+    inset: 8% 14% 24% 8%;
+  }
+  #contents > .portfolio-book[data-state="about"] > .book-about-live:not(.book-experience),
+  #contents > .portfolio-book[data-state="experience"] > .book-experience {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    width: 200% !important;
+    max-width: none !important;
+    gap: 0 !important;
+    container-type: inline-size;
+    transform: translateX(0);
+  }
+  #contents > .portfolio-book[data-mobile-leaf="1"][data-state="about"] > .book-about-live:not(.book-experience),
+  #contents > .portfolio-book[data-mobile-leaf="1"][data-state="experience"] > .book-experience {
+    transform: translateX(-50%);
+  }
+  #contents .portfolio-book:is([data-state="about"],[data-state="experience"]) > .book-about-live::before,
+  #contents .portfolio-book:is([data-state="about"],[data-state="experience"]) > .book-about-live::after { display:none; }
+  /* Keep the article's desktop geometry. Only the blank paper's binding
+     is switched to the left on every mobile leaf; do not mirror the text. */
+  #contents .book-about-live > .book-about-page {
+    isolation: isolate;
+    background: linear-gradient(90deg,#b8afa6 0%,#ece6e0 2%,#f7f5f3 6%,#f6f4f2 89%,#eeeae6 95%,#ded5d0 100%);
+  }
+  #contents .book-about-live > .book-about-page::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    background:url("../../../assets/images/portfolio-layout/book-about.webp") right center / 200% 100% no-repeat;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 2%,transparent 5%,transparent 94%,#000 97%,#000 100%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 2%,transparent 5%,transparent 94%,#000 97%,#000 100%);
+  }
+  #contents .experience-monkey-landing,
+  #keywords .skills-monkey-rest {display:none!important;}
 }

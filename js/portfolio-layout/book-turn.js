@@ -19,6 +19,110 @@
   const turnDuration = 1100;
   const landingDuration = 180;
 
+  const mobile = matchMedia('(max-width: 760px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let mobileLeaf = 0, touchOrigin = null, ignoreTouchClick = 0;
+  const originalForward = forward.innerHTML;
+  const originalExperience = experience?.textContent ?? '';
+  function syncMobileBook() {
+    const allPages = [...book.querySelectorAll('.book-about-page')];
+    allPages.forEach(page => { page.inert = false; });
+    if (!mobile.matches) {
+      delete book.dataset.mobileLeaf;
+      forward.innerHTML = originalForward;
+      if (experience) {
+        experience.hidden = current !== 'about';
+        experience.textContent = originalExperience;
+      }
+      back.hidden = current === 'contents';
+      back.textContent = current === 'experience' ? '← About Me로 돌아가기' : '← 목차로 돌아가기';
+      return;
+    }
+    book.dataset.mobileLeaf = String(mobileLeaf);
+    forward.hidden = current !== 'contents';
+    hotspot.hidden = current !== 'contents';
+    back.hidden = current === 'contents';
+    back.textContent = mobileLeaf === 1 ? '← 이전 페이지' :
+      current === 'experience' ? '← About Me로 돌아가기' : '← 목차로 돌아가기';
+    if (experience) {
+      experience.hidden = current === 'contents' || (current === 'experience' && mobileLeaf === 1);
+      experience.textContent = current === 'about' && mobileLeaf === 1 ? '경험 이야기 보기 →' : '다음 페이지 →';
+    }
+    if (current !== 'contents') {
+      const spread = current === 'about' ? book.querySelector('.book-about-live:not(.book-experience)') : book.querySelector('.book-experience');
+      const other = spread?.querySelector(mobileLeaf === 0 ? '.book-about-right' : '.book-about-left');
+      if (other) other.inert = true;
+    }
+    status.textContent = current === 'contents' ? '목차 페이지' :
+      (current === 'about' ? 'About Me' : 'Experience') + ' ' + (mobileLeaf + 1) + '/2 페이지';
+  }
+
+  async function mobileTurn(to, leaf = 0) {
+    if (turning || (current === to && leaf === mobileLeaf)) return;
+    turning = true;
+    const previous = current;
+    const transition = {from: previous, to};
+    const backward = to === 'contents' || (previous === 'experience' && to === 'about') ||
+      (previous === to && leaf < mobileLeaf);
+    const angle = backward ? 72 : -72;
+    if (previous !== to) book.dispatchEvent(new CustomEvent('book-turn-start', {detail: transition}));
+    if (!reduced.matches && book.animate) {
+      const flip = book.animate([{transform:'perspective(900px) rotateY(0)'}, {transform:'perspective(900px) rotateY(' + angle + 'deg)'}],
+        {duration:220, easing:'ease-in', fill:'forwards'});
+      try { await flip.finished; } catch {}
+      flip.cancel();
+    }
+    current = to; mobileLeaf = leaf;
+    const image = to === 'contents' ? imgC : imgA;
+    showPage(left,image); showPage(right,image);
+    book.dataset.state = to;
+    syncMobileBook();
+    if (!reduced.matches && book.animate) {
+      const landing = book.animate([{transform:'perspective(900px) rotateY(' + (-angle * .20) + 'deg)'}, {transform:'perspective(900px) rotateY(0)'}],
+        {duration:200, easing:'ease-out'});
+      try { await landing.finished; } catch {}
+    }
+    turning = false;
+    if (previous !== to) book.dispatchEvent(new CustomEvent('book-turn-finish', {detail: transition}));
+    if (openAboutWhenSettled) {
+      openAboutWhenSettled = false;
+      mobileTurn('about',0);
+    }
+  }
+
+  function mobileStep(direction) {
+    if (!mobile.matches || turning) return;
+    if (current === 'contents') {
+      if (direction > 0) mobileTurn('about',0);
+    } else if (direction > 0) {
+      if (mobileLeaf === 0) mobileTurn(current,1);
+      else if (current === 'about') mobileTurn('experience',0);
+    } else if (mobileLeaf === 1) {
+      mobileTurn(current,0);
+    } else {
+      mobileTurn(current === 'experience' ? 'about' : 'contents', current === 'experience' ? 1 : 0);
+    }
+  }
+
+  mobile.addEventListener('change', () => { mobileLeaf = 0; syncMobileBook(); });
+  book.addEventListener('touchstart', event => {
+    if (!mobile.matches || event.touches.length !== 1) { touchOrigin = null; return; }
+    const point = event.touches[0]; touchOrigin = {x:point.clientX,y:point.clientY};
+  }, {passive:true});
+  book.addEventListener('touchcancel', () => { touchOrigin = null; }, {passive:true});
+  book.addEventListener('touchend', event => {
+    if (!touchOrigin || !event.changedTouches.length) return;
+    const point = event.changedTouches[0], dx = point.clientX-touchOrigin.x, dy = point.clientY-touchOrigin.y;
+    touchOrigin = null;
+    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy)*1.4) return;
+    ignoreTouchClick = Date.now()+400;
+    mobileStep(dx<0?1:-1);
+  }, {passive:true});
+  book.addEventListener('click', event => {
+    if (mobile.matches && event.detail && Date.now()<ignoreTouchClick) {event.preventDefault();event.stopImmediatePropagation();}
+  }, true);
+
+
   function resize() {
     const dpr = Math.min(1.25, window.devicePixelRatio || 1);
     cv.width = Math.round(book.clientWidth * dpr);
@@ -82,6 +186,7 @@ const shade=ctx.createLinearGradient(lo,0,hi,0);shade.addColorStop(0,'rgba(57,44
 }
 
   async function turn(to) {
+    if (mobile.matches) return mobileTurn(to,0);
     if (turning || to === current) return;
     turning = true;
     const restoreFocus = [forward, back, hotspot, experience].includes(document.activeElement);
@@ -152,12 +257,13 @@ const shade=ctx.createLinearGradient(lo,0,hi,0);shade.addColorStop(0,'rgba(57,44
     requestAnimationFrame(frame);
   }
   if (ctx) new ResizeObserver(resize).observe(book);
+  syncMobileBook();
   book.addEventListener('book-open-about', () => {
     if (turning) openAboutWhenSettled = true;
     else turn('about');
   });
   forward.addEventListener('click', () => turn('about'));
   hotspot.addEventListener('click', () => turn('about'));
-  experience?.addEventListener('click', () => turn('experience'));
-  back.addEventListener('click', () => turn(current === 'experience' ? 'about' : 'contents'));
+  experience?.addEventListener('click', () => mobile.matches ? mobileStep(1) : turn('experience'));
+  back.addEventListener('click', () => mobile.matches ? mobileStep(-1) : turn(current === 'experience' ? 'about' : 'contents'));
 })();

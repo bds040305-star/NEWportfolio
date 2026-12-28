@@ -68,7 +68,7 @@ export function followPortfolioScroll(host) {
   }
 
   book.addEventListener('book-turn-start', ({ detail }) => {
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || smallScreen.matches) return;
     const returningFromExperience = detail.from === 'experience' && detail.to === 'about';
     const returningToContents = detail.from === 'about' && detail.to === 'contents';
     reverseTurn = returningFromExperience || returningToContents
@@ -89,7 +89,7 @@ export function followPortfolioScroll(host) {
     schedule();
   });
   book.addEventListener('book-turn-finish', () => {
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || smallScreen.matches) return;
     if (reverseTurn) {
       if (reverseTurn.fromExperience) {
         experienceFrameTime = null;
@@ -130,6 +130,44 @@ export function followPortfolioScroll(host) {
     const title = titleTextBounds(projectTitle);
     const canvasWidth = host.clientWidth || (mobile ? vw : Math.min(vw * .58, 810));
     const canvasHeight = host.clientHeight || (mobile ? vh * .65 : Math.min(vh * .83, 790));
+
+    // On phones, keep the mascot peeking above the book only. It is fully
+    // offstage once the book's top scrolls under the header, never following
+    // the reader into the tools, projects or beauty sections.
+    if (mobile && y >= contentsApproach) {
+      const model = host.robotMonkey;
+      const navBottom = Math.max(0, fixedNav?.getBoundingClientRect().bottom ?? 0);
+      const room = Math.max(0, bounds.top - navBottom - 9);
+      const handLine = model?.getBookGripLine() ?? .66;
+      const scale = Math.min(.48, room / Math.max(1,canvasHeight*handLine+canvasWidth*.055));
+      const show = bounds.top < vh*.91 && bounds.top > navBottom+25 &&
+        scale > .16 && document.body.classList.contains('vertical-ready');
+      host.toggleAttribute('data-offstage',!show);
+      host.toggleAttribute('data-cover-grip',show);
+      host.removeAttribute('data-first-book-peek');
+      book.removeAttribute('data-monkey-behind');
+      host.inert = !show;
+      updateDialogue(null);
+      clearTimeout(stopTimer); stopTimer=undefined;
+      if (!show) {
+        host.style.setProperty('--monkey-opacity',0);
+        model?.setBookGrip(false);
+        model?.setGuideMotion();
+        return;
+      }
+      const width=canvasWidth*scale,height=canvasHeight*scale;
+      const centerX=bounds.left+bounds.width*.55;
+      const centerY=bounds.top+height*(.5-handLine)-Math.min(20,width*.055);
+      const cut=Math.max(0,Math.min(100,(centerY-height*.5+height-bounds.top)/Math.max(1,height)*100));
+      host.style.setProperty('--cover-grip-clip', 'inset(0 0 '+cut+'% 0)');
+      host.style.setProperty('--monkey-x', (centerX/vw*100)+'vw');
+      host.style.setProperty('--monkey-y', centerY+'px');
+      host.style.setProperty('--monkey-scale', scale);
+      host.style.setProperty('--monkey-opacity', Math.min(1,(scale-.16)/.12));
+      model?.setBookGrip(true);
+      model?.setGuideMotion();
+      return;
+    }
     const titleGap = mobile ? 5 : 12;
     const titleScale = Math.min(mobile ? .12 : .14, Math.max(.04, (vw - title.right - titleGap * 2) / canvasWidth));
     const titleX = (title.right + titleGap + canvasWidth * titleScale * .5) / vw;

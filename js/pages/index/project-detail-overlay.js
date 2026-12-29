@@ -2,10 +2,6 @@
   const overlay=document.getElementById('caseStudyOverlay');
   const frame=document.getElementById('caseStudyFrame');
   const closeBtn=document.getElementById('caseStudyClose');
-  const confirmDialog=document.getElementById('projectDetailConfirm');
-  const confirmTitle=document.getElementById('projectDetailConfirmTitle');
-  const confirmAccept=document.getElementById('projectDetailConfirmAccept');
-  const confirmCancel=confirmDialog.querySelector('.project-detail-confirm__cancel');
   const pageRegions=()=>document.querySelectorAll('body > header, #portfolio-main, #contact, body > .portfolio-skip-link, body > .pc-top');
   const cards=[...document.querySelectorAll('.v-project-card')];
   const keys=["lh","apple","razer","wells","haevichi"];
@@ -111,36 +107,6 @@
     openCase(event.data.key);
     closeBtn.focus({preventScroll:true});
   });
-  let pendingCaseKey=null;
-  const caseTitles={haevichi:'해비치 호텔앤리조트 제주',lh:'LH 청약플러스',apple:'Apple TV',wells:'Wells Mini Farm',razer:'RAZER'};
-  function showConfirm(key, card){
-    opener=cards.find(item=>item.dataset.case===key && item.tabIndex>=0) || card;
-    pendingCaseKey=key;
-    if(confirmTitle) confirmTitle.textContent=caseTitles[key]||'선택한 프로젝트';
-    setBackgroundInert(true);
-    confirmDialog.inert=false;
-    confirmDialog.classList.add('is-open');
-    confirmDialog.setAttribute('aria-hidden','false');
-    document.body.classList.add('project-confirm-open');
-    if(confirmAccept) confirmAccept.focus({preventScroll:true});
-  }
-  function hideConfirm(restoreFocus=true){
-    confirmDialog.classList.remove('is-open');
-    confirmDialog.inert=true;
-    confirmDialog.setAttribute('aria-hidden','true');
-    document.body.classList.remove('project-confirm-open');
-    pendingCaseKey=null;
-    if(restoreFocus) restoreProjectFocus();
-  }
-  confirmDialog.querySelectorAll('[data-confirm-cancel]').forEach(btn=>btn.addEventListener('click',()=>hideConfirm()));
-  confirmAccept.addEventListener('click',function(){
-    const key=pendingCaseKey;
-    hideConfirm(!key);
-    if(!key) return;
-    openCase(key);
-    closeBtn.focus({preventScroll:true});
-  });
-
   function closeCase(){
     overlay.classList.remove('is-open','is-loaded');
     overlay.inert=true;
@@ -153,11 +119,7 @@
     },300);
   }
 
-  // Project cards: use one click path only. The old pointerup handler opened
-  // the confirmation first and then suppressed the browser click, which could
-  // leave card navigation and the marquee drag handler fighting each other.
-  // A normal click opens the confirmation; a drag is filtered by the marquee
-  // handler below and never navigates.
+  // One click activates a detail; drag/swipe must never navigate.
   let projectPointerStart = null;
   let lastPressedProjectCard = null;
   let suppressProjectClickUntil = 0;
@@ -184,7 +146,8 @@
   document.addEventListener('click', function(e) {
     // The marquee uses setPointerCapture(viewport), so after a pointer interaction
     // the browser may retarget click to the viewport instead of the original card.
-    const card = (e.target.closest && e.target.closest('.v-project-card')) || lastPressedProjectCard;
+    const card = (e.target.closest && e.target.closest('.v-project-card')) ||
+      (e.detail > 0 && e.target.closest?.('#projectMarqueeViewport') ? lastPressedProjectCard : null);
     lastPressedProjectCard = null;
     if (!card) return;
 
@@ -202,7 +165,11 @@
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
-    showConfirm(key, card);
+    if (!overlay.inert) return;
+    opener = cards.find(item=>item.dataset.case===key && item.tabIndex>=0) || card;
+    setBackgroundInert(true);
+    openCase(key);
+    closeBtn.focus({preventScroll:true});
   }, true);
 
 
@@ -215,13 +182,10 @@
       }
     });
   });
-  confirmDialog.addEventListener('keydown',e=>{
-    if(e.key!=='Tab') return;
-    e.preventDefault();
-    (document.activeElement===confirmAccept ? confirmCancel : confirmAccept).focus();
-  });
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&confirmDialog.classList.contains('is-open')) hideConfirm();
-    else if(e.key==='Escape'&&overlay.classList.contains('is-open')) closeCase();
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape' && !overlay.inert) {
+      e.preventDefault();
+      closeCase();
+    }
   });
 })();

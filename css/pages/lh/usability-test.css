@@ -1,0 +1,25 @@
+/* Qualitative evidence, separate from the existing source/mockup sections. */
+#view-lh .lh-qualitative-test {
+  box-sizing: border-box;
+  width:100%;
+  background:#f4f6f8;
+  color:#171717;
+  padding:clamp(48px,7vw,112px) 0;
+  font-family:"LH Roboto","Noto Sans KR",Pretendard,sans-serif;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+#view-lh .lh-qualitative-test__inner { width:min(75%,1440px); margin-inline:auto; }
+#view-lh .lh-qualitative-test__heading { text-align:center; margin:0 auto clamp(24px,4vw,56px); }
+#view-lh .lh-qualitative-test__eyebrow { display:block; color:#0056b3; font-size:clamp(13px,1.15vw,22px); font-weight:700; letter-spacing:.01em; }
+#view-lh .lh-qualitative-test h2 { color:#171717; font-size:clamp(26px,2.97vw,57px); font-weight:700; line-height:1.25; margin:12px 0; }
+#view-lh .lh-qualitative-test__heading p { font-size:clamp(15px,1vw,18px); color:#525252; line-height:1.6; margin:0; }
+#view-lh .lh-qualitative-test__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,24px); }
+#view-lh .lh-qualitative-test__grid article { min-width:0; background:#fff; border:1px solid #d9dee5; border-radius:12px; box-sizing:border-box; padding:clamp(20px,2.1vw,34px); }
+#view-lh .lh-qualitative-test__grid article > span { color:#0056b3; font-size:clamp(13px,.9vw,16px); font-weight:700; }
+#view-lh .lh-qualitative-test__grid h3 { margin:12px 0 10px; font-size:clamp(19px,1.45vw,28px); line-height:1.4; }
+#view-lh .lh-qualitative-test__grid p { margin:0; font-size:clamp(15px,1vw,18px); color:#525252; line-height:1.7; }
+#view-lh .lh-qualitative-test__limit { margin:clamp(16px,2.1vw,32px) 0 0; padding:clamp(16px,1.5vw,24px); color:#454e5a; background:#e7eff7; border-radius:8px; font-size:clamp(13px,.9vw,16px); line-height:1.65; }
+#view-lh .lh-qualitative-test__limit strong { display:block; color:#0056b3; margin-bottom:4px; }
+@media(max-width:1100px) { #view-lh .lh-qualitative-test__inner { width:min(calc(100% - 48px),800px); } }
+@media(max-width:760px) { #view-lh .lh-qualitative-test__grid { grid-template-columns:1fr; } #view-lh .lh-qualitative-test__inner { width:calc(100% - 32px); } }

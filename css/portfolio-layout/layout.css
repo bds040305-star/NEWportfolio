@@ -359,3 +359,25 @@ body.portfolio-opening #intro .intro-copy {
     grid-column: 2 / span 2;
   }
 }
+
+/* Visible work names identify the artwork without changing the existing grid. */
+#playground .beauty-work-title {
+  display: block;
+  margin: 12px auto 0;
+  color: #202020;
+  text-align: center;
+  font: 700 16px/1.45 "Pretendard Variable", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#playground .beauty-category {
+  margin-top: 4px;
+  color: #595959;
+  font-size: 13px;
+  font-weight: 500;
+}
+#playground .portfolio-playground-card { text-decoration: none; }
+@media (max-width: 760px) {
+  #playground .beauty-work-title { font-size: 14px; margin-top: 8px; }
+  #playground .beauty-category { font-size: 12px; }
+}

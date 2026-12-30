@@ -8,3 +8,8 @@ const observer=new IntersectionObserver(entries=>{for(const {target,isIntersecti
 videos.forEach(v=>observer.observe(v));
 document.querySelectorAll('[data-scroll-to]').forEach(b=>b.addEventListener('click',()=>{const n=document.querySelector('[data-node-id="'+b.dataset.scrollTo+'"]');if(n)n.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'})}));
 document.querySelector('[data-close-promo]')?.addEventListener('click',()=>{const promo=document.querySelector('[data-node-id="269:46"]');if(promo)promo.style.visibility='hidden'});
+
+// The portfolio uses a same-origin embedded case page. Standalone links remain usable.
+if(window.parent!==window){
+ document.querySelectorAll('a[href="index.html"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();window.parent.postMessage({type:'pairtone-case-close'},location.origin)}));
+}

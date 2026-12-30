@@ -4,7 +4,7 @@
   const closeBtn=document.getElementById('caseStudyClose');
   const pageRegions=()=>document.querySelectorAll('body > header, #portfolio-main, #contact, body > .portfolio-skip-link, body > .pc-top');
   const cards=[...document.querySelectorAll('.v-project-card')];
-  const keys=["lh","apple","razer","wells","haevichi"];
+  const keys=["lh","apple","razer","wells","haevichi","pairtone"];
   cards.forEach((card,i)=>{ if(!card.dataset.case) card.dataset.case=keys[i]||''; });
 
   const APPLE_CASE_STANDALONE = "apple-detail.html";
@@ -31,6 +31,18 @@
       frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
       frame.removeAttribute('srcdoc');
       frame.src=freshCaseUrl('razer-detail.html');
+      return;
+    }
+    if(key==='pairtone'){
+      overlay.classList.remove('is-loaded');
+      overlay.style.display='block';
+      requestAnimationFrame(()=>overlay.classList.add('is-open'));
+      overlay.setAttribute('aria-hidden','false');
+      document.body.classList.add('case-overlay-open');
+      closeBtn.style.display='';
+      frame.onload=()=>{overlay.classList.add('is-loaded');try{frame.contentWindow.scrollTo(0,0)}catch(err){}};
+      frame.removeAttribute('srcdoc');
+      frame.src=freshCaseUrl('pairtone-detail.html');
       return;
     }
     if(key==='haevichi'){
@@ -97,7 +109,7 @@
   window.addEventListener('message',(e)=>{if(e.origin===location.origin && e.source===frame.contentWindow && e.data && e.data.type==='haevichi-case-close')closeBtn.click();});
   window.addEventListener('message',(e)=>{if(e.source===frame.contentWindow && e.data && e.data.type==='wells-case-close'){ const btn=document.getElementById('caseStudyClose'); if(btn)btn.click(); }});
   window.addEventListener('message',event=>{
-    if(event.origin===location.origin && event.source===frame.contentWindow && event.data?.type==='lh-case-close') closeBtn.click();
+    if(event.origin===location.origin && event.source===frame.contentWindow && ['lh-case-close','pairtone-case-close'].includes(event.data?.type)) closeBtn.click();
   });
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== frame.contentWindow ||
@@ -161,7 +173,7 @@
     }
 
     const key = card.dataset.case;
-    if (!['haevichi', 'lh', 'apple', 'wells', 'razer'].includes(key)) return;
+    if (!keys.includes(key)) return;
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();

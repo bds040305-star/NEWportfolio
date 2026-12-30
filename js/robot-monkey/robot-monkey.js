@@ -246,7 +246,7 @@ export async function mountRobotMonkey(host, options = {}) {
   let currentAction, actionName = 'idle', expression = 0, manualBlink = null;
   let autoBlink = !staticManual, speaking = false, brightness = 1, faceTimer;
   let previousColumn = -1, previousExpression = -1, previousAtlas = null, eatFace = null, blink = 0, talk = 0;
-  let guideYaw = 0, guidePitch = 0;
+  let guideYaw = 0, guidePitch = 0, guideTurning = false;
   let yaw = 0, pitch = 0, activePointer = null, lastX = 0, lastY = 0, dragDistance = 0;
   let liftGesture = null, held = false;
   let visible = true, paused = false, disposed = false, elapsed = 0, lastTime = 0;
@@ -595,7 +595,8 @@ export async function mountRobotMonkey(host, options = {}) {
       bookGrip = active;
     },
     getBookGripLine() { return gripLine; },
-    setGuideMotion({ heading = 0, walking = false, greeting = false, careful = false } = {}) {
+    setGuideMotion({ heading = 0, walking = false, greeting = false, careful = false, turning = false } = {}) {
+      guideTurning = Boolean(turning);
       guideYaw = heading;
       guidePitch = careful ? .12 : 0;
       if (activePointer !== null || (actionName !== 'idle' && actionName !== 'walk')) return;
@@ -683,7 +684,7 @@ export async function mountRobotMonkey(host, options = {}) {
     if (staticManual && paused) { lastTime = 0; return; }
     if (stationaryIdle && !manualDirty && activePointer === null) { lastTime = 0; return; }
     if (staticManual) { yaw = pitch = guideYaw = guidePitch = 0; }
-    const poseChanging = held || activePointer !== null || actionName !== 'idle' ||
+    const poseChanging = guideTurning || held || activePointer !== null || actionName !== 'idle' ||
       Math.abs(pivot.rotation.y - yaw - guideYaw) > .001 ||
       Math.abs(pivot.rotation.x - pitch - guidePitch) > .001;
     if (optimizeGuide && lastTime) {
@@ -764,10 +765,11 @@ export async function mountRobotMonkey(host, options = {}) {
     // Reuse the composited canvas only during GPU recovery, never on drag.
     if (canYield()) {
       const now = performance.now();
-      if (now < yieldUntil) return;
-      // CSS moves the existing canvas. Keep the mixer running and repaint
-      // immediately after scrolling settles, even if the last draw was slow.
-      if (protectScroll && lastDraw && now < scrollingUntil) return;
+      // The orange bridge's full turn is storytelling, not decorative idle motion.
+      // Preserve intermediate rotational frames even in low-GPU mode; keep the
+      // existing in-flight GPU fence and scroll render-quality budget above.
+      if (!guideTurning && now < yieldUntil) return;
+      if (!guideTurning && protectScroll && lastDraw && now < scrollingUntil) return;
     }
     updateRenderScale();
     lastDraw = performance.now();

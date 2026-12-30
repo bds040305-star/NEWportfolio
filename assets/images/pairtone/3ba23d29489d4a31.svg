@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56.1993" height="72.9811" viewBox="0 0 56.1993 72.9811" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="clay-loop">
+<path id="Vector" d="M38.247 4.67539C53.2811 2.02233 54.6076 20.5938 47.975 36.5122C42.6688 48.8932 34.7096 58.6211 26.3082 63.9272C21.8865 66.5803 17.4647 67.9068 13.9273 68.349C4.19936 70.1177 1.10412 60.832 8.62114 53.7571C20.1178 43.587 31.1722 36.9544 32.0566 22.8047C32.4987 13.5189 28.9613 6.00193 38.247 4.67539Z" stroke-width="8.84356" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_183)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_183" x1="3.11718" y1="32.476" x2="53.7628" y2="42.4442" gradientUnits="userSpaceOnUse">
+<stop stop-color="#AE9564"/>
+<stop offset="0.3" stop-color="#E0C997"/>
+<stop offset="0.58" stop-color="#C7AD76"/>
+<stop offset="1" stop-color="#E4C998"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="1080" viewBox="0 0 1440 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Harness-only alpha mask &#194;&#183; revised strap geometry" clip-path="url(#clip0_0_289)">
+<g id="Vector" filter="url(#filter0_f_0_289)">
+<path d="M345 644C375 638 430 670 452 710C489 750 545 780 599 816C640 822 689 798 807 727L840 733C856 767 860 807 837 850L706 929L620 1090H445L535 929C478 904 408 845 345 782C327 751 330 684 345 644Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_289" x="322.6" y="633.274" width="540.528" height="466.726" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="5" result="effect1_foregroundBlur_0_289"/>
+</filter>
+<clipPath id="clip0_0_289">
+<rect width="1440" height="1080" fill="white"/>
+</clipPath>
+</defs>
+</svg>

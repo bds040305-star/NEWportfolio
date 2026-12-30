@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56.2403" height="73.0343" viewBox="0 0 56.2403 73.0343" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="moss-loop">
+<path id="Vector" d="M17.9654 4.6788C2.92037 2.0238 1.59287 20.6088 8.23037 36.5388C13.5404 48.9288 21.5054 58.6638 29.9129 63.9738C34.3379 66.6288 38.7629 67.9563 42.3029 68.3988C52.0379 70.1688 55.1354 60.8763 47.6129 53.7963C36.1079 43.6188 25.0454 36.9813 24.1604 22.8213C23.7179 13.5288 27.2579 6.0063 17.9654 4.6788Z" stroke-width="8.85" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_152)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_152" x1="4.4252" y1="4.42373" x2="55.5453" y2="42.1548" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5E3F1B"/>
+<stop offset="0.38" stop-color="#80603A"/>
+<stop offset="0.64" stop-color="#4B3218"/>
+<stop offset="1" stop-color="#705032"/>
+</linearGradient>
+</defs>
+</svg>

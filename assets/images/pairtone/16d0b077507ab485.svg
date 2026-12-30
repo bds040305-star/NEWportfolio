@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cloth-only feathered alpha mask">
+<g id="Vector" filter="url(#filter0_f_0_230)">
+<path d="M1101 560H1178C1199 597 1228 622 1286 625H1334L1333 707H1428V625C1463 622 1519 598 1538 560H1606V839H1101V560Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_230" x="1089" y="548" width="529" height="303" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_0_230"/>
+</filter>
+</defs>
+</svg>

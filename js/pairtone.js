@@ -11,5 +11,7 @@ document.querySelector('[data-close-promo]')?.addEventListener('click',()=>{cons
 
 // The portfolio uses a same-origin embedded case page. Standalone links remain usable.
 if(window.parent!==window){
+ const embeddedReturn=document.querySelector('.pt-portfolio-nav a[href="index.html"]');
+ if(embeddedReturn){embeddedReturn.style.visibility="hidden";embeddedReturn.tabIndex=-1;embeddedReturn.setAttribute("aria-hidden","true")}
  document.querySelectorAll('a[href="index.html"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();window.parent.postMessage({type:'pairtone-case-close'},location.origin)}));
 }

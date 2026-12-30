@@ -409,12 +409,8 @@ export function followPortfolioScroll(host) {
     host.style.setProperty('--monkey-scale', scale);
     host.style.setProperty('--monkey-opacity', opacity);
 
-    // Turn while the actual orange panel is on screen, instead of finishing
-    // most of the revolution during the preceding approach.
-    const spinStart = Math.max(turnStart, bridgeStart - vh * .12);
-    const pinnedSpan = Math.max(0, bridge.offsetHeight - vh);
-    const turnEnd = Math.max(spinStart + 1, bridgeStart + Math.max(vh * .22, Math.min(vh * .72, pinnedSpan * .86)));
-    const turn = Math.max(0, Math.min(1, (y - spinStart) / (turnEnd - spinStart)));
+    const turnEnd = poses[5][0];
+    const turn = Math.max(0, Math.min(1, (y - turnStart) / (turnEnd - turnStart)));
     const turning = turn > 0 && turn < 1;
     const turnHeading = Math.PI * 2 * turn * turn * (3 - 2 * turn);
     const travelHeading = turning ? 0 : Math.sign(to[1] - from[1]) * .5 * Math.sin(Math.PI * t);
@@ -458,11 +454,11 @@ export function followPortfolioScroll(host) {
         model.setGuideMotion({ walking: stepping, heading: cornerHeading });
       }
     } else if (model && !waitingForExperience && (delta || !stopTimer)) {
-      model.setGuideMotion({ heading, walking, greeting, careful: carefulDescent, turning });
+      model.setGuideMotion({ heading, walking, greeting, careful: carefulDescent });
       clearTimeout(stopTimer);
       stopTimer = setTimeout(() => {
         stopTimer = undefined;
-        model.setGuideMotion({ heading, careful: carefulDescent, turning });
+        model.setGuideMotion({ heading, careful: carefulDescent });
       }, 160);
     }
   }
